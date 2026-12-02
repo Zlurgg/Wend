@@ -25,7 +25,7 @@
 > **Tests:** no code this session, so none ran. `tools/test_totals.py` stands at S176's run (`2026-12-01 09:06`): **957** (29 `androidApp` + 928
 > Android-host), **913 Native, 911 JVM, 15 `generator`**; `game-rules` 129 per platform, js included, from `2026-11-25`.
 >
-> Next: [`session-178-kickoff`](../../plans/session-178-kickoff.md): build the probe on `agentic-day`.
+> Next: [`session-178-kickoff`](../../plans/archive/session-178-kickoff.md): build the probe on `agentic-day`.
 
 ## The user's words
 
@@ -68,7 +68,7 @@ section is out of reach. That is a tool limit, tested first in S178.
 
 ## Carried
 
-- **S178: build the probe** on `agentic-day` ([`session-178-kickoff`](../../plans/session-178-kickoff.md)). After it, the clue pass.
+- **S178: build the probe** on `agentic-day` ([`session-178-kickoff`](../../plans/archive/session-178-kickoff.md)). After it, the clue pass.
 - `docs/test-results/session-177/spike/` (both spikes' source, the fixture and the logs) is gitignored and local. The name-only runs are a
   transcribed note, because their script version was overwritten.
 - The 4,096 → 8,192 context contradiction: the verdict carries it; a phone run would settle it.
