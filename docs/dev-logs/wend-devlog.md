@@ -3920,3 +3920,25 @@ came back.
 So the plan is a ladder. The model starts with as much freedom as it can take, and a piece of help comes back only when a measured row says it's
 needed, and only that piece. The answer to *"how much can it do"* is the highest rung that still makes a good game.
 
+## Session 178 — whose sources?
+
+The build started well. The planner went into the host writer without touching the path that writes today's games: twelve old openers came back
+letter for letter. A plan the model made live could be replayed from its own record to the identical plan, which matters because the web moves and a
+re-run is otherwise a new draw. Then a small spike asked whether letting the model jump to a guide's *Eat* section would get a real restaurant into the
+day. It didn't. The model barely opened the travel guide at all.
+
+The user read that and asked the right question: *"why is it reading wiki? are we feeding it what to read?"* We were. Every tool I had built went to
+Wikipedia or Wikivoyage, and three of them leaned to Wikipedia. The search gave it more slots, the reader defaulted to it, and the "what's near me"
+list came only from it. So "it rarely opens the guide" was partly a fact about my tools. The user had wanted something else from the start: *"I
+wanted the agent to make its own travel plan without being given sources."*
+
+That led to a better conversation about what an agent is. No model has the internet. When I search the web, or when Google's AI plans a day in
+Málaga, the program around the model runs the search and hands back text, and the model decides what to ask next. Apple's small model can run
+exactly that loop. What it lacks is a search engine (Google's index is the expensive part, and it isn't the model), room to read (8,192 tokens
+against a page that can be 25,000), and the judgment that comes with size. So we gave it a real search engine. Google's API is closed to newcomers
+and Brave wants a card, so it's Tavily's free tier, plus a tool to read any page and one that names where the pin is, the user's pick.
+
+On four fresh places it planned all eight days from sources it chose itself: travel blogs, tour operators, a city tourism site. When it asked where
+to eat, it found a real deli in Santa Monica. Mostly it didn't ask. It invented the lunch, once putting New Orleans' Café du Monde in Kingston,
+Ontario. That's the question the real run will count.
+

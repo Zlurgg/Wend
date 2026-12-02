@@ -715,6 +715,16 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   **Wrong about:** Apple's `jsonString` is NOT byte-stable across replays (key order moves; `orderedKeys` flips even between stream
   snapshots), so `text` is sorted-key JSON and `jsonString` is only recorded (`json_string`). `LanguageModelError` (macOS 27) is mapped
   beside `GenerationError`. `AppleNarrator` has no schema path yet, so host↔sim agreement on a plan call is unchecked.
+- **S178 — an optional `planner` makes it the agentic probe's pass 1** (branch `agentic-day`): tools, cap, `DayOut` (3 stops) as sorted-key
+  JSON, every call verbatim in `planner.calls`. `"tools": "web"` = `web_search` (Tavily, needs `TAVILY_API_KEY` in the env) · `fetch` ·
+  `where` · `weather`; `"wiki"` = the S177 set. `replay` answers from a record; `--reader page.html` prints what `fetch` would hand over.
+  **Wrong about:** the order of calls inside a parallel round is NOT stable, only the set; replay keys on (name, arguments), and the
+  recorded answer wins over the cap or a frozen replay drifts. **`transcript_tokens` after a failure is not the transcript** (307 on a
+  5-call refusal), so read it on successes only. `GenerativeError` is matched by its runtime type NAME (not public API). `arguments`
+  JSON escapes `/` (`https:\/\/…`), cosmetic and consistent. **The reader is a heuristic** (`<article>`/`<main>`, headings, lines ≥ 30
+  chars): a list of short names outside a heading is dropped, and some sites refuse one client and serve another (Britannica: curl 403,
+  URLSession 200). **The key is only in an interactive profile:** this harness's shell needs `source ~/.zshrc` before a web run, or every
+  game ends `HARNESS FAULT — TAVILY_API_KEY not set` (by design: never text to the model).
 
 ### `wend-gen` (`generator/`) — the host generator, Apple writing (S139)
 - **Answers:** a batch of whole games from the real `buildGameSession` wiring on the `DEFAULT` arm.

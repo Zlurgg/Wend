@@ -17,20 +17,20 @@ there is nothing to isolate a spike from. A genuinely throwaway experiment is th
 saying out loud.
 
 **The exception has been used twice:** `on-device-model-test` (S110–S128, merged `2294cc3`) and `planned-day` (S163–S173, merged
-at S174 with its arms OFF; [`planned-day-trial`](docs/plans/planned-day-trial.md)). The agentic probe is the third: `agentic-day`, cut at S178.
+at S174 with its arms OFF; [`planned-day-trial`](docs/plans/planned-day-trial.md)). The agentic probe is the third: `agentic-day`, cut at S178 from `8d0ccbe`.
 
 Read first: [`project-feasibility-investigation`](memory) and `docs/investigation.md` — they carry the
 framing that prevents drift back to ship-thinking. Test bench design: `docs/specs/wend-v1.md` ·
 Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-ai-notes.md`.
 
-## Current state (S177, 2026-12)
+## Current state (S178, 2026-12)
 
-**S177 — THE AGENTIC DAY PROBE, PLANNED.** No code; `tools/test_totals.py` stands at S176's run: **957 tests** (29 `androidApp` + 928 Android-host),
-**913 on Native**, **911 JVM**, **15 `generator`**, **129 js** (S165). Session:
-[`session-177`](docs/dev-logs/sessions/session-177-the-agentic-probe-planned.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md).
+**S178 — THE PLANNER BUILT, AND GIVEN THE OPEN WEB** (branch `agentic-day`, not pushed). No Kotlin; `tools/test_totals.py` stands at S176's run:
+**957 tests** (29 `androidApp` + 928 Android-host), **913 on Native**, **911 JVM**, **15 `generator`**, **129 js** (S165). Session:
+[`session-178`](docs/dev-logs/sessions/session-178-the-model-picks-its-own-sources.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md).
 
-- **The design is the user's** (plan §1); the spikes behind it are §2. The list-tool finding is a new trigger in `tuning-rules.md`.
-- **Next (S178): build it on branch `agentic-day`.**
+- **The user moved the tools** (plan §1b): the wiki set chose the sources, so L0 is now Tavily web search + `fetch` + `where()` + `weather()`.
+- **Next (S179): the arm in the generator, OFF**, on `agentic-day`.
 
 ## Where the history lives
 
@@ -45,9 +45,9 @@ conclusion: what "good" means, the user's four axes, and what the counters prova
 session answers a question, then read that session file. `wend-devlog.md` is long-form capture, not an
 index. **Read the one you need on demand; never carry them all.**
 
-## Next session brief (S178) — BUILD THE AGENTIC DAY PROBE
+## Next session brief (S179) — THE AGENTIC ARM IN THE GENERATOR
 
-**It is the `@`-import below and it is already loaded — [`session-178-kickoff`](docs/plans/session-178-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-179-kickoff`](docs/plans/session-179-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -193,7 +193,7 @@ in them fires once, at the end of a session, so carrying them in every context w
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-178-kickoff.md
+@docs/plans/session-179-kickoff.md
 
 **Tools — the index moved to [`tools.md`](docs/notes/tools.md)** (S115): what each tool ANSWERS and
 what each is WRONG about are one lookup, and a lookup table does not need to be auto-loaded — S106's
