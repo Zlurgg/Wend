@@ -144,6 +144,24 @@ another continent). The food row (§5) and the unprovenanced row will be read to
 pins tried so far met a violent-event title in `nearby`. **No fix taken** (filtering the list is curation, [[feedback-watch-creeping-curation]]);
 it is a cost row, and the n=12 will count it. Also seen: search snippets carry listing debris (coordinates, ☏ numbers) for the model to read.
 
+### 2e. The web tool set, smoke test (S178, §1b) — it runs; a shape, not a rate
+
+4 FRESH anchors (`draw_anchors.py --n 4`, seed 1796220518: Arusha, Kingston (Ontario), Santa Monica, Budapest/Víziváros), web tools,
+2 seeds, cap 8, `where_text` as the harness builds it. 8 runs, **10 search credits**. Artefacts in `docs/test-results/session-178/web-smoke/`.
+
+| row | result |
+|---|---|
+| completed | **8 of 8**; no guardrail loss on these four |
+| calls · s · tokens | 3–11 · 5–37 s · 1,150–4,337 of 8,192; the cap reached once (Santa Monica, three fetches refused) |
+| first query | **the `where()` text verbatim, 7 of 8** (*"Kingston, Ontario, Canada"*); one appended its coordinates and fetched a lat/long page |
+| sources it chose | travel blogs, tour operators, the city's tourism site, Britannica, Wikipedia: **its pick from the results now**, not ours |
+| **food stop = a named eating place from fetched text** | **1 of 8**: Bay Cities Italian Deli, the one run that searched *"Santa Monica restaurants"* |
+| the other seven food stops | invented or generic: *"Café du Monde"* (in Kingston, Ontario), *"Café Maasai"*, *"Local Diner"*, *"Restaurants along the Danube"* |
+
+**Shapes:** the loop works on the open web, and when it asks a food question it gets a real place (1 of 1). Mostly it doesn't ask; it plans
+the food stop from nothing. That is the probe's food row and its unprovenanced row, and the first query copying `where()` bears on the
+choice row (formula vs place). **Nothing tuned on this**; n=12 reads it.
+
 ---
 
 ## 3. "How much can we let it work": the ladder
