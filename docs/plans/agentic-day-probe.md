@@ -96,6 +96,34 @@ feed.** The agent's choices have to be its *questions*. The design above does th
 - `read` cuts the page's start, so the Wikivoyage *Eat* section (deep in the article) is out of reach. That's a **tool limit, not a model
   one**. `read(title, section)` is the obvious next tool, and the build's first spike tests it (§6).
 
+### 2d. The section-aware `read` spike (S178, §6.3) — **L0 starts WITHOUT it**
+
+4 FRESH anchors (`draw_anchors.py --n 4`, seed 1796210172: Lady Elliot Island, Medan, Rauma, Sierra Vista), each on L0's start-cut `read`
+and on a section-aware `read(title, source, section)` (no section ⇒ the page's start + its list of sections), 2 seeds, everything else held:
+same pin, date, worded weather, cap 8. 16 runs; artefacts in `docs/test-results/session-178/read-spike/` (local).
+
+| row | L0 (start-cut) | L1 (sections) |
+|---|---|---|
+| completed | 7 of 8 | 6 of 8 |
+| **an `Eat` / `Drink` section read** | — | **1 of 6** (Sierra Vista, a *region* guide's `Eat`) |
+| **food stop = a named eating place from fetched text** | **0 of 7** | **0 of 6** (the one `Eat` read became *"The Mall at Sierra Vista"*) |
+| reads of the GUIDE at all | 1 of 7 runs | 1 of 6 runs |
+| cap reached | 0 of 7 | 3 of 6 (reading `References`, `See also`, `External links` one by one) |
+| wrong place | Rauma → Great Sandy NP, Queensland (searched its own coordinates) | Lady Elliot → Castellammare del Golfo, Sicily (searched *"places to eat or drink"*) |
+
+**Read as shapes, n small:** the *Eat* gap is **not** the tool's cut. The model almost never opens the travel guide (2 guide reads in 13
+completed runs); it reads the encyclopedia. Given sections, it walks the encyclopedia's section list and burns the cap. **So L0 stays as
+planned, and L1's premise (*"a tool limit, not a model one"*, §2c) is weakened:** the limit is upstream, in which source it goes to.
+Built and left in `fm-writer` OFF (`read_sections`), for the ladder.
+
+**Every unprovenanced stop in the 13 plans is the food stop** (5 of 5: *"Lady Elliot Island Café"*, *"– dining options"*, a visitor centre on
+another continent). The food row (§5) and the unprovenanced row will be read together.
+
+**Not asked, and it bears on §5's loss veto:** Rauma was **refused on 3 of 4 runs**, 2 s in, straight after `nearby()` returned
+*"1989 Raumanmeri school shooting"* among the town's pages. The same shape as Miryang (§2a, *"hospital fire"*). Two of the five coordinate
+pins tried so far met a violent-event title in `nearby`. **No fix taken** (filtering the list is curation, [[feedback-watch-creeping-curation]]);
+it is a cost row, and the n=12 will count it. Also seen: search snippets carry listing debris (coordinates, ☏ numbers) for the model to read.
+
 ---
 
 ## 3. "How much can we let it work": the ladder
@@ -106,7 +134,7 @@ first. A rung down is taken only if a pre-registered row fails, and **only the r
 | rung | given to pass 1 | added because |
 |---|---|---|
 | **L0 (the arm)** | pin (coordinates) + date; four tools; cap 8 | the cap: 23 calls uncapped (2c) |
-| L1 | + a section-aware `read` | the food / *Eat* gap, if it persists (a tool, not a hint) |
+| L1 | + a section-aware `read` | the food / *Eat* gap, if it persists (a tool, not a hint). **S178 spike: 0 of 6 food stops from an `Eat` section; the gap is source choice (§2d)** |
 | L2 | + the place name | only if L0's wrong-town row fails AND the name fixes it on a re-run. Name-only was worse (2c). |
 | L3 | + a structured food stop in the schema | only if L1 still leaves the food stop generic |
 | floor | today's feed (`APPLE_DEFAULT`) | the control |
@@ -181,7 +209,7 @@ the record** (the build adds a replay mode for exactly that). The host model is 
 2. `fm-writer` gains a planner request: the four tools, the cap, failures as text, `GenerativeError` mapped, every call and output recorded.
    **A replay mode** answers tools from a recorded transcript, so an arm can be re-run on frozen research. The writer path stays byte-identical:
    check it against a S176 record (S111).
-3. **The section-aware `read` spike** on 4 fresh anchors: does the *Eat* section reach the plan? This decides whether L0 starts with it.
+3. **The section-aware `read` spike** on 4 fresh anchors: does the *Eat* section reach the plan? This decides whether L0 starts with it. **Done (§2d): it does not; L0 starts without it.**
 4. The arm in the generator (built OFF; pass 2 derived from `APPLE_DEFAULT`). Tests pin §4.
 5. n=12, then the read.
 

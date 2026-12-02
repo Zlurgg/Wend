@@ -199,6 +199,8 @@ struct PlannerConfig: Decodable {
     let read_chars: Int
     let weather_text: String?
     let replay: [ToolCall]?
+    /// S178 step 3 — the section-aware `read` (rung L1). Absent = false = L0's start-cut `read`.
+    let read_sections: Bool?
 }
 
 /// One tool call, verbatim. `arguments` is the model's arguments as canonical (sorted-key) JSON text.
@@ -344,15 +346,64 @@ struct ReadTool: Tool {
     let chars: Int
     func call(arguments: Arguments) async throws -> String {
         await rec.run(name, argsJSON(arguments)) {
-            let site = arguments.source.lowercased().contains("guide") ? "wikivoyage" : "wikipedia"
-            guard let j = await getJSON(wikiAPI(site, ["action": "query", "prop": "extracts", "explaintext": "1",
-                                                        "redirects": "1", "titles": arguments.title])) else {
-                return "The page could not be fetched."
-            }
-            let page = ((j["query"] as? [String: Any])?["pages"] as? [[String: Any]])?.first
-            let text = (page?["extract"] as? String ?? "").replacingOccurrences(of: "\n+", with: "\n", options: .regularExpression)
+            guard let text = await pageText(arguments.title, arguments.source) else { return "The page could not be fetched." }
             // The window is the only constraint: an uncut page overflowed it at 25,680 tokens (S177 §2a).
             return text.isEmpty ? "No page by that title." : String(text.prefix(chars))
+        }
+    }
+}
+
+/// A page's plain text, blank lines collapsed; `nil` when the fetch failed, "" when there is no such page.
+func pageText(_ title: String, _ source: String) async -> String? {
+    let site = source.lowercased().contains("guide") ? "wikivoyage" : "wikipedia"
+    guard let j = await getJSON(wikiAPI(site, ["action": "query", "prop": "extracts", "explaintext": "1",
+                                                "redirects": "1", "titles": title])) else { return nil }
+    let page = ((j["query"] as? [String: Any])?["pages"] as? [[String: Any]])?.first
+    return (page?["extract"] as? String ?? "").replacingOccurrences(of: "\n+", with: "\n", options: .regularExpression)
+}
+
+/// A page split at its `== Heading ==` lines: the lead (heading "") first, then each section with its subsections
+/// folded into the top-level section they sit under (so `Eat` carries `Budget`, `Mid-range`, `Splurge`).
+func sections(_ text: String) -> [(heading: String, body: String)] {
+    var out: [(String, String)] = [("", "")]
+    for line in text.split(separator: "\n", omittingEmptySubsequences: false) {
+        let l = line.trimmingCharacters(in: .whitespaces)
+        if l.hasPrefix("== "), l.hasSuffix(" =="), !l.hasPrefix("=== ") {
+            out.append((String(l.dropFirst(3).dropLast(3)).trimmingCharacters(in: .whitespaces), ""))
+        } else {
+            out[out.count - 1].1 += (out[out.count - 1].1.isEmpty ? "" : "\n") + l
+        }
+    }
+    return out.filter { !$0.0.isEmpty || !$0.1.isEmpty }
+}
+
+/// S178 step 3 (plan §6.3) — the SECTION-AWARE read, rung L1's tool. Without a section it returns the page's start
+/// and the list of its sections; with one, that section. A tool, not a hint: nothing tells the model to read `Eat`.
+struct SectionReadTool: Tool {
+    let name = "read"
+    let description = "Returns one page by its exact title from search. Without a section: the start of the page and a list of its sections. With a section: that section's text. Long text is cut short."
+    @Generable struct Arguments {
+        @Guide(description: "the page title") var title: String
+        @Guide(description: "guide or encyclopedia") var source: String
+        @Guide(description: "a section name from the page's list of sections, or empty for the start of the page") var section: String
+    }
+    let rec: Recorder
+    let chars: Int
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) {
+            guard let text = await pageText(arguments.title, arguments.source) else { return "The page could not be fetched." }
+            if text.isEmpty { return "No page by that title." }
+            let secs = sections(text)
+            let want = arguments.section.trimmingCharacters(in: .whitespaces).lowercased()
+            let names = secs.map(\.heading).filter { !$0.isEmpty }
+            if want.isEmpty {
+                let list = names.isEmpty ? "" : "\n\nSections: " + names.joined(separator: ", ")
+                return String((secs.first?.body ?? "").prefix(max(0, chars - list.count))) + list
+            }
+            guard let hit = secs.first(where: { $0.heading.lowercased() == want }) else {
+                return "No section called that. Sections: " + names.joined(separator: ", ")
+            }
+            return hit.body.isEmpty ? "That section is empty." : String(hit.body.prefix(chars))
         }
     }
 }
@@ -417,7 +468,8 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     let rec = Recorder(cap: p.cap, replay: p.replay)
     let model = SystemLanguageModel.default
     let session = LanguageModelSession(model: model, tools: [
-        SearchTool(rec: rec), ReadTool(rec: rec, chars: p.read_chars),
+        SearchTool(rec: rec),
+        p.read_sections == true ? SectionReadTool(rec: rec, chars: p.read_chars) as any Tool : ReadTool(rec: rec, chars: p.read_chars),
         NearbyTool(rec: rec, lat: p.lat, lng: p.lng), WeatherTool(rec: rec, text: p.weather_text),
     ], instructions: r.system)
     func record() async -> PlannerRecord {

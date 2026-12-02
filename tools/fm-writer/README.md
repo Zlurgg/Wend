@@ -23,3 +23,4 @@ Tools never throw; the cap, a failed fetch and a replay miss are text. `replay` 
 (name, arguments) instead of fetching, and the recorded answer wins over the cap. `transcript_tokens` is only meaningful on a success.
 **Differential (S178):** the writer path reproduced 12 S176 control records byte-identical (14 of 14 attempts); a live Bilbao plan
 replayed from its own record gave the identical plan twice, 0 misses.
+`"read_sections": true` swaps in the section-aware `read` (rung L1, OFF by default); the S178 spike that left it off is plan §2d.
