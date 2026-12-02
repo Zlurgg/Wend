@@ -31,6 +31,22 @@ import FoundationModels
 /// with SORTED keys, a canonical form no hash order can move, and Apple's `jsonString` rides beside it as
 /// `json_string` (a record, not a key), plus `"structured": true`. Without `schema` the request takes the
 /// text path untouched.
+///
+/// **S178 — an optional `planner` makes it the agentic probe's PASS 1** (`docs/plans/agentic-day-probe.md` §1, §4;
+/// branch `agentic-day`, built OFF). The session gets four tools — `search`, `read`, `nearby`, `weather` — and returns
+/// `DayOut { stops: [Stop { name, what }] }` (3 stops) as sorted-key JSON in `text`, like the plan call. It runs in
+/// its own function with its own catch, so the writer path above it is byte-identical (checked against S176 records).
+///   "planner": {"lat":43.26, "lng":-2.93, "cap":8, "read_chars":2500,
+///               "weather_text":"…" | null,        // the CALLER's weather (the harness's Open-Meteo + WMO decode)
+///               "replay":[{"name":…,"arguments":{…},"output":"…"}] | null}
+/// - **A tool never throws** (a throw fails the whole respond, S177 §2a): a failed lookup, the cap and a replay miss
+///   all come back as text the model can read.
+/// - **Every call is recorded verbatim** in `planner.calls` — name, canonical arguments, output, latency, and whether it
+///   was capped or replayed — on success AND on failure, so a lost game keeps the query that tripped it (S125).
+/// - **Replay** answers each call from a recorded transcript by (name, arguments), first unused match; live sources
+///   move, so a re-run is otherwise a new draw. Pass the record's calls WHOLE, capped ones included: the recorded
+///   answer wins over the cap. A miss is counted, never sent live.
+/// - `weather()` returns the caller's text: the tool cannot fetch a second copy of the harness's weather.
 
 struct Request: Decodable {
     let id: String?
@@ -43,6 +59,7 @@ struct Request: Decodable {
     let top_p: Double?
     let temperature: Double
     let schema: PlanSchema?
+    let planner: PlannerConfig?
 }
 
 /// S169 — the plan call's schema, as parts. `ids` is the per-game candidate list (§1.1).
@@ -59,6 +76,7 @@ struct Response: Encodable {
     var error: String? = nil
     var structured: Bool? = nil
     var json_string: String? = nil
+    var planner: PlannerRecord? = nil
     let duration_ms: Int64
 }
 
@@ -147,6 +165,7 @@ func generate(_ r: Request) async -> Response {
     func ms() -> Int64 { Int64(Date().timeIntervalSince(t0) * 1000) }
     do {
         let opts = GenerationOptions(sampling: try samplingMode(r), temperature: r.temperature, maximumResponseTokens: r.max_tokens)
+        if let p = r.planner { return await plan(r, p, opts, t0) }
         let session = LanguageModelSession(instructions: r.system)
         if let p = r.schema {
             let schema: GenerationSchema
@@ -166,6 +185,252 @@ func generate(_ r: Request) async -> Response {
         }
         // Never filed as a refusal — named as what it is (AppleNarrator's NON-GENERATION FAILURE).
         return Response(id: r.id, error: "NON-GENERATION FAILURE — \(type(of: error)): \(error)", duration_ms: ms())
+    }
+}
+
+// MARK: - S178 — the agentic day probe's pass 1 (the planner)
+
+/// The planner's knobs. The caller owns every number; the tool surface and the `DayOut` schema below are the
+/// probe's fixed instrument, defined once here (Kotlin never rebuilds them).
+struct PlannerConfig: Decodable {
+    let lat: Double
+    let lng: Double
+    let cap: Int
+    let read_chars: Int
+    let weather_text: String?
+    let replay: [ToolCall]?
+}
+
+/// One tool call, verbatim. `arguments` is the model's arguments as canonical (sorted-key) JSON text.
+struct ToolCall: Codable {
+    let name: String
+    let arguments: String
+    let output: String
+    var i: Int? = nil
+    var ms: Int64? = nil
+    var capped: Bool? = nil
+    var replayed: Bool? = nil
+}
+
+struct PlannerRecord: Encodable {
+    let calls: [ToolCall]
+    let transcript_tokens: Int?
+    let context_size: Int
+    let replay_misses: Int
+}
+
+/// The project's identity on every outbound request (Wikimedia's User-Agent policy; `WEND_USER_AGENT`'s contact).
+let PLANNER_UA = "Wend/0.1 (on-device AI research bench; zlurgg.marq@gmail.com) fm-writer"
+let CAP_TEXT = "No more lookups today. Plan the day from what you have found."
+let REPLAY_MISS_TEXT = "No answer for that lookup."
+
+/// Shared by the four tools: the cap, the call record and the replay answers. Tools run in parallel, so every
+/// mutation is under one lock, and a call's slot is RESERVED before it runs (the cap is checked atomically).
+final class Recorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var calls: [ToolCall] = []
+    private var unused: [ToolCall]
+    private(set) var misses = 0
+    let cap: Int
+    let replaying: Bool
+
+    init(cap: Int, replay: [ToolCall]?) {
+        self.cap = cap; self.unused = replay ?? []; self.replaying = replay != nil
+    }
+
+    var all: [ToolCall] { lock.withLock { calls.sorted { ($0.i ?? 0) < ($1.i ?? 0) } } }
+
+    /// Runs one call: the cap first, then replay or live, and records it whatever happens.
+    func run(_ name: String, _ arguments: String, live: () async -> String) async -> String {
+        let i: Int = lock.withLock { defer { next += 1 }; return next }
+        let t0 = Date()
+        var replayed: Bool? = nil
+        let output: String
+        let capped: Bool
+        if replaying {
+            // The RECORDED answer wins, the cap's text included: which call of a parallel round meets the cap
+            // depends on start order, so recomputing it would let a frozen replay drift.
+            output = take(name, arguments) ?? REPLAY_MISS_TEXT
+            capped = output == CAP_TEXT
+            replayed = true
+        } else if i >= cap {
+            output = CAP_TEXT; capped = true
+        } else {
+            output = await live(); capped = false
+        }
+        let ms = Int64(Date().timeIntervalSince(t0) * 1000)
+        lock.withLock {
+            calls.append(ToolCall(name: name, arguments: arguments, output: output, i: i, ms: ms, capped: capped ? true : nil, replayed: replayed))
+        }
+        FileHandle.standardError.write(Data("  > \(i) \(name)\(arguments)\(capped ? " CAPPED" : "") — \(output.count) chars\n".utf8))
+        return output
+    }
+    private var next = 0
+
+    /// The first unused recorded call with this name and these arguments. A miss is counted, never sent live.
+    private func take(_ name: String, _ arguments: String) -> String? {
+        lock.withLock {
+            guard let k = unused.firstIndex(where: { $0.name == name && $0.arguments == arguments }) else { misses += 1; return nil }
+            return unused.remove(at: k).output
+        }
+    }
+}
+
+/// A failed fetch is `nil`; the tool turns it into text (never a throw).
+func getJSON(_ url: URL) async -> [String: Any]? {
+    var r = URLRequest(url: url)
+    r.setValue(PLANNER_UA, forHTTPHeaderField: "User-Agent")
+    r.timeoutInterval = 20
+    guard let (d, resp) = try? await URLSession.shared.data(for: r),
+          (resp as? HTTPURLResponse)?.statusCode == 200 else { return nil }
+    return (try? JSONSerialization.jsonObject(with: d)) as? [String: Any]
+}
+
+func wikiAPI(_ site: String, _ q: [String: String]) -> URL {
+    var c = URLComponents(string: "https://en.\(site).org/w/api.php")!
+    c.queryItems = q.merging(["format": "json", "formatversion": "2"]) { a, _ in a }
+        .sorted { $0.key < $1.key }.map { URLQueryItem(name: $0.key, value: $0.value) }
+    return c.url!
+}
+
+/// Search snippets are HTML: tags out, entities decoded AT THE FETCH (an entity is text to the model, S123).
+func plainText(_ s: String) -> String {
+    var t = s.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
+    for (e, c) in [("&quot;", "\""), ("&#039;", "'"), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">"), ("&nbsp;", " ")] {
+        t = t.replacingOccurrences(of: e, with: c)
+    }
+    if let re = try? NSRegularExpression(pattern: "&#(\\d+);") {
+        for m in re.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() {
+            if let r = Range(m.range, in: t), let nr = Range(m.range(at: 1), in: t),
+               let n = UInt32(t[nr]), let u = Unicode.Scalar(n) { t.replaceSubrange(r, with: String(Character(u))) }
+        }
+    }
+    return t.replacingOccurrences(of: "&amp;", with: "&")   // last, so `&amp;quot;` stays `&quot;`
+}
+
+func argsJSON(_ a: some ConvertibleToGeneratedContent) -> String { orderedJSON(a.generatedContent) }
+
+struct SearchTool: Tool {
+    let name = "search"
+    let description = "Searches the travel guide and the encyclopedia. Returns up to 5 page titles, each with a short snippet."
+    @Generable struct Arguments { @Guide(description: "what to search for") var query: String }
+    let rec: Recorder
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) {
+            var out: [String] = []
+            var failed = 0
+            for site in ["wikivoyage", "wikipedia"] {
+                guard let j = await getJSON(wikiAPI(site, ["action": "query", "list": "search", "srsearch": arguments.query,
+                                                            "srlimit": site == "wikivoyage" ? "2" : "3"])) else { failed += 1; continue }
+                let hits = ((j["query"] as? [String: Any])?["search"] as? [[String: Any]]) ?? []
+                for h in hits {
+                    out.append("- \(h["title"] as? String ?? "?") [\(site == "wikivoyage" ? "guide" : "encyclopedia")]: \(plainText(h["snippet"] as? String ?? ""))")
+                }
+            }
+            if failed == 2 { return "The search failed. Try again or try something else." }
+            return out.isEmpty ? "Nothing found." : out.joined(separator: "\n")
+        }
+    }
+}
+
+struct ReadTool: Tool {
+    let name = "read"
+    let description = "Returns the text of one page by its exact title from search. Long pages are cut short."
+    @Generable struct Arguments {
+        @Guide(description: "the page title") var title: String
+        @Guide(description: "guide or encyclopedia") var source: String
+    }
+    let rec: Recorder
+    let chars: Int
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) {
+            let site = arguments.source.lowercased().contains("guide") ? "wikivoyage" : "wikipedia"
+            guard let j = await getJSON(wikiAPI(site, ["action": "query", "prop": "extracts", "explaintext": "1",
+                                                        "redirects": "1", "titles": arguments.title])) else {
+                return "The page could not be fetched."
+            }
+            let page = ((j["query"] as? [String: Any])?["pages"] as? [[String: Any]])?.first
+            let text = (page?["extract"] as? String ?? "").replacingOccurrences(of: "\n+", with: "\n", options: .regularExpression)
+            // The window is the only constraint: an uncut page overflowed it at 25,680 tokens (S177 §2a).
+            return text.isEmpty ? "No page by that title." : String(text.prefix(chars))
+        }
+    }
+}
+
+struct NearbyTool: Tool {
+    let name = "nearby"
+    let description = "Lists encyclopedia pages about things close to the location, nearest first."
+    @Generable struct Arguments {}
+    let rec: Recorder
+    let lat: Double, lng: Double
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) {
+            guard let j = await getJSON(wikiAPI("wikipedia", ["action": "query", "list": "geosearch", "gscoord": "\(lat)|\(lng)",
+                                                               "gsradius": "10000", "gslimit": "8"])) else {
+                return "The lookup failed."
+            }
+            let hits = ((j["query"] as? [String: Any])?["geosearch"] as? [[String: Any]]) ?? []
+            return hits.isEmpty ? "Nothing found." : hits.map { "- \($0["title"] as? String ?? "?")" }.joined(separator: "\n")
+        }
+    }
+}
+
+struct WeatherTool: Tool {
+    let name = "weather"
+    let description = "Returns the weather forecast at the location for the day."
+    @Generable struct Arguments {}
+    let rec: Recorder
+    let text: String?
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) { text ?? "No forecast available." }
+    }
+}
+
+@Generable struct Stop {
+    @Guide(description: "the place's name") var name: String
+    @Guide(description: "what to do there, from what you found") var what: String
+}
+
+@Generable struct DayOut {
+    @Guide(description: "three stops, in the order of the day; one is somewhere to eat or drink", .count(3)) var stops: [Stop]
+}
+
+/// Every failure the planner can meet, NAMED (S127). `GenerativeError` is not public API: the window overflow from a
+/// long tool output arrives as that runtime type, so it is matched by its type name.
+func describePlannerError(_ error: Error) -> String {
+    if let e = error as? LanguageModelSession.GenerationError { return describe(e) }
+    if #available(macOS 27.0, *), let e = error as? LanguageModelError { return describe(e) }
+    if let e = error as? LanguageModelSession.ToolCallError {
+        return "TOOL CALL ERROR — \(e.tool.name): \(e.underlyingError)"
+    }
+    let type = String(describing: Swift.type(of: error))
+    if type == "GenerativeError" {
+        let s = "\(error)"
+        return s.contains("maximum allowed") || s.contains("context window")
+            ? "CONTEXT WINDOW EXCEEDED (GenerativeError) — \(s)" : "GENERATIVE ERROR — \(s)"
+    }
+    return "NON-GENERATION FAILURE — \(type): \(error)"
+}
+
+func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Date) async -> Response {
+    func ms() -> Int64 { Int64(Date().timeIntervalSince(t0) * 1000) }
+    let rec = Recorder(cap: p.cap, replay: p.replay)
+    let model = SystemLanguageModel.default
+    let session = LanguageModelSession(model: model, tools: [
+        SearchTool(rec: rec), ReadTool(rec: rec, chars: p.read_chars),
+        NearbyTool(rec: rec, lat: p.lat, lng: p.lng), WeatherTool(rec: rec, text: p.weather_text),
+    ], instructions: r.system)
+    func record() async -> PlannerRecord {
+        PlannerRecord(calls: rec.all, transcript_tokens: try? await model.tokenCount(for: session.transcript),
+                      context_size: model.contextSize, replay_misses: rec.misses)
+    }
+    do {
+        let out = try await session.respond(to: r.user, generating: DayOut.self, options: opts)
+        let c = out.content.generatedContent
+        return Response(id: r.id, text: orderedJSON(c), structured: true, json_string: c.jsonString,
+                        planner: await record(), duration_ms: ms())
+    } catch {
+        return Response(id: r.id, error: describePlannerError(error), planner: await record(), duration_ms: ms())
     }
 }
 

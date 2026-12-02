@@ -15,3 +15,11 @@ The binary is not committed; build it where you run it, and hand it to `wend-gen
 `respond(to:schema:options:)` with the same options and returns the content as **sorted-key JSON** in `text` (Apple's
 `jsonString` is not byte-stable across replays; it rides beside it as `json_string`). Probe and reader: `tools/plan_probe.py`,
 `tools/plan_rows.py`; the read is [`session-169-position-probe`](../../docs/plans/session-169-position-probe.md).
+
+**S178 — a planner call** (the agentic day probe's pass 1, branch `agentic-day`, built OFF; [`agentic-day-probe`](../../docs/plans/agentic-day-probe.md)).
+A request with `"planner": {"lat", "lng", "cap", "read_chars", "weather_text", "replay"}` gives the session four tools (`search`, `read`,
+`nearby`, `weather`) and returns `DayOut` as sorted-key JSON in `text`, with every tool call verbatim in `planner.calls` — on a failure too.
+Tools never throw; the cap, a failed fetch and a replay miss are text. `replay` (the record's calls, whole) answers each call by
+(name, arguments) instead of fetching, and the recorded answer wins over the cap. `transcript_tokens` is only meaningful on a success.
+**Differential (S178):** the writer path reproduced 12 S176 control records byte-identical (14 of 14 attempts); a live Bilbao plan
+replayed from its own record gave the identical plan twice, 0 misses.
