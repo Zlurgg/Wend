@@ -24,3 +24,8 @@ Tools never throw; the cap, a failed fetch and a replay miss are text. `replay` 
 **Differential (S178):** the writer path reproduced 12 S176 control records byte-identical (14 of 14 attempts); a live Bilbao plan
 replayed from its own record gave the identical plan twice, 0 misses.
 `"read_sections": true` swaps in the section-aware `read` (rung L1, OFF by default); the S178 spike that left it off is plan §2d.
+`"tools": "web"` (S178, user; plan §1b) swaps the wiki set for `web_search` (Tavily, basic, 1 credit; needs `TAVILY_API_KEY` in the
+environment, never in the repo), `fetch(url)` (any page, through a reader mode: `<article>`/`<main>`, headings, no short menu lines),
+`where()` (the caller's `where_text`) and `weather()`. A missing key or a quota/auth status ends the game as `HARNESS FAULT — …`, never
+as text to the model; each call's credits are recorded and summed in `planner.search_credits`. `fm-writer --reader page.html` prints what
+`fetch` would hand the model.

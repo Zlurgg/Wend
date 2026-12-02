@@ -201,6 +201,13 @@ struct PlannerConfig: Decodable {
     let replay: [ToolCall]?
     /// S178 step 3 — the section-aware `read` (rung L1). Absent = false = L0's start-cut `read`.
     let read_sections: Bool?
+    /// S178 (user) — the tool set: "web" (web_search, fetch, where, weather; plan §1b) or "wiki" / absent (search, read,
+    /// nearby, weather: the S177 instrument).
+    let tools: String?
+    /// web: the place at the pin, the HARNESS's Nominatim label, passed in like the weather (plan §1b).
+    let where_text: String?
+    /// web: each search result's snippet is cut to this many characters (Tavily's run 900–1,400).
+    let snippet_chars: Int?
 }
 
 /// One tool call, verbatim. `arguments` is the model's arguments as canonical (sorted-key) JSON text.
@@ -212,6 +219,8 @@ struct ToolCall: Codable {
     var ms: Int64? = nil
     var capped: Bool? = nil
     var replayed: Bool? = nil
+    /// web_search: the search credits this call spent (Tavily's own `usage.credits`).
+    var credits: Int? = nil
 }
 
 struct PlannerRecord: Encodable {
@@ -219,6 +228,7 @@ struct PlannerRecord: Encodable {
     let transcript_tokens: Int?
     let context_size: Int
     let replay_misses: Int
+    let search_credits: Int
 }
 
 /// The project's identity on every outbound request (Wikimedia's User-Agent policy; `WEND_USER_AGENT`'s contact).
@@ -244,11 +254,22 @@ final class Recorder: @unchecked Sendable {
 
     /// Runs one call: the cap first, then replay or live, and records it whatever happens.
     func run(_ name: String, _ arguments: String, live: () async -> String) async -> String {
+        await runCounted(name, arguments) { (await live(), nil) }
+    }
+
+    /// A harness failure (search key or quota): the tool THROWS after recording it, so the game ends as a
+    /// harness fault and is never read as the model's failure.
+    private(set) var fault: String? = nil
+    func setFault(_ f: String) { lock.withLock { if fault == nil { fault = f } } }
+    var credits: Int { lock.withLock { calls.compactMap(\.credits).reduce(0, +) } }
+
+    func runCounted(_ name: String, _ arguments: String, live: () async -> (String, Int?)) async -> String {
         let i: Int = lock.withLock { defer { next += 1 }; return next }
         let t0 = Date()
         var replayed: Bool? = nil
         let output: String
         let capped: Bool
+        var credits: Int? = nil
         if replaying {
             // The RECORDED answer wins, the cap's text included: which call of a parallel round meets the cap
             // depends on start order, so recomputing it would let a frozen replay drift.
@@ -258,11 +279,12 @@ final class Recorder: @unchecked Sendable {
         } else if i >= cap {
             output = CAP_TEXT; capped = true
         } else {
-            output = await live(); capped = false
+            (output, credits) = await live(); capped = false
         }
         let ms = Int64(Date().timeIntervalSince(t0) * 1000)
         lock.withLock {
-            calls.append(ToolCall(name: name, arguments: arguments, output: output, i: i, ms: ms, capped: capped ? true : nil, replayed: replayed))
+            calls.append(ToolCall(name: name, arguments: arguments, output: output, i: i, ms: ms, capped: capped ? true : nil,
+                                  replayed: replayed, credits: credits))
         }
         FileHandle.standardError.write(Data("  > \(i) \(name)\(arguments)\(capped ? " CAPPED" : "") — \(output.count) chars\n".utf8))
         return output
@@ -437,6 +459,124 @@ struct WeatherTool: Tool {
     }
 }
 
+// MARK: - S178 — the WEB tool set (plan §1b, user): the model picks its own sources
+
+struct HarnessFault: Error, CustomStringConvertible { let description: String }
+
+let TAVILY_KEY = ProcessInfo.processInfo.environment["TAVILY_API_KEY"]
+
+struct WebSearchTool: Tool {
+    let name = "web_search"
+    let description = "Searches the web. Returns up to 5 results, each with its title, address and a short snippet."
+    @Generable struct Arguments { @Guide(description: "what to search for") var query: String }
+    let rec: Recorder
+    let snippetChars: Int
+    func call(arguments: Arguments) async throws -> String {
+        let out = await rec.runCounted(name, argsJSON(arguments)) {
+            guard let key = TAVILY_KEY, !key.isEmpty else {
+                rec.setFault("TAVILY_API_KEY not set"); return ("HARNESS FAULT — no search key", nil)
+            }
+            var r = URLRequest(url: URL(string: "https://api.tavily.com/search")!)
+            r.httpMethod = "POST"; r.timeoutInterval = 30
+            r.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            r.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
+            r.setValue(PLANNER_UA, forHTTPHeaderField: "User-Agent")
+            // Basic depth only (1 credit); never `advanced` or `auto_parameters`, which can spend 2.
+            let body: [String: Any] = ["query": arguments.query, "search_depth": "basic", "max_results": 5,
+                                       "include_answer": false, "include_raw_content": false, "include_usage": true]
+            r.httpBody = try? JSONSerialization.data(withJSONObject: body)
+            guard let (d, resp) = try? await URLSession.shared.data(for: r) else {
+                return ("The search failed. Try again or try something else.", nil)
+            }
+            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+            if [401, 403, 432, 433].contains(code) {
+                rec.setFault("search HTTP \(code): \(String(decoding: d.prefix(300), as: UTF8.self))")
+                return ("HARNESS FAULT — search HTTP \(code)", nil)
+            }
+            guard code == 200, let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else {
+                return ("The search failed. Try again or try something else.", nil)
+            }
+            let credits = (j["usage"] as? [String: Any])?["credits"] as? Int
+            let hits = (j["results"] as? [[String: Any]]) ?? []
+            if hits.isEmpty { return ("Nothing found.", credits) }
+            let lines = hits.map { h -> String in
+                let snip = plainText((h["content"] as? String) ?? "")
+                    .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+                let cut = snip.count > snippetChars ? String(snip.prefix(snippetChars)) + "…" : snip
+                return "- \(h["title"] as? String ?? "?")\n  \(h["url"] as? String ?? "")\n  \(cut)"
+            }
+            return (lines.joined(separator: "\n"), credits)
+        }
+        if let f = rec.fault { throw HarnessFault(description: f) }
+        return out
+    }
+}
+
+/// A page's readable text: scripts, styles and page chrome out, tags out, entities decoded, whitespace collapsed.
+/// A reader mode, not a choice: the page's `<article>` (else `<main>`) when it has one; headings kept as `## …`; other
+/// lines kept only at `minLine` characters or more, because the short ones are the site's menus (S178: Britannica's
+/// first 2,500 characters were all navigation). What to read and use stays the model's call.
+func readableText(_ html: String, minLine: Int = 30) -> String {
+    func inner(_ tag: String, _ s: String) -> String? {
+        guard let re = try? NSRegularExpression(pattern: "<\(tag)\\b[^>]*>([\\s\\S]*?)</\(tag)>", options: .caseInsensitive) else { return nil }
+        let ms = re.matches(in: s, range: NSRange(s.startIndex..., in: s))
+        return ms.compactMap { Range($0.range(at: 1), in: s).map { String(s[$0]) } }.max { $0.count < $1.count }
+    }
+    var t = html
+    for tag in ["script", "style", "noscript", "svg", "nav", "header", "footer", "form", "aside"] {
+        t = t.replacingOccurrences(of: "<\(tag)\\b[^>]*>[\\s\\S]*?</\(tag)>", with: " ", options: [.regularExpression, .caseInsensitive])
+    }
+    t = t.replacingOccurrences(of: "<!--[\\s\\S]*?-->", with: " ", options: .regularExpression)
+    if let a = inner("article", t), a.count > 500 { t = a } else if let m = inner("main", t), m.count > 500 { t = m }
+    t = t.replacingOccurrences(of: "<h[1-4]\\b[^>]*>", with: "\n\u{1}", options: [.regularExpression, .caseInsensitive])
+    t = t.replacingOccurrences(of: "<(br|/p|/div|/li|/h[1-6]|/tr)\\b[^>]*>", with: "\n", options: [.regularExpression, .caseInsensitive])
+    t = plainText(t)
+    t = t.replacingOccurrences(of: "[ \\t\\x{00A0}]+", with: " ", options: .regularExpression)
+    let lines = t.split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.compactMap { l -> String? in
+        if l.hasPrefix("\u{1}") {
+            let h = l.dropFirst().trimmingCharacters(in: .whitespaces)
+            return h.isEmpty ? nil : "## " + h
+        }
+        return l.count >= minLine ? l : nil
+    }
+    return lines.joined(separator: "\n")
+}
+
+struct FetchTool: Tool {
+    let name = "fetch"
+    let description = "Returns the readable text of one web page by its address from a search result. Long pages are cut short."
+    @Generable struct Arguments { @Guide(description: "the page's address, starting with https://") var url: String }
+    let rec: Recorder
+    let chars: Int
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) {
+            guard let u = URL(string: arguments.url.trimmingCharacters(in: .whitespaces)),
+                  ["http", "https"].contains(u.scheme?.lowercased() ?? "") else { return "That is not a web address." }
+            var r = URLRequest(url: u); r.timeoutInterval = 20
+            r.setValue(PLANNER_UA, forHTTPHeaderField: "User-Agent")
+            guard let (d, resp) = try? await URLSession.shared.data(for: r), let h = resp as? HTTPURLResponse else {
+                return "The page could not be fetched."
+            }
+            guard h.statusCode == 200 else { return "The page could not be fetched (HTTP \(h.statusCode))." }
+            let type = (h.value(forHTTPHeaderField: "Content-Type") ?? "").lowercased()
+            guard type.contains("html") || type.contains("text/plain") else { return "That page is not text." }
+            let text = readableText(String(decoding: d, as: UTF8.self))
+            return text.isEmpty ? "The page had no readable text." : String(text.prefix(chars))
+        }
+    }
+}
+
+struct WhereTool: Tool {
+    let name = "where"
+    let description = "Tells you the name of the place at the location: the town, region and country."
+    @Generable struct Arguments {}
+    let rec: Recorder
+    let text: String?
+    func call(arguments: Arguments) async throws -> String {
+        await rec.run(name, argsJSON(arguments)) { text ?? "The place could not be named." }
+    }
+}
+
 @Generable struct Stop {
     @Guide(description: "the place's name") var name: String
     @Guide(description: "what to do there, from what you found") var what: String
@@ -452,6 +592,7 @@ func describePlannerError(_ error: Error) -> String {
     if let e = error as? LanguageModelSession.GenerationError { return describe(e) }
     if #available(macOS 27.0, *), let e = error as? LanguageModelError { return describe(e) }
     if let e = error as? LanguageModelSession.ToolCallError {
+        if let f = e.underlyingError as? HarnessFault { return "HARNESS FAULT — \(f.description)" }
         return "TOOL CALL ERROR — \(e.tool.name): \(e.underlyingError)"
     }
     let type = String(describing: Swift.type(of: error))
@@ -467,14 +608,22 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     func ms() -> Int64 { Int64(Date().timeIntervalSince(t0) * 1000) }
     let rec = Recorder(cap: p.cap, replay: p.replay)
     let model = SystemLanguageModel.default
-    let session = LanguageModelSession(model: model, tools: [
-        SearchTool(rec: rec),
-        p.read_sections == true ? SectionReadTool(rec: rec, chars: p.read_chars) as any Tool : ReadTool(rec: rec, chars: p.read_chars),
-        NearbyTool(rec: rec, lat: p.lat, lng: p.lng), WeatherTool(rec: rec, text: p.weather_text),
-    ], instructions: r.system)
+    let tools: [any Tool]
+    switch p.tools ?? "wiki" {
+    case "web":
+        tools = [WebSearchTool(rec: rec, snippetChars: p.snippet_chars ?? 300), FetchTool(rec: rec, chars: p.read_chars),
+                 WhereTool(rec: rec, text: p.where_text), WeatherTool(rec: rec, text: p.weather_text)]
+    case "wiki":
+        tools = [SearchTool(rec: rec),
+                 p.read_sections == true ? SectionReadTool(rec: rec, chars: p.read_chars) as any Tool : ReadTool(rec: rec, chars: p.read_chars),
+                 NearbyTool(rec: rec, lat: p.lat, lng: p.lng), WeatherTool(rec: rec, text: p.weather_text)]
+    default:
+        return Response(id: r.id, error: "BAD REQUEST — unknown tools '\(p.tools ?? "")'", duration_ms: ms())
+    }
+    let session = LanguageModelSession(model: model, tools: tools, instructions: r.system)
     func record() async -> PlannerRecord {
         PlannerRecord(calls: rec.all, transcript_tokens: try? await model.tokenCount(for: session.transcript),
-                      context_size: model.contextSize, replay_misses: rec.misses)
+                      context_size: model.contextSize, replay_misses: rec.misses, search_credits: rec.credits)
     }
     do {
         let out = try await session.respond(to: r.user, generating: DayOut.self, options: opts)
@@ -482,7 +631,8 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
         return Response(id: r.id, text: orderedJSON(c), structured: true, json_string: c.jsonString,
                         planner: await record(), duration_ms: ms())
     } catch {
-        return Response(id: r.id, error: describePlannerError(error), planner: await record(), duration_ms: ms())
+        let named = rec.fault.map { "HARNESS FAULT — \($0)" } ?? describePlannerError(error)
+        return Response(id: r.id, error: named, planner: await record(), duration_ms: ms())
     }
 }
 
@@ -496,6 +646,12 @@ func emit<T: Encodable>(_ v: T) {
 struct FMWriter {
     static func main() async {
         let os = ProcessInfo.processInfo.operatingSystemVersionString
+        // S178 — `--reader <file.html>` prints what `fetch` would hand the model, so the reader can be checked on saved pages.
+        if let k = CommandLine.arguments.firstIndex(of: "--reader"), k + 1 < CommandLine.arguments.count,
+           let d = FileManager.default.contents(atPath: CommandLine.arguments[k + 1]) {
+            print(readableText(String(decoding: d, as: UTF8.self)))
+            return
+        }
         if CommandLine.arguments.contains("--info") {
             print("\(SystemLanguageModel.default.isAvailable ? "AVAILABLE" : "UNAVAILABLE: \(SystemLanguageModel.default.availability)") — macOS \(os)")
             return

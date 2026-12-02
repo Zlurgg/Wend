@@ -31,6 +31,26 @@ fetch from the internet. The model has none of its own: it decides what to look 
 
 **The model never referees. The guess stays a map pin + Haversine.**
 
+### 1b. S178 revision (user): the WEB tool set — the model picks its own sources
+
+**What the wiki tools tested was narrower than the question** (user, S178: *"I wanted the agent to make its own travel plan without being
+given sources"*). `search`, `read` and `nearby` all go to Wikipedia / Wikivoyage, and they lean to Wikipedia by construction (3 of 5 search
+slots, `read` defaults to it, `nearby` is Wikipedia only). So §2d's *"it rarely opens the guide"* is partly the tools, not the model.
+A model never has the internet itself; the harness runs whatever tools it is given. The closest to *"its own sources"* is a general web
+search and a page fetch. **L0 becomes:**
+
+- `web_search(query)`: **Tavily**, basic depth (1 credit), 5 results as title + address + a snippet cut short. Tavily's own extracted page
+  content is NOT used, so no second model pre-filters for this one. (Google's API is closed to new customers, Brave needs a card; Tavily's
+  free tier is 1,000 credits a month, no card.)
+- `fetch(url)`: any page the model names, stripped to readable text by our code, cut to fit the window.
+- `where()` (user's choice over a `nearby` list, coordinates-only, or the name in the prompt): the place at the pin, **the harness's own
+  Nominatim label**, passed in by the caller like the weather. A person planning with Google knows where they are standing; calling it is
+  the model's choice.
+- `weather()`: unchanged.
+
+**A search quota or key failure is a HARNESS FAULT that stops the batch**, never text to the model (it would read as the model failing).
+Each call's credits are recorded. The wiki set stays in `fm-writer` (`"tools": "wiki"`) as the S177/S178 instrument.
+
 ---
 
 ## 2. The spikes (S177) — evidence, n small, read as shapes not rates
