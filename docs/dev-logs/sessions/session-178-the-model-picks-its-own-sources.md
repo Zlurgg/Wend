@@ -72,7 +72,8 @@ the tools I built. Recorded in §2d and §1b so it isn't read as a model finding
   TAVILY_API_KEY not set`, calls kept.
 
 **Free tier, as documented:** 1,000 credits a month, no card, reset on the 1st; pay-as-you-go exists ($0.008/credit) and the docs don't say what a
-card-less account gets at the limit (432 by inference). The user is to confirm on the dashboard: no payment method, pay-as-you-go off.
+card-less account gets at the limit (432 by inference). **The user (after the close): the account holds only an email address, so at the limit
+it can only stop working** — which `fm-writer` reports as a harness fault, never as the model failing.
 
 ## 5 · The smoke test, as shapes
 

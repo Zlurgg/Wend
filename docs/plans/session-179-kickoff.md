@@ -8,7 +8,8 @@
 ## The order (one step at a time)
 
 1. **`source ~/.zshrc` before any web run.** The harness's shell does not carry `TAVILY_API_KEY`; without it every game ends
-   `HARNESS FAULT — TAVILY_API_KEY not set` (by design). Check it as set/not set only; never print it. Credits so far: **11 of 1,000** (December).
+   `HARNESS FAULT — TAVILY_API_KEY not set` (by design). Check it as set/not set only; never print it. Credits so far: **11 of 1,000** (December). The account holds only an email (user, S178):
+   at the limit searches stop, which ends the batch as a harness fault; credits reset on the 1st.
 2. **The arm in the generator, built OFF** (plan step 4):
    - The generator builds the planner request: pin = the game's jittered coordinates, the place's local date, **`where_text` from the game's own
      reverse geocode** (the label the game scores, not a second lookup), **`weather_text` in words from `LiveFacts`** (no figure, S173), `tools: "web"`, cap 8.
