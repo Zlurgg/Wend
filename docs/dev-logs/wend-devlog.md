@@ -3942,3 +3942,24 @@ On four fresh places it planned all eight days from sources it chose itself: tra
 to eat, it found a real deli in Santa Monica. Mostly it didn't ask. It invented the lunch, once putting New Orleans' Café du Monde in Kingston,
 Ontario. That's the question the real run will count.
 
+
+## Session 179 — the plan is the day
+
+The build itself was plumbing, and plumbing done carefully. The planner from last session now runs inside the generator as an arm of its own,
+switched off. It gets the pin, today's date, a tool that names where it is and the weather in words. Pip, the second model, writes from what it
+planned. Pip's prompt is the control's, word for word, except for the block listing the day's stops. Each stop arrives with the sentence a fetched
+page wrote about it. The user made one call before any code: the phone numbers, opening hours and coordinates that web pages carry don't go in.
+A precise figure gets recited, and none of that was ever in the old feed.
+
+Two things caught what the tests didn't. The first was running the real code over last session's eight recorded plans before anything new ran.
+Fort Henry and the Rideau Canal were both being described by Britannica's opening lines about Kingston, because the cut kept the start of a long
+paragraph and the mention came later. The second was a fresh reviewer reading the diff cold. It found that the sentence splitter I borrowed
+returns only the last word of any text that doesn't end in a full stop. Most search snippets end in "…", so a description of the Rideau Canal
+would have reached Pip as one word: "Ottawa". Every test I'd written ended its sentences properly, and all of them passed.
+
+Then the user asked whether Pip could research too: "I went here, what can I do there?" The honest answer was that the evidence wasn't about Pip
+at all. Pip had never run on this arm. What we had was the planner: 17 of the 24 stops it chose appear in nothing it looked up, and it searched for
+somewhere to eat once in eight days. Some of those stops are real places it simply knew, and some are inventions like Café du Monde in Kingston,
+Ontario. The user took that in a sentence: *"if the day it produces is good, all the second model is doing is re-writing it to be about its day
+out."* So the next build goes between the two: a research step for each planned stop, which looks the place up the way a person would before
+going. The writer stays exactly as it is.

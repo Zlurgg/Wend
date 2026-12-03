@@ -2786,3 +2786,15 @@ an "agent" whose tools hand over the harness's list adds nothing over the harnes
 second spike (search / read / nearby from the pin alone) followed what `nearby` returned on all 3 anchors it planned (n=3, a shape)
 ([`agentic-day-probe`](../plans/agentic-day-probe.md) §2).
 
+
+## S179 — a splitter's documented quirk is a contract the next caller misreads
+
+**Trigger (`tuning-rules.md`, *On deciding*, beside S157).** **Evidence:** the agentic arm's passage code split fetched text with `rungSentences`,
+whose KDoc says a trailing run with no terminator yields only its final whitespace-delimited token (the old regex's `\S+$`, reproduced on purpose
+for S107's differential). The new caller computed *"the tail after the last span"* and so always got nothing: a 300-character Tavily snippet cut
+with "…" (most of them) was fed as `Fort Henry is a restored fort.museum…`, and an unpunctuated list item, *"Rideau Canal – a UNESCO World
+Heritage Site running to Ottawa"*, as **`Ottawa`**, another town's name as the stop's description. **Every fixture ended on a full stop, so 23
+tests passed**; an adversarial review reproduced it against the built classes. Fixed by keeping only the terminated spans and cutting the tail
+from the text. Before that, running the real functions over S178's 8 recorded plans had already found two other defects no fixture held (a
+start-anchored cap feeding the city's intro; an undecoded `&#x27;`), the S125 rule *a deterministic transform needs no batch* firing again
+([`session-179`](../dev-logs/sessions/session-179-the-arm-in-the-generator.md) §3–4).

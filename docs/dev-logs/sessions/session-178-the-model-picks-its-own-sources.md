@@ -25,7 +25,7 @@
 > 928 Android-host), **913 Native, 911 JVM, 15 `generator`**; `game-rules` 129 per platform, js included, from `2026-11-25`. The Swift changes
 > were checked by the differential above, re-run after each change (4 of 4 every time).
 >
-> Next: [`session-179-kickoff`](../../plans/session-179-kickoff.md): step 4, the arm in the generator, OFF.
+> Next: [`session-179-kickoff`](../../plans/archive/session-179-kickoff.md): step 4, the arm in the generator, OFF.
 
 ## The user's words
 

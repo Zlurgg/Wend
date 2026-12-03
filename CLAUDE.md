@@ -23,14 +23,14 @@ Read first: [`project-feasibility-investigation`](memory) and `docs/investigatio
 framing that prevents drift back to ship-thinking. Test bench design: `docs/specs/wend-v1.md` ·
 Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-ai-notes.md`.
 
-## Current state (S178, 2026-12)
+## Current state (S179, 2026-12)
 
-**S178 — THE PLANNER BUILT, AND GIVEN THE OPEN WEB** (branch `agentic-day`, not pushed). No Kotlin; `tools/test_totals.py` stands at S176's run:
-**957 tests** (29 `androidApp` + 928 Android-host), **913 on Native**, **911 JVM**, **15 `generator`**, **129 js** (S165). Session:
-[`session-178`](docs/dev-logs/sessions/session-178-the-model-picks-its-own-sources.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md).
+**S179 — THE AGENTIC ARM IN THE GENERATOR, BUILT OFF; PASS 1 FIRST** (branch `agentic-day`, `6d3add4`, not pushed). `tools/test_totals.py`:
+**980 tests** (29 `androidApp` + 951 Android-host), **936 on Native**, **934 JVM**, **18 `generator`**, **129 js** (S165, not re-run). Session:
+[`session-179`](docs/dev-logs/sessions/session-179-the-arm-in-the-generator.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1c.
 
-- **The user moved the tools** (plan §1b): the wiki set chose the sources, so L0 is now Tavily web search + `fetch` + `where()` + `weather()`.
-- **Next (S179): the arm in the generator, OFF**, on `agentic-day`.
+- **Fetched figures are discarded** (user): debris sentences dropped whole, the raw kept on the record. On S178's plans **17 of 24 stops are in no tool output**.
+- **The user re-aimed it:** pass 1 first; three passes, plan → **research per stop** → the control's writer unchanged. **Next (S180): plan the research pass.**
 
 ## Where the history lives
 
@@ -45,9 +45,9 @@ conclusion: what "good" means, the user's four axes, and what the counters prova
 session answers a question, then read that session file. `wend-devlog.md` is long-form capture, not an
 index. **Read the one you need on demand; never carry them all.**
 
-## Next session brief (S179) — THE AGENTIC ARM IN THE GENERATOR
+## Next session brief (S180) — PLAN THE RESEARCH PASS
 
-**It is the `@`-import below and it is already loaded — [`session-179-kickoff`](docs/plans/session-179-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-180-kickoff`](docs/plans/session-180-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -193,7 +193,7 @@ in them fires once, at the end of a session, so carrying them in every context w
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-179-kickoff.md
+@docs/plans/session-180-kickoff.md
 
 **Tools — the index moved to [`tools.md`](docs/notes/tools.md)** (S115): what each tool ANSWERS and
 what each is WRONG about are one lookup, and a lookup table does not need to be auto-loaded — S106's
