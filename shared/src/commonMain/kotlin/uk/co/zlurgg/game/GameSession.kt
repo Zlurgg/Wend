@@ -1094,6 +1094,8 @@ class GameSession(
      * recorded object rather than an edit to the constants.
      */
     private val armRails: ArmRails = ArmRails.BASELINE,
+    /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay], `agentic-day-probe`); null on every other arm. */
+    private val dayPlanner: DayPlanner? = null,
 ) {
     /**
      * S128 — **the arm this session is actually running**, for a front-end that wants to say so.
@@ -1186,6 +1188,9 @@ class GameSession(
      * rather than trusted to be overwritten.
      */
     private var lastPromptChars: Int? = null
+    /** S179 — this game's pass 1 and pass-2 message, so a game lost AFTER the plan still records both (review). */
+    private var lastAgentic: AgenticRecord? = null
+    private var lastAgenticUserMessage: String? = null
 
     /**
      * S112 — **the whole fetched context, frozen for the duration of a place-matched replay.**
@@ -3134,6 +3139,8 @@ class GameSession(
                     label = anchor.label
                     lastAnchorLabel = anchor.label
                     lastPromptChars = null
+                    lastAgentic = null
+                    lastAgenticUserMessage = null
                         record = newRecordBuilder(anchor)
                     _state.update { it.copy(loadingDetail = "Baseline $i/$total$armLabel — ${anchor.label}: writing the day…") }
                     // S90 — the rotation's cell is resolved inside, against this anchor's own fetched
@@ -3285,6 +3292,9 @@ class GameSession(
         openerJob = appScope.launch {
             var played = 0
             val failures = mutableListOf<BatchFailure>()
+            // S179 — a search key or quota failure in the agentic arm's pass 1 ENDS the batch (`agentic-day-probe` §1b):
+            // every later game would fail the same way and read as the model failing.
+            var harnessFault: String? = null
             for (i in 1..total) {
                 if (!currentCoroutineContext().isActive) break
                 var label = "?"
@@ -3293,6 +3303,8 @@ class GameSession(
                     label = anchor.label
                     lastAnchorLabel = anchor.label
                     lastPromptChars = null
+                    lastAgentic = null
+                    lastAgenticUserMessage = null
                     record = newRecordBuilder(anchor)
                     _state.update {
                         it.copy(phase = Phase.BATCH, loadingDetail = "Ladder $i/$total — ${anchor.label}: writing the day…")
@@ -3334,10 +3346,16 @@ class GameSession(
                     Log.e(TAG, "Ladder game $i/$total failed", t)
                     record = null
                     failures += batchFailure(label, t)
+                    if ((t as? PlannerFailure)?.record?.harnessFault == true) {
+                        harnessFault = "${t.message} — batch stopped at game $i/$total ($label)"
+                        break
+                    }
                 }
             }
             writeBatchFailures(failures)
-            if (currentCoroutineContext().isActive) {
+            if (harnessFault != null) {
+                _state.update { it.copy(phase = Phase.ERROR, loadingDetail = harnessFault) }
+            } else if (currentCoroutineContext().isActive) {
                 _state.update {
                     it.copy(
                         phase = Phase.BATCH_DONE,
@@ -3965,6 +3983,8 @@ class GameSession(
         errorType = t::class.simpleName,
         promptChars = lastPromptChars,
         armRails = armRails,
+        agentic = (t as? PlannerFailure)?.record ?: lastAgentic,
+        userMessage = lastAgenticUserMessage.takeIf { t !is PlannerFailure },
     )
 
     /**
@@ -4264,8 +4284,17 @@ class GameSession(
         if (fixed == null) {
             Log.i(TAG, "Opener angle for ${anchor.label}: ${angle.name} (${stops.size} stops, ${pins.size} pins)")
         }
+        // S179 — THE AGENTIC ARM (`agentic-day-probe` §4). Everything above is the control's: the fetch, the context, the
+        // pin split and the angle (chosen from what the GAME fetched, so the task line matches the control's). From here
+        // only the feed changes: pass 1's stops replace the menu and the pins, and every gate below judges what pass 2
+        // was fed. The clue stage keeps the game's own menu and pins ([OpenerInfo] below is unchanged).
+        val agentic = if (armRails.agenticDay) planTheDay(anchor, coord, ctx) else null
+        lastAgentic = agentic
+        val plannedStops = agentic?.fedStops()
+        val fedMenu = plannedStops?.map { it.listing } ?: stops
+        val fedPins = if (agentic != null) emptyList() else pins
         val userMsg = buildItineraryUserMessage(
-            menu = stops,
+            menu = fedMenu,
             placeContext = ctx.placeContext,
             live = ctx.live,
             // S148 — the rail carries the task's story shape, so both halves move together.
@@ -4276,7 +4305,7 @@ class GameSession(
             // at Semarang); feeding one would be a different arm than the one that was read
             // ([[feedback-verify-the-control-is-held]]). Empty when the arm is off or the anchor
             // genuinely has no pin — one in eight, and the playtest is meant to notice those.
-            nearPins = pins,
+            nearPins = fedPins,
             pinPlacement = pinPlacement,
             // S118 — the framing arm, read off the declared rails like every other one.
             pinFraming = armRails.pinFraming,
@@ -4289,6 +4318,7 @@ class GameSession(
             stopDistanceOrigin = if (armRails.openerRail.stopDistance) anchor.lat to anchor.lng else null,
             // S170 — the feed-order arm: the same lines, banded by distance within each block.
             feedOrder = armRails.feedOrder,
+            plannedStops = plannedStops,
         )
 
         // S112 — **the prompt's SIZE, logged before it is sent.** A generation that fails on the
@@ -4298,10 +4328,11 @@ class GameSession(
         // eight records that all fitted. The size is knowable before the call; print it there
         // ([[feedback-judge-content-not-shape]] — read the artefact, not the account).
         lastPromptChars = sys.length + userMsg.length
+        if (agentic != null) lastAgenticUserMessage = userMsg
         Log.i(
             TAG,
             "Opener prompt for ${anchor.label}: sys ${sys.length} + user ${userMsg.length} = " +
-                "${sys.length + userMsg.length} chars (${stops.size} menu, ${pins.size} pins, " +
+                "${sys.length + userMsg.length} chars (${fedMenu.size} menu, ${fedPins.size} pins, " +
                 "longest line ${userMsg.lineSequence().filter { it.startsWith("- ") }.maxOfOrNull { it.length } ?: 0})",
         )
 
@@ -4359,15 +4390,15 @@ class GameSession(
             val attempt = generate(n)
             val text = attempt.text
             if (text.isNullOrBlank()) { attempts += attempt; continue }
-            val key = openerPickKey(text, anchor.label, ctx.placeContext, stops)
+            val key = openerPickKey(text, anchor.label, ctx.placeContext, fedMenu)
             // S83 — the key goes INTO the record, not just the log. These are the axes the read
             // scores on, and `leaked` in particular is computed from this anchor's own country /
             // demonyms / language / native label — not something an offline script should re-derive.
-            attempts += attempt.copy(pickKey = key.toScore(stops.size))
+            attempts += attempt.copy(pickKey = key.toScore(fedMenu.size))
             Log.i(
                 TAG,
                 "Itinerary attempt $n for ${anchor.label}: clean=${key.clean} ends_clean=${key.endsClean} " +
-                    "next_day=${key.nextDay} named=${key.named}/${stops.size} words=${key.words} " +
+                    "next_day=${key.nextDay} named=${key.named}/${fedMenu.size} words=${key.words} " +
                     "leaked=${key.leaked.ifEmpty { "none" }} " +
                     // S83 — the prefill half, live in the log as well as the record, so a run can be
                     // watched rather than only autopsied.
@@ -4422,12 +4453,12 @@ class GameSession(
         // degenerate cases and buys a retry. No third gate: the machinery already exists and this
         // only stops it from being lied to.
         fun shown(t: String) = if (armRails.loopTrim) trimToLastSentence(trimAtLoop(t)) else t
-        fun named(t: String) = namedFedItems(shown(t), stops, pins)
+        fun named(t: String) = namedFedItems(shown(t), fedMenu, fedPins)
         if (named(pickedText) < MIN_OPENER_NAMED) {
             Log.i(
                 TAG,
                 "Viability gate FIRED for ${anchor.label}: ${named(pickedText)} named fed item(s) " +
-                    "of ${stops.size} listings + ${pins.size} pins < $MIN_OPENER_NAMED — " +
+                    "of ${fedMenu.size} listings + ${fedPins.size} pins < $MIN_OPENER_NAMED — " +
                     if (armRails.retries) "retrying once" else "retries OFF for this arm, keeping it",
             )
         }
@@ -4435,9 +4466,9 @@ class GameSession(
             val retry = generate(ITINERARY_ATTEMPTS)
             val retryText = retry.text
             val retryKey = if (retryText.isNullOrBlank()) null else {
-                openerPickKey(retryText, anchor.label, ctx.placeContext, stops)
+                openerPickKey(retryText, anchor.label, ctx.placeContext, fedMenu)
             }
-            attempts += if (retryKey == null) retry else retry.copy(pickKey = retryKey.toScore(stops.size))
+            attempts += if (retryKey == null) retry else retry.copy(pickKey = retryKey.toScore(fedMenu.size))
             if (retryText != null && named(retryText) >= MIN_OPENER_NAMED) {
                 Log.i(TAG, "Viability retry PASSED for ${anchor.label}: ${named(retryText)} named")
                 pickedIdx = attempts.lastIndex
@@ -4481,7 +4512,7 @@ class GameSession(
         //
         // **The retry must clear BOTH bars.** Trading a leak away for an opener that grounds in nothing
         // fed is not a fix — it is the failure the gate above exists to catch, arriving by the back door.
-        fun leaks(t: String) = leaksLocation(t, anchor.label, ctx.placeContext, stops)
+        fun leaks(t: String) = leaksLocation(t, anchor.label, ctx.placeContext, fedMenu)
         // S125 — on the SHOWN copy for the same reason: a term that only ever appeared in a tail
         // the player was never given is not a leak that reached them.
         val pickedLeak = leaks(shown(pickedText))
@@ -4504,9 +4535,9 @@ class GameSession(
             val retry = generate(ITINERARY_ATTEMPTS + 1)
             val retryText = retry.text
             val retryKey = if (retryText.isNullOrBlank()) null else {
-                openerPickKey(retryText, anchor.label, ctx.placeContext, stops)
+                openerPickKey(retryText, anchor.label, ctx.placeContext, fedMenu)
             }
-            attempts += if (retryKey == null) retry else retry.copy(pickKey = retryKey.toScore(stops.size))
+            attempts += if (retryKey == null) retry else retry.copy(pickKey = retryKey.toScore(fedMenu.size))
             val retryLeak = retryText?.let { leaks(it) } ?: listOf("blank")
             // S122 — **the gate is binary and the leaks are not.** OFF, a retry is taken only when
             // it leaks NOTHING, so a strictly better one is discarded and the leaking original
@@ -4552,13 +4583,14 @@ class GameSession(
             anchorLabel = anchor.label,
             jitteredCoord = coord,
             menu = stops,
-            pickedItems = stops,
+            // S179 — what pass 2 was FED: the menu on every arm but the agentic one, whose feed is the plan.
+            pickedItems = fedMenu,
             systemInstruction = sys,
             userMessage = userMsg,
             attempts = attempts,
             pickedAttemptIndex = pickedIdx,
             feedArm = arm,
-            nearPins = pins,
+            nearPins = fedPins,
             // S98 — what was held back, recorded beside what was fed. The read cannot otherwise tell
             // an anchor that had no pins from one whose pins all went to the clues, and those are
             // opposite readings of the same `near_pins: []`.
@@ -4570,6 +4602,7 @@ class GameSession(
             // diffing every record against its own raw attempt (S123 — a display-only transform is
             // recorded beside the raw).
             loopTrimmedText = if (armRails.loopTrim && loopTrimmed != displayBase) shownText else null,
+            agentic = agentic,
         )
         val info = OpenerInfo(
             // S94 — trim AFTER the emphasis strip (which removes trailing `***` break lines that
@@ -4604,6 +4637,42 @@ class GameSession(
             ),
         )).copy(namedLandmarks = landmarksNamedIn(info.text, info.pickedItems + info.reserveMenu).distinct())
         return info to cellRendered
+    }
+
+    /**
+     * S179 — **pass 1 of the agentic arm** (`agentic-day-probe` §1, §1b, §4). The pin is the game's jittered coordinate;
+     * `where()` answers with the game's OWN geocode (the answer lookup the ladder scores, plus the town at the zoom the
+     * reveal names it at), and `weather()` with this game's forecast in words. A game with no plan throws
+     * [PlannerFailure] carrying every call, so the batch failure keeps the query that tripped it.
+     */
+    private suspend fun planTheDay(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
+        _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
+        val label = lookupAnswerPoint(coord.lat, coord.lng, ReverseGeocoder.REGION_ZOOM)?.label
+        delay(NOMINATIM_COURTESY_MS)
+        val locality = lookupPoint(coord.lat, coord.lng, ReverseGeocoder.FALLBACK_ZOOM)?.locality
+        val localDate = ctx.live?.localDate
+        val request = PlannerRequest(
+            lat = coord.lat,
+            lng = coord.lng,
+            localDate = localDate,
+            whereText = plannerWhereText(locality, label),
+            weatherText = plannerWeatherText(ctx.live),
+            user = plannerUserPrompt(coord.lat, coord.lng, localDate),
+            // The writer's own seed, so a seeded arm plans the same way on a re-run of the same anchor.
+            seed = if (armRails.deterministicSeed) stableSeedFor(anchor.label) else Random.nextInt(0, 900_000),
+        )
+        val planner = dayPlanner ?: throw PlannerFailure(
+            AgenticRecord(request = request, calls = emptyList(), error = "$HARNESS_FAULT — no day planner wired"),
+        )
+        val record = agenticRecord(request, planner.plan(request))
+        Log.i(
+            TAG,
+            "Planner for ${anchor.label}: ${record.calls.size} call(s), ${record.searchCredits} credit(s), " +
+                (record.plan?.joinToString(" · ") { it.name } ?: "NO PLAN — ${record.error}") +
+                (if (record.unprovenanced > 0) " — ${record.unprovenanced} UNPROVENANCED" else ""),
+        )
+        if (record.plan.isNullOrEmpty()) throw PlannerFailure(record)
+        return record
     }
 
     /**

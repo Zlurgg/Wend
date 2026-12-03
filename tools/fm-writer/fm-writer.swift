@@ -320,13 +320,18 @@ func wikiAPI(_ site: String, _ q: [String: String]) -> URL {
 /// Search snippets are HTML: tags out, entities decoded AT THE FETCH (an entity is text to the model, S123).
 func plainText(_ s: String) -> String {
     var t = s.replacingOccurrences(of: "<[^>]+>", with: "", options: .regularExpression)
-    for (e, c) in [("&quot;", "\""), ("&#039;", "'"), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">"), ("&nbsp;", " ")] {
+    for (e, c) in [("&quot;", "\""), ("&#039;", "'"), ("&#39;", "'"), ("&lt;", "<"), ("&gt;", ">"), ("&nbsp;", " "),
+                   // S179 — the named ones S178's fetched pages carried (`&rsquo;`, `&mdash;` …), decoded here for the same reason.
+                   ("&rsquo;", "\u{2019}"), ("&lsquo;", "\u{2018}"), ("&rdquo;", "\u{201D}"), ("&ldquo;", "\u{201C}"),
+                   ("&mdash;", "\u{2014}"), ("&ndash;", "\u{2013}"), ("&hellip;", "\u{2026}"), ("&apos;", "'")] {
         t = t.replacingOccurrences(of: e, with: c)
     }
-    if let re = try? NSRegularExpression(pattern: "&#(\\d+);") {
+    // Decimal `&#39;` and, since S179, hex `&#x27;`: `The city&#x27;s` reached the agentic arm's feed from a fetched page.
+    for (pattern, radix) in [("&#(\\d+);", 10), ("&#[xX]([0-9a-fA-F]+);", 16)] {
+        guard let re = try? NSRegularExpression(pattern: pattern) else { continue }
         for m in re.matches(in: t, range: NSRange(t.startIndex..., in: t)).reversed() {
             if let r = Range(m.range, in: t), let nr = Range(m.range(at: 1), in: t),
-               let n = UInt32(t[nr]), let u = Unicode.Scalar(n) { t.replaceSubrange(r, with: String(Character(u))) }
+               let n = UInt32(t[nr], radix: radix), let u = Unicode.Scalar(n) { t.replaceSubrange(r, with: String(Character(u))) }
         }
     }
     return t.replacingOccurrences(of: "&amp;", with: "&")   // last, so `&amp;quot;` stays `&quot;`

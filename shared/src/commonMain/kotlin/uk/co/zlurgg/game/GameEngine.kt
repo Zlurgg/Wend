@@ -64,6 +64,8 @@ fun buildGameSession(
     // S162 — no default: every caller passes one, and a defaulted arm is the decision nobody made at
     // the call site (S121 → S128; CLAUDE.md *buildGameSession still defaults to it*).
     armRails: ArmRails,
+    /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay]); null everywhere else. */
+    dayPlanner: DayPlanner? = null,
 ): GameSession {
     val wikivoyage = WikivoyageClient()
     // S112 — the menu ceiling is an arm's knob, defaulting to `DEFAULT_MAX_MENU_LINES`. It is passed
@@ -102,6 +104,7 @@ fun buildGameSession(
         anchorPicker = picker,
         reverseGeocode = geocoder::lookup,
         armRails = armRails,
+        dayPlanner = dayPlanner,
     )
 }
 
@@ -221,6 +224,13 @@ const val DISPLAY_WORD_CAP = 600
 /** The bench process arm since S153 (`seeded-default-joined-past-trim-onway`), and the S157 clue screen's control. */
 private fun processArm(): ArmRails =
     ArmRails.DEFAULT.copy(deterministicSeed = true, openerRail = OpenerRail.V11_NO_SHORT_NOTE_JOINED_PAST_TRIM_ON_WAY)
+
+/** S175 — `APPLE_DEFAULT`, bench-seeded: the control every Apple opener arm since S175 pairs with. */
+private fun appleBenchControl(): ArmRails =
+    ArmRails.APPLE_DEFAULT.copy(
+        deterministicSeed = true,
+        openerRail = OpenerRail.V11_NO_SHORT_NOTE_JOINED_PAST_TRIM_ON_WAY_ONE_FIGURE_NO_FIGURE,
+    )
 
 /** S164 — the planned-day trial's current best (S163), one value so its subjects derive from it. */
 private fun distancePlanArm(): ArmRails =
@@ -481,11 +491,10 @@ fun armRailsNamed(name: String?): ArmRails? = when (name?.lowercase()) {
     // S175 — the no-figure steer on the Apple default: `APPLE_DEFAULT` with the bench seed (so it pairs with its
     // control, `…-onefigure`) and no temperature fed. Derived from the default itself so it cannot drift from what
     // the app plays (S111 → S125). Since the S175 flip it IS the default, bench-seeded (`docs/plans/session-175-default-nofigure.md`).
-    "seeded-default-joined-past-trim-onway-onefigure-nofigure" ->
-        ArmRails.APPLE_DEFAULT.copy(
-            deterministicSeed = true,
-            openerRail = OpenerRail.V11_NO_SHORT_NOTE_JOINED_PAST_TRIM_ON_WAY_ONE_FIGURE_NO_FIGURE,
-        )
+    "seeded-default-joined-past-trim-onway-onefigure-nofigure" -> appleBenchControl()
+    // S179 — the agentic day probe: the control above with pass 1 planning the day (`agentic-day-probe` §4). Derived
+    // from it so pass 2 cannot drift from the control (S111 → S125). Built, tested, OFF; branch `agentic-day`.
+    "agentic-day" -> appleBenchControl().copy(agenticDay = true)
     // S176 — the stock-close arms: `APPLE_DEFAULT`, bench-seeded (so they pair with the control above), with only the
     // close changed. Derived from the default so they cannot drift from what the app plays (S111 → S125).
     // Built, tested, OFF (`docs/plans/session-176-stock-close.md`).

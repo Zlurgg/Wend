@@ -1,0 +1,370 @@
+package uk.co.zlurgg.game
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import uk.co.zlurgg.harness.LiveFacts
+import uk.co.zlurgg.harness.Listing
+import uk.co.zlurgg.harness.PlannedFeedStop
+import uk.co.zlurgg.harness.WikiSection
+import uk.co.zlurgg.harness.capStopDescription
+import uk.co.zlurgg.harness.formatLongDate
+import uk.co.zlurgg.harness.rungSentences
+import uk.co.zlurgg.platform.foldDiacritics
+
+/*
+ * S179 — **the agentic day probe's arm, in the generator** (`docs/plans/agentic-day-probe.md` §1, §1b, §4; branch
+ * `agentic-day`, built OFF behind [ArmRails.agenticDay]).
+ *
+ * Pass 1 (the planner) runs in `tools/fm-writer`: the model gets the pin, the date and four web tools and returns three
+ * stops. This file is the Kotlin half: the request it is sent, what comes back, and the provenance check that decides
+ * what pass 2 (Pip, `APPLE_DEFAULT`'s writer) is fed. **Nothing reaches pass 2's feed that pass 1 did not fetch**: each
+ * stop's text is a passage from a tool output, and the planner's own `what` is fed as Pip's plan, never as a fact (§4).
+ */
+
+/** Pass 1's one-line system prompt (plan §1, the S177/S178 instrument, verbatim). */
+const val PLANNER_SYSTEM =
+    "You are a helpful assistant that plans days out. Use the tools to find out about the location before you plan."
+
+/** The web tool set (plan §1b): `web_search`, `fetch`, `where`, `weather`. */
+const val PLANNER_TOOLS = "web"
+
+/** Tool calls before the cap's text answers instead (plan §3, L0: 23 calls uncapped in §2c). */
+const val PLANNER_CAP = 8
+
+/** `fetch`: a page's readable text is cut to this many characters (S178's spikes). */
+const val PLANNER_READ_CHARS = 2_500
+
+/** `web_search`: each result's snippet is cut to this many characters (S178's smoke test). */
+const val PLANNER_SNIPPET_CHARS = 300
+
+/** Pass 1's generation cap: the S177/S178 spikes' value, so the arm runs the instrument they measured. */
+const val PLANNER_MAX_TOKENS = 1_872
+
+/** The sub-line a planned stop's `what` is fed under: the planner's words, framed as Pip's plan (§4). */
+const val PLANNED_WHAT_PREFIX = "You planned: "
+
+/** What every lookup tool returns once the cap is reached (`fm-writer`'s `CAP_TEXT`, mirrored for the passage scan). */
+internal const val PLANNER_CAP_TEXT = "No more lookups today. Plan the day from what you have found."
+
+/** The tools whose output is research. `where` and `weather` hand back the harness's own text, so they prove nothing. */
+private val RESEARCH_TOOLS = setOf("web_search", "fetch", "search", "read", "nearby")
+
+/** Pass 1's user message: *"Plan me a day out at {lat}, {lng} for today, {weekday} {date}: …"* (plan §1, verbatim). */
+fun plannerUserPrompt(lat: Double, lng: Double, localDate: String?): String {
+    val day = formatLongDate(localDate)?.let { " for today, $it" } ?: " for today"
+    return "Plan me a day out at $lat, $lng$day: three stops, one of them somewhere to eat or drink."
+}
+
+/**
+ * The weather `weather()` hands the planner: the condition words only, no figure (S173), in the shape S178's smoke test
+ * fed. Null when the forecast had no condition, and the tool then says so.
+ */
+fun plannerWeatherText(live: LiveFacts?): String? {
+    val f = live ?: return null
+    val lines = buildList {
+        f.conditionNow?.let { add("- $it") }
+        if (f.conditionDay != null && f.conditionDay != f.conditionNow) add("- ${f.conditionDay} over the day")
+    }
+    return lines.joinToString("\n").ifEmpty { null }
+}
+
+/**
+ * What `where()` hands the planner: the town, then the game's own scored label (*"Region, Country"*). Both come from the
+ * game's reverse geocoder, never a second lookup (kickoff step 2), so the planner is told the place the game scores.
+ */
+fun plannerWhereText(locality: String?, label: String?): String? {
+    val parts = mutableListOf<String>()
+    for (p in listOfNotNull(locality, label).flatMap { it.split(", ") }) {
+        val t = p.trim()
+        if (t.isNotEmpty() && parts.none { it.equals(t, ignoreCase = true) }) parts += t
+    }
+    return parts.joinToString(", ").ifEmpty { null }
+}
+
+/** Pass 1's request, as `fm-writer` takes it and as the record keeps it. The caller owns every number. */
+@Serializable
+data class PlannerRequest(
+    val lat: Double,
+    val lng: Double,
+    @SerialName("local_date") val localDate: String?,
+    @SerialName("where_text") val whereText: String?,
+    @SerialName("weather_text") val weatherText: String?,
+    val system: String = PLANNER_SYSTEM,
+    val user: String,
+    val seed: Int,
+    @SerialName("max_tokens") val maxTokens: Int = PLANNER_MAX_TOKENS,
+    val tools: String = PLANNER_TOOLS,
+    val cap: Int = PLANNER_CAP,
+    @SerialName("read_chars") val readChars: Int = PLANNER_READ_CHARS,
+    @SerialName("snippet_chars") val snippetChars: Int = PLANNER_SNIPPET_CHARS,
+)
+
+/** One tool call, verbatim as `fm-writer` recorded it. `arguments` is canonical (sorted-key) JSON text. */
+@Serializable
+data class PlannerToolCall(
+    val name: String,
+    val arguments: String,
+    val output: String,
+    val i: Int? = null,
+    val ms: Long? = null,
+    val capped: Boolean? = null,
+    val replayed: Boolean? = null,
+    val credits: Int? = null,
+)
+
+/** One planned stop, as the planner wrote it. */
+@Serializable
+data class PlannedStop(val name: String, val what: String)
+
+/** What pass 1 returned: the plan or a NAMED error, and every tool call either way (S125: the query that tripped it). */
+data class PlannerOutcome(
+    val stops: List<PlannedStop>?,
+    val error: String?,
+    val calls: List<PlannerToolCall>,
+    val searchCredits: Int = 0,
+    val transcriptTokens: Int? = null,
+    val contextSize: Int? = null,
+    val replayMisses: Int = 0,
+    val durationMs: Long = 0,
+    /** The planner's structured output as sorted-key JSON, verbatim. */
+    val rawText: String? = null,
+)
+
+/** Pass 1, wherever it runs. The generator's is `FmWriterNarrator`; tests use a fake. */
+fun interface DayPlanner {
+    suspend fun plan(request: PlannerRequest): PlannerOutcome
+}
+
+/**
+ * A stop's provenance (§4) and what was fed for it. [provenanced] is the row: the stop's name appears in a research
+ * tool's output. An unprovenanced stop is **counted and still fed** (its plan line alone), never hidden.
+ */
+@Serializable
+data class StopProvenance(
+    val name: String,
+    val what: String,
+    val provenanced: Boolean,
+    /** Position in [AgenticRecord.calls] of the output the passage came from, or null. */
+    @SerialName("source_call") val sourceCall: Int? = null,
+    @SerialName("source_tool") val sourceTool: String? = null,
+    /** The passage as the tool returned it, before anything was dropped. */
+    @SerialName("raw_passage") val rawPassage: String? = null,
+    /** The description fed to pass 2 (capped as a listing's is), or null when only the plan line was fed. */
+    @SerialName("fed_text") val fedText: String? = null,
+    /** Sentences dropped from the passage as listing debris (user, S179: no figures in the data). */
+    @SerialName("dropped_sentences") val droppedSentences: List<String> = emptyList(),
+)
+
+/** A page pass 1 fetched and did not plan from: the clue reserve, recorded and not fed (plan §1.3). */
+@Serializable
+data class ReservePage(val call: Int, val url: String)
+
+/** Everything pass 1 did, on the opener cell (or on the batch failure when the game was lost). */
+@Serializable
+data class AgenticRecord(
+    val request: PlannerRequest,
+    val calls: List<PlannerToolCall>,
+    val plan: List<PlannedStop>? = null,
+    @SerialName("plan_raw") val planRaw: String? = null,
+    val error: String? = null,
+    @SerialName("search_credits") val searchCredits: Int = 0,
+    @SerialName("transcript_tokens") val transcriptTokens: Int? = null,
+    @SerialName("context_size") val contextSize: Int? = null,
+    @SerialName("replay_misses") val replayMisses: Int = 0,
+    @SerialName("duration_ms") val durationMs: Long = 0,
+    val stops: List<StopProvenance> = emptyList(),
+    val unprovenanced: Int = 0,
+    @SerialName("clue_reserve") val clueReserve: List<ReservePage> = emptyList(),
+) {
+    /** A search key or quota failure: the batch stops, and the game is never read as the model failing (§1b). */
+    val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
+
+    /** What pass 2 is fed, in the plan's order. */
+    fun fedStops(): List<PlannedFeedStop> = stops.map {
+        PlannedFeedStop(Listing(it.name, WikiSection.SEE, it.fedText.orEmpty()), it.what)
+    }
+}
+
+/** The prefix `fm-writer` puts on a harness failure. */
+const val HARNESS_FAULT = "HARNESS FAULT"
+
+/** A game lost to pass 1, carrying everything it did so the batch failure can record it. */
+class PlannerFailure(val record: AgenticRecord) : RuntimeException(record.error ?: "planner returned no plan")
+
+/** The record for one pass 1: provenance, the fed text and the reserve, from the outcome alone. */
+fun agenticRecord(request: PlannerRequest, outcome: PlannerOutcome): AgenticRecord {
+    val stops = outcome.stops?.map { provenanceOf(it, outcome.calls) }.orEmpty()
+    return AgenticRecord(
+        request = request,
+        calls = outcome.calls,
+        plan = outcome.stops,
+        planRaw = outcome.rawText,
+        error = outcome.error,
+        searchCredits = outcome.searchCredits,
+        transcriptTokens = outcome.transcriptTokens,
+        contextSize = outcome.contextSize,
+        replayMisses = outcome.replayMisses,
+        durationMs = outcome.durationMs,
+        stops = stops,
+        unprovenanced = stops.count { !it.provenanced },
+        clueReserve = clueReserve(outcome.calls, stops),
+    )
+}
+
+/** A stretch of one tool output that can stand as a stop's description, and the text its name is looked for in. */
+internal data class Passage(val call: Int, val tool: String, val matchOn: String, val text: String)
+
+/**
+ * The passages in [calls], fetched pages first (they are what pass 1 actually read), then search snippets, each in call
+ * order. A search result's passage is its snippet, matched on its title too; a page's is a line, and a heading's is the
+ * line under it. `where`, `weather` and capped calls are not research and give none.
+ */
+internal fun passages(calls: List<PlannerToolCall>): List<Passage> {
+    val pages = mutableListOf<Passage>()
+    val snippets = mutableListOf<Passage>()
+    calls.forEachIndexed { k, c ->
+        if (c.name !in RESEARCH_TOOLS || c.output == PLANNER_CAP_TEXT) return@forEachIndexed
+        if (c.name == "web_search") {
+            // `- title` / `  url` / `  snippet`, per result (fm-writer's WebSearchTool).
+            val results = mutableListOf<MutableList<String>>()
+            for (line in c.output.lines()) {
+                if (line.startsWith("- ")) results += mutableListOf(line.removePrefix("- ").trim())
+                else if (line.isNotBlank()) results.lastOrNull()?.add(line.trim())
+            }
+            for (r in results) {
+                val snippet = r.drop(1).filterNot { it.startsWith("http://") || it.startsWith("https://") }.joinToString(" ")
+                if (snippet.isNotBlank()) snippets += Passage(k, c.name, r.first() + " " + snippet, snippet)
+            }
+        } else {
+            val lines = c.output.lines().map { it.trim() }.filter { it.isNotEmpty() }
+            lines.forEachIndexed { j, line ->
+                if (line.startsWith("## ")) {
+                    val body = lines.drop(j + 1).firstOrNull { !it.startsWith("## ") } ?: return@forEachIndexed
+                    pages += Passage(k, c.name, line.removePrefix("## ") + " " + body, body)
+                } else {
+                    pages += Passage(k, c.name, line, line)
+                }
+            }
+        }
+    }
+    return pages + snippets
+}
+
+/** Curly quotes and dash variants as their plain forms: `St Peter’s` on a page is `St Peter's` in a plan (S179 review). */
+private fun punctuationFold(s: String): String = s
+    .replace('\u2019', '\'').replace('\u2018', '\'').replace('\u02BC', '\'')
+    .replace('\u2013', '-').replace('\u2014', '-').replace('\u2011', '-')
+
+/** Whether [name] appears in [text] as a whole phrase, folding case and diacritics. */
+internal fun namesIn(text: String, name: String): Boolean {
+    val n = punctuationFold(foldDiacritics(name).lowercase()).trim()
+    if (n.isEmpty()) return false
+    val t = punctuationFold(foldDiacritics(text).lowercase())
+    var from = 0
+    while (true) {
+        val at = t.indexOf(n, from)
+        if (at < 0) return false
+        val before = t.getOrNull(at - 1)
+        val after = t.getOrNull(at + n.length)
+        if ((before == null || !before.isLetterOrDigit()) && (after == null || !after.isLetterOrDigit())) return true
+        from = at + 1
+    }
+}
+
+/**
+ * The first passage naming [stop] that still says something once its listing debris is dropped. Provenance is the NAME
+ * appearing in a research output (§4); a passage that is all debris proves it and feeds nothing, so the next is tried.
+ *
+ * The fed text STARTS at the sentence that names the stop, then takes the listing cap: run over S178's recorded plans,
+ * a start-anchored cut fed Fort Henry and the Rideau Canal Britannica's opening lines about Kingston, the mention past
+ * the cap. A passage that names it only in a title or heading starts at its beginning.
+ */
+internal fun provenanceOf(stop: PlannedStop, calls: List<PlannerToolCall>): StopProvenance {
+    val naming = passages(calls).filter { namesIn(it.matchOn, stop.name) }
+    if (naming.isEmpty()) return StopProvenance(stop.name, stop.what, provenanced = false)
+    for (p in naming) {
+        val (kept, dropped) = dropListingDebris(p.text)
+        if (kept.isNotBlank()) {
+            return StopProvenance(
+                stop.name, stop.what, provenanced = true,
+                sourceCall = p.call, sourceTool = p.tool, rawPassage = p.text,
+                fedText = capStopDescription(fromNamingSentence(kept, stop.name)), droppedSentences = dropped,
+            )
+        }
+    }
+    val first = naming.first()
+    return StopProvenance(
+        stop.name, stop.what, provenanced = true,
+        sourceCall = first.call, sourceTool = first.tool, rawPassage = first.text,
+        fedText = null, droppedSentences = dropListingDebris(first.text).second,
+    )
+}
+
+/** [text] from the first sentence naming [name], or whole when no sentence does. */
+internal fun fromNamingSentence(text: String, name: String): String {
+    val sentences = sentencesOf(text)
+    val at = sentences.indexOfFirst { namesIn(it, name) }
+    return if (at <= 0) text else sentences.drop(at).joinToString("").trim()
+}
+
+/** The text in sentences: [rungSentences]' terminated spans, plus an unterminated tail kept WHOLE (a cut snippet). */
+private fun sentencesOf(text: String): List<String> {
+    // [rungSentences] returns only the LAST WORD of an unterminated tail (its `\S+$` quirk), so the terminated spans are
+    // taken from it and the tail is cut from the text here. S179 review: a snippet cut with "…" fed `fort.museum…`, and
+    // an unpunctuated list item fed only its last word, another town's name.
+    val terminated = rungSentences(text).takeWhile { it.value.trimEnd().lastOrNull() in TERMINATORS }
+    val end = terminated.lastOrNull()?.range?.last?.plus(1) ?: 0
+    return terminated.map { it.value } + listOfNotNull(text.substring(end).takeIf { it.isNotBlank() })
+}
+
+private val TERMINATORS = setOf('.', '!', '?')
+
+private val PHONE_RUN = Regex("""[+(]?\d[\d\s().\-/]{5,}\d""")
+private val YEAR_RANGE = Regex("""^\d{4}\s*[-/]\s*\d{2,4}$""")
+private val CLOCK = Regex("""\b\d{1,2}:\d{2}\b|\b\d{1,2}(\.\d{2})?\s*(am|pm|a\.m\.|p\.m\.)(?![a-z])""", RegexOption.IGNORE_CASE)
+private val COORDINATE = Regex("""\d+\.\d{4,}|\d\s*°""")
+private val HOURS_RANGE = Regex("""\b\d{1,2}([.:]\d{2})?\s*[–-]\s*\d{1,2}[.:]\d{2}\b""")
+private val MONEY = Regex("""[$€£¥₹₩]\s?\d|\d\s?([€£$¥₹₩]|(USD|EUR|GBP|AUD|CAD|baht|dollars|euros|pounds|yen)\b)""", RegexOption.IGNORE_CASE)
+private val PHONE_MARK = Regex("""[☏☎✆📞]""")
+
+/**
+ * Listing debris (user, S179): a phone number, a clock time, a coordinate or a price. The control's feed never carried it,
+ * and a precise figure in a fed block gets recited (S173). A year, and a range of years, are prose and stay.
+ */
+internal fun isListingDebris(sentence: String): Boolean {
+    if (PHONE_MARK.containsMatchIn(sentence) || CLOCK.containsMatchIn(sentence) || HOURS_RANGE.containsMatchIn(sentence) ||
+        COORDINATE.containsMatchIn(sentence) || MONEY.containsMatchIn(sentence)
+    ) return true
+    return PHONE_RUN.findAll(sentence).any { m ->
+        m.value.count { it.isDigit() } >= 7 && !YEAR_RANGE.matches(m.value.trim())
+    }
+}
+
+/**
+ * [text] with every debris sentence dropped WHOLE, and the dropped ones. Whole sentences, never figures cut out of them:
+ * excision leaves mush and the model copies it as the register (S125).
+ */
+internal fun dropListingDebris(text: String): Pair<String, List<String>> {
+    val (dropped, kept) = sentencesOf(text).partition(::isListingDebris)
+    return kept.joinToString("") { it }.trim().replace(Regex("""\s{2,}"""), " ") to dropped.map { it.trim() }
+}
+
+/** Fetched pages no stop's passage came from: the clue reserve. A failed fetch fetched nothing, so it is not one. */
+internal fun clueReserve(calls: List<PlannerToolCall>, stops: List<StopProvenance>): List<ReservePage> {
+    val used = stops.mapNotNull { it.sourceCall }.toSet()
+    return calls.mapIndexedNotNull { k, c ->
+        if (c.name != "fetch" || k in used || c.output == PLANNER_CAP_TEXT) return@mapIndexedNotNull null
+        if (FETCH_FAILURES.any { c.output.startsWith(it) }) return@mapIndexedNotNull null
+        val url = runCatching { Json.parseToJsonElement(c.arguments).jsonObject["url"]?.jsonPrimitive?.content }.getOrNull()
+        ReservePage(k, url ?: c.arguments)
+    }
+}
+
+/** `fm-writer`'s `FetchTool` failure texts. */
+private val FETCH_FAILURES = listOf(
+    "That is not a web address.", "The page could not be fetched", "That page is not text.",
+    "The page had no readable text.", "No answer for that lookup.",
+)

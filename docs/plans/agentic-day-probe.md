@@ -51,6 +51,33 @@ search and a page fetch. **L0 becomes:**
 **A search quota or key failure is a HARNESS FAULT that stops the batch**, never text to the model (it would read as the model failing).
 Each call's credits are recorded. The wiki set stays in `fm-writer` (`"tools": "wiki"`) as the S177/S178 instrument.
 
+### 1c. S179 (user): pass 1 first, and a research pass between plan and writer
+
+**Built at S179 (OFF, `agentic-day`):** the arm in the generator, pass 2 derived from the control, provenance and record per §4.
+Fetched text is fed without listing debris: sentences with a phone number, clock time, coordinate or price are **dropped whole**
+(user, S179: *"we don't want those figures in the data"*); the raw passage and the dropped sentences stay on the record.
+
+**The focus moves to pass 1** (user, S179): *if the day it produces is good, all the second model does is re-write it as its own
+day out.* The evidence is pass 1's: on S178's 8 web plans, **17 of 24 stops appear in no tool output**, and it searched for food
+once in 8. The writer has never run on this arm, so *"the writer lacks context"* is not a finding.
+
+**The shape agreed for the next build: three passes.**
+1. **Plan:** pass 1, as built.
+2. **Research:** a fresh session per planned stop, with the web tools: *"You're going to X today. Find out what there is to do,
+   see, eat or buy there."* It returns notes; every call is recorded.
+3. **Write:** the control's writer, **unchanged**, fed the plan plus the notes. The debris filter and the provenance check apply to
+   the notes.
+
+**Not tools on the writer:** a writer with tools is a different writer (the read rests on it matching the control), it would read
+fetched figures directly past the filter (S173), and every fetch adds window pressure and guardrail risk.
+
+**Open at the S179 close, for S180's planning** (from the S179 review):
+- The task **angle** rotates over the GAME's menu and pins, which the arm does not feed: WATER and OLDEST need pins, DID and BOUGHT
+  need a DO or BUY listing, and every planned stop is typed SEE. Pre-register it as a row, or read results by angle.
+- `where()` names the town at the **jittered** pin (Nominatim's zoom-8 locality, as S178's smoke test did), not the anchor; a pin in
+  a suburb or the next town plans there.
+- The generator always sends `replay: null`; the frozen re-run (§5) needs the record's calls passed back.
+
 ---
 
 ## 2. The spikes (S177) — evidence, n small, read as shapes not rates

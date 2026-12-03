@@ -124,16 +124,26 @@ private fun generate(options: Options): Int {
     // The app's arm unless `--arm` names another, explicitly: `buildGameSession` still defaults to BASELINE (S119/S121/S137).
     // S162 — the writer is Apple (`--writer apple` is the only one), so the route is Apple.
     val rails = armRailsFor(ModelRoute.APPLE, options.arm)!!
+    // S179 — the agentic arm's search key, checked before anything is spent: without it every game would end as a
+    // harness fault. Set or not set only; the key is never printed.
+    if (rails.agenticDay && System.getenv("TAVILY_API_KEY").isNullOrBlank()) {
+        System.err.println("wend-gen: refused — the agentic arm needs TAVILY_API_KEY in the environment (source ~/.zshrc)")
+        return EXIT_REFUSED
+    }
     val narrator = runCatching { FmWriterNarrator(options.fmWriter, rails) }.getOrElse {
         System.err.println("wend-gen: refused — fm-writer at ${options.fmWriter}: ${it.message}")
         return EXIT_REFUSED
     }
     println("writer: ${narrator.modelName} — ${narrator.backend}")
     println("arm: ${options.arm ?: "default"}")
+    if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer)")
     println("git_commit: $commit")
 
     val sink = FileRecordSink(options.out)
-    fun session() = buildGameSession(narrator = narrator, appScope = defaultAppScope(), recorder = sink, gitCommit = commit, armRails = rails)
+    fun session() = buildGameSession(
+        narrator = narrator, appScope = defaultAppScope(), recorder = sink, gitCommit = commit, armRails = rails,
+        dayPlanner = narrator.takeIf { rails.agenticDay },
+    )
 
     if (options.anchors != null) {
         runCatching { readAnchors(options.anchors.readText()) }.onFailure {

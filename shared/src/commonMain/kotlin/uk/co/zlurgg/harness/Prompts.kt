@@ -966,6 +966,12 @@ enum class PinFraming(
     PLACEBO_WIDE(heading = OTHER_THINGS, labelToken = "placebowide"),
 }
 
+/** S179 — one of the agentic arm's planned stops as pass 2 is fed it: the fetched text as a listing, and the plan. */
+data class PlannedFeedStop(val listing: Listing, val what: String)
+
+/** S179 — `uk.co.zlurgg.game.PLANNED_WHAT_PREFIX`, the one the record and the tests name. */
+private const val PLANNED_WHAT_PREFIX_FEED = uk.co.zlurgg.game.PLANNED_WHAT_PREFIX
+
 fun buildItineraryUserMessage(
     menu: List<Listing>,
     placeContext: PlaceContext,
@@ -1004,6 +1010,10 @@ fun buildItineraryUserMessage(
     // S170 — the feed-order arm (`structured-day-plan` §8): within each block, lines go in distance-band
     // order. Inert without [stopDistanceOrigin]. Off by default, so every other caller is byte-identical.
     feedOrder: Boolean = false,
+    // S179 — the agentic arm (`agentic-day-probe` §4): pass 1's three stops REPLACE the menu and pins under the same
+    // heading, each with its fetched text and the planner's `what` as Pip's plan. Null by default, so every other caller
+    // is byte-identical. The caller passes the stops' listings as [menu] and no pins, so the food block is empty.
+    plannedStops: List<PlannedFeedStop>? = null,
 ): String = buildString {
     // S163 — a listing's distance, by haversine on its own coordinates; null when it has none (13% of
     // S162's feed), and an untagged line is then exactly the line every other arm feeds.
@@ -1090,6 +1100,14 @@ fun buildItineraryUserMessage(
         appendLine()
     }
     appendLine(SAW_AND_DID)
+    if (plannedStops != null) {
+        // S179 — the plan's order, which on Apple plans the day from the top (S163/S169). The fact line is a
+        // listing's line exactly as the control renders one; the plan rides beneath it as a sub-line.
+        plannedStops.forEach {
+            appendLine("- ${renderListingLine(it.listing)}")
+            appendLine("    · $PLANNED_WHAT_PREFIX_FEED${it.what}")
+        }
+    }
     // S88 — THE NEAR-PINS GO FIRST, and the position is the measured part.
     //
     // Menu lines 1–3 are named roughly 2× as often as lines 7+, and the same primacy effect is why
@@ -1120,7 +1138,9 @@ fun buildItineraryUserMessage(
     fun NearPin.line() = "- ${withStopDistance(renderNearPinLine(this), label, kmOrNull())}"
     fun StringBuilder.appendSights(range: List<Listing>) =
         range.forEach { appendLine("- ${withStopDistance(renderListingLine(it), it.name, it.km())}"); appendFacts(it) }
-    if (sortFeed) {
+    if (plannedStops != null) {
+        // S179 — nothing else goes in this block: the plan replaced it.
+    } else if (sortFeed) {
         // S170 — band by band: that band's pins first, then its listings, then coordinate-less listings last
         // (an unknown distance must not outrank a known near one). [pinPlacement] places nothing here; the
         // band IS the placement, and two rules for one position would be two answers to one question (S101).

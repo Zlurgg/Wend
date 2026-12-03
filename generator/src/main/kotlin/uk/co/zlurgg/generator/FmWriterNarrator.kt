@@ -5,13 +5,24 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.intOrNull
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
 import uk.co.zlurgg.game.ArmRails
+import uk.co.zlurgg.game.DayPlanner
+import uk.co.zlurgg.game.PlannedStop
+import uk.co.zlurgg.game.PlannerOutcome
+import uk.co.zlurgg.game.PlannerRequest
+import uk.co.zlurgg.game.PlannerToolCall
 import uk.co.zlurgg.game.SAMPLING_NUCLEUS_P
 import uk.co.zlurgg.game.SAMPLING_TOP_K
 import uk.co.zlurgg.game.SamplingMode
@@ -25,7 +36,7 @@ import uk.co.zlurgg.narrator.PlaceNarrator
  * nucleus-or-top-k), the caps from [NarratorBudgets] exactly as `AppleNarrator` passes them.
  * Promoted from `jvmTest` at S139: this is the generator's one writer (`--writer apple`).
  */
-class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrator {
+class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrator, DayPlanner {
 
     private val os: String = ProcessBuilder(binary.path, "--info").start().inputStream.bufferedReader().readText().trim()
     init {
@@ -48,30 +59,85 @@ class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrato
     override suspend fun clue(system: String, user: String, seed: Int) =
         generate(system, user, seed, NarratorBudgets.CLUE_MAX_TOKENS)
 
+    /** The writer's request: the caller's prompt and cap, the decoder from the arm (`AppleNarrator`'s twin). */
+    private fun request(system: String, user: String, seed: Int, maxTokens: Int, extra: JsonObject? = null) = buildJsonObject {
+        put("system", system); put("user", user); put("seed", seed.toLong()); put("max_tokens", maxTokens)
+        put("temperature", rails.temperature)
+        when {
+            !rails.sampled -> put("sampling", "greedy")
+            rails.samplingMode == SamplingMode.NUCLEUS -> { put("sampling", "nucleus"); put("top_p", SAMPLING_NUCLEUS_P) }
+            else -> { put("sampling", "top_k"); put("top_k", SAMPLING_TOP_K) }
+        }
+        extra?.let { put("planner", it) }
+    }
+
+    /** One request, one response line. */
+    private suspend fun call(req: JsonObject): JsonObject = lock.withLock {
+        withContext(Dispatchers.IO) {
+            toWriter.write(req.toString()); toWriter.newLine(); toWriter.flush()
+            val line = fromWriter.readLine() ?: error("fm-writer exited (code ${runCatching { process.exitValue() }.getOrNull()})")
+            Json.parseToJsonElement(line).jsonObject
+        }
+    }
+
+    /**
+     * S179 — **the agentic arm's pass 1** (`agentic-day-probe` §1b): a `planner` request to `fm-writer`, whose tools and
+     * `DayOut` schema are defined there. The decoder is the arm's, as the S177/S178 spikes ran it. A named error comes
+     * back as [PlannerOutcome.error] with every call still recorded; it is never thrown, so the game can keep them.
+     */
+    override suspend fun plan(request: PlannerRequest): PlannerOutcome {
+        val planner = buildJsonObject {
+            put("lat", request.lat); put("lng", request.lng); put("cap", request.cap)
+            put("read_chars", request.readChars); put("snippet_chars", request.snippetChars)
+            put("weather_text", request.weatherText); put("where_text", request.whereText)
+            put("tools", request.tools); put("replay", JsonNull)
+        }
+        val resp = call(request(request.system, request.user, request.seed, request.maxTokens, planner))
+        return plannerOutcome(resp)
+    }
+
     private suspend fun generate(system: String, user: String, seed: Int, maxTokens: Int): NarratorResult =
-        lock.withLock {
-            withContext(Dispatchers.IO) {
-                val req = buildJsonObject {
-                    put("system", system); put("user", user); put("seed", seed.toLong()); put("max_tokens", maxTokens)
-                    put("temperature", rails.temperature)
-                    when {
-                        !rails.sampled -> put("sampling", "greedy")
-                        rails.samplingMode == SamplingMode.NUCLEUS -> { put("sampling", "nucleus"); put("top_p", SAMPLING_NUCLEUS_P) }
-                        else -> { put("sampling", "top_k"); put("top_k", SAMPLING_TOP_K) }
-                    }
-                }
-                toWriter.write(req.toString()); toWriter.newLine(); toWriter.flush()
-                val line = fromWriter.readLine() ?: error("fm-writer exited (code ${runCatching { process.exitValue() }.getOrNull()})")
-                val resp = Json.parseToJsonElement(line).jsonObject
-                val ms = resp["duration_ms"]!!.jsonPrimitive.long
-                // Named, never folded into a blank text: a refusal and a context overflow are
-                // different findings (AppleNarrator.describe).
-                resp["error"]?.jsonPrimitive?.content?.let { throw IllegalStateException("fm-writer: $it") }
-                NarratorResult(text = resp["text"]!!.jsonPrimitive.content, durationMs = ms, tokensPerSec = -1.0)
-            }
+        call(request(system, user, seed, maxTokens)).let { resp ->
+            val ms = resp["duration_ms"]!!.jsonPrimitive.long
+            // Named, never folded into a blank text: a refusal and a context overflow are
+            // different findings (AppleNarrator.describe).
+            resp["error"]?.jsonPrimitive?.content?.let { throw IllegalStateException("fm-writer: $it") }
+            NarratorResult(text = resp["text"]!!.jsonPrimitive.content, durationMs = ms, tokensPerSec = -1.0)
         }
 
     override fun cancel() {}
 
     fun close() { toWriter.close(); process.waitFor() }
+}
+
+private val PlannerJson = Json { ignoreUnknownKeys = true }
+
+/**
+ * S179 — an `fm-writer` planner response as a [PlannerOutcome]: the plan from the sorted-key `text`, or the named
+ * `error`, and `planner.calls` verbatim either way. A plan that does not parse is an error named as such, never a
+ * silent empty plan.
+ */
+internal fun plannerOutcome(resp: JsonObject): PlannerOutcome {
+    val rec = resp["planner"] as? JsonObject
+    val calls = rec?.get("calls")?.let { PlannerJson.decodeFromJsonElement(ListSerializer(PlannerToolCall.serializer()), it) }.orEmpty()
+    val text = (resp["text"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+    var error = (resp["error"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+    val stops = text?.let {
+        runCatching {
+            PlannerJson.parseToJsonElement(it).jsonObject["stops"]!!.jsonArray.map { s ->
+                PlannerJson.decodeFromJsonElement(PlannedStop.serializer(), s)
+            }
+        }.getOrElse { e -> error = error ?: "PLAN DID NOT PARSE — ${e.message}"; null }
+    }
+    return PlannerOutcome(
+        stops = stops,
+        error = error,
+        calls = calls,
+        searchCredits = rec?.get("search_credits")?.jsonPrimitive?.intOrNull ?: 0,
+        transcriptTokens = rec?.get("transcript_tokens")?.jsonPrimitive?.intOrNull,
+        contextSize = rec?.get("context_size")?.jsonPrimitive?.intOrNull,
+        replayMisses = rec?.get("replay_misses")?.jsonPrimitive?.intOrNull ?: 0,
+        durationMs = resp["duration_ms"]?.jsonPrimitive?.long ?: 0,
+        rawText = text,
+    )
 }

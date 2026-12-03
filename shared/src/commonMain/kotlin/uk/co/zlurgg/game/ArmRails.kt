@@ -501,6 +501,13 @@ data class ArmRails(
      * distances. `false` is every prior number and the shipping path. Built, tested, left OFF.
      */
     @SerialName("feed_order") val feedOrder: Boolean = false,
+    /**
+     * S179 — **the agentic day probe** (`agentic-day-probe` §1, §4): pass 1, a planner given the pin, the date and web
+     * tools, picks three stops; pass 2 is this arm's own writer, fed those stops in place of the menu and pins. The
+     * fetch, the angle, the seed and every gate are the control's; only the feed blocks differ. Needs a [DayPlanner]
+     * wired into the session. `false` is every prior number and the shipping path. Built, tested, left OFF.
+     */
+    @SerialName("agentic_day") val agenticDay: Boolean = false,
 ) {
     /**
      * The tokens that make this arm DIFFERENT from a plain run of its opener rail — the switches and
@@ -538,6 +545,7 @@ data class ArmRails(
             if (clueRail != ClueRail.V1) add("clue=${clueRail.name.lowercase()}")
             if (pinsWithinReach) add("reach")
             if (feedOrder) add("feedorder")
+            if (agenticDay) add("agentic")
         }
 
     /**
@@ -1229,4 +1237,8 @@ data class BatchFailure(
     /** Total prompt chars, or null if the game died before a prompt was built. */
     @SerialName("prompt_chars") val promptChars: Int? = null,
     @SerialName("arm_rails") val armRails: ArmRails = ArmRails.BASELINE,
+    /** S179 — a game lost to the agentic arm's pass 1 keeps every call it made: the query that tripped it (§5). */
+    val agentic: AgenticRecord? = null,
+    /** S179 — the agentic arm's pass-2 message, when the game was lost in pass 2 (null on a pass-1 loss and every other arm). */
+    @SerialName("user_message") val userMessage: String? = null,
 )

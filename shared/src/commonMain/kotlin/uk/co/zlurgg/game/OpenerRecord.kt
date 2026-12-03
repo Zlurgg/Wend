@@ -114,6 +114,12 @@ data class OpenerCell(
      */
     @SerialName("named_landmarks") val namedLandmarks: List<Landmark>? = null,
     val error: SampleError? = null,
+    /**
+     * S179 — **the agentic arm's pass 1, whole** (`agentic-day-probe` §4): the request, every tool call verbatim, the
+     * plan, credits, each stop's provenance and fed text, and the clue reserve. Null on every other arm. Pass 2's own
+     * prompt is [userMessage]; [menu] stays what the game fetched, and [pickedItems] is what pass 2 was fed.
+     */
+    val agentic: AgenticRecord? = null,
 )
 
 /**
