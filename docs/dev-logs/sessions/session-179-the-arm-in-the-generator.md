@@ -33,7 +33,7 @@
 > ```
 > js did not run (`game-rules` untouched; its date is S165's run). `fm-writer` rebuilt and `--info` reads `26B131`.
 >
-> Next: [`session-180-kickoff`](../../plans/session-180-kickoff.md): **plan the research pass** (pass 1 first).
+> Next: [`session-180-kickoff`](../../plans/archive/session-180-kickoff.md): **plan the research pass** (pass 1 first).
 
 ## The user's words
 

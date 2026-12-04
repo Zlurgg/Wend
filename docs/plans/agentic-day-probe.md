@@ -78,6 +78,150 @@ fetched figures directly past the filter (S173), and every fetch adds window pre
   a suburb or the next town plans there.
 - The generator always sends `replay: null`; the frozen re-run (§5) needs the record's calls passed back.
 
+### 1d. S180: the research pass, planned (proposal; the user's calls are marked **[user]**)
+
+**What S179's 17-of-24 actually is (S180, by eye, one reader, over the same 8 records):** exact-name provenance mixes two things.
+
+| the 24 stops | n | examples |
+|---|---|---|
+| real, right town, fetched | 7 | Fort Henry, Rideau Canal, Arusha NP, Bay Cities Italian Deli |
+| **real, right town, recalled** (named in no output) | ~9 | Széchenyi Thermal Bath, Santa Monica Pier (seed 143342), Budapest Castle District, Kingston Waterfront |
+| **invented or generic** | 8 | **7 of the 8 food stops** (*Café Maasai*, *Local Diner*, *Café du Monde* in Kingston, *The Santa Monica Beach Grill*, *Restaurants in Pest* …) + *University of Kingston* |
+
+**So pass 1's sights are already mostly good, and its defect is the food stop.** The research pass is aimed at that. It cannot make an invented
+place real; what it *can* do is research the right town for food (*"Restaurants in Pest"* researched becomes a named place in Pest).
+
+**Q1. "Pass 1 good" as rows, read on the plan before any writer runs.** Per stop, by eye against the anchor: **real & right town / real
+elsewhere (wrong town) / invented / generic category**, plus **fame** (recognisable, S171) and **food stop named**. Then the same read on
+the plan + notes. This read needs no writer run, so it is the first gate (Q6).
+
+**Q2. The research pass's shape:**
+- **One fresh session per stop** (user, S179). Three sessions keep each in its own 8,192 window, and a guardrail refusal costs one stop's notes
+  instead of the game.
+- **Prompt.** User line: *"You're going to {stop} in {town} today. Find out what there is to do, see, eat or buy there."* System line:
+  *"You are a helpful assistant that researches places. Use the tools before you answer."* **The town is in the prompt** because *Fort Henry*
+  and *Café du Monde* are ambiguous without it: research without the town would *find* the New Orleans café.
+- **Tools: `web_search` + `fetch` only.** `where()` is unnecessary because the town is given, and `weather()` because pass 1 already asked. The
+  default is to leave them out.
+- **Cap 8 calls**, returned as text, the same as pass 1. It is the same window and the same job, so the constant travels (S112). **Plus a credit
+  ceiling per batch** in the harness, as a HARNESS FAULT, since the account stops dead at its limit.
+- **Returns notes as text**: one `@Generable` string, no `do/see/eat/buy` lists (*a tool that returns a list is a list*, S177). It is cut by the
+  same `capStopDescription` and fed through the debris filter. It is fed under the stop as *"You found out: …"* beside the fetched sentence and
+  *"You planned: …"*.
+- **It describes; it never changes the plan.** A research pass that may swap stops is a second planner, and the plan-only read could no longer
+  attribute the day. Naming a place it found *at* the stop (a café in the district) is describing.
+- **A stop research cannot find** (or a refused session) is fed as now, with no notes, and **counted**: "unfound" is a row, not a hidden loss.
+
+**Q3. Provenance now:**
+- **Cleared:** the stop is named in pass 1's OR its own research session's outputs. **Names in the notes** that appear in no research output are
+  counted as invented-in-notes.
+- **A recalled-real place in the right town is NOT a defect** (S165, S171). The veto targets places that are **invented or in the wrong town**,
+  read by eye. Exact-name provenance stays on the record as the instrument, never as the verdict (*a counter cannot see a broken game*).
+- **The row it could buy its win with (pre-registered, S121): LAUNDERING.** Research "finds" an invented stop through a same-name hit elsewhere,
+  or a page about something beside it. For every stop that only its own research cleared, the reader reads the clearing passage; **≥ 2 laundered
+  in the batch vetoes the provenance claim.**
+
+**Q4. The three S179 items:**
+- **Angle:** no build. Record the angle per game, and read the cells the arm cannot feed (WATER, OLDEST, DID, BOUGHT) as a separate row:
+  *invented-for-the-angle*. Research notes may now feed DID/BOUGHT; that is a finding, not a target.
+- **`where()` / jittered pin:** first a deterministic count, no batch: over the requests, is the zoom-8 locality ≠ the anchor's town, and how
+  often? Fix it only if the count says it matters (*check the code before the data*). `where_text` already carries the answer's label beside it.
+- **Replay: build it.** It is what makes the research pass measurable: the research arm **replays the no-research arm's pass 1 from the record**,
+  so the two arms share identical plans and differ only by the research pass (*matched on one axis is not matched*, S112).
+
+**Q5. Cost (from S178's 8 runs: pass 1 used 10 credits, ~1.3 searches a run):** about **60 credits per n=12 arm** (pass 1 ~16 + research
+3 × 12 × ~1.3 ≈ 47); the cap's worst case is 8 × 3 × 12 = 288, which is what the batch ceiling is for. **989 left in December.** Latency
+~3 × 5–37 s added per game. Each session starts at a fresh 8,192 (pass 1's max was 4,337). **Guardrail exposure roughly triples** (four sessions
+read the web, not one). The games-lost veto stays ≥ 3 of 12; **research refusals get their own row** (stops unnoted), because they lose notes,
+not games.
+
+**Q6. Order:**
+1. **Build (S181):** research sessions in `fm-writer`; the arm's research switch in the generator (OFF); replay of pass 1 from a record; the
+   batch credit ceiling; the `where()` count. Tests pin the §4 wiring for notes.
+2. **Plan + research spike, no writer:** 4 fresh anchors × 2 seeds (~40 credits). Q1's rows on the plan, then on plan + notes. **The gate:**
+   does research turn generic/invented food into named, right-town places, without laundering?
+3. **n=12, one fresh draw, three rows:** the control; `agentic-day` (as built); `agentic-day` + research, replaying the second's pass 1. ~65 credits.
+   §5's rows plus Q1–Q3's, and the user's blind read A/B.
+
+### 1e. S180 (user): maximise what the different style can do: more places, more stops
+
+> *"we should maximise the gains we get from this different style … I mean both — more places and more potential stops in them building the
+> day narrative."* Today's game is bounded by the feed twice: anchors are drawn where an article exists, and the day is built from what that
+> article lists. The agentic arm needs only a pin, so neither bound applies. **Do not hold it to the control's shape.**
+
+**More stops per day.** The cap on three is a constant from S177's spec, not something earned; the feed never forced it on this arm.
+- **Pass 1, open count:** *"Plan me a day out at {lat}, {lng} for today, {weekday} {date}, with somewhere to eat or drink."* The model picks
+  how many stops. Leaving the number out is the default (rails must be earned). Built beside the three-stop prompt, and read against it in the
+  spike (Q6.2), plan only.
+- **Research surfaces beats inside each stop** (what to eat, buy or do there). Those are the "potential stops" the writer builds the story from;
+  that is already Q2's notes.
+- **The writer stays the control's.** A bigger feed is only a feed change, which is what the arm varies anyway.
+- **The row a bigger day buys its win with (pre-registered, S121): LIST.** `named` rises while story falls ([[feedback-list-vs-story-5050]]),
+  and length. Both are in S176's veto set already (story/list, length ×1.25). **Prompt size is logged before every call** (S112), since five
+  stops × notes is the first feed that could reach the writer's window.
+- Cost scales with stops: ~5 stops ⇒ ~1.7× research credits.
+
+**More places: the coverage probe** (after the paired n=12, its own run). The pool becomes **any point on land**, and the filter becomes
+"does research find a day there?" ([[feedback-dont-curate-anchors]], applied fully).
+- **It cannot be paired with the control**, which needs a feed, so the paired n=12 stays on drawn anchors and answers *better / equal / worse*.
+- **Plan + research only, no writer:** random land pins, read by population band (city / town / rural / remote). **The output is the
+  breakpoint map**: where a day can be researched, where it goes thin, where it drifts or is refused.
+- **The answer becomes the place the day is about, not the pin.** A rural pin plans in the nearest town, and Haversine must score against
+  where Pip went. This promotes S179's `where()` item from a defect count to **a rule the build decides**.
+- **Guessability is a row, not a filter yet:** a real day in an unknown hamlet may be unguessable. Measure it first; the user decides any cut.
+- ~5 credits a pin (pass 1 + research) ⇒ n=12 ≈ 60–100.
+
+**The order with 1e:** S181 builds (research, open count, replay, credit ceiling) → spike: 4 fresh anchors × 2 seeds, 3-stop vs open-count, both
+with research, plan + notes only (~80 credits) → paired n=12 with the pass 1 the spike picks → coverage probe. **Credits: ~250–300 of 989**;
+the coverage probe can wait for January's reset if the spike runs hot.
+
+### 1f. S180: the session order, reviewed against the end point (supersedes 1e's order)
+
+**The end point:** any pin on land ⇒ research ⇒ a day of as many stops as the place supports ⇒ the control's writer ⇒ clues ⇒ a playable game
+scored against where Pip went, pregenerated at no spend. Reviewed against that, there are three changes to 1e's order and three additions.
+
+**Changes:**
+1. **Measure before building (*probe the data before picking the fix*).** Both open questions on pass 1, the stop count and how a non-wiki pin
+   behaves, are **plan-only and run on the existing harness**: the open-count prompt is a string in the request, and the web planner exists.
+   So they come **before** the research build, which needs both answers: research cost scales with stop count, and rural pins decide what
+   "the town" in research's prompt is.
+2. **Random land pins enter at that first spike, not last.** A small sample (4) makes the answer rule something designed on evidence, not
+   argued, and gives the coverage probe a measured baseline.
+3. **The `where()` count runs on that spike's records** (deterministic, no extra batch).
+
+**Additions to the plan:**
+- **Clues from research** are on the end point's critical path: today's clue stage reads the game's feed, and a free pin has none. The probe
+  already records the clue reserve. **It is a named session after the coverage probe**, not part of this probe's reads.
+- **Credits per game is a feasibility answer**, not only a cost row: the free tier is 1,000 a month, and the demo is no-spend. At ~5 stops ×
+  ~1.3 searches + pass 1, ≈ 8–10 credits a game ⇒ **~100 games a month**. It is reported on every run and stated in the deliverable.
+- **A random land pin drawer** (a small tool: random point, reverse-geocoded, oceans and empty results rejected and *counted*, not hidden).
+  **Oceans are rejected offline with a land mask before any request** (~71% of random points are water, so geocoding every draw would roughly
+  triple the Nominatim calls), and the land points that remain go through the game's own geocoder at its courtesy delay, which is Nominatim's
+  1/s policy. This is the one new place this plan could hammer a free service (S115: a 42-URL 429 was the sweep's own footprint).
+- **Request rate (S180 check):** the agent loop paces itself: one search or fetch per model turn, seconds apart, games in sequence. That is
+  a few requests a minute against Tavily and against any one site, with the identifying User-Agent already on every `fm-writer` request.
+  **Research sessions stay sequential, never fanned out in parallel.** No throttle is added unless a 429 appears. **A Tavily 429 is a HARNESS FAULT**
+  that stops the batch (§1b), never text to the model; a site's 429 is an ordinary failed fetch, returned as text. S182 checks that the code
+  maps a Tavily 429 this way.
+
+**The order:**
+
+| session | what | credits |
+|---|---|---|
+| S181 | build the land-pin drawer + the open-count request; **spike A, pass 1 only:** 4 drawn anchors + 4 land pins × 2 seeds × {3-stop, open} = 32 plans; read Q1's rows, stop count, rural behaviour, the `where()` count | ~45 |
+| S182 | build: research sessions, replay of pass 1, batch credit ceiling, stop count from A | 0 |
+| S183 | **spike B, plan + notes:** fresh anchors; gate = food named and right town, no laundering | ~50 |
+| S184 | **paired n=12** (control · agentic · agentic + research on replayed plans) + the blind read | ~100 |
+| S185 | the answer rule (where Pip went) + **coverage probe**, plan + research | ~100 (January if short) |
+| S186 | clues from research | — |
+
+Each build and run is split by the session-separation rule; reads can share a session with their run. **The user decides any merge.**
+
+**[user] decisions (taken as agreed at S180, *"yes agreed to above"*; say if any is not):** (a) research describes only, never changes the plan; (b) notes as text, fed under each stop; (c) a recalled-real place is
+not a defect, while laundering is pre-registered; (d) two agentic arms on one draw via replay. **The pass-1 prompt:** the three-stop prompt as built is
+one spike arm, and the open count (§1e) is the other. The spike picks which one goes into the n=12, so the paired run changes only the research
+pass. **§1e's order supersedes Q6.**
+
 ---
 
 ## 2. The spikes (S177) — evidence, n small, read as shapes not rates

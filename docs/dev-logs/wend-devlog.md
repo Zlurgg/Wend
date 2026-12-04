@@ -3963,3 +3963,24 @@ somewhere to eat once in eight days. Some of those stops are real places it simp
 Ontario. The user took that in a sentence: *"if the day it produces is good, all the second model is doing is re-writing it to be about its day
 out."* So the next build goes between the two: a research step for each planned stop, which looks the place up the way a person would before
 going. The writer stays exactly as it is.
+
+## Session 180 — the map opens
+
+Last session ended on a number: of the 24 stops the planner chose, 17 appear in nothing it looked up. This session started by reading those 17
+instead of counting them. About nine are places any traveller would name: Széchenyi Baths in Budapest, the pier in Santa Monica. The model knew
+them and didn't need to search. The real failures are narrower and almost all one kind. Seven of the eight food stops are made up or are only a
+category: *"Local Diner"*, *"Restaurants in Pest"*, a Café du Monde in Kingston, Ontario. The planner is good at sights and bad at lunch. So the
+research step gets a precise job. Look up each stop in its town, and come back with what there is to eat, see or buy there. It also gets a
+precise way to cheat: "finding" an invented café by turning up one with the same name somewhere else. That is written down as the thing to check
+before anyone believes it worked.
+
+Then the user saw what the arm actually changes. The old game could only be played where an encyclopedia had an article, and only with the stops
+that article listed. This one needs a pin. *"We should maximise the gains we get from this different style … more places and more potential stops
+in them building the day narrative."* That makes the deliverable bigger than "is it better than the feed?" It becomes a map of where a small
+on-device model with a search box can build a day out at all: in a city, in a town, in the countryside, in the middle of nowhere. A pin in empty
+country plans in the nearest town, so the answer to the game has to become the place Pip actually went, not the dot that was dropped.
+
+The last hour was the order of work, and the order changed for a familiar reason: measure before building. Both new questions, how many stops to
+ask for and what happens on a pin no article covers, can be answered with the planner that already exists. Answering them first decides what the
+research step costs and what "the town" in its prompt means. Cost was a number worth having too. A day looks like five to ten searches, so the free
+tier holds somewhere around a hundred days a month. For a demo that spends nothing, that is a finding about feasibility, not a footnote.
