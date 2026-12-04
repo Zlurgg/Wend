@@ -12,6 +12,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import uk.co.zlurgg.game.AgenticRecord
 import uk.co.zlurgg.game.FileRecordSink
 import uk.co.zlurgg.game.GameSession
 import uk.co.zlurgg.game.Phase
@@ -23,21 +24,34 @@ import uk.co.zlurgg.harness.Anchor
 import uk.co.zlurgg.harness.BatchJson
 
 private const val USAGE =
-    "usage: wend-gen --writer apple --fm-writer <binary> --n <count> --out <dir> [--anchors <ab-anchors.json>] [--arm <name>]"
+    "usage: wend-gen --writer apple --fm-writer <binary> --n <count> --out <dir> [--anchors <ab-anchors.json>] [--arm <name>]" +
+        " [--credit-ceiling <credits>] [--replay-plans <records dir>]"
 private const val ANCHORS_FILE = "ab-anchors.json"
+/** `GameSession`'s place-matched replay file (`FROZEN_CONTEXT_FILE` there); S182's replay copies the paired batch's. */
+internal const val FROZEN_CONTEXT_FILE = "itinerary-context.json"
 private const val MINUTES_PER_GAME = 5L
 
 private const val EXIT_OK = 0
 private const val EXIT_INCOMPLETE = 1
 private const val EXIT_REFUSED = 2
 
-internal data class Options(val fmWriter: File, val n: Int?, val out: File, val anchors: File?, val arm: String? = null)
+internal data class Options(
+    val fmWriter: File,
+    val n: Int?,
+    val out: File,
+    val anchors: File?,
+    val arm: String? = null,
+    /** S182 — the batch's search-credit ceiling; required on an agentic arm, refused on any other. */
+    val creditCeiling: Int? = null,
+    /** S182 — a paired agentic batch's records, whose pass 1 this batch replays per anchor. */
+    val replayPlans: File? = null,
+)
 
 /** The options, or the reason they are unusable. `--n` may only be left out when `--anchors` replaces the draw. */
 internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     require(args.size % 2 == 0) { "every flag takes a value" }
     val flags = args.toList().chunked(2).associate { (flag, value) -> flag to value }
-    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm")
+    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm", "--credit-ceiling", "--replay-plans")
     require(unknown.isEmpty()) { "unknown flag: ${unknown.joinToString()}" }
     require(flags["--writer"] == "apple") { "--writer accepts only apple, got ${flags["--writer"]}" }
     val n = flags["--n"]?.let { requireNotNull(it.toIntOrNull()?.takeIf { v -> v > 0 }) { "--n must be a positive count, got $it" } }
@@ -45,13 +59,62 @@ internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     require(n != null || anchors != null) { "--n is required on a fresh draw" }
     // S149 — an arm goes through the resolver, so an unknown name is fatal here rather than a silent default.
     val arm = flags["--arm"]?.also { requireNotNull(armRailsFor(ModelRoute.APPLE, it)) { "--arm: unknown arm $it" } }
+    // S182 — an agentic batch spends search credits from a 1,000-a-month account, so it states its ceiling (§1d Q2): a
+    // number chosen per batch, never a default nobody chose at the call site (S121 → S128).
+    val agentic = armRailsFor(ModelRoute.APPLE, arm)!!.agenticDay
+    val ceiling = flags["--credit-ceiling"]?.let {
+        requireNotNull(it.toIntOrNull()?.takeIf { v -> v > 0 }) { "--credit-ceiling must be a positive count, got $it" }
+    }
+    require(!agentic || ceiling != null) { "--credit-ceiling is required on an agentic arm" }
+    require(agentic || ceiling == null) { "--credit-ceiling is only for an agentic arm" }
+    val replay = flags["--replay-plans"]?.let(::File)
+    require(replay == null || agentic) { "--replay-plans is only for an agentic arm" }
+    // Paired means the same anchors: a replay on a fresh draw would find no record for any of them.
+    require(replay == null || anchors != null) { "--replay-plans needs --anchors (the paired batch's list)" }
     Options(
         fmWriter = File(requireNotNull(flags["--fm-writer"]) { "--fm-writer is required" }),
         n = n,
         out = File(requireNotNull(flags["--out"]) { "--out is required" }),
         anchors = anchors,
         arm = arm,
+        creditCeiling = ceiling,
+        replayPlans = replay,
     )
+}
+
+/**
+ * S182 review — copy the paired batch's [FROZEN_CONTEXT_FILE] into [out], or the reason it cannot be. Null on success, and
+ * on an [out] that already holds the same file (a re-run).
+ */
+internal fun pairFrozenContext(replayDir: File, out: File): String? {
+    val frozen = File(replayDir, FROZEN_CONTEXT_FILE)
+    if (!frozen.isFile) return "--replay-plans $replayDir has no $FROZEN_CONTEXT_FILE to pair on"
+    val held = File(out, FROZEN_CONTEXT_FILE)
+    if (held.exists()) return if (held.readText() == frozen.readText()) null else "$out already holds a different $FROZEN_CONTEXT_FILE"
+    out.mkdirs()
+    frozen.copyTo(held)
+    return null
+}
+
+private val RecordJson = Json { ignoreUnknownKeys = true }
+
+/**
+ * S182 — **the paired batch's pass 1, per anchor** (`agentic-day-probe` §1d Q4): `opener_cell.agentic` from each game record
+ * in [dir]. A record with no agentic cell is refused (it is not an agentic batch), and so is an anchor recorded twice
+ * (which plan would replay is then a guess). An anchor the paired batch lost has no record, and replays as NO RECORDED PLAN.
+ */
+internal fun recordedPlans(recordTexts: List<String>): Map<String, AgenticRecord> {
+    val out = mutableMapOf<String, AgenticRecord>()
+    for (text in recordTexts) {
+        val o = Json.parseToJsonElement(text).jsonObject
+        val label = o["anchor_label"]!!.jsonPrimitive.content
+        val cell = o["opener_cell"] as? JsonObject
+        val agentic = cell?.get("agentic") as? JsonObject
+            ?: error("the record for $label has no opener_cell.agentic — not an agentic batch")
+        require(label !in out) { "$label is recorded twice" }
+        out[label] = RecordJson.decodeFromJsonElement(AgenticRecord.serializer(), agentic)
+    }
+    return out
 }
 
 /**
@@ -130,19 +193,34 @@ private fun generate(options: Options): Int {
         System.err.println("wend-gen: refused — the agentic arm needs TAVILY_API_KEY in the environment (source ~/.zshrc)")
         return EXIT_REFUSED
     }
-    val narrator = runCatching { FmWriterNarrator(options.fmWriter, rails) }.getOrElse {
+    val plans = options.replayPlans?.let { dir ->
+        runCatching { recordedPlans(dir.listFiles().orEmpty().filter(::isRecord).sortedBy { it.name }.map { it.readText() }) }
+            .getOrElse { System.err.println("wend-gen: refused — --replay-plans $dir: ${it.message}"); return EXIT_REFUSED }
+            .also { if (it.isEmpty()) { System.err.println("wend-gen: refused — --replay-plans $dir holds no game records"); return EXIT_REFUSED } }
+    }
+    // S182 review — the paired batch's FROZEN CONTEXT comes with its plans: the place-matched replay reads it from this
+    // run's own --out, so without it the research arm would fetch its weather, pins and date live while pass 1 replays the
+    // recorded ones, and the pair would measure drift (matched on one axis is not matched, S112).
+    options.replayPlans?.let { dir ->
+        pairFrozenContext(dir, options.out)?.let { System.err.println("wend-gen: refused — $it"); return EXIT_REFUSED }
+    }
+    val narrator = runCatching { FmWriterNarrator(options.fmWriter, rails, options.creditCeiling) }.getOrElse {
         System.err.println("wend-gen: refused — fm-writer at ${options.fmWriter}: ${it.message}")
         return EXIT_REFUSED
     }
     println("writer: ${narrator.modelName} — ${narrator.backend}")
     println("arm: ${options.arm ?: "default"}")
-    if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer)")
+    if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer); credit ceiling ${options.creditCeiling}")
+    if (rails.agenticResearch) println("research: one session per stop, web_search + fetch, cap 8")
+    if (plans != null) println("pass 1: REPLAYED from ${options.replayPlans} (${plans.size} recorded plans)")
     println("git_commit: $commit")
 
     val sink = FileRecordSink(options.out)
     fun session() = buildGameSession(
         narrator = narrator, appScope = defaultAppScope(), recorder = sink, gitCommit = commit, armRails = rails,
         dayPlanner = narrator.takeIf { rails.agenticDay },
+        stopResearcher = narrator.takeIf { rails.agenticDay && rails.agenticResearch },
+        planReplay = plans?.let { p -> { label: String -> p[label] } },
     )
 
     if (options.anchors != null) {
@@ -189,6 +267,7 @@ private fun generate(options: Options): Int {
     done.clueless.forEach { println("NO CLUES: $it") }
 
     // Only on a settled batch: after a timeout a game may still be holding the writer.
+    if (rails.agenticDay) println("search credits spent: ${narrator.creditsSpent} (ceiling ${options.creditCeiling})")
     if (phase == Phase.BATCH_DONE) narrator.close()
     return if (phase == Phase.BATCH_DONE && done.missing.isEmpty() && done.clueless.isEmpty()) EXIT_OK else EXIT_INCOMPLETE
 }

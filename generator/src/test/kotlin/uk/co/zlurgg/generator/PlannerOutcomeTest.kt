@@ -9,6 +9,9 @@ import kotlinx.serialization.json.jsonObject
 import uk.co.zlurgg.game.HARNESS_FAULT
 import uk.co.zlurgg.game.PlannedStop
 import uk.co.zlurgg.game.PlannerToolCall
+import kotlin.test.assertFalse
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.jsonArray
 
 /** S179 — an `fm-writer` planner response read back: the plan, the named error, and every call verbatim either way. */
 class PlannerOutcomeTest {
@@ -60,6 +63,68 @@ class PlannerOutcomeTest {
     fun `a plan whose binary ran the schema asked for stands`() {
         assertEquals(listOf(PlannedStop("Fort Henry", "see it")), checked("open", "open").stops)
         assertNull(checked("three", "three").error)
+    }
+
+    // ── S182 ──
+
+    private fun research(text: String?, task: String?, error: String? = null) = researchOutcome(
+        Json.parseToJsonElement(
+            "{\"id\":\"r\"," + (text?.let { "\"text\":" + Json.encodeToString(kotlinx.serialization.json.JsonPrimitive(it)) + "," } ?: "") +
+                (error?.let { "\"error\":\"$it\"," } ?: "") +
+                """"planner":{$calls,"context_size":8192,"replay_misses":0,"search_credits":1""" +
+                (task?.let { ""","task":"$it"""" } ?: "") + """},"duration_ms":5}""",
+        ).jsonObject,
+    )
+
+    @Test
+    fun `a research response gives its notes calls and credits`() {
+        val o = research("""{"notes": "Fort Henry has drills."}""", "research")
+        assertEquals("Fort Henry has drills.", o.notes)
+        assertNull(o.error)
+        assertEquals(2, o.calls.size)
+        assertEquals(1, o.searchCredits)
+    }
+
+    @Test
+    fun `a research response from a binary that planned a day or did not echo is a harness fault`() {
+        for (o in listOf(research("""{"stops": []}""", "plan"), research("""{"notes": "x"}""", null))) {
+            assertNull(o.notes)
+            assertTrue(o.error!!.startsWith(HARNESS_FAULT), o.error)
+            assertEquals(2, o.calls.size, "the calls are kept")
+        }
+    }
+
+    @Test
+    fun `a refused research session keeps its name and calls`() {
+        val o = research(null, "research", error = "REFUSED — guardrail violation")
+        assertNull(o.notes)
+        assertEquals("REFUSED — guardrail violation", o.error)
+        assertEquals(2, o.calls.size)
+    }
+
+    @Test
+    fun `a plan from a binary that ran research or no task is a harness fault`() {
+        val resp = withEcho("three")
+        assertTrue(checkTaskEcho("plan", plannerOutcome(resp), resp).error!!.startsWith(HARNESS_FAULT), "no task echo: older than S182")
+        val ok = Json.parseToJsonElement(resp.toString().replace(""""stops":"three"""", """"stops":"three","task":"plan"""")).jsonObject
+        assertNull(checkTaskEcho("plan", plannerOutcome(ok), ok).error)
+    }
+
+    @Test
+    fun `a replay transcript is fm-writer's ToolCall shape and live is null`() {
+        assertEquals(JsonNull, replayJson(null))
+        val one = replayJson(listOf(PlannerToolCall("web_search", "{\"query\":\"q\"}", "out", i = 1, capped = true, credits = 1))).jsonArray.single().jsonObject
+        assertEquals(setOf("name", "arguments", "output", "i", "capped", "credits"), one.keys, "Swift's ToolCall field names; nulls left out")
+    }
+
+    @Test
+    fun `the credit ceiling faults before the call once it is spent and not before`() {
+        val m = CreditMeter(10)
+        assertNull(m.fault())
+        m.add(9); assertNull(m.fault())
+        m.add(1); assertTrue(m.fault()!!.startsWith(HARNESS_FAULT))
+        val none = CreditMeter(null); none.add(10_000); assertNull(none.fault())
+        assertFalse(m.spent != 10)
     }
 
     @Test

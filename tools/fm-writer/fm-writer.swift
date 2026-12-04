@@ -47,6 +47,11 @@ import FoundationModels
 ///   move, so a re-run is otherwise a new draw. Pass the record's calls WHOLE, capped ones included: the recorded
 ///   answer wins over the cap. A miss is counted, never sent live.
 /// - `weather()` returns the caller's text: the tool cannot fetch a second copy of the harness's weather.
+///
+/// **S182 — `"task": "research"` makes it a RESEARCH session** (plan §1d Q2): one fresh session per planned stop, tools
+/// `web_search` + `fetch` only, returning `ResearchNotes { notes }` as sorted-key JSON in `text`. The same recorder, cap,
+/// replay and harness-fault rules as pass 1; the caller owns the system and user lines. `planner.task` echoes what ran,
+/// so a binary older than S182 (which would drop `task` and plan a day) is caught by the caller (S181's echo rule).
 
 struct Request: Decodable {
     let id: String?
@@ -211,6 +216,8 @@ struct PlannerConfig: Decodable {
     /// S181 — "open": the `DayOutOpen` schema, the same guide with no count, so the model picks how many stops (plan §1e).
     /// Absent = "three" = `DayOut`. S181's first spike sent the open USER line into `DayOut`'s `.count(3)`: 16 of 16 had 3.
     let stops: String?
+    /// S182 — "research": `web_search` + `fetch` and the `ResearchNotes` schema (plan §1d). Absent = "plan" = pass 1.
+    let task: String?
 }
 
 /// One tool call, verbatim. `arguments` is the model's arguments as canonical (sorted-key) JSON text.
@@ -235,6 +242,8 @@ struct PlannerRecord: Encodable {
     /// S181 — the schema this binary ran ("three" / "open"). Decodable ignores unknown keys, so a binary built before
     /// `stops` existed would take "open" silently and decode `.count(3)`; the caller checks this echo instead.
     let stops: String
+    /// S182 — the task this binary ran ("plan" / "research"), echoed for the same reason as `stops`.
+    let task: String
 }
 
 /// The project's identity on every outbound request (Wikimedia's User-Agent policy; `WEND_USER_AGENT`'s contact).
@@ -500,7 +509,8 @@ struct WebSearchTool: Tool {
                 return ("The search failed. Try again or try something else.", nil)
             }
             let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-            if [401, 403, 432, 433].contains(code) {
+            // S182 — 429 joins them (plan §1f): Tavily's rate limit is the harness's, never text the model reads.
+            if [401, 403, 429, 432, 433].contains(code) {
                 rec.setFault("search HTTP \(code): \(String(decoding: d.prefix(300), as: UTF8.self))")
                 return ("HARNESS FAULT — search HTTP \(code)", nil)
             }
@@ -602,6 +612,12 @@ struct WhereTool: Tool {
     @Guide(description: "the stops, in the order of the day; one is somewhere to eat or drink") var stops: [Stop]
 }
 
+/// S182 — the research session's output (plan §1d Q2): notes as text, no `do/see/eat/buy` lists (a tool that returns
+/// a list is a list, S177).
+@Generable struct ResearchNotes {
+    @Guide(description: "what you found out") var notes: String
+}
+
 /// Every failure the planner can meet, NAMED (S127). `GenerativeError` is not public API: the window overflow from a
 /// long tool output arrives as that runtime type, so it is matched by its type name.
 func describePlannerError(_ error: Error) -> String {
@@ -624,8 +640,15 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     func ms() -> Int64 { Int64(Date().timeIntervalSince(t0) * 1000) }
     let rec = Recorder(cap: p.cap, replay: p.replay)
     let model = SystemLanguageModel.default
+    let task = p.task ?? "plan"
+    guard ["plan", "research"].contains(task) else {
+        return Response(id: r.id, error: "BAD REQUEST — unknown task '\(task)'", duration_ms: ms())
+    }
     let tools: [any Tool]
-    switch p.tools ?? "wiki" {
+    // "research" is a TASK's tool set, never a plan's: a plan sent `tools: "research"` is refused below (S182 review).
+    switch task == "research" ? "research" : ((p.tools ?? "wiki") == "research" ? "" : (p.tools ?? "wiki")) {
+    case "research":
+        tools = [WebSearchTool(rec: rec, snippetChars: p.snippet_chars ?? 300), FetchTool(rec: rec, chars: p.read_chars)]
     case "web":
         tools = [WebSearchTool(rec: rec, snippetChars: p.snippet_chars ?? 300), FetchTool(rec: rec, chars: p.read_chars),
                  WhereTool(rec: rec, text: p.where_text), WeatherTool(rec: rec, text: p.weather_text)]
@@ -643,11 +666,13 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     func record() async -> PlannerRecord {
         PlannerRecord(calls: rec.all, transcript_tokens: try? await model.tokenCount(for: session.transcript),
                       context_size: model.contextSize, replay_misses: rec.misses, search_credits: rec.credits,
-                      stops: p.stops ?? "three")
+                      stops: p.stops ?? "three", task: task)
     }
     do {
         let c: GeneratedContent
-        if p.stops == "open" {
+        if task == "research" {
+            c = try await session.respond(to: r.user, generating: ResearchNotes.self, options: opts).content.generatedContent
+        } else if p.stops == "open" {
             c = try await session.respond(to: r.user, generating: DayOutOpen.self, options: opts).content.generatedContent
         } else {
             c = try await session.respond(to: r.user, generating: DayOut.self, options: opts).content.generatedContent

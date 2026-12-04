@@ -29,3 +29,10 @@ environment, never in the repo), `fetch(url)` (any page, through a reader mode: 
 `where()` (the caller's `where_text`) and `weather()`. A missing key or a quota/auth status ends the game as `HARNESS FAULT — …`, never
 as text to the model; each call's credits are recorded and summed in `planner.search_credits`. `fm-writer --reader page.html` prints what
 `fetch` would hand the model.
+
+**S182 — a research session** (`agentic-day-probe` §1d Q2). `"planner": {"task": "research", …}` gives a fresh session `web_search`
++ `fetch` only and returns `ResearchNotes { notes }` as sorted-key JSON in `text`; the caller owns both prompt lines. `planner.task`
+echoes what ran (`plan` / `research`), and the generator treats a missing or different echo as a HARNESS FAULT (a pre-S182 binary
+drops `task` and plans a day). **A Tavily 429 is now a HARNESS FAULT** (it was "The search failed" text to the model before S182).
+**Differential (S182, 0 credits):** with `replay: []` every lookup misses offline; research ran 4 searches and returned notes, the plan
+path echoed `task: plan`, an unknown task was refused.

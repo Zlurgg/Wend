@@ -43,6 +43,54 @@ class MainTest {
         assertTrue(parseOptions(base + arrayOf("--n", "2", "--arm", "no-such-arm")).isFailure)
     }
 
+    // ── S182: the credit ceiling and the replay ──
+
+    @Test
+    fun `an agentic arm must state its credit ceiling and no other arm may`() {
+        val agentic = base + arrayOf("--n", "2", "--arm", "agentic-day")
+        assertTrue(parseOptions(agentic).isFailure, "no ceiling on an agentic arm")
+        assertEquals(60, parseOptions(agentic + arrayOf("--credit-ceiling", "60")).getOrThrow().creditCeiling)
+        assertTrue(parseOptions(agentic + arrayOf("--credit-ceiling", "0")).isFailure)
+        assertTrue(parseOptions(base + arrayOf("--n", "2", "--credit-ceiling", "60")).isFailure, "a ceiling on a control is a mistake")
+    }
+
+    @Test
+    fun `a replay is only for an agentic arm and only on the paired list`() {
+        val research = base + arrayOf("--arm", "agentic-day-research", "--credit-ceiling", "40", "--replay-plans", "recs")
+        assertTrue(parseOptions(research + arrayOf("--n", "2")).isFailure, "a fresh draw has no paired records")
+        assertEquals(File("recs"), parseOptions(research + arrayOf("--anchors", "a.json")).getOrThrow().replayPlans)
+        assertTrue(parseOptions(base + arrayOf("--anchors", "a.json", "--replay-plans", "recs")).isFailure)
+    }
+
+    private fun gameRecord(label: String, agentic: Boolean = true) =
+        """{"anchor_label":"$label","opener_cell":{"agentic":""" +
+            (if (agentic) """{"request":{"lat":1.0,"lng":2.0,"local_date":null,"where_text":"W","weather_text":null,"user":"u","seed":7},""" +
+                """"calls":[{"name":"where","arguments":"{}","output":"W","i":0}],"plan":[{"name":"Fort Henry","what":"see"}]}"""
+            else "null") + "}}"
+
+    @Test
+    fun `recorded plans are read per anchor and a non-agentic or doubled record is refused`() {
+        val plans = recordedPlans(listOf(gameRecord("Kingston"), gameRecord("Bilbao")))
+        assertEquals(setOf("Kingston", "Bilbao"), plans.keys)
+        assertEquals(7, plans["Kingston"]!!.request.seed)
+        assertEquals("Fort Henry", plans["Kingston"]!!.plan!!.single().name)
+        assertEquals(1, plans["Kingston"]!!.calls.size)
+        assertTrue(runCatching { recordedPlans(listOf(gameRecord("Kingston", agentic = false))) }.isFailure)
+        assertTrue(runCatching { recordedPlans(listOf(gameRecord("Kingston"), gameRecord("Kingston"))) }.isFailure)
+    }
+
+    @Test
+    fun `a replay brings the paired batch's frozen context and refuses without it or against another`() {
+        val paired = tempDir(); val out = tempDir()
+        assertNotNull(pairFrozenContext(paired, out), "no frozen context: the pair would fetch live")
+        File(paired, FROZEN_CONTEXT_FILE).writeText("{\"Kingston\":{}}")
+        assertNull(pairFrozenContext(paired, out))
+        assertEquals("{\"Kingston\":{}}", File(out, FROZEN_CONTEXT_FILE).readText())
+        assertNull(pairFrozenContext(paired, out), "a re-run on the same file is fine")
+        File(out, FROZEN_CONTEXT_FILE).writeText("{}")
+        assertNotNull(pairFrozenContext(paired, out))
+    }
+
     private fun tempDir(): File = Files.createTempDirectory("wend-gen").toFile().also { it.deleteOnExit() }
     private fun options(out: File, anchors: File? = null) = Options(File("/bin/fm"), 2, out, anchors)
 

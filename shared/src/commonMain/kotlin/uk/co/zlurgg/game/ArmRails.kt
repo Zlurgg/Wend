@@ -508,6 +508,12 @@ data class ArmRails(
      * wired into the session. `false` is every prior number and the shipping path. Built, tested, left OFF.
      */
     @SerialName("agentic_day") val agenticDay: Boolean = false,
+    /**
+     * S182 — **the research pass** (`agentic-day-probe` §1d): after pass 1, one fresh research session per planned stop
+     * (`web_search` + `fetch`), its notes fed under the stop as *"You found out: …"*. It describes, never re-plans. Inert
+     * without [agenticDay]; needs a [StopResearcher] wired into the session. Built, tested, left OFF.
+     */
+    @SerialName("agentic_research") val agenticResearch: Boolean = false,
 ) {
     /**
      * The tokens that make this arm DIFFERENT from a plain run of its opener rail — the switches and
@@ -546,6 +552,7 @@ data class ArmRails(
             if (pinsWithinReach) add("reach")
             if (feedOrder) add("feedorder")
             if (agenticDay) add("agentic")
+            if (agenticDay && agenticResearch) add("research")
         }
 
     /**

@@ -2,6 +2,7 @@ package uk.co.zlurgg.game
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
@@ -125,7 +126,188 @@ data class PlannerRequest(
     @SerialName("read_chars") val readChars: Int = PLANNER_READ_CHARS,
     @SerialName("snippet_chars") val snippetChars: Int = PLANNER_SNIPPET_CHARS,
     val stops: String = PLANNER_STOPS_THREE,
+    /**
+     * S182 — **pass 1 replayed from a record** (plan §1d Q4): the recorded calls, whole, so `fm-writer` answers each lookup
+     * from them instead of the web. Not serialised: the record's request stays the request the plan was first made from,
+     * and each replayed call carries `replayed: true` on its own.
+     */
+    @Transient val replay: List<PlannerToolCall>? = null,
 )
+
+/** S182 — `fm-writer`'s `task` for a research session (plan §1d Q2); pass 1 sends none and runs `"plan"`. */
+const val TASK_RESEARCH = "research"
+
+/** S182 — the research session's system line (plan §1d Q2, verbatim). */
+const val RESEARCH_SYSTEM = "You are a helpful assistant that researches places. Use the tools before you answer."
+
+/** S182 — research runs in pass 1's window doing pass 1's job, so pass 1's numbers travel (S112): cap, cut, cap on tokens. */
+const val RESEARCH_CAP = PLANNER_CAP
+
+/** The sub-line a stop's research notes are fed under (plan §1d Q2), beneath [PLANNED_WHAT_PREFIX]. */
+const val FOUND_OUT_PREFIX = "You found out: "
+
+/** S182 — the research session's user line: *"You're going to {stop} in {town} today. …"* (plan §1d Q2, verbatim). */
+fun researchUserPrompt(stop: String, town: String): String =
+    "You're going to $stop in $town today. Find out what there is to do, see, eat or buy there."
+
+/**
+ * S182 — the {town} research is told: the locality `where()` named at [PLANNER_WHERE_ZOOM] (S181), else the game's scored
+ * label (*"Region, Country"*) for a pin with no town (kickoff step 1). Without a town, *Café du Monde* researches New Orleans.
+ */
+fun researchTown(locality: String?, label: String?): String? = locality?.takeIf { it.isNotBlank() } ?: label?.takeIf { it.isNotBlank() }
+
+/** S182 — one research session's request, as `fm-writer` takes it and as the record keeps it. */
+@Serializable
+data class ResearchRequest(
+    val stop: String,
+    val town: String,
+    val system: String = RESEARCH_SYSTEM,
+    val user: String = researchUserPrompt(stop, town),
+    val seed: Int,
+    @SerialName("max_tokens") val maxTokens: Int = PLANNER_MAX_TOKENS,
+    val cap: Int = RESEARCH_CAP,
+    @SerialName("read_chars") val readChars: Int = PLANNER_READ_CHARS,
+    @SerialName("snippet_chars") val snippetChars: Int = PLANNER_SNIPPET_CHARS,
+    /** As [PlannerRequest.replay]: the record's calls, answered from instead of fetched; not serialised. */
+    @Transient val replay: List<PlannerToolCall>? = null,
+)
+
+/** S182 — what a research session returned: the notes or a NAMED error, and every call either way. */
+data class ResearchOutcome(
+    val notes: String?,
+    val error: String?,
+    val calls: List<PlannerToolCall>,
+    val searchCredits: Int = 0,
+    val transcriptTokens: Int? = null,
+    val contextSize: Int? = null,
+    val replayMisses: Int = 0,
+    val durationMs: Long = 0,
+    val rawText: String? = null,
+)
+
+/** S182 — the research pass, wherever it runs. The generator's is `FmWriterNarrator`; tests use a fake. */
+fun interface StopResearcher {
+    suspend fun research(request: ResearchRequest): ResearchOutcome
+}
+
+/**
+ * S182 — **one stop's research, whole** (plan §1d Q2/Q3). It describes, never re-plans: the stop stays pass 1's.
+ *
+ * - [fedNotes] is what pass 2 is fed under [FOUND_OUT_PREFIX]: the notes with listing debris dropped whole, then
+ *   [capStopDescription] (the same two steps a fetched passage takes). Null ⇒ [unnoted].
+ * - [stopClearedByResearch]: the stop's name appears in THIS session's research outputs (Q3's second clearing route).
+ * - [notedNames] are the proper names the notes use, minus the ones research was handed (the stop and the town);
+ *   [inventedInNotes] are those that appear in no research output of this session. An INSTRUMENT, not a verdict: a
+ *   recalled-real place is not a defect (S165/S171), and the reader decides by eye.
+ */
+@Serializable
+data class StopResearch(
+    val request: ResearchRequest,
+    val calls: List<PlannerToolCall>,
+    @SerialName("notes_raw") val notesRaw: String? = null,
+    val error: String? = null,
+    @SerialName("search_credits") val searchCredits: Int = 0,
+    @SerialName("transcript_tokens") val transcriptTokens: Int? = null,
+    @SerialName("context_size") val contextSize: Int? = null,
+    @SerialName("replay_misses") val replayMisses: Int = 0,
+    @SerialName("duration_ms") val durationMs: Long = 0,
+    @SerialName("fed_notes") val fedNotes: String? = null,
+    @SerialName("dropped_sentences") val droppedSentences: List<String> = emptyList(),
+    @SerialName("stop_cleared_by_research") val stopClearedByResearch: Boolean = false,
+    @SerialName("noted_names") val notedNames: List<String> = emptyList(),
+    @SerialName("invented_in_notes") val inventedInNotes: List<String> = emptyList(),
+) {
+    /** Refused, failed, or nothing left once the debris went: fed as before, with no notes, and COUNTED (Q2). */
+    val unnoted: Boolean get() = fedNotes.isNullOrBlank()
+    val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
+}
+
+/** S182 — the record for one research session, from the outcome alone (pure, so the tests pin it). */
+fun stopResearch(request: ResearchRequest, outcome: ResearchOutcome): StopResearch {
+    val notes = outcome.notes?.trim()?.takeIf { it.isNotEmpty() }
+    val (kept, dropped) = notes?.let(::dropListingDebris) ?: ("" to emptyList())
+    val outputs = outcome.calls.filter { it.name in RESEARCH_TOOLS && it.output != PLANNER_CAP_TEXT }.map { it.output }
+    val handed = "${request.stop} ${request.town}"
+    val named = notes?.let(::properNames).orEmpty().filterNot { namesIn(handed, it) }.distinct()
+    return StopResearch(
+        request = request,
+        calls = outcome.calls,
+        notesRaw = outcome.notes,
+        error = outcome.error,
+        searchCredits = outcome.searchCredits,
+        transcriptTokens = outcome.transcriptTokens,
+        contextSize = outcome.contextSize,
+        replayMisses = outcome.replayMisses,
+        durationMs = outcome.durationMs,
+        fedNotes = kept.takeIf { it.isNotBlank() }?.let(::capStopDescription),
+        droppedSentences = dropped,
+        stopClearedByResearch = outputs.any { namesIn(it, request.stop) },
+        notedNames = named,
+        inventedInNotes = named.filterNot { n -> outputs.any { namesIn(it, n) } },
+    )
+}
+
+/** Lower-case words a name can carry between its capitalised ones: *Museum of Fine Arts*, *Casa de la Música*. */
+private val NAME_CONNECTORS = setOf("of", "the", "de", "del", "della", "la", "le", "les", "du", "des", "di", "da", "do", "dos", "van", "von", "der", "den", "y", "e", "and", "&", "al", "el", "on", "upon")
+
+/** Capitalised words that open a sentence and start no name. */
+private val NAME_OPENERS = setOf(
+    "The", "A", "An", "I", "It", "This", "There", "Then", "Next", "After", "Here", "You", "Your", "We", "Our", "They", "My",
+    "In", "At", "On", "For", "From", "If",
+)
+
+/**
+ * S182 — the proper names in [text], for [StopResearch.inventedInNotes]: runs of capitalised words, joined across
+ * [NAME_CONNECTORS], with a leading article dropped. A single capitalised word that opens a sentence is skipped (it is
+ * as likely *Visitors* as a name). A deliberately crude instrument on the record — it over-collects, never filters.
+ */
+internal fun properNames(text: String): List<String> {
+    data class Tok(val word: String, val sentenceStart: Boolean, val joinedToPrevious: Boolean)
+    val toks = mutableListOf<Tok>()
+    var i = 0
+    var sentenceStart = true
+    var gapIsSpace = false
+    while (i < text.length) {
+        val c = text[i]
+        if (c.isLetter()) {
+            val start = i
+            while (i < text.length && (text[i].isLetterOrDigit() || text[i] in "'\u2019-")) i++
+            toks += Tok(text.substring(start, i).trimEnd('\'', '\u2019', '-'), sentenceStart, gapIsSpace)
+            sentenceStart = false
+            gapIsSpace = true
+        } else if (c == '&') {
+            toks += Tok("&", false, gapIsSpace); gapIsSpace = true; i++
+        } else {
+            if (c in ".!?:;\n") sentenceStart = true
+            // A line break ends a name as a comma does: a heading's last word is not the next line's first (S182 review).
+            if (!c.isWhitespace() || c == '\n') gapIsSpace = false
+            i++
+        }
+    }
+    fun cap(t: Tok) = t.word.first().isUpperCase()
+    val out = mutableListOf<String>()
+    var k = 0
+    while (k < toks.size) {
+        if (!cap(toks[k])) { k++; continue }
+        var end = k
+        var j = k + 1
+        while (j < toks.size && toks[j].joinedToPrevious) {
+            if (cap(toks[j])) { end = j; j++ }
+            // *Visit the Louvre*: an imperative opening a sentence is not joined to a name across "the".
+            else if (j == k + 1 && toks[k].sentenceStart && toks[j].word.lowercase() == "the") break
+            else if (toks[j].word.lowercase() in NAME_CONNECTORS) j++
+            else break
+        }
+        var from = k
+        while (from <= end && toks[from].word in NAME_OPENERS) from++
+        if (from <= end) {
+            val single = from == end
+            if (!(single && toks[from].sentenceStart)) out += toks.subList(from, end + 1).joinToString(" ") { it.word }
+        }
+        k = end + 1
+    }
+    return out
+}
 
 /** One tool call, verbatim as `fm-writer` recorded it. `arguments` is canonical (sorted-key) JSON text. */
 @Serializable
@@ -203,18 +385,48 @@ data class AgenticRecord(
     val stops: List<StopProvenance> = emptyList(),
     val unprovenanced: Int = 0,
     @SerialName("clue_reserve") val clueReserve: List<ReservePage> = emptyList(),
+    /** S182 — one research session per planned stop, in the plan's order; empty when the research switch is off. */
+    val research: List<StopResearch> = emptyList(),
+    /** S182 — stops research fed nothing for (refused, failed, or all debris): Q2's row. */
+    val unnoted: Int = 0,
+    /** S182 — names in the notes found in no output of their own session, summed over the stops (Q3's instrument). */
+    @SerialName("invented_in_notes") val inventedInNotes: Int = 0,
+    /**
+     * S182 — stops named in neither pass 1's outputs nor their own research's (Q3's cleared, inverted). NULL on an arm
+     * without research: *not computed*, never *all cleared*; its counterpart there is [unprovenanced] (S182 review).
+     */
+    val uncleared: Int? = null,
+    /** S182 — credits the research sessions spent; [searchCredits] stays pass 1's. */
+    @SerialName("research_credits") val researchCredits: Int = 0,
+    /** S182 — pass 1 was replayed from this arm's paired record; false on a live pass 1. */
+    @SerialName("replayed_plan") val replayedPlan: Boolean = false,
 ) {
     /** A search key or quota failure: the batch stops, and the game is never read as the model failing (§1b). */
     val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
 
-    /** What pass 2 is fed, in the plan's order. */
-    fun fedStops(): List<PlannedFeedStop> = stops.map {
-        PlannedFeedStop(Listing(it.name, WikiSection.SEE, it.fedText.orEmpty()), it.what)
+    /** What pass 2 is fed, in the plan's order; a stop's research notes ride under it when it has them. */
+    fun fedStops(): List<PlannedFeedStop> = stops.mapIndexed { k, it ->
+        PlannedFeedStop(Listing(it.name, WikiSection.SEE, it.fedText.orEmpty()), it.what, research.getOrNull(k)?.fedNotes)
     }
+
+    /** S182 — this record with its research attached and the Q2/Q3 rows counted. */
+    fun withResearch(sessions: List<StopResearch>): AgenticRecord = copy(
+        research = sessions,
+        unnoted = sessions.count { it.unnoted },
+        inventedInNotes = sessions.sumOf { it.inventedInNotes.size },
+        uncleared = stops.withIndex().count { (k, s) -> !s.provenanced && sessions.getOrNull(k)?.stopClearedByResearch != true },
+        researchCredits = sessions.sumOf { it.searchCredits },
+    )
 }
 
 /** The prefix `fm-writer` puts on a harness failure. */
 const val HARNESS_FAULT = "HARNESS FAULT"
+
+/** S182 — a replayed pass 1 with no record for its anchor: a lost game, counted (the paired batch lost it too). */
+const val NO_RECORDED_PLAN = "NO RECORDED PLAN"
+
+/** S182 — a replayed pass 1 that did not reproduce the recorded plan: a lost game, never a different plan read as paired. */
+const val REPLAY_MISMATCH = "REPLAY MISMATCH"
 
 /** A game lost to pass 1, carrying everything it did so the batch failure can record it. */
 class PlannerFailure(val record: AgenticRecord) : RuntimeException(record.error ?: "planner returned no plan")

@@ -24,6 +24,10 @@ import uk.co.zlurgg.game.PlannedStop
 import uk.co.zlurgg.game.PlannerOutcome
 import uk.co.zlurgg.game.PlannerRequest
 import uk.co.zlurgg.game.PlannerToolCall
+import uk.co.zlurgg.game.ResearchOutcome
+import uk.co.zlurgg.game.ResearchRequest
+import uk.co.zlurgg.game.StopResearcher
+import uk.co.zlurgg.game.TASK_RESEARCH
 import uk.co.zlurgg.game.SAMPLING_NUCLEUS_P
 import uk.co.zlurgg.game.SAMPLING_TOP_K
 import uk.co.zlurgg.game.SamplingMode
@@ -37,7 +41,23 @@ import uk.co.zlurgg.narrator.PlaceNarrator
  * nucleus-or-top-k), the caps from [NarratorBudgets] exactly as `AppleNarrator` passes them.
  * Promoted from `jvmTest` at S139: this is the generator's one writer (`--writer apple`).
  */
-class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrator, DayPlanner {
+class FmWriterNarrator(
+    binary: File,
+    private val rails: ArmRails,
+    /**
+     * S182 — **the batch's search-credit ceiling** (`agentic-day-probe` §1d Q2, §1f): once the planner and research calls
+     * this process has made have spent this many credits, every further one comes back a HARNESS FAULT without being
+     * sent, so the batch stops. Null = no ceiling (the writer path never spends). The check is BEFORE each call, so the
+     * session that crosses it runs to its end: the overrun is that session's searches, and the cap is text, not a stop
+     * (1 of 64 S181 plans ran 64 calls past it), so the overrun is not bounded by the cap. Set the ceiling with headroom.
+     */
+    creditCeiling: Int? = null,
+) : PlaceNarrator, DayPlanner, StopResearcher {
+
+    private val meter = CreditMeter(creditCeiling)
+
+    /** S182 — credits spent through this process so far (pass 1 and research). */
+    val creditsSpent: Int get() = meter.spent
 
     private val os: String = ProcessBuilder(binary.path, "--info").start().inputStream.bufferedReader().readText().trim()
     init {
@@ -91,10 +111,30 @@ class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrato
             put("lat", request.lat); put("lng", request.lng); put("cap", request.cap)
             put("read_chars", request.readChars); put("snippet_chars", request.snippetChars)
             put("weather_text", request.weatherText); put("where_text", request.whereText)
-            put("tools", request.tools); put("stops", request.stops); put("replay", JsonNull)
+            put("tools", request.tools); put("stops", request.stops); put("replay", replayJson(request.replay))
         }
+        meter.fault()?.let { return PlannerOutcome(stops = null, error = it, calls = emptyList()) }
         val resp = call(request(request.system, request.user, request.seed, request.maxTokens, planner))
-        return checkStopsEcho(request.stops, plannerOutcome(resp), resp)
+        val outcome = checkTaskEcho("plan", checkStopsEcho(request.stops, plannerOutcome(resp), resp), resp)
+        meter.add(outcome.searchCredits)
+        return outcome
+    }
+
+    /**
+     * S182 — **one research session** (`agentic-day-probe` §1d Q2): a `planner` request with `task: research`, so the
+     * session gets `web_search` + `fetch` and returns `ResearchNotes`. The caller owns both prompt lines.
+     */
+    override suspend fun research(request: ResearchRequest): ResearchOutcome {
+        val planner = buildJsonObject {
+            put("task", TASK_RESEARCH); put("lat", 0.0); put("lng", 0.0); put("cap", request.cap)
+            put("read_chars", request.readChars); put("snippet_chars", request.snippetChars)
+            put("weather_text", JsonNull); put("where_text", JsonNull); put("replay", replayJson(request.replay))
+        }
+        meter.fault()?.let { return ResearchOutcome(notes = null, error = it, calls = emptyList()) }
+        val resp = call(request(request.system, request.user, request.seed, request.maxTokens, planner))
+        val outcome = researchOutcome(resp)
+        meter.add(outcome.searchCredits)
+        return outcome
     }
 
     private suspend fun generate(system: String, user: String, seed: Int, maxTokens: Int): NarratorResult =
@@ -112,6 +152,55 @@ class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrato
 }
 
 private val PlannerJson = Json { ignoreUnknownKeys = true }
+
+/**
+ * S182 — the batch's search-credit ceiling as a meter: [fault] is checked BEFORE each planner or research call, so once
+ * [spent] reaches the ceiling every further call is a HARNESS FAULT and is never sent. Null ceiling = never faults.
+ */
+internal class CreditMeter(private val ceiling: Int?) {
+    var spent: Int = 0
+        private set
+    fun add(credits: Int) { spent += credits }
+    fun fault(): String? = ceiling?.takeIf { spent >= it }?.let { "$HARNESS_FAULT — the batch's credit ceiling ($it) is spent ($spent)" }
+}
+
+/** S182 — a replay transcript as `fm-writer` takes it (its `ToolCall`), or JSON null for a live session. */
+internal fun replayJson(calls: List<PlannerToolCall>?) =
+    calls?.let { PlannerJson.encodeToJsonElement(ListSerializer(PlannerToolCall.serializer()), it) } ?: JsonNull
+
+/**
+ * S182 — the binary must say which TASK it ran (S181's echo rule): a binary older than S182 drops `task` and plans a day,
+ * whose `DayOut` would read as notes that did not parse, or worse, as a plan. A missing or different echo is a HARNESS FAULT.
+ */
+internal fun checkTaskEcho(sent: String, outcome: PlannerOutcome, resp: JsonObject): PlannerOutcome {
+    val rec = resp["planner"] as? JsonObject ?: return outcome
+    val echo = rec["task"]?.jsonPrimitive?.contentOrNull
+    if (echo == sent) return outcome
+    return outcome.copy(stops = null, error = "$HARNESS_FAULT — fm-writer ran task=${echo ?: "(no echo: a binary older than S182)"}, asked $sent")
+}
+
+/**
+ * S182 — an `fm-writer` research response as a [ResearchOutcome]: the notes from the sorted-key `text`, or the named
+ * error, every call either way. The task echo is checked here: anything but `research` is a HARNESS FAULT.
+ */
+internal fun researchOutcome(resp: JsonObject): ResearchOutcome {
+    val p = plannerOutcome(resp)   // calls, credits, tokens and the error, read the same way as pass 1's
+    val echo = (resp["planner"] as? JsonObject)?.get("task")?.jsonPrimitive?.contentOrNull
+    val text = p.rawText
+    var error = (resp["error"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+    if (resp["planner"] is JsonObject && echo != TASK_RESEARCH) {
+        error = "$HARNESS_FAULT — fm-writer ran task=${echo ?: "(no echo: a binary older than S182)"}, asked $TASK_RESEARCH"
+    }
+    val notes = if (error != null) null else text?.let {
+        runCatching { PlannerJson.parseToJsonElement(it).jsonObject["notes"]!!.jsonPrimitive.content }
+            .getOrElse { e -> error = "NOTES DID NOT PARSE — ${e.message}"; null }
+    }
+    return ResearchOutcome(
+        notes = notes, error = error, calls = p.calls, searchCredits = p.searchCredits,
+        transcriptTokens = p.transcriptTokens, contextSize = p.contextSize, replayMisses = p.replayMisses,
+        durationMs = p.durationMs, rawText = text,
+    )
+}
 
 /**
  * S179 — an `fm-writer` planner response as a [PlannerOutcome]: the plan from the sorted-key `text`, or the named

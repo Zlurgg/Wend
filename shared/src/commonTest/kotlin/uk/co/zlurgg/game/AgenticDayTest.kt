@@ -356,14 +356,258 @@ class AgenticDayTest {
         assertTrue(a.failures.single().error.contains("no day planner wired"))
     }
 
+    // ── S182: the research pass ──────────────────────────────────────────────────────────────────
+
+    @Test
+    fun `the research prompt is the plan's sentence with the stop and the town`() {
+        assertEquals(
+            "You're going to Fort Henry in Kingston today. Find out what there is to do, see, eat or buy there.",
+            researchUserPrompt("Fort Henry", "Kingston"),
+        )
+        val r = ResearchRequest(stop = "Fort Henry", town = "Kingston", seed = 5)
+        assertEquals(RESEARCH_SYSTEM, r.system)
+        assertEquals(researchUserPrompt("Fort Henry", "Kingston"), r.user)
+        assertEquals(PLANNER_CAP, r.cap, "pass 1's cap travels: the same window and the same job (S112)")
+    }
+
+    @Test
+    fun `research is told the town and a pin with none the region`() {
+        assertEquals("Kingston", researchTown("Kingston", "Ontario, Canada"))
+        assertEquals("Ta'izz Governorate, Yemen", researchTown(null, "Ta'izz Governorate, Yemen"))
+        assertEquals("Ta'izz Governorate, Yemen", researchTown(" ", "Ta'izz Governorate, Yemen"))
+        assertNull(researchTown(null, null))
+    }
+
+    private val rReq = ResearchRequest(stop = "Restaurants in Pest", town = "Budapest", seed = 1)
+    private fun rOut(notes: String?, vararg outputs: String, error: String? = null) = ResearchOutcome(
+        notes, error, outputs.mapIndexed { k, o -> PlannerToolCall(if (k == 0) "web_search" else "fetch", "{}", o, i = k) },
+    )
+
+    @Test
+    fun `notes are fed with their debris dropped whole and capped like a passage`() {
+        val r = stopResearch(rReq, rOut("Menza serves goulash in a retro room. Open 11:00 to 23:00 daily. The terrace looks over Liszt Ferenc Square.", "Menza on Liszt Ferenc Square serves goulash."))
+        assertEquals("Menza serves goulash in a retro room. The terrace looks over Liszt Ferenc Square.", r.fedNotes)
+        assertEquals(listOf("Open 11:00 to 23:00 daily."), r.droppedSentences)
+        assertFalse(r.unnoted)
+        val long = stopResearch(rReq, rOut((1..30).joinToString(" ") { "Sentence number $it is here." }))
+        assertEquals(3, Regex("Sentence").findAll(long.fedNotes!!).count(), "capStopDescription applies")
+    }
+
+    @Test
+    fun `a refused or empty or all-debris session is unnoted and counted`() {
+        assertTrue(stopResearch(rReq, rOut(null, error = "REFUSED — guardrail violation")).unnoted)
+        assertTrue(stopResearch(rReq, rOut("   ")).unnoted)
+        assertTrue(stopResearch(rReq, rOut("Call +36 1 234 5678. Open 9:00.")).unnoted)
+    }
+
+    @Test
+    fun `a name in the notes is cleared by its own session's outputs and an invented one is counted`() {
+        val r = stopResearch(
+            rReq,
+            rOut("I would eat at Menza and then at Café Imaginário. Budapest is lovely.", "Menza is a retro diner.", "Gerbeaud is a café."),
+        )
+        assertEquals(listOf("Menza", "Café Imaginário"), r.notedNames, "the handed town is not a noted name")
+        assertEquals(listOf("Café Imaginário"), r.inventedInNotes)
+    }
+
+    @Test
+    fun `the cap's text clears nothing and the stop is cleared only by its own outputs`() {
+        val cleared = stopResearch(
+            ResearchRequest(stop = "Fort Henry", town = "Kingston", seed = 1),
+            rOut("Fort Henry has drills.", "Fort Henry guards the harbour."),
+        )
+        assertTrue(cleared.stopClearedByResearch)
+        val capped = stopResearch(
+            ResearchRequest(stop = "No more lookups", town = "Kingston", seed = 1),
+            rOut("Notes.", PLANNER_CAP_TEXT),
+        )
+        assertFalse(capped.stopClearedByResearch)
+    }
+
+    @Test
+    fun `proper names join across connectors drop a leading article and skip a lone sentence opener`() {
+        assertEquals(
+            listOf("Museum of Fine Arts", "Rideau Canal", "Casa de la Música"),
+            properNames("Visitors like the Museum of Fine Arts. The Rideau Canal is near. Then Casa de la Música, at night."),
+        )
+        assertEquals(listOf("Menza", "Gerbeaud"), properNames("We ate at Menza, Gerbeaud and more."), "a comma ends a name")
+        assertEquals(listOf("Old Town", "Menza Diner"), properNames("Walk the Old Town\nMenza Diner is close."), "a line break ends a name")
+        assertEquals(listOf("Louvre", "Museum of the Revolution"), properNames("Visit the Louvre. Museum of the Revolution is next."))
+    }
+
+    @Test
+    fun `found-out notes ride under the plan line and none is the S179 feed byte for byte`() {
+        val withNotes = planned.mapIndexed { k, p -> if (k == 0) p.copy(foundOut = "The fort has evening drills.") else p }
+        val arm = buildItineraryUserMessage(withNotes.map { it.listing }, ctx, LIVE, task = "TASK", plannedStops = withNotes)
+        assertTrue(
+            arm.contains(
+                "- Fort Henry — Fort Henry was built in 1832.\n    · ${PLANNED_WHAT_PREFIX}see the fort\n" +
+                    "    · ${FOUND_OUT_PREFIX}The fort has evening drills.\n- Café du Monde\n    · ${PLANNED_WHAT_PREFIX}have a beignet\n",
+            ),
+        )
+        assertEquals(
+            buildItineraryUserMessage(planned.map { it.listing }, ctx, LIVE, task = "TASK", plannedStops = planned),
+            buildItineraryUserMessage(planned.map { it.listing }, ctx, LIVE, task = "TASK", plannedStops = planned.map { it.copy(foundOut = null) }),
+        )
+    }
+
+    @Test
+    fun `the research arm is the agentic arm plus one switch and is OFF everywhere else`() {
+        val agentic = armRailsNamed("agentic-day")!!
+        val arm = armRailsNamed("agentic-day-research")!!
+        assertEquals(agentic, arm.copy(agenticResearch = false))
+        assertTrue(arm.label.endsWith(" agentic research"))
+        listOf(ArmRails.APPLE_DEFAULT, ArmRails.DEFAULT, ArmRails.BASELINE, agentic).forEach { assertFalse(it.agenticResearch) }
+        assertFalse(armRailsFor(ModelRoute.APPLE, null)!!.agenticResearch)
+    }
+
+    @Test
+    fun `research runs once per stop in order with the town and derived seeds and its notes reach the feed`() = runTest {
+        val researcher = FakeResearcher(refuse = "Market Hall")
+        val a = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(), researcher = researcher)
+        val reqs = researcher.requests
+        assertEquals(FakePlanner.STOPS.map { it.name }, reqs.map { it.stop }, "sequential, in the plan's order")
+        assertTrue(reqs.all { it.town == "Kingston" }, "the zoom-10 locality")
+        val seed = stableSeedFor("Kingston")
+        assertEquals(listOf(seed + 1, seed + 2, seed + 3), reqs.map { it.seed })
+        val cell = a.records.single().openerCell!!
+        val rec = cell.agentic!!
+        assertEquals(3, rec.research.size)
+        assertEquals(1, rec.unnoted, "the refused stop is counted")
+        assertEquals(2, rec.researchCredits)
+        assertEquals(3, rec.searchCredits, "pass 1's credits stay pass 1's")
+        assertEquals(0, rec.uncleared, "Market Hall is uncleared by pass 1 but cleared by its own research outputs")
+        assertEquals(1, rec.inventedInNotes, "Bella's notes name a café no output has")
+        assertTrue(cell.userMessage!!.contains("    · ${FOUND_OUT_PREFIX}Fort Henry has evening drills."))
+        assertFalse(cell.userMessage!!.contains("Market Hall has stalls"), "a refused session feeds nothing")
+        assertTrue(a.json.single().contains("\"research\""), "serialised, not only computed (S125)")
+    }
+
+    @Test
+    fun `the agentic arm without the switch never researches and leaves uncleared uncomputed`() = runTest {
+        val researcher = FakeResearcher()
+        val a = play(this, armRailsNamed("agentic-day")!!, FakePlanner(), researcher = researcher)
+        assertTrue(researcher.requests.isEmpty())
+        val rec = a.records.single().openerCell!!.agentic!!
+        assertTrue(rec.research.isEmpty())
+        assertNull(rec.uncleared, "not computed, never 'all cleared' (S182 review)")
+        assertEquals(1, rec.unprovenanced)
+    }
+
+    @Test
+    fun `a research harness fault keeps every session run before it`() = runTest {
+        val researcher = FakeResearcher(faultAt = "Bella's Bistro")
+        val a = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(), researcher = researcher)
+        assertEquals(Phase.ERROR, a.session.state.value.phase)
+        val rec = a.failures.single().agentic!!
+        assertEquals(listOf("Fort Henry", "Bella's Bistro"), rec.research.map { it.request.stop })
+        assertEquals(1, rec.researchCredits, "stop 1's credit is still counted")
+    }
+
+    @Test
+    fun `a research harness fault ends the batch`() = runTest {
+        val researcher = FakeResearcher(fault = "HARNESS FAULT — search HTTP 429")
+        val a = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(), games = 2, researcher = researcher)
+        assertEquals(Phase.ERROR, a.session.state.value.phase)
+        assertEquals(1, researcher.requests.size, "nothing after the fault ran")
+        assertEquals("HARNESS FAULT — search HTTP 429", a.failures.single().agentic!!.error)
+    }
+
+    @Test
+    fun `the research arm without a researcher wired is a harness fault`() = runTest {
+        val a = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner())
+        assertEquals(Phase.ERROR, a.session.state.value.phase)
+        assertTrue(a.failures.single().error.contains("no stop researcher wired"))
+    }
+
+    // ── S182: replay of pass 1 ───────────────────────────────────────────────────────────────────
+
+    private fun recorded(plan: List<PlannedStop> = FakePlanner.STOPS): AgenticRecord {
+        val request = PlannerRequest(44.0, -76.0, "2026-12-01", "Kingston, Ontario, Canada", "- Sunny", user = "recorded line", seed = 42)
+        // Built the way the paired batch built it, so its stops are the ones a faithful replay recomputes.
+        return agenticRecord(request, PlannerOutcome(plan, null, FakePlanner.CALLS))
+    }
+
+    @Test
+    fun `a replayed pass 1 sends the recorded request with its calls`() = runTest {
+        val planner = FakePlanner()
+        val rec = recorded()
+        val a = play(this, armRailsNamed("agentic-day-research")!!, planner, researcher = FakeResearcher(), planReplay = { rec.takeIf { _ -> it == "Kingston" } })
+        val sent = planner.requests.single()
+        assertEquals(rec.request, sent.copy(replay = null), "the recorded request, not one rebuilt (seed, where, weather, line)")
+        assertEquals(FakePlanner.CALLS, sent.replay)
+        val out = a.records.single().openerCell!!.agentic!!
+        assertTrue(out.replayedPlan)
+        assertEquals(42 + 1, out.research.first().request.seed, "research seeds derive from the replayed pass 1")
+    }
+
+    @Test
+    fun `the replay transcript is not serialised into the request`() {
+        val r = request().copy(replay = FakePlanner.CALLS)
+        val json = Json.encodeToString(PlannerRequest.serializer(), r)
+        assertFalse(json.contains("replay"))
+        assertEquals(request(), Json.decodeFromString(PlannerRequest.serializer(), json))
+    }
+
+    @Test
+    fun `a replay that does not reproduce the plan loses the game and the batch goes on`() = runTest {
+        val rec = recorded(plan = listOf(PlannedStop("Somewhere Else", "x")))
+        val a = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(), games = 2, researcher = FakeResearcher(), planReplay = { rec })
+        assertEquals(Phase.BATCH_DONE, a.session.state.value.phase)
+        assertEquals(2, a.failures.size)
+        assertTrue(a.failures.first().error.startsWith(REPLAY_MISMATCH), a.failures.first().error)
+    }
+
+    @Test
+    fun `a replay with a missed lookup or different fed text is a mismatch even when the names agree`() = runTest {
+        val misses = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(replayMisses = 1), researcher = FakeResearcher(), planReplay = { recorded() })
+        assertTrue(misses.failures.single().error.startsWith("$REPLAY_MISMATCH — 1 lookup"), misses.failures.single().error)
+        // The recorded stops were fed from a page that said something else; the replay's names match and its text does not.
+        val rec = recorded().let { it.copy(stops = agenticRecord(it.request, PlannerOutcome(FakePlanner.STOPS, null, FakePlanner.CALLS)).stops.map { s -> s.copy(fedText = "other") }) }
+        val text = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(), researcher = FakeResearcher(), planReplay = { rec })
+        assertTrue(text.failures.single().error.contains("fed different text"), text.failures.single().error)
+    }
+
+    @Test
+    fun `an anchor with no recorded plan is a lost game named as such`() = runTest {
+        val a = play(this, armRailsNamed("agentic-day-research")!!, FakePlanner(), researcher = FakeResearcher(), planReplay = { null })
+        assertEquals(Phase.BATCH_DONE, a.session.state.value.phase)
+        assertTrue(a.failures.single().error.startsWith(NO_RECORDED_PLAN))
+    }
+
+    private class FakeResearcher(
+        private val refuse: String? = null,
+        private val fault: String? = null,
+        private val faultAt: String? = null,
+    ) : StopResearcher {
+        val requests = mutableListOf<ResearchRequest>()
+        override suspend fun research(request: ResearchRequest): ResearchOutcome {
+            requests += request
+            if (fault != null) return ResearchOutcome(null, fault, emptyList())
+            if (request.stop == faultAt) return ResearchOutcome(null, "HARNESS FAULT — search HTTP 429", emptyList())
+            if (request.stop == refuse) {
+                return ResearchOutcome(null, "REFUSED — guardrail violation", listOf(PlannerToolCall("web_search", "{}", "- ${request.stop}\n  https://x\n  ${request.stop} has stalls.", i = 0, credits = 1)), searchCredits = 1)
+            }
+            val notes = when (request.stop) {
+                "Fort Henry" -> "Fort Henry has evening drills."
+                else -> "${request.stop} serves pierogi. Next door is Café Nowhere."
+            }
+            return ResearchOutcome(
+                notes, null,
+                listOf(PlannerToolCall("web_search", "{}", "- ${request.stop}\n  https://x\n  ${request.stop} serves pierogi.", i = 0, credits = if (request.stop == "Fort Henry") 1 else 0)),
+                searchCredits = if (request.stop == "Fort Henry") 1 else 0,
+            )
+        }
+    }
+
     // ── fakes ────────────────────────────────────────────────────────────────────────────────────
 
-    private class FakePlanner(private val error: String? = null) : DayPlanner {
+    private class FakePlanner(private val error: String? = null, private val replayMisses: Int = 0) : DayPlanner {
         val requests = mutableListOf<PlannerRequest>()
         override suspend fun plan(request: PlannerRequest): PlannerOutcome {
             requests += request
             return if (error != null) PlannerOutcome(null, error, CALLS)
-            else PlannerOutcome(STOPS, null, CALLS, searchCredits = 3, rawText = "{}")
+            else PlannerOutcome(STOPS, null, CALLS, searchCredits = 3, rawText = "{}", replayMisses = replayMisses)
         }
 
         companion object {
@@ -421,6 +665,8 @@ class AgenticDayTest {
         planner: DayPlanner?,
         games: Int = 1,
         blankOpener: Boolean = false,
+        researcher: StopResearcher? = null,
+        planReplay: ((String) -> AgenticRecord?)? = null,
     ): Played {
         val json = mutableListOf<String>()
         val blobs = mutableMapOf<String, String>()
@@ -456,6 +702,8 @@ class AgenticDayTest {
             },
             armRails = rails,
             dayPlanner = planner,
+            stopResearcher = researcher,
+            planReplay = planReplay,
         )
         session.runLadderBatch(count = games)
         scope.advanceUntilIdle()

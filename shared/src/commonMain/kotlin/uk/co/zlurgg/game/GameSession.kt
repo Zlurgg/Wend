@@ -1096,6 +1096,13 @@ class GameSession(
     private val armRails: ArmRails = ArmRails.BASELINE,
     /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay], `agentic-day-probe`); null on every other arm. */
     private val dayPlanner: DayPlanner? = null,
+    /** S182 — the research pass ([ArmRails.agenticResearch], `agentic-day-probe` §1d); null on every other arm. */
+    private val stopResearcher: StopResearcher? = null,
+    /**
+     * S182 — **pass 1 from a paired record** (`agentic-day-probe` §1d Q4): the anchor's recorded [AgenticRecord], replayed
+     * through the planner so the research arm runs on the no-research arm's exact plan. Null plans live.
+     */
+    private val planReplay: ((String) -> AgenticRecord?)? = null,
 ) {
     /**
      * S128 — **the arm this session is actually running**, for a front-end that wants to say so.
@@ -4651,7 +4658,15 @@ class GameSession(
         delay(NOMINATIM_COURTESY_MS)
         val locality = lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM)?.locality
         val localDate = ctx.live?.localDate
-        val request = PlannerRequest(
+        val recorded = planReplay?.let { replay ->
+            replay(anchor.label) ?: throw PlannerFailure(
+                AgenticRecord(
+                    request = PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = 0),
+                    calls = emptyList(), error = "$NO_RECORDED_PLAN — ${anchor.label}",
+                ),
+            )
+        }
+        val request = recorded?.request?.copy(replay = recorded.calls) ?: PlannerRequest(
             lat = coord.lat,
             lng = coord.lng,
             localDate = localDate,
@@ -4664,7 +4679,25 @@ class GameSession(
         val planner = dayPlanner ?: throw PlannerFailure(
             AgenticRecord(request = request, calls = emptyList(), error = "$HARNESS_FAULT — no day planner wired"),
         )
-        val record = agenticRecord(request, planner.plan(request))
+        var record = agenticRecord(request, planner.plan(request))
+        if (recorded != null) {
+            // The research arm reads only on the no-research arm's EXACT plan: a replay that does not reproduce it is a
+            // lost game, counted, never a different plan read as the same one.
+            record = record.copy(replayedPlan = true)
+            // The plan AND what pass 2 is fed (S182 review: a replay miss answers a lookup differently, which moves the
+            // passage a stop is fed while the names can still match): matched on one axis is not matched (S112).
+            val why = when {
+                record.error != null -> null
+                record.replayMisses > 0 -> "${record.replayMisses} lookup(s) had no recorded answer"
+                record.plan != recorded.plan -> "recorded ${recorded.plan?.map { it.name }}, replayed ${record.plan?.map { it.name }}"
+                record.stops != recorded.stops -> "the same plan fed different text"
+                else -> null
+            }
+            if (why != null) {
+                record = record.copy(error = "$REPLAY_MISMATCH — $why")
+                throw PlannerFailure(record)
+            }
+        }
         Log.i(
             TAG,
             "Planner for ${anchor.label}: ${record.calls.size} call(s), ${record.searchCredits} credit(s), " +
@@ -4672,7 +4705,41 @@ class GameSession(
                 (if (record.unprovenanced > 0) " — ${record.unprovenanced} UNPROVENANCED" else ""),
         )
         if (record.plan.isNullOrEmpty()) throw PlannerFailure(record)
-        return record
+        if (!armRails.agenticResearch) return record
+        return researchTheDay(record, researchTown(locality, label))
+    }
+
+    /**
+     * S182 — **the research pass** (`agentic-day-probe` §1d Q2): one fresh session per planned stop, in sequence (never
+     * fanned out, §1f), each told the stop and the town. A refused or failed session leaves its stop unnoted and the game
+     * goes on; a HARNESS FAULT (key, quota, 429, the batch's credit ceiling) ends it as one, so the batch stops.
+     */
+    private suspend fun researchTheDay(record: AgenticRecord, town: String?): AgenticRecord {
+        val researcher = stopResearcher
+            ?: throw PlannerFailure(record.copy(error = "$HARNESS_FAULT — no stop researcher wired"))
+        val sessions = mutableListOf<StopResearch>()
+        record.plan.orEmpty().forEachIndexed { k, stop ->
+            _state.update { it.copy(loadingDetail = "Pip is reading up on ${k + 1} of ${record.plan!!.size}…") }
+            val request = ResearchRequest(
+                stop = stop.name,
+                // No town at all (neither a locality nor a label): the stop is researched on its name alone, and the
+                // record says so in its user line.
+                town = town ?: "the area",
+                // Derived from pass 1's seed, so a seeded arm researches the same way on a re-run (S113 → S157).
+                seed = record.request.seed + 1 + k,
+            )
+            val session = stopResearch(request, researcher.research(request))
+            Log.i(
+                TAG,
+                "Research ${k + 1}: ${stop.name} — ${session.calls.size} call(s), ${session.searchCredits} credit(s), " +
+                    (session.error ?: "${session.fedNotes?.length ?: 0} chars fed") +
+                    (if (session.inventedInNotes.isNotEmpty()) " — invented-in-notes ${session.inventedInNotes}" else ""),
+            )
+            sessions += session
+            // Every session run so far rides on the failure, so its calls and credits are kept (S182 review).
+            if (session.harnessFault) throw PlannerFailure(record.copy(error = session.error).withResearch(sessions))
+        }
+        return record.withResearch(sessions)
     }
 
     /**

@@ -966,8 +966,11 @@ enum class PinFraming(
     PLACEBO_WIDE(heading = OTHER_THINGS, labelToken = "placebowide"),
 }
 
-/** S179 — one of the agentic arm's planned stops as pass 2 is fed it: the fetched text as a listing, and the plan. */
-data class PlannedFeedStop(val listing: Listing, val what: String)
+/**
+ * S179 — one of the agentic arm's planned stops as pass 2 is fed it: the fetched text as a listing, and the plan.
+ * S182 — [foundOut], the stop's research notes, fed beneath the plan; null (every arm without research) feeds nothing.
+ */
+data class PlannedFeedStop(val listing: Listing, val what: String, val foundOut: String? = null)
 
 /** S179 — `uk.co.zlurgg.game.PLANNED_WHAT_PREFIX`, the one the record and the tests name. */
 private const val PLANNED_WHAT_PREFIX_FEED = uk.co.zlurgg.game.PLANNED_WHAT_PREFIX
@@ -1106,6 +1109,7 @@ fun buildItineraryUserMessage(
         plannedStops.forEach {
             appendLine("- ${renderListingLine(it.listing)}")
             appendLine("    · $PLANNED_WHAT_PREFIX_FEED${it.what}")
+            it.foundOut?.let { notes -> appendLine("    · ${uk.co.zlurgg.game.FOUND_OUT_PREFIX}$notes") }
         }
     }
     // S88 — THE NEAR-PINS GO FIRST, and the position is the measured part.

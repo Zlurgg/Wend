@@ -66,6 +66,10 @@ fun buildGameSession(
     armRails: ArmRails,
     /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay]); null everywhere else. */
     dayPlanner: DayPlanner? = null,
+    /** S182 — the research pass ([ArmRails.agenticResearch]); null everywhere else. */
+    stopResearcher: StopResearcher? = null,
+    /** S182 — pass 1 replayed from a paired batch's records, by anchor label; null plans live. */
+    planReplay: ((String) -> AgenticRecord?)? = null,
 ): GameSession {
     val wikivoyage = WikivoyageClient()
     // S112 — the menu ceiling is an arm's knob, defaulting to `DEFAULT_MAX_MENU_LINES`. It is passed
@@ -105,6 +109,8 @@ fun buildGameSession(
         reverseGeocode = geocoder::lookup,
         armRails = armRails,
         dayPlanner = dayPlanner,
+        stopResearcher = stopResearcher,
+        planReplay = planReplay,
     )
 }
 
@@ -495,6 +501,9 @@ fun armRailsNamed(name: String?): ArmRails? = when (name?.lowercase()) {
     // S179 — the agentic day probe: the control above with pass 1 planning the day (`agentic-day-probe` §4). Derived
     // from it so pass 2 cannot drift from the control (S111 → S125). Built, tested, OFF; branch `agentic-day`.
     "agentic-day" -> appleBenchControl().copy(agenticDay = true)
+    // S182 — the research pass on the agentic arm, derived from it so the two differ by the switch alone (S111 → S125).
+    // Built, tested, OFF. Paired with `agentic-day` by replaying that batch's pass 1 (`wend-gen --replay-plans`).
+    "agentic-day-research" -> appleBenchControl().copy(agenticDay = true, agenticResearch = true)
     // S176 — the stock-close arms: `APPLE_DEFAULT`, bench-seeded (so they pair with the control above), with only the
     // close changed. Derived from the default so they cannot drift from what the app plays (S111 → S125).
     // Built, tested, OFF (`docs/plans/session-176-stock-close.md`).
