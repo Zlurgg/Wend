@@ -31,7 +31,7 @@
 > Native 936 · JVM 934 · generator 18 · js 129 (each separate, never added in)
 > ```
 >
-> Next: [`session-181-kickoff`](../../plans/session-181-kickoff.md): **the land-pin drawer and spike A (pass 1 only).**
+> Next: [`session-181-kickoff`](../../plans/archive/session-181-kickoff.md): **the land-pin drawer and spike A (pass 1 only).**
 
 ## The user's words
 

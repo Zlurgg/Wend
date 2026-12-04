@@ -2798,3 +2798,21 @@ tests passed**; an adversarial review reproduced it against the built classes. F
 from the text. Before that, running the real functions over S178's 8 recorded plans had already found two other defects no fixture held (a
 start-anchored cap feeding the city's intro; an undecoded `&#x27;`), the S125 rule *a deterministic transform needs no batch* firing again
 ([`session-179`](../dev-logs/sessions/session-179-the-arm-in-the-generator.md) §3–4).
+
+## S181 — two rules fired on spike A ([`session-181`](../dev-logs/sessions/session-181-land-pins-and-spike-a.md))
+
+**A harness must not be weaker than the thing it measures (S101), again: a request string is not the instrument.** The open-count arm was
+*"a string in the request"* in S180's plan. The string changed; `fm-writer`'s `DayOut` still carried `@Guide("three stops…", .count(3))`, so
+16 of 16 open plans came back with exactly 3 stops, and the run looked like a clean null on stop count. Found by reading the plans before the
+rows (*every* plan had 3). And the fix had its own copy of the trap: Swift's `Decodable` ignores an unknown key, so a binary built before the
+new `stops` field takes *"open"* silently and decodes `.count(3)` again. **The binary now echoes the schema it ran**, and a missing or
+different echo is a harness fault. A new request field to a separately built binary needs an echo, not trust.
+
+**Pre-register the row the fix could buy its win with (S121) — in BOTH directions.** S181 pre-registered against the open count winning by
+planning MORE (more stops ⇒ more invented), as S180 expected. It won by planning LESS: a median of one stop, the meal. Invented share fell,
+no lists, no lost plans, more food named, so no reject condition fired and the rule as written picked it. A one-stop day is not a day. The
+corollary: when the arm moves a COUNT, guard the count from both sides (here: a minimum story-able stop count) before the run.
+
+**Also measured, not a rule:** the instrument's zoom was a silent input. S178's smoke test asked Nominatim at zoom 10 (the town); S179's arm
+moved to the game's zoom 8 (the county), and nothing compared them. 3 of 4 anchors lost their town and planned the region's famous city.
+*A control row must separate the arm's variable from a drifting input* (S113) — the input drifted between the spike and the build.

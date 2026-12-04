@@ -956,3 +956,19 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   **The fact row counts recitation as grounding** — S169's facts were median 27.5-word copied descriptions and read 11/12 grounded.
   A paraphrase in new words (*"Boomi had no fuel"*) reads `unfed`. The position `P` statistic matches the ordered run's slots, so a
   top-of-list habit scores 0 when the ordered run reached down — read the slot histogram beside it.
+
+### `tools/draw_land_pins.py --n N --land <ne_50m_land.geojson> --out F [--seed S]` — random pins on land (S181)
+- **Answers:** drawn points, never picked: uniform on the sphere, an **offline Natural Earth 1:50m mask first** (no request; ~80% water), then the
+  game's answer geocode mirrored (Nominatim zoom 5, re-ask at 8; resolved = label or country code), 1.1 s between calls. Writes the pins and a
+  `.draw.json` beside them (seed, counts of water / unresolved / kept, rejected points). The mask file is downloaded, not committed.
+- **Wrong about:** the **population band reads Nominatim's ADMIN keys, not settlement size**: *"city"* = a Saudi governorate, *"town"* = a Chinese
+  township, **2 of 4 wrong by eye** (S181). The mask is coarse at coasts and counts lakes and Antarctica as land (Antarctica then fails the
+  geocode). A 429/5xx raises and loses the partial draw.
+
+### `wend-gen plan-spike --fm-writer BIN --points F --out F.jsonl` — the agentic planner (pass 1) alone, no writer (S181)
+- **Answers:** for each point × seeds {778422, 143342} × {three, open}: the request `planTheDay` builds (the game's geocodes, `where()` at
+  `PLANNER_WHERE_ZOOM`, forecast in words, place-local date, `agentic-day` decoder) and the full `AgenticRecord`. Reader:
+  `docs/test-results/session-181/spike-a/read_spike.py` (stop counts, credits, calls, tokens, the `where()` count).
+- **Wrong about:** the seeds are fixed (S178's), not the arm's `stableSeedFor`. It calls the geocoder directly, so a Nominatim error ends the run
+  where the game would plan with a null `where()`. **Build `fm-writer` from the same commit**: a stale binary ignores `stops`, and since S181 that
+  is a HARNESS FAULT via the schema echo.

@@ -23,14 +23,14 @@ Read first: [`project-feasibility-investigation`](memory) and `docs/investigatio
 framing that prevents drift back to ship-thinking. Test bench design: `docs/specs/wend-v1.md` ·
 Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-ai-notes.md`.
 
-## Current state (S180, 2026-12)
+## Current state (S181, 2026-12)
 
-**S180 — THE RESEARCH PASS PLANNED; THE MAP OPENED** (branch `agentic-day`, planning only, no suite ran). `tools/test_totals.py` (S179's stand):
-**980 tests** (29 `androidApp` + 951 Android-host), **936 on Native**, **934 JVM**, **18 `generator`**, **129 js** (S165). Session:
-[`session-180`](docs/dev-logs/sessions/session-180-pass-one-and-the-open-map.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1d–§1f.
+**S181 — SPIKE A: TELL IT THE TOWN** (branch `agentic-day`, `40ded4d`). `tools/test_totals.py`: **982 tests** (29 `androidApp` + 953 Android-host),
+**938 on Native**, **936 JVM**, **20 `generator`**, **129 js** (S165; game-rules untouched). Session:
+[`session-181`](docs/dev-logs/sessions/session-181-land-pins-and-spike-a.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1d–§1g.
 
-- **S179's 17 unprovenanced stops are ~9 recalled-real + 8 defects, 7 of them food stops.** Research: one session per stop, the town in the prompt, notes as text, describes only; **laundering pre-registered**.
-- **The user widened it:** any pin on land, open stop count. **Next (S181): the land-pin drawer + spike A, pass 1 only.** About 5–10 Tavily credits a day.
+- **Two harness defects fixed:** the schema's `.count(3)` under the open line, and `where()` at zoom 8 naming the county (now zoom 10). With the town, wrong-town stops ~10/24 → 0.
+- **The food stop is still the defect** (0 of 8 named). **The open count plans one stop, the meal** ⇒ pass 1 stays three-stop. **A free pin with no town plans the region's centre**, 150–250 km off. 84 of 1,000 credits used.
 
 ## Where the history lives
 
@@ -45,9 +45,9 @@ conclusion: what "good" means, the user's four axes, and what the counters prova
 session answers a question, then read that session file. `wend-devlog.md` is long-form capture, not an
 index. **Read the one you need on demand; never carry them all.**
 
-## Next session brief (S181) — THE LAND-PIN DRAWER AND SPIKE A
+## Next session brief (S182) — BUILD THE RESEARCH PASS
 
-**It is the `@`-import below and it is already loaded — [`session-181-kickoff`](docs/plans/session-181-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-182-kickoff`](docs/plans/session-182-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -68,7 +68,7 @@ read it whole before changing any prompt, rail, gate or fetch; its `paths:` load
 - **A fake only accurate enough for today's inputs goes vacuous silently** (S96).
 - **A measured result is the HARNESS, not the sentence written about it afterwards** (S100).
 - **A COUNTER can sit inside the range of the arm it was built to separate** (S101).
-- **A harness must not be weaker than the thing it measures** (S101).
+- **A harness must not be weaker than the thing it measures** (S101) — **a request string is not the instrument**: the schema held `.count(3)` under the open line; a new field to a separate binary needs an echo (S181).
 - **Check the CODE before fixing the DATA** (S102).
 - **A COUNTER COMPUTED AND NEVER SERIALISED IS A DEFECT NOBODY CAN COUNT** — `looping` since S113, ~10% of openers, invisible for 14 sessions (S125).
 - **A DETERMINISTIC TRANSFORM NEEDS NO BATCH** — run the REAL function over the corpus; n=1,769 found what n=30 would have missed (S125).
@@ -102,7 +102,7 @@ read it whole before changing any prompt, rail, gate or fetch; its `paths:` load
 - **TWO HUMAN READS OF ONE BATCH DISAGREE ON ~2 OF 12** — quote the BROKEN count; `good` is not comparable across sessions (S118); **a reader's base moves with its rubric** (generic reactions 9 vs 16 on fresh controls), so only the pair within a batch carries (S166).
 - **TWO SUBAGENT READERS ON ONE PROMPT ARE ONE READER** — 99% voice / 98% invented agreement over 412 clues; vary the reader, model or rubric — Sonnet on a claim rubric read 90.4% (S158/S159).
 - **A VERDICT ROW THE ARM CANNOT MOVE IS A BAR NO ARM CAN PASS** — clue fact value is set by the user message, not the clause; guard it as a veto (S158).
-- **PRE-REGISTER THE ROW THE FIX COULD BUY ITS WIN WITH**, not only the row it should move — the floor arm passed its primary row and tripled runaways (S121).
+- **PRE-REGISTER THE ROW THE FIX COULD BUY ITS WIN WITH**, not only the row it should move — the floor arm passed its primary row and tripled runaways (S121); **guard a count from BOTH sides** — the open count won by planning ONE stop (S181).
 - **A STALL WINDOW MUST CLEAR THE SLOWEST LINK** — a fetch, not the decode — **and a stall must not destroy the batch**: `set -e` aborted before the copy (S121).
 - **A DISPLAY-ONLY TRANSFORM MUST BE RECORDED BESIDE THE RAW** — `masked_text`, because the policy is Kotlin and the reader is not (S115 → S123).
 - **A NULL ON A CELL NOBODY VISITED IS NOT A NULL** — print the coverage table; the country rung never banded WARM in either batch, and that is the cell that broke in play (S123).
@@ -193,7 +193,7 @@ in them fires once, at the end of a session, so carrying them in every context w
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-181-kickoff.md
+@docs/plans/session-182-kickoff.md
 
 **Tools — the index moved to [`tools.md`](docs/notes/tools.md)** (S115): what each tool ANSWERS and
 what each is WRONG about are one lookup, and a lookup table does not need to be auto-loaded — S106's

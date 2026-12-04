@@ -3984,3 +3984,30 @@ The last hour was the order of work, and the order changed for a familiar reason
 ask for and what happens on a pin no article covers, can be answered with the planner that already exists. Answering them first decides what the
 research step costs and what "the town" in its prompt means. Cost was a number worth having too. A day looks like five to ten searches, so the free
 tier holds somewhere around a hundred days a month. For a demo that spends nothing, that is a finding about feasibility, not a footnote.
+
+## Session 181 — tell it the town
+
+The plan was to measure before building: ask the planner for a day at four drawn places and four random dots on land, once for three stops and
+once for "as many as you like", and read what came back. The random dots were their own small lesson. Of 27 points thrown at the globe, 22 were
+sea and one was Antarctica. The four left were a village in rural Anhui, desert near Al Ahsa, the Hadramaut in Yemen, and the Isthmus of
+Tehuantepec in Oaxaca. That is what "anywhere on land" mostly looks like: nowhere famous.
+
+The first run looked interesting and was wrong twice. The "as many as you like" plans all had exactly three stops, because the structure the
+model fills in still said three. And the three-stop plans for Zsámbék went to Budapest and Sturbridge's went to Boston, because the tool that
+tells the model where it is standing was asking the map at a zoom level that returns the county. The planner was told "Hungary" and planned
+Hungary's most famous day out. Both were in the harness, not the model, and both were found by reading the plans before believing any count.
+
+Fixed and run again on the same places, the three-stop days moved home: Old Sturbridge Village, the ruined abbey at Zsámbék, the Cyprus Museum
+and the Selimiye Mosque in Nicosia. Wrong-town stops went from about ten in 24 to none. What didn't move was lunch. Not one of the eight anchor
+days names a real place to eat. That is the gap the next step, researching each stop, was planned to fill, and a second draw says the plan was
+aimed right.
+
+The open version, finally running open, did something nobody predicted. It planned one stop, and the stop was a restaurant: real, named,
+in the right town, with a dish. Asked for "a day out … with somewhere to eat or drink" and no number, the model heard "find me lunch", and it is
+very good at that. My pre-registration had been written to catch the open version cheating by planning too much, and none of its rules fired, so
+on paper it won. It is not a day, and that hole in the rules is in the record as a failure of the rules.
+
+The dots on land answered a question for later. Where the map has a town near the pin, the plan stays there, thin but honest. Where it has none,
+the model goes to the region's famous centre: Dammam for the Saudi desert, Oaxaca City for a pin 250 km away. So a game built on free pins has to
+score where Pip went, not where the pin fell, or the answer is always the provincial capital. Spike A cost 73 searches, under a tenth of the
+month's free allowance.

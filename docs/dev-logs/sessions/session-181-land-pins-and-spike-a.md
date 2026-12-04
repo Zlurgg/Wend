@@ -1,6 +1,39 @@
 # S181 — the land-pin drawer and spike A, pass 1 only (2026-12-04, `agentic-day`)
 
-> Kickoff: [`session-181-kickoff`](../../plans/session-181-kickoff.md). Plan: [`agentic-day-probe`](../../plans/agentic-day-probe.md) §1d–§1f.
+> Kickoff: [`session-181-kickoff`](../../plans/archive/session-181-kickoff.md). Plan: [`agentic-day-probe`](../../plans/agentic-day-probe.md) §1d–§1g.
+>
+> **Done:** the land-pin drawer (`tools/draw_land_pins.py`) and a pass-1-only runner (`wend-gen plan-spike`); spike A run twice on one draw
+> (4 anchors + 4 land pins × 2 seeds × {three, open}), **73 Tavily credits** (84 of 1,000 in December). Run 1 found **two harness defects**,
+> both fixed on the user's call and re-run: the schema's `.count(3)` under the open line, and `where()` at zoom 8 naming the county, not the
+> town (3 of 4 anchors). **With the town, wrong-town anchor stops went ~10 of 24 → 0; the food stop is still the defect (0 of 8 named); the open
+> count plans ONE stop, the meal, so pass 1 stays three-stop; a free pin with no town plans the region's centre, 150–250 km off.**
+> Commits `48b5a7d` (pre-registration, before the draw) and `40ded4d`, not pushed.
+>
+> **Tests** (`tools/test_totals.py`; shared, generator and androidApp ran this session; game-rules did not, untouched):
+> ```
+> androidApp:testDebugUnitTest           29 run    0 failed  2026-12-04 12:49
+> game-rules:iosSimulatorArm64Test      129 run    0 failed  2026-12-03 13:08
+> game-rules:jsBrowserTest              129 run    0 failed  2026-11-25 11:54
+> game-rules:jvmTest                    129 run    0 failed  2026-12-03 13:08
+> game-rules:testAndroidHostTest        129 run    0 failed  2026-12-03 13:08
+> generator:test                         20 run    0 failed  2026-12-04 12:53
+> shared:iosSimulatorArm64Test          809 run    0 failed  2026-12-04 12:53
+> shared:jvmTest                        807 run    0 failed  2026-12-04 12:53
+> shared:testAndroidHostTest            824 run    0 failed  2026-12-04 12:53
+>
+> androidApp 29 + (shared ∪ game-rules) Android-host 953 = 982 (the headline count)
+> Native 938 · JVM 936 · generator 20 · js 129 (each separate, never added in)
+> ```
+>
+> Next: [`session-182-kickoff`](../../plans/session-182-kickoff.md): **build the research pass.**
+
+## The user's words
+
+| # | the user's words | what was done |
+|---|---|---|
+| 1 | *"next session"* | S181 per the kickoff: drawer, open-count line, pre-registration committed before the draw, spike A run 1 |
+| 2 | *"Fix both, re-run"* (choosing among: fix both and re-run ~40 credits · fix only the schema · stop) | `DayOutOpen` + `stops`, `PLANNER_WHERE_ZOOM` = 10, run 2 on the same points and seeds |
+| 3 | `/close-session` | this file, the arc-map row, the devlog, the S182 kickoff |
 
 ## 0 · Pre-registration (written and committed BEFORE any point was drawn or planned)
 
