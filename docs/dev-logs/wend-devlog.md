@@ -4011,3 +4011,26 @@ The dots on land answered a question for later. Where the map has a town near th
 the model goes to the region's famous centre: Dammam for the Saudi desert, Oaxaca City for a pin 250 km away. So a game built on free pins has to
 score where Pip went, not where the pin fell, or the answer is always the provincial capital. Spike A cost 73 searches, under a tenth of the
 month's free allowance.
+
+## Session 182 — what it found out
+
+A building session, and the cheapest kind: nothing ran against the web, so nothing was spent. The day planner already picks three stops. Now,
+for each one, a fresh conversation with the same small model is told the stop and the town and asked to find out what there is to do, see,
+eat or buy there. Whatever it writes back is trimmed and slipped under the stop as "You found out: …" for the writer to use. It can describe a
+stop; it can't change the plan. That was the user's rule from two sessions ago, and it is what keeps the experiment about one thing.
+
+Most of the work was making the comparison honest. The research version has to run on exactly the plans the plain version made, or a better
+day might just be a luckier plan. So the plans are replayed from the record, and the replay refuses to carry on if anything differs: a different
+stop, a lookup with no recorded answer, even the same stop described in different words. The review found that my first version checked only
+the stop names, which is precisely the kind of matched-on-one-axis comparison this project has been burned by before. It also found the
+replayed batch would have fetched fresh weather beside a frozen plan. Seven things in all, every one behind a green test suite.
+
+The smoke test, run with no search key so it could spend nothing, turned up the first thing to watch. With nothing found, the model wrote
+"Unable to find specific activities at Fort Henry", and the harness would have dutifully told the writer "You found out: Unable to find…".
+One artificial case, so it's a row for the next read, not a fix.
+
+Then the user asked the obvious money question: how do we stop paying for searches that find nothing? Last session's records gave a first
+answer. About three in four paid searches fed something into the plan, and the gap was about the town, not the planet: with the town named,
+84%; without, 67%. The research pass always names the town. The bigger idea is a heatmap: score every dot on the map for how much there is
+there, for free, before spending anything, then plot how often research actually finds a day against that score. Where the curve falls off is
+where the game stops drawing pins. It goes in as counters first, a map second, and a filter only once the map has earned it.

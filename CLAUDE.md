@@ -23,14 +23,14 @@ Read first: [`project-feasibility-investigation`](memory) and `docs/investigatio
 framing that prevents drift back to ship-thinking. Test bench design: `docs/specs/wend-v1.md` ·
 Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-ai-notes.md`.
 
-## Current state (S181, 2026-12)
+## Current state (S182, 2026-12)
 
-**S181 — SPIKE A: TELL IT THE TOWN** (branch `agentic-day`, `40ded4d`). `tools/test_totals.py`: **982 tests** (29 `androidApp` + 953 Android-host),
-**938 on Native**, **936 JVM**, **20 `generator`**, **129 js** (S165; game-rules untouched). Session:
-[`session-181`](docs/dev-logs/sessions/session-181-land-pins-and-spike-a.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1d–§1g.
+**S182 — THE RESEARCH PASS, BUILT OFF** (branch `agentic-day`, `f025d09`). `tools/test_totals.py`: **1001 tests** (29 `androidApp` + 972 Android-host),
+**957 on Native**, **955 JVM**, **30 `generator`**, **129 js** (S165; game-rules untouched). Session:
+[`session-182`](docs/dev-logs/sessions/session-182-the-research-pass-built-off.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1d, §1h.
 
-- **Two harness defects fixed:** the schema's `.count(3)` under the open line, and `where()` at zoom 8 naming the county (now zoom 10). With the town, wrong-town stops ~10/24 → 0.
-- **The food stop is still the defect** (0 of 8 named). **The open count plans one stop, the meal** ⇒ pass 1 stays three-stop. **A free pin with no town plans the region's centre**, 150–250 km off. 84 of 1,000 credits used.
+- **Built, 0 credits:** `fm-writer`'s echoed `research` task; arm `agentic-day-research`; `--replay-plans` (misses, plan and fed text checked); `--credit-ceiling`; Tavily 429 ⇒ HARNESS FAULT. Review: 7 defects behind green tests, fixed.
+- **Hit rate (user):** S181 ~73% of paid searches fed a stop (84% with the town, 67% without). §1h: counters → heatmap in the coverage probe → a draw filter only once earned. 84 of 1,000 credits used.
 
 ## Where the history lives
 
@@ -45,9 +45,9 @@ conclusion: what "good" means, the user's four axes, and what the counters prova
 session answers a question, then read that session file. `wend-devlog.md` is long-form capture, not an
 index. **Read the one you need on demand; never carry them all.**
 
-## Next session brief (S182) — BUILD THE RESEARCH PASS
+## Next session brief (S183) — THE HIT COUNTERS, `plan-spike` RESEARCH, SPIKE B
 
-**It is the `@`-import below and it is already loaded — [`session-182-kickoff`](docs/plans/session-182-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-183-kickoff`](docs/plans/session-183-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -193,7 +193,7 @@ in them fires once, at the end of a session, so carrying them in every context w
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-182-kickoff.md
+@docs/plans/session-183-kickoff.md
 
 **Tools — the index moved to [`tools.md`](docs/notes/tools.md)** (S115): what each tool ANSWERS and
 what each is WRONG about are one lookup, and a lookup table does not need to be auto-loaded — S106's

@@ -210,9 +210,9 @@ scored against where Pip went, pregenerated at no spend. Reviewed against that, 
 |---|---|---|
 | S181 | build the land-pin drawer + the open-count request; **spike A, pass 1 only:** 4 drawn anchors + 4 land pins × 2 seeds × {3-stop, open} = 32 plans; read Q1's rows, stop count, rural behaviour, the `where()` count | ~45 |
 | S182 | build: research sessions, replay of pass 1, batch credit ceiling, stop count from A | 0 |
-| S183 | **spike B, plan + notes:** fresh anchors; gate = food named and right town, no laundering | ~50 |
+| S183 | build the §1h counters (hit per call, activity score per pin) + `plan-spike` research; **spike B, plan + notes:** fresh anchors; gate = food named and right town, no laundering | ~50 |
 | S184 | **paired n=12** (control · agentic · agentic + research on replayed plans) + the blind read | ~100 |
-| S185 | the answer rule (where Pip went) + **coverage probe**, plan + research | ~100 (January if short) |
+| S185 | the answer rule (where Pip went) + **coverage probe**, plan + research; its map is hit rate × activity score (§1h) | ~100 (January if short) |
 | S186 | clues from research | — |
 
 Each build and run is split by the session-separation rule; reads can share a session with their run. **The user decides any merge.**
@@ -231,6 +231,35 @@ pass. **§1e's order supersedes Q6.**
   no fewer-stops row. **Pass 1 stays three-stop for S182.**
 - **A free pin with no zoom-10 town plans the region's famous centre, 150–250 km off** (S185). Yemen refuses the three-stop line 4 of 4 and
   plans on the open line 4 of 4.
+
+### 1h. S182: hit rate and the activity heatmap (user, S182: *"a way of ensuring hit rate, so we don't waste tokens on missed searches; some kind of heatmap of activity"*)
+
+**Baseline, S181's 64 plans (pass 1, `web` tools), 74 paid searches.** The proxy is new and unvalidated (a NEW instrument is an unread
+instrument): a search counts as *fed a stop* if a planned stop's name appears in its output.
+
+| pins | paid searches | fed a stop |
+|---|---|---|
+| town given | 25 | 21 (84%) |
+| no town | 49 | 33 (67%) |
+| all | 74 | 54 (~73%) |
+
+- **Fetches cost no credits.** 14 failed on HTTP errors (404/403/432/402): tokens, not credits.
+- **The largest waste was one plan:** Sturbridge made 63 calls past the cap, all answered with the cap text: 0 credits, a full context.
+- **The miss tracks the town, not the planet.** Research always gets the town, so it should sit nearer the 84% row. No research-pass data
+  yet: S183's spike is the first.
+
+**The build, in order (each step a row before it is a gate, *no change on one finding*):**
+1. **An activity score per pin, at 0 credits** (S183): Wikipedia articles near the pin (the API the game already uses), and optionally
+   OSM places to do, see, eat or buy within a few km. Serialised on every record. **OSM goes through a downloaded density grid looked up
+   locally, or a handful of pins at a time.** A bulk sweep through Overpass breaks its usage policy (S115: the 42-URL 429 was the sweep's own footprint).
+2. **A hit counter per call, serialised** (S183): empty / failed / fed a stop, per search and fetch, and a hit rate per record (plan and
+   each research session). It is deterministic, so it runs over S181's records at no cost and is validated on known answers both ways before
+   S183's read quotes it.
+3. **The heatmap = hit rate × activity score** (S185's coverage probe, random land pins by population band). That plot is the breakpoint
+   map: where research pays, where it goes thin. It names the cut point.
+4. **A draw filter on the score, OFF until 3 earns it:** pins below the cut are skipped before a credit is spent and *counted*, not hidden.
+   A filter, not a curated list ([[feedback-dont-curate-anchors]]: reject only if there is nothing to do). Guard it both ways: a cut
+   that skips the hamlets research *can* serve is the row it could buy its win with.
 
 ---
 

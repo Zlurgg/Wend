@@ -25,7 +25,7 @@
 > Native 938 · JVM 936 · generator 20 · js 129 (each separate, never added in)
 > ```
 >
-> Next: [`session-182-kickoff`](../../plans/session-182-kickoff.md): **build the research pass.**
+> Next: [`session-182-kickoff`](../../plans/archive/session-182-kickoff.md): **build the research pass.**
 
 ## The user's words
 
