@@ -208,6 +208,9 @@ struct PlannerConfig: Decodable {
     let where_text: String?
     /// web: each search result's snippet is cut to this many characters (Tavily's run 900–1,400).
     let snippet_chars: Int?
+    /// S181 — "open": the `DayOutOpen` schema, the same guide with no count, so the model picks how many stops (plan §1e).
+    /// Absent = "three" = `DayOut`. S181's first spike sent the open USER line into `DayOut`'s `.count(3)`: 16 of 16 had 3.
+    let stops: String?
 }
 
 /// One tool call, verbatim. `arguments` is the model's arguments as canonical (sorted-key) JSON text.
@@ -229,6 +232,9 @@ struct PlannerRecord: Encodable {
     let context_size: Int
     let replay_misses: Int
     let search_credits: Int
+    /// S181 — the schema this binary ran ("three" / "open"). Decodable ignores unknown keys, so a binary built before
+    /// `stops` existed would take "open" silently and decode `.count(3)`; the caller checks this echo instead.
+    let stops: String
 }
 
 /// The project's identity on every outbound request (Wikimedia's User-Agent policy; `WEND_USER_AGENT`'s contact).
@@ -591,6 +597,11 @@ struct WhereTool: Tool {
     @Guide(description: "three stops, in the order of the day; one is somewhere to eat or drink", .count(3)) var stops: [Stop]
 }
 
+/// S181 — `DayOut` with the count removed and nothing else changed (`"stops": "open"`).
+@Generable struct DayOutOpen {
+    @Guide(description: "the stops, in the order of the day; one is somewhere to eat or drink") var stops: [Stop]
+}
+
 /// Every failure the planner can meet, NAMED (S127). `GenerativeError` is not public API: the window overflow from a
 /// long tool output arrives as that runtime type, so it is matched by its type name.
 func describePlannerError(_ error: Error) -> String {
@@ -625,14 +636,22 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     default:
         return Response(id: r.id, error: "BAD REQUEST — unknown tools '\(p.tools ?? "")'", duration_ms: ms())
     }
+    guard ["three", "open"].contains(p.stops ?? "three") else {
+        return Response(id: r.id, error: "BAD REQUEST — unknown stops '\(p.stops ?? "")'", duration_ms: ms())
+    }
     let session = LanguageModelSession(model: model, tools: tools, instructions: r.system)
     func record() async -> PlannerRecord {
         PlannerRecord(calls: rec.all, transcript_tokens: try? await model.tokenCount(for: session.transcript),
-                      context_size: model.contextSize, replay_misses: rec.misses, search_credits: rec.credits)
+                      context_size: model.contextSize, replay_misses: rec.misses, search_credits: rec.credits,
+                      stops: p.stops ?? "three")
     }
     do {
-        let out = try await session.respond(to: r.user, generating: DayOut.self, options: opts)
-        let c = out.content.generatedContent
+        let c: GeneratedContent
+        if p.stops == "open" {
+            c = try await session.respond(to: r.user, generating: DayOutOpen.self, options: opts).content.generatedContent
+        } else {
+            c = try await session.respond(to: r.user, generating: DayOut.self, options: opts).content.generatedContent
+        }
         return Response(id: r.id, text: orderedJSON(c), structured: true, json_string: c.jsonString,
                         planner: await record(), duration_ms: ms())
     } catch {

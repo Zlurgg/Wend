@@ -37,6 +37,20 @@ const val PLANNER_CAP = 8
 /** `fetch`: a page's readable text is cut to this many characters (S178's spikes). */
 const val PLANNER_READ_CHARS = 2_500
 
+/** `DayOut` with `.count(3)`, the S177 spec's shape (the default). */
+const val PLANNER_STOPS_THREE = "three"
+
+/** S181 — `DayOutOpen`, the same guide with no count (§1e). Pairs with [plannerOpenUserPrompt]; the schema and the user line move together. */
+const val PLANNER_STOPS_OPEN = "open"
+
+/**
+ * S181 — **the zoom `where()`'s town is looked up at.** Nominatim at zoom 8 (the reveal's [ReverseGeocoder.FALLBACK_ZOOM]) matches the
+ * COUNTY, with no `city`/`town` key, so on spike A **3 of 4 anchors told the planner only the country or state** (*"Hungary"*, *"Cyprus"*)
+ * and it planned the region's famous city (Zsámbék ⇒ Budapest, Sturbridge ⇒ Boston). Zoom 10 names the town on all three; it is S178's
+ * smoke-test value, which the S179 arm silently moved off. Its job is the planner's input only; the reveal keeps zoom 8.
+ */
+const val PLANNER_WHERE_ZOOM = 10
+
 /** `web_search`: each result's snippet is cut to this many characters (S178's smoke test). */
 const val PLANNER_SNIPPET_CHARS = 300
 
@@ -56,6 +70,16 @@ private val RESEARCH_TOOLS = setOf("web_search", "fetch", "search", "read", "nea
 fun plannerUserPrompt(lat: Double, lng: Double, localDate: String?): String {
     val day = formatLongDate(localDate)?.let { " for today, $it" } ?: " for today"
     return "Plan me a day out at $lat, $lng$day: three stops, one of them somewhere to eat or drink."
+}
+
+/**
+ * S181 — pass 1's **open-count** user message (`agentic-day-probe` §1e): the same sentence with the number left out, so the
+ * model picks how many stops. Built BESIDE [plannerUserPrompt] for spike A (plan §1f) and wired to no arm: the spike
+ * decides which one the paired run uses.
+ */
+fun plannerOpenUserPrompt(lat: Double, lng: Double, localDate: String?): String {
+    val day = formatLongDate(localDate)?.let { " for today, $it" } ?: " for today"
+    return "Plan me a day out at $lat, $lng$day, with somewhere to eat or drink."
 }
 
 /**
@@ -100,6 +124,7 @@ data class PlannerRequest(
     val cap: Int = PLANNER_CAP,
     @SerialName("read_chars") val readChars: Int = PLANNER_READ_CHARS,
     @SerialName("snippet_chars") val snippetChars: Int = PLANNER_SNIPPET_CHARS,
+    val stops: String = PLANNER_STOPS_THREE,
 )
 
 /** One tool call, verbatim as `fm-writer` recorded it. `arguments` is canonical (sorted-key) JSON text. */

@@ -6,6 +6,7 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
+import uk.co.zlurgg.game.HARNESS_FAULT
 import uk.co.zlurgg.game.PlannedStop
 import uk.co.zlurgg.game.PlannerToolCall
 
@@ -45,5 +46,27 @@ class PlannerOutcomeTest {
         val o = parse("""{"id":"a","text":"not json","planner":{"calls":[],"context_size":8192,"replay_misses":0,"search_credits":0},"duration_ms":1}""")
         assertNull(o.stops)
         assertTrue(o.error!!.startsWith("PLAN DID NOT PARSE"))
+    }
+
+    private fun withEcho(echo: String?) = Json.parseToJsonElement(
+        """{"id":"a","text":"{\"stops\":[{\"name\":\"Fort Henry\",\"what\":\"see it\"}]}","structured":true,""" +
+            """"planner":{"calls":[],"context_size":8192,"replay_misses":0,"search_credits":0""" +
+            (echo?.let { ""","stops":"$it"""" } ?: "") + """},"duration_ms":1}""",
+    ).jsonObject
+
+    private fun checked(sent: String, echo: String?) = withEcho(echo).let { checkStopsEcho(sent, plannerOutcome(it), it) }
+
+    @Test
+    fun `a plan whose binary ran the schema asked for stands`() {
+        assertEquals(listOf(PlannedStop("Fort Henry", "see it")), checked("open", "open").stops)
+        assertNull(checked("three", "three").error)
+    }
+
+    @Test
+    fun `a binary that ran another schema or none is a harness fault with no plan`() {
+        for (o in listOf(checked("open", "three"), checked("open", null))) {
+            assertNull(o.stops)
+            assertTrue(o.error!!.startsWith(HARNESS_FAULT), o.error)
+        }
     }
 }

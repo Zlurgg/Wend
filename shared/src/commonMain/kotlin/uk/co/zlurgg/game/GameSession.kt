@@ -4641,15 +4641,15 @@ class GameSession(
 
     /**
      * S179 — **pass 1 of the agentic arm** (`agentic-day-probe` §1, §1b, §4). The pin is the game's jittered coordinate;
-     * `where()` answers with the game's OWN geocode (the answer lookup the ladder scores, plus the town at the zoom the
-     * reveal names it at), and `weather()` with this game's forecast in words. A game with no plan throws
+     * `where()` answers with the game's OWN geocode (the answer lookup the ladder scores, plus the town at
+     * [PLANNER_WHERE_ZOOM], S181: the reveal's zoom 8 names the county), and `weather()` with this game's forecast in words. A game with no plan throws
      * [PlannerFailure] carrying every call, so the batch failure keeps the query that tripped it.
      */
     private suspend fun planTheDay(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
         _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
         val label = lookupAnswerPoint(coord.lat, coord.lng, ReverseGeocoder.REGION_ZOOM)?.label
         delay(NOMINATIM_COURTESY_MS)
-        val locality = lookupPoint(coord.lat, coord.lng, ReverseGeocoder.FALLBACK_ZOOM)?.locality
+        val locality = lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM)?.locality
         val localDate = ctx.live?.localDate
         val request = PlannerRequest(
             lat = coord.lat,

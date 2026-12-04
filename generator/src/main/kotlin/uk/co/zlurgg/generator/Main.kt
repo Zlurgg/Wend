@@ -194,6 +194,8 @@ private fun generate(options: Options): Int {
 }
 
 fun main(args: Array<String>) {
+    // S181 — spike A's pass-1-only runner (PlanSpike.kt), a subcommand so it shares the install.
+    if (args.firstOrNull() == "plan-spike") exitProcess(planSpikeMain(args.drop(1)))
     val options = parseOptions(args).getOrElse {
         System.err.println("wend-gen: ${it.message}\n$USAGE")
         exitProcess(EXIT_REFUSED)

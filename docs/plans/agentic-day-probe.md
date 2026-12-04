@@ -222,6 +222,16 @@ not a defect, while laundering is pre-registered; (d) two agentic arms on one dr
 one spike arm, and the open count (§1e) is the other. The spike picks which one goes into the n=12, so the paired run changes only the research
 pass. **§1e's order supersedes Q6.**
 
+### 1g. S181: spike A read ([`session-181`](../dev-logs/sessions/session-181-land-pins-and-spike-a.md))
+
+- **Two harness defects, fixed:** `DayOut`'s `.count(3)` forced the open line to three stops (now `"stops": "open"` ⇒ `DayOutOpen`), and
+  `where()` at zoom 8 named the county, not the town, on 3 of 4 anchors (now `PLANNER_WHERE_ZOOM` = 10, S178's value). With the town given,
+  anchor plans moved from ~10 wrong-town stops of 24 to **0**; the food stop is still the defect (0 of 8 a named real place).
+- **The open count plans one stop, the meal** (median 1). No pre-registered reject fired, and it is still not taken: the pre-registration had
+  no fewer-stops row. **Pass 1 stays three-stop for S182.**
+- **A free pin with no zoom-10 town plans the region's famous centre, 150–250 km off** (S185). Yemen refuses the three-stop line 4 of 4 and
+  plans on the open line 4 of 4.
+
 ---
 
 ## 2. The spikes (S177) — evidence, n small, read as shapes not rates

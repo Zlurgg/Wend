@@ -1,5 +1,6 @@
 package uk.co.zlurgg.game
 
+import kotlinx.serialization.json.Json
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -23,7 +24,6 @@ import uk.co.zlurgg.harness.MenuFetchSource
 import uk.co.zlurgg.harness.NearPin
 import uk.co.zlurgg.harness.PlaceContext
 import uk.co.zlurgg.harness.PlannedFeedStop
-import uk.co.zlurgg.harness.ReverseGeocoder
 import uk.co.zlurgg.harness.SAW_AND_DID
 import uk.co.zlurgg.harness.WikiSection
 import uk.co.zlurgg.harness.buildItineraryUserMessage
@@ -49,6 +49,30 @@ class AgenticDayTest {
         assertEquals(
             "Plan me a day out at 1.5, 2.5 for today: three stops, one of them somewhere to eat or drink.",
             plannerUserPrompt(1.5, 2.5, null),
+        )
+    }
+
+    @Test
+    fun `a request asks for three stops unless it says open and the record keeps which`() {
+        val r = PlannerRequest(lat = 1.0, lng = 2.0, localDate = null, whereText = null, weatherText = null, user = "u", seed = 1)
+        assertEquals(PLANNER_STOPS_THREE, r.stops)
+        val open = r.copy(stops = PLANNER_STOPS_OPEN)
+        assertEquals(open, Json.decodeFromString(PlannerRequest.serializer(), Json.encodeToString(PlannerRequest.serializer(), open)))
+        // A record written before S181 has no `stops` key and reads as the three-stop schema it ran.
+        val old = Json.encodeToString(PlannerRequest.serializer(), r).replace(",\"stops\":\"three\"", "")
+        assertFalse(old.contains("stops"))
+        assertEquals(r, Json.decodeFromString(PlannerRequest.serializer(), old))
+    }
+
+    @Test
+    fun `the open-count prompt is the same sentence with no number`() {
+        assertEquals(
+            "Plan me a day out at 43.26, -2.93 for today, Wednesday 2 December 2026, with somewhere to eat or drink.",
+            plannerOpenUserPrompt(43.26, -2.93, "2026-12-02"),
+        )
+        assertEquals(
+            "Plan me a day out at 1.5, 2.5 for today, with somewhere to eat or drink.",
+            plannerOpenUserPrompt(1.5, 2.5, null),
         )
     }
 
@@ -426,7 +450,8 @@ class AgenticDayTest {
                 override suspend fun pick(avoidLabel: String?) = Anchor("Kingston", 44.23, -76.48, 1.0)
             },
             reverseGeocode = { _, _, zoom ->
-                if (zoom == ReverseGeocoder.FALLBACK_ZOOM) GeoLookup("Ontario, Canada", "ca", "Ontario", locality = "Kingston")
+                // S181 — the town only at the planner's zoom: zoom 8 matches the county and names no town.
+                if (zoom == PLANNER_WHERE_ZOOM) GeoLookup("Ontario, Canada", "ca", "Ontario", locality = "Kingston")
                 else GeoLookup("Ontario, Canada", "ca", "Ontario")
             },
             armRails = rails,

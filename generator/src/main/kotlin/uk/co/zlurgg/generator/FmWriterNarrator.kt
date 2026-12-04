@@ -19,6 +19,7 @@ import kotlinx.serialization.json.long
 import kotlinx.serialization.json.put
 import uk.co.zlurgg.game.ArmRails
 import uk.co.zlurgg.game.DayPlanner
+import uk.co.zlurgg.game.HARNESS_FAULT
 import uk.co.zlurgg.game.PlannedStop
 import uk.co.zlurgg.game.PlannerOutcome
 import uk.co.zlurgg.game.PlannerRequest
@@ -90,10 +91,10 @@ class FmWriterNarrator(binary: File, private val rails: ArmRails) : PlaceNarrato
             put("lat", request.lat); put("lng", request.lng); put("cap", request.cap)
             put("read_chars", request.readChars); put("snippet_chars", request.snippetChars)
             put("weather_text", request.weatherText); put("where_text", request.whereText)
-            put("tools", request.tools); put("replay", JsonNull)
+            put("tools", request.tools); put("stops", request.stops); put("replay", JsonNull)
         }
         val resp = call(request(request.system, request.user, request.seed, request.maxTokens, planner))
-        return plannerOutcome(resp)
+        return checkStopsEcho(request.stops, plannerOutcome(resp), resp)
     }
 
     private suspend fun generate(system: String, user: String, seed: Int, maxTokens: Int): NarratorResult =
@@ -117,6 +118,19 @@ private val PlannerJson = Json { ignoreUnknownKeys = true }
  * `error`, and `planner.calls` verbatim either way. A plan that does not parse is an error named as such, never a
  * silent empty plan.
  */
+/**
+ * S181 — the binary must say which schema it ran. A stale `fm-writer` ignores `stops` (Swift's Decodable drops unknown keys) and
+ * decodes `.count(3)`, which is how spike A's first open half came back 16 of 16 three-stop. A missing or different echo is a
+ * HARNESS FAULT, so it ends the batch rather than reading as the model's choice. A request that never reached the planner
+ * (no `planner` object) keeps its own error.
+ */
+internal fun checkStopsEcho(sent: String, outcome: PlannerOutcome, resp: JsonObject): PlannerOutcome {
+    val rec = resp["planner"] as? JsonObject ?: return outcome
+    val echo = rec["stops"]?.jsonPrimitive?.contentOrNull
+    if (echo == sent) return outcome
+    return outcome.copy(stops = null, error = "$HARNESS_FAULT — fm-writer ran stops=${echo ?: "(no echo: a binary older than S181)"}, asked $sent")
+}
+
 internal fun plannerOutcome(resp: JsonObject): PlannerOutcome {
     val rec = resp["planner"] as? JsonObject
     val calls = rec?.get("calls")?.let { PlannerJson.decodeFromJsonElement(ListSerializer(PlannerToolCall.serializer()), it) }.orEmpty()
