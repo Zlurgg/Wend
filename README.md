@@ -1,3 +1,6 @@
+> **History:** this repository starts from a snapshot of a private one (2026-12-06). Commit hashes cited in
+> `docs/` from before the snapshot commit refer to that private history and will not resolve here.
+
 This is a Kotlin Multiplatform project targeting Android, iOS.
 
 * [/iosApp](./iosApp/iosApp) contains an iOS application. Even if you’re sharing your UI with Compose Multiplatform,
