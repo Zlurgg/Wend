@@ -25,7 +25,7 @@ generator/  NEW · JVM CLI on shared:  wend-gen --writer apple --n 15 --out <dir
         └─ apple  → tools/fm-writer: Swift CLI over FoundationModels (stdin/stdout JSON)
 
 web/  NEW · js(IR) entry point on game-rules + the page (HTML + MapLibre)
-   → built in Wend; the BUNDLE + game JSON are copied to Zlurgg/where-pip-went (output only)
+   → built in Wend; the BUNDLE + game JSON are copied to site/ (output only; was Zlurgg/where-pip-went until 2026-12-06)
 ```
 
 **S138 replaced this section's first shape** (the rules as a `jsMain|wasmJsMain` source set of `shared`)
@@ -698,7 +698,9 @@ sizing and the off-anchor stop — only if the user asks.
     runners are VMs without it (S132: the model comes from the host). G3 is a human read by design.
   - **Export stays manual too.** It reads private records and lives in private `Wend`; an Action would need a
     deploy token into the public repo to save a minute a batch.
-  - **Worth building: check-and-deploy in `where-pip-went`.** On push: schema-check each `games/NNN.json`,
+  - **2026-12-06: Wend went public and `where-pip-went` folded into `site/`** — the deploy is `.github/workflows/pages.yml`
+    (upload only); the export no longer crosses a repo, so the deploy-token argument above is moot.
+  - **Worth building: check-and-deploy on `site/`.** On push: schema-check each `games/NNN.json`,
     re-prove each answer inside its own polygon, require image credits, then deploy Pages. It must use only
     what the public repo holds: **`check_web_bundle.py` reads Wend's prompts, so it stays the local step before
     the copy** and is not ported.

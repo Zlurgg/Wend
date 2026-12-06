@@ -474,6 +474,11 @@ mean the site comes down: the site is the demo either way (user).
 
 ## 9 · The public repo
 
+> **Superseded 2026-12-06 (user):** Wend itself went public (a snapshot; the old history is the private
+> `Zlurgg/Wend-archive`), so the separate repo was folded in and deleted. The site is **`site/`** in Wend, served at
+> **`zlurgg.github.io/Wend`** by `.github/workflows/pages.yml` (an upload-only Action, not Pages-from-root), licensed
+> by `LICENSE` (MIT) + `LICENSE-CONTENT.md` (CC BY-SA 4.0). The layout below still holds, rooted at `site/`.
+
 - **Name: `Zlurgg/where-pip-went`** (my recommendation; GitHub names are case-insensitive, so a public
   `wend` would collide with the private `Wend`). Pages URL: `zlurgg.github.io/where-pip-went`. **The user
   confirms it at S132 before creating the repo**, since the repo is outward-facing.

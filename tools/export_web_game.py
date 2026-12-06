@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """S132 — the one-way door from the bench to the public web game: one game record → `games/NNN.json`.
 
-    tools/export_web_game.py <record.json> --id N --out <public-repo-root> [--legacy-ok]
+    tools/export_web_game.py <record.json> --id N --out site [--legacy-ok]
 
 **An ALLOWLIST, not a filter.** Every field below is taken in by name and nothing else is copied, so a
 field this script forgets goes MISSING from the page — which you notice — rather than leaking into it,
@@ -34,7 +34,7 @@ import time
 import urllib.parse
 import urllib.request
 
-UA = "WendResearch/1.0 (https://github.com/Zlurgg/where-pip-went; zlurgg.marq@gmail.com)"
+UA = "WendResearch/1.0 (https://github.com/Zlurgg/Wend; zlurgg.marq@gmail.com)"
 NOMINATIM = "https://nominatim.openstreetmap.org/reverse"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 # Mirrors of the Kotlin constants these are read against — GuessScoring.kt / ReverseGeocoder.kt.
@@ -365,7 +365,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("record")
     ap.add_argument("--id", type=int, required=True)
-    ap.add_argument("--out", required=True, help="the public repo root")
+    ap.add_argument("--out", required=True, help="the site root (site/ in this repo)")
     ap.add_argument("--legacy-ok", action="store_true", help="development fixture only")
     a = ap.parse_args()
     with open(a.record) as f:
