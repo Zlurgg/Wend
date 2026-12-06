@@ -25,7 +25,7 @@ Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-a
 
 ## Current state (S182, 2026-12)
 
-**S182 — THE RESEARCH PASS, BUILT OFF** (branch `agentic-day`, `f025d09`). `tools/test_totals.py`: **1001 tests** (29 `androidApp` + 972 Android-host),
+**S182 — THE RESEARCH PASS, BUILT OFF** (branch `agentic-day`, `c84c637`). `tools/test_totals.py`: **1001 tests** (29 `androidApp` + 972 Android-host),
 **957 on Native**, **955 JVM**, **30 `generator`**, **129 js** (S165; game-rules untouched). Session:
 [`session-182`](docs/dev-logs/sessions/session-182-the-research-pass-built-off.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1d, §1h.
 
