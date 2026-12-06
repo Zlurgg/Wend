@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Copenhagen/Amager",
+        "lat": 55.6167,
+        "lng": 12.6167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Amager"
+    },
+    {
+        "label": "Sallandse Heuvelrug National Park",
+        "lat": 52.31667,
+        "lng": 6.41667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sallandse Heuvelrug National Park"
+    },
+    {
+        "label": "Yaoundé",
+        "lat": 3.866667,
+        "lng": 11.516667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yaoundé"
+    },
+    {
+        "label": "Tsuyama",
+        "lat": 35.0694444,
+        "lng": 134.004444,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tsuyama"
+    },
+    {
+        "label": "Petra",
+        "lat": 30.3333,
+        "lng": 35.4333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Petra"
+    },
+    {
+        "label": "Singapore/Balestier",
+        "lat": 1.329,
+        "lng": 103.85,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Singapore/Balestier"
+    },
+    {
+        "label": "La Tuque",
+        "lat": 47.437,
+        "lng": -72.785,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "La Tuque"
+    },
+    {
+        "label": "Ștefănești",
+        "lat": 44.871693,
+        "lng": 24.95269,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ștefănești"
+    },
+    {
+        "label": "Edinburgh/New Town",
+        "lat": 55.956247,
+        "lng": -3.198928,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Edinburgh/New Town"
+    },
+    {
+        "label": "Gyenesdiás",
+        "lat": 46.7707306,
+        "lng": 17.2930194,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Gyenesdiás"
+    },
+    {
+        "label": "Érd",
+        "lat": 47.377,
+        "lng": 18.92,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Érd"
+    },
+    {
+        "label": "Emmaville (New South Wales)",
+        "lat": -29.44651,
+        "lng": 151.59774,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Emmaville (New South Wales)"
+    }
+]

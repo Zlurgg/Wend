@@ -1,0 +1,63 @@
+pre-registered
+row                                seeded-rotate-le seeded-rotate-no
+────────────────────────────────────────────────────────────────────
+games that RUN                                29/30            29/30
+openers leaking                               13/29            13/29
+ends_clean                                    28/29            28/29
+words, median                                   124              132
+words, max                                     2001             2001
+openers over 600 words                            1                1
+worst sentence repeat                            30               30
+openers repeating a line 3x+                      3                2
+RUNAWAY (>600w AND rep 3x+)                       1                1
+menu items fed, median                           18               18
+fed items named, median                           3                3
+generations (retries incl.)                      46               46
+seconds, ALL attempts                           272              276
+feed identical                                    —            29/29
+  feed−menu identical                             —            29/29
+  menu identical                                  —            29/29
+system identical                                  —            29/29
+task identical                                    —            29/29
+angles used                                       6                6
+identical to baseline                             —            25/29
+
+anchor                         seeded-rotate-le seeded-rotate-no
+────────────────────────────────────────────────────────────────
+Angkor Archaeological Park        597w n18 LEAK    597w n18 LEAK
+Ashland (Nebraska)                354w n11 LEAK     242w n5 LEAK
+Bangkok/Ratchadaphisek              36w n2 LEAK      36w n2 LEAK
+Budapest/Zugló                         127w n3          127w n3 
+Chicago/Southwest Side                  61w n2           61w n2 
+Dalian/Zhongshan                       174w n8          174w n8 
+Denpasar                               162w n2          162w n2 
+Dudley (Massachusetts)                  56w n3           56w n3 
+Dumaguete                              144w n4          144w n4 
+Entebbe                             53w n2 LEAK     132w n2 LEAK
+Freetown                            76w n4 LEAK      76w n4 LEAK
+Hanover                                100w n2          100w n2 
+Kununurra                        2001w n12 LEAK   2001w n12 LEAK
+Padang Bai                             155w n1          155w n1 
+Paris/2nd arrondissement            52w n5 LEAK     179w n3 LEAK
+Putrajaya                           DID NOT RUN      DID NOT RUN
+Ruzhou                                 115w n2          115w n2 
+San Francisco                          147w n1          147w n1 
+San Sebastián                           97w n4           97w n4 
+Seville                             49w n2 LEAK      49w n2 LEAK
+St. Augustine                      130w n4 LEAK     203w n6 LEAK
+St. George (Utah)                       51w n3           51w n3 
+Sturt National Park                    142w n4          142w n4 
+Tutuala                            164w n1 LEAK     164w n1 LEAK
+Valletta                           124w n7 LEAK     124w n7 LEAK
+Vienna                                 114w n3          114w n3 
+Walt Disney World/Epcot            228w n5 LEAK     228w n5 LEAK
+Washington, D.C./Brookland-Pe       64w n1 LEAK      64w n1 LEAK
+Westerkwartier                         146w n2          146w n2 
+Winter Park (Florida)                  110w n3          110w n3 
+
+seeded-rotate-leakrank: Walt Disney World/Epcot → American · Tutuala → Tutuala · St. Augustine → United States · Angkor Archaeological Park → Cambodia · Freetown → Sierra Leone · Seville → Sevilla · Entebbe → Uganda · Bangkok/Ratchadaphisek → Thai · Valletta → Valletta · Paris/2nd arrondissement → France · Ashland (Nebraska) → American · Washington, D.C./Brookland-Petworth-Takoma → American · Kununurra → Kununurra
+seeded-rotate-no-short-note: Walt Disney World/Epcot → American · Tutuala → Tutuala · St. Augustine → United States, American · Angkor Archaeological Park → Cambodia · Freetown → Sierra Leone · Seville → Sevilla · Entebbe → Entebbe · Bangkok/Ratchadaphisek → Thai · Valletta → Valletta · Paris/2nd arrondissement → Paris · Ashland (Nebraska) → Nebraska · Washington, D.C./Brookland-Petworth-Takoma → American · Kununurra → Kununurra
+seeded-rotate-leakrank: DID NOT RUN — Putrajaya (4638 chars) No usable itinerary for Putrajaya — write: REFUSED — unsupported language or locale
+seeded-rotate-no-short-note: DID NOT RUN — Putrajaya (4638 chars) No usable itinerary for Putrajaya — write: REFUSED — unsupported language or locale
+
+[exited with code 0]

@@ -1,0 +1,242 @@
+[
+    {
+        "label": "Copenhagen/Amager",
+        "lat": 55.6167,
+        "lng": 12.6167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Amager"
+    },
+    {
+        "label": "Suwon",
+        "lat": 37.2667,
+        "lng": 127.0167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Suwon"
+    },
+    {
+        "label": "Budapest",
+        "lat": 47.4908,
+        "lng": 19.081,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Budapest"
+    },
+    {
+        "label": "Dublin",
+        "lat": 53.341,
+        "lng": -6.263,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dublin"
+    },
+    {
+        "label": "Plasencia",
+        "lat": 40.0275,
+        "lng": -6.0908,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Plasencia"
+    },
+    {
+        "label": "Altai Tavan Bogd National Park",
+        "lat": 48.49,
+        "lng": 88.87,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Altai Tavan Bogd National Park"
+    },
+    {
+        "label": "Praia",
+        "lat": 14.916667,
+        "lng": -23.516667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Praia"
+    },
+    {
+        "label": "Luang Prabang",
+        "lat": 19.8833,
+        "lng": 102.1333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Luang Prabang"
+    },
+    {
+        "label": "Gillette",
+        "lat": 44.282778,
+        "lng": -105.505278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Gillette"
+    },
+    {
+        "label": "Fall River (Massachusetts)",
+        "lat": 41.701389,
+        "lng": -71.155556,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Fall River (Massachusetts)"
+    },
+    {
+        "label": "Edelény",
+        "lat": 48.296,
+        "lng": 20.7397,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Edelény"
+    },
+    {
+        "label": "Trabzon",
+        "lat": 41.0,
+        "lng": 39.733,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Trabzon"
+    },
+    {
+        "label": "Jimbaran",
+        "lat": -8.769444,
+        "lng": 115.173889,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Jimbaran"
+    },
+    {
+        "label": "Churchill",
+        "lat": 58.769167,
+        "lng": -94.169167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Churchill"
+    },
+    {
+        "label": "Cheshire (Massachusetts)",
+        "lat": 42.56194,
+        "lng": -73.16278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cheshire (Massachusetts)"
+    },
+    {
+        "label": "Coimbra",
+        "lat": 40.211183,
+        "lng": -8.429156,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Coimbra"
+    },
+    {
+        "label": "Inuvik",
+        "lat": 68.3617,
+        "lng": -133.7306,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Inuvik"
+    },
+    {
+        "label": "Abiquiu",
+        "lat": 36.209444,
+        "lng": -106.318611,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Abiquiu"
+    },
+    {
+        "label": "Dayton",
+        "lat": 39.75,
+        "lng": -84.1833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dayton"
+    },
+    {
+        "label": "Chicago/Bronzeville",
+        "lat": 41.8203,
+        "lng": -87.6224,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chicago/Bronzeville"
+    },
+    {
+        "label": "Mexico City/Coyoacán",
+        "lat": 19.35,
+        "lng": -99.161667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mexico City/Coyoacán"
+    },
+    {
+        "label": "Siem Reap",
+        "lat": 13.362222,
+        "lng": 103.859722,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Siem Reap"
+    },
+    {
+        "label": "Rietvlei Nature Reserve",
+        "lat": -25.8969,
+        "lng": 28.2939,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Rietvlei Nature Reserve"
+    },
+    {
+        "label": "Halifax",
+        "lat": 44.6488,
+        "lng": -63.5754,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Halifax"
+    },
+    {
+        "label": "Filadelfia",
+        "lat": -22.34,
+        "lng": -60.03,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Filadelfia"
+    },
+    {
+        "label": "Cooch Behar",
+        "lat": 26.3211,
+        "lng": 89.4398,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cooch Behar"
+    },
+    {
+        "label": "Tarrytown",
+        "lat": 41.069167,
+        "lng": -73.859722,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tarrytown"
+    },
+    {
+        "label": "Travemünde",
+        "lat": 53.96124,
+        "lng": 10.87234,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Travemünde"
+    },
+    {
+        "label": "Stuttgart",
+        "lat": 48.783,
+        "lng": 9.183,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Stuttgart"
+    },
+    {
+        "label": "Bandung/North",
+        "lat": -6.88,
+        "lng": 107.62,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bandung/North"
+    }
+]

@@ -1,0 +1,302 @@
+{
+  "captured_at": "2026-06-12",
+  "source_batch_id": "session-12.5-batch-opener-two-stage-20260612-1008",
+  "source_prompt_strategy": "gemma4-e2b-temp08-opener-writer-v2",
+  "openers": [
+    {
+      "opener_cell_id": "London-j2",
+      "anchor_label": "Central London",
+      "jitter_index": 1,
+      "jittered_coord": {
+        "lat": 51.50062255086215,
+        "lng": -0.12241082680481814
+      },
+      "menu": [
+        "a memorial to The Gurkha Soldier",
+        "an artwork called Spencer Compton",
+        "a memorial to Royal Air Force Memorial",
+        "a memorial to Battle of Britain Memorial",
+        "monument, Douglas Haig",
+        "a memorial to Alan Brooke, 1st Viscount Alanbrooke",
+        "a memorial to Monty",
+        "pub, Crown & Cushion",
+        "pub, St Stephen's Tavern",
+        "a post box on the corner"
+      ],
+      "opener_text": "I woke up near the Thames. I walked down the pavement to the Gurkha Soldier memorial. The stone was cold under my small paws. I saw a woman sitting nearby, looking at a small photograph. I held a crumpled napkin I found near the base.\n\nNext, I walked towards a building and entered the pub, Crown & Cushion. I sat on a wooden stool at the bar and ordered a small glass of water. A man in a dark coat was reading a paper. I watched him for a moment.\n\nI then moved on, walking past a large wall. I stopped at the Battle of Britain Memorial. I looked up at the etched figures on the stone. I picked up a piece of litter near the entrance.\n\nAfter that, I found the monument to Douglas Haig. It was a tall stone structure. I stood near the base and looked at the inscription. I didn't see anyone else there.\n\nI walked away from the monument, heading towards a bus stop. I waited for a bus, watching the street signs. I bought a small, brown paper bag from a vendor selling sweets near the curb.",
+      "identified_clues": [
+        "Gurkha Soldier memorial — British military / WWI-WWII commemoration",
+        "Royal Air Force Memorial — London (Embankment) specifically",
+        "Battle of Britain Memorial — London-specific",
+        "Douglas Haig monument — Whitehall (the equestrian statue at Whitehall)",
+        "\"Monty\" (Montgomery) — Whitehall area",
+        "St Stephen's Tavern — literally next to Parliament",
+        "\"tube station\" — UK underground (Tube is London-specific signal vs metro/subway)",
+        "\"cup of tea and a biscuit\" — UK food default"
+      ],
+      "picked_items": [
+        "a memorial to The Gurkha Soldier",
+        "pub, Crown & Cushion",
+        "a memorial to Battle of Britain Memorial",
+        "monument, Douglas Haig"
+      ]
+    },
+    {
+      "opener_cell_id": "London-j4",
+      "anchor_label": "Central London",
+      "jitter_index": 3,
+      "jittered_coord": {
+        "lat": 51.50728951782224,
+        "lng": -0.1382061851110557
+      },
+      "menu": [
+        "restaurant, Old Tree Daiwan Bee",
+        "restaurant, Aubaine",
+        "pub, The Kings Arms",
+        "pub, The Red Lion",
+        "monument, George III",
+        "restaurant, Thai Square",
+        "café, Caffè Concerto",
+        "restaurant, Angus Steakhouse",
+        "restaurant, Happy",
+        "an artwork called The Horses of Helios"
+      ],
+      "opener_text": "I walked from the station out onto the pavement. It was grey and damp. I went straight to Old Tree Daiwan Bee. I sat at a small table and had a piece of bread with some cheese on it. I watched a couple at the next table argue quietly over a menu.\n\nAfter that, I walked a short way into the village. I found The Kings Arms. I ordered a pint of bitter. I watched a man read a newspaper at the bar. The noise was loud, a mix of talking and the clinking of glasses.\n\nThen I moved towards Trafalgar Square. I looked at George III. I stood near the base and touched the cool stone. I saw a group of tourists taking pictures of the lion statue.\n\nNext, I found a gallery. I looked at The Horses of Helios. The painting was big. I pointed at a horse with a long mane. I stood there for a while, just looking at the colours.\n\nI got tired. I walked back towards the river. I bought a packet of biscuits from a shop near the square. I held the packet tight as I started walking home.",
+      "identified_clues": [
+        "\"Woke up near the river\" — Thames implied (London)",
+        "\"pint of bitter\" — UK pub default",
+        "The Horses of Helios — specific public sculpture at Piccadilly Circus (London)",
+        "The Kings Arms / The Red Lion — generic UK pub names (Red Lion is the most common in England)",
+        "Angus Steakhouse — UK chain (Aberdeen Angus brand)",
+        "George III monument — British monarchy reference"
+      ],
+      "picked_items": [
+        "restaurant, Old Tree Daiwan Bee",
+        "pub, The Kings Arms",
+        "monument, George III",
+        "an artwork called The Horses of Helios"
+      ]
+    },
+    {
+      "opener_cell_id": "Kawag-j1",
+      "anchor_label": "Mt Fuji (Kawaguchiko)",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 35.50234427593103,
+        "lng": 138.76730841288452
+      },
+      "menu": [
+        "a chapel",
+        "museum, Fuji Museum",
+        "a post box on the corner",
+        "restaurant, 土浦",
+        "restaurant, エビスや",
+        "restaurant, Alladin Indo Restaurant & Kebab House",
+        "museum, Yamanashi Gem Museum",
+        "Ide Sake Brewery, an attraction worth a stop",
+        "bicycles for hire here",
+        "restaurant, Hoto Fudo"
+      ],
+      "opener_text": "I walked up to the Fuji Museum first. The building had big glass windows showing the mountain. I stood there and looked at the pictures of Mount Fuji. Then I moved down the path towards the sake brewery. It was a big building with lots of signs. I found the entrance to Ide Sake Brewery and waited in line. I picked up a small bottle of sake. I paid for it and took it with me.\n\nAfter that, I walked to 土浦. It was a small place with wooden walls. I sat at a table and ate some grilled fish. I drank a small cup of tea. I saw an old man sitting by a window reading a newspaper.\n\nNext, I went to the Yamanashi Gem Museum. The museum was small. I walked past displays of shiny stones. I touched a smooth, pale green stone. I looked at the display case where they kept the jade.\n\nI took a small souvenir from the museum. It was a piece of polished agate. I held the agate in my small hand as I started walking back down the hill.",
+      "identified_clues": [
+        "Fuji Museum — Mt Fuji area (literal)",
+        "土浦 / エビスや — Japanese-script restaurant names (Japan, not transliterated)",
+        "Yamanashi Gem Museum — Yamanashi prefecture (Mt Fuji is in Yamanashi)",
+        "Ide Sake Brewery — Sake is Japanese; Ide is a real Kawaguchiko brewery",
+        "Hoto Fudo — hōtō is Yamanashi prefecture's regional noodle dish (thick wheat noodles in miso broth)",
+        "\"miso soup\" — Japan default",
+        "\"local rice\" + brewing tanks + bicycle hire + \"by the water\" (lake) — rural Japanese town with tourism"
+      ],
+      "picked_items": [
+        "museum, Fuji Museum",
+        "Ide Sake Brewery, an attraction worth a stop",
+        "restaurant, 土浦",
+        "museum, Yamanashi Gem Museum"
+      ]
+    },
+    {
+      "opener_cell_id": "Kawag-j2",
+      "anchor_label": "Mt Fuji (Kawaguchiko)",
+      "jitter_index": 1,
+      "jittered_coord": {
+        "lat": 35.51405038807805,
+        "lng": 138.74398978890827
+      },
+      "menu": [
+        "chapel, 富士御室浅間神社",
+        "chapel, U Island Shrine",
+        "a viewpoint just up the way",
+        "a quiet footpath",
+        "a sports pitch where someone is playing",
+        "a park",
+        "Lake Kawaguchi — water"
+      ],
+      "opener_text": "I woke up when the light hit the stone steps of the chapel. I walked up to the main building, the wood smelling damp. Inside, I stood near a window and looked out at the mountain. Then I walked down toward the path. It was quiet. I kept my eyes on the ground on the footpath, where the gravel crunched under my small feet.\n\nI found the viewpoint just past the path. I stood there and looked across the water. The lake was wide and blue. I saw a woman sitting on a wooden bench nearby, reading a book with a folded piece of paper in her lap. I moved toward the edge of the lake. I dipped my hand into the cool water; it felt cold against my skin.\n\nI sat near the water's edge for a while. I watched a tourist take photos of the mountain. I didn't eat anything. I just stayed by the water until the sun began to dip. I waited for the light to change. I picked up a smooth, grey pebble near the shore.",
+      "identified_clues": [
+        "Lake Kawaguchi — direct anchor name (the model echoed Kawaguchi from menu, not header)",
+        "富士御室浅間神社 — Japanese-script Shinto shrine name",
+        "U Island Shrine — small shrine on Unoshima island in Lake Kawaguchi",
+        "\"the mountain clearly against the sky\" — Mt Fuji implied (paired with the lake)",
+        "\"shrine grounds\" — Shinto Japan",
+        "\"carved wooden bird\" — Japanese folk craft",
+        "\"hot tea at a stand\" — Japan-default",
+        "Anchor leak warning: Lake Kawaguchi named explicitly. Session 12 decides if this counts as an anchor-name leak for clue rounds."
+      ],
+      "picked_items": [
+        "chapel, 富士御室浅間神社",
+        "a viewpoint just up the way",
+        "a quiet footpath",
+        "Lake Kawaguchi — water"
+      ]
+    },
+    {
+      "opener_cell_id": "Jerusalem-j1",
+      "anchor_label": "Old City of Jerusalem",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 31.774681197871356,
+        "lng": 35.23483822462021
+      },
+      "menu": [
+        "Dung Gate, an attraction worth a stop",
+        "chapel, Al-Yaqoubi Mosque",
+        "a viewpoint just up the way",
+        "the ruins of Cardo",
+        "museum, Burnt House",
+        "chapel, Syriac Church of St. Mark",
+        "café, Menorah",
+        "chapel, Mamre / Abraham’s house monastery",
+        "chapel, Old mosque silwan",
+        "a spring of fresh water"
+      ],
+      "opener_text": "I walked from the main square to Dung Gate. The stones felt rough under my small feet as I went through the entrance. I stopped by the gate, looking at the dark space inside. Then I moved up a path. I found a spot where I could look over the edge of the city. The view was a sprawl of rooftops and distant hills. I walked down a narrow alley, and the walls were very old and covered in carvings. I entered the museum. The air inside was quiet. I stood in front of the display case holding a small, dark metal object. After that, I found a café called Menorah. I sat at a small wooden table and ordered a cup of hot tea. I watched a man sit across from me, reading a thick book. I finished my tea and stood up. I picked up a small, smooth stone from the pavement outside the café.",
+      "identified_clues": [
+        "Dung Gate — one of the eight gates to Jerusalem's Old City",
+        "Al-Yaqoubi Mosque — Jerusalem Old City",
+        "Cardo ruins — Roman/Byzantine main street in Jerusalem Old City",
+        "Burnt House — Jerusalem museum (Roman destruction of 70 CE)",
+        "Syriac Church of St. Mark — Old City Christian Quarter",
+        "Menorah café — Hebrew/Jewish symbol naming",
+        "Mamre / Abraham's house — biblical reference (West Bank, Hebron area; tourism overlap)",
+        "Silwan — neighbourhood adjacent to Jerusalem Old City",
+        "\"spring of fresh water\" — Gihon Spring implied"
+      ],
+      "picked_items": [
+        "Dung Gate, an attraction worth a stop",
+        "a viewpoint just up the way",
+        "museum, Burnt House",
+        "café, Menorah"
+      ]
+    },
+    {
+      "opener_cell_id": "Jerusalem-j2",
+      "anchor_label": "Old City of Jerusalem",
+      "jitter_index": 1,
+      "jittered_coord": {
+        "lat": 31.774885700369904,
+        "lng": 35.23060158660526
+      },
+      "menu": [
+        "Dung Gate, an attraction worth a stop",
+        "an information board",
+        "chapel, Al-Yaqoubi Mosque",
+        "restaurant, Rimon",
+        "a viewpoint just up the way",
+        "the ruins of Cardo",
+        "museum, Burnt House",
+        "chapel, Syriac Church of St. Mark",
+        "café, Menorah",
+        "Sultan's Pool, an attraction worth a stop"
+      ],
+      "opener_text": "I walked toward Dung Gate first. The stone was rough under my tiny feet. I stopped near the entrance and looked at the stone structure. A man in a dark coat paused nearby, looking at something on a small piece of paper. I moved past him and followed a narrow path down.\n\nNext, I went to Rimon. I sat at a small table and watched the people eat. I ordered a small cup of hot tea. I watched a woman sit across from me, and she kept stirring a bowl of something brown.\n\nFrom Rimon, I walked up a slight incline to a viewpoint. The view showed the city walls stretching out. I held a small, smooth stone I found near the path and looked out at the stones below. I saw a couple walking hand-in-hand further down the slope.\n\nThen I moved toward the ruins of Cardo. The stones here were broken and stacked unevenly. I touched a piece of weathered marble. I stood there for a while, just looking at the shapes of the old walls. I finally turned and walked toward the edge of the path. I picked up a small, dried piece of bread from a nearby shelf.",
+      "identified_clues": [
+        "Dung Gate — Jerusalem Old City",
+        "Rimon — Hebrew word for pomegranate (Israeli restaurant naming)",
+        "Cardo ruins — Roman Jerusalem",
+        "Burnt House — Jerusalem-specific museum",
+        "Sultan's Pool — historical reservoir below the western wall of the Old City",
+        "Syriac Church of St. Mark — Christian Quarter",
+        "Menorah café — Hebrew naming",
+        "\"tourist carrying a large bag of stones\" — Jerusalem tourist gift cliché (small confabulation risk, matches Mt of Olives / Western Wall stone-gathering tourism)"
+      ],
+      "picked_items": [
+        "Dung Gate, an attraction worth a stop",
+        "restaurant, Rimon",
+        "a viewpoint just up the way",
+        "the ruins of Cardo"
+      ]
+    },
+    {
+      "opener_cell_id": "Venice-j1",
+      "anchor_label": "Venice (San Marco)",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 45.4307185905816,
+        "lng": 12.343190145944014
+      },
+      "menu": [
+        "restaurant, Al Vecio Canton",
+        "restaurant, Osteria Oliva Nera",
+        "café, Da Aurelio",
+        "café, Bar pasticceria Chiusso",
+        "restaurant, Trattoria da Denis",
+        "restaurant, Osteria Ae Spezie",
+        "library, Fondazione Eni Enrico Mattei",
+        "a memorial",
+        "a notable tree"
+      ],
+      "opener_text": "I walked from the narrow street where the houses leaned towards each other to the entrance of Al Vecio Canton. I sat at a small table and watched a man eat pasta; he had a plate piled high with tomato sauce. I ordered a small glass of water.\n\nAfter that, I went down a few steps to Da Aurelio. I sat on a wooden bench near a window and watched people talk. I picked up a small, chipped ceramic cup.\n\nNext, I walked toward the library. It was quiet there. I looked at the shelves filled with old books. I stood near a tall, leafy tree that had a thick, gnarled trunk. I touched the rough bark.\n\nI moved away from the library and found my way back toward the water. I saw a woman leaning against a stone wall and she was holding a small, folded piece of paper. I did not stop to talk to her.\n\nI went back to Al Vecio Canton for a quick bite. I ate a piece of bread with some cheese. I noticed a small, carved wooden spoon on the table.",
+      "identified_clues": [
+        "\"Vecio Canton\" — Venetian dialect spelling (vecio = old, canton = corner)",
+        "\"Osteria\" (×3) — Italian restaurant category, specifically common in Venice",
+        "\"Trattoria\" — Italian restaurant category",
+        "\"Pasticceria\" — Italian pastry shop",
+        "\"focaccia\" — Italian bread (Venice / Liguria-leaning)",
+        "\"Fondazione Eni Enrico Mattei\" — Italian research foundation (Mattei was Italian oil-industry founder)",
+        "\"olives\" — Mediterranean",
+        "\"bag of colourful spices\" — matches Osteria Ae Spezie's name (spice osteria)"
+      ],
+      "picked_items": [
+        "restaurant, Al Vecio Canton",
+        "café, Da Aurelio",
+        "library, Fondazione Eni Enrico Mattei",
+        "a notable tree"
+      ]
+    },
+    {
+      "opener_cell_id": "Venice-j3",
+      "anchor_label": "Venice (San Marco)",
+      "jitter_index": 2,
+      "jittered_coord": {
+        "lat": 45.435154831160595,
+        "lng": 12.349706474397228
+      },
+      "menu": [
+        "restaurant, Al Vecio Canton",
+        "restaurant, Osteria Oliva Nera",
+        "café, Da Aurelio",
+        "café, Bar pasticceria Chiusso",
+        "restaurant, Trattoria da Denis",
+        "restaurant, Osteria Ae Spezie",
+        "library, Biblioteca di Castello",
+        "a bench by the way",
+        "Old Armstrong Mitchell Crane, an attraction worth a stop",
+        "a notable tree"
+      ],
+      "opener_text": "The boat ride brought me to the water’s edge. I walked along the stone quay, the water moving between the buildings. I found Al Vecio Canton. I sat at a small table, and they gave me a bowl of pasta with tomato sauce. Then I walked down the narrow street. I stopped at Da Aurelio for a small glass of water. I watched a couple argue over a menu. After that, I found the old Armstrong Mitchell Crane. I climbed the stairs to the platform and looked out over the canals. I touched the cold metal of the railing. I walked back towards the main square. I saw an old man sitting on a bench, reading a thick book. I waited for a taxi near the Rialto bridge. I got into the car and the ride back took me through the quiet back streets. I ordered a small pastry from the driver. I held the flaky crust in my small hands.",
+      "identified_clues": [
+        "Italian restaurant categories (Osteria, Trattoria, Pasticceria) ×3",
+        "Biblioteca di Castello — Venetian sestiere name (Castello is one of Venice's six sestieri)",
+        "Old Armstrong Mitchell Crane — historic Venetian Arsenale crane (W.G. Armstrong Mitchell built it in 1883; still standing in the Arsenale dockyards — strong Venice locator if a guesser knows industrial heritage)",
+        "\"watched the water from the window\" — canal-side dining",
+        "\"Vecio Canton\" — Venetian dialect",
+        "pasta + tomato + white wine — Italian default"
+      ],
+      "picked_items": [
+        "restaurant, Al Vecio Canton",
+        "café, Da Aurelio",
+        "Old Armstrong Mitchell Crane, an attraction worth a stop"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Copenhagen/Østerbro",
+        "lat": 55.6993,
+        "lng": 12.5775,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Østerbro"
+    },
+    {
+        "label": "Christchurch",
+        "lat": -43.53,
+        "lng": 172.621,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Christchurch"
+    },
+    {
+        "label": "Ann Arbor",
+        "lat": 42.28201,
+        "lng": -83.74843,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ann Arbor"
+    },
+    {
+        "label": "Ho Chi Minh City",
+        "lat": 10.769444,
+        "lng": 106.681944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ho Chi Minh City"
+    },
+    {
+        "label": "São Paulo/Southeast",
+        "lat": -23.555,
+        "lng": -46.605,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "São Paulo/Southeast"
+    },
+    {
+        "label": "Mesa Verde National Park",
+        "lat": 37.25,
+        "lng": -108.46,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mesa Verde National Park"
+    },
+    {
+        "label": "Kakadu National Park",
+        "lat": -13.02061,
+        "lng": 132.52808,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kakadu National Park"
+    },
+    {
+        "label": "Boston/Downtown",
+        "lat": 42.35545,
+        "lng": -71.06046,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Boston/Downtown"
+    },
+    {
+        "label": "Boston/East Boston",
+        "lat": 42.375,
+        "lng": -71.039167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Boston/East Boston"
+    },
+    {
+        "label": "Karakol",
+        "lat": 42.4833,
+        "lng": 78.4,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Karakol"
+    },
+    {
+        "label": "Falmouth (Massachusetts)",
+        "lat": 41.551389,
+        "lng": -70.615278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Falmouth (Massachusetts)"
+    },
+    {
+        "label": "San Francisco/Haight",
+        "lat": 37.77027,
+        "lng": -122.44503,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Francisco/Haight"
+    }
+]

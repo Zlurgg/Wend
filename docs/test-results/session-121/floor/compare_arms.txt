@@ -1,0 +1,61 @@
+3 arms · 30 anchors · baseline = 'baseline'
+
+row                                        baseline          default sampled-rotate-f
+─────────────────────────────────────────────────────────────────────────────────────
+games that RUN                                30/30            30/30            30/30
+openers leaking                               19/30             7/30             7/30
+ends_clean                                    25/30            30/30            27/30
+words, median                                 115.0             92.0            121.5
+words, max                                     2155              240             1910
+openers over 600 words                            5                0                3
+worst sentence repeat                            76                2               16
+openers repeating a line 3x+                      4                0                3
+RUNAWAY (>600w AND rep 3x+)                       4                0                3
+menu items fed, median                         18.0             18.0             18.0
+fed items named, median                         3.0              2.0              3.0
+generations (retries incl.)                      50               42               42
+seconds, ALL attempts                           421              201              251
+feed identical                                    —            30/30            30/30
+  feed−menu identical                             —            30/30            30/30
+  menu identical                                  —            30/30            30/30
+system identical                                  —             0/30             0/30
+task identical                                    —             0/30             0/30
+angles used                                       1                6                6
+identical to baseline                             —             0/30             0/30
+
+anchor                                 baseline          default sampled-rotate-f
+─────────────────────────────────────────────────────────────────────────────────
+Air Itam                            75w n0 LEAK          83w n1          151w n3 
+Baku                             1314w n16 LEAK          49w n1       51w n1 LEAK
+Big Bend National Park                  67w n4           95w n4          164w n4 
+Buffalo/West Side                  140w n3 LEAK          30w n2          123w n4 
+Cambridge (Massachusetts)          249w n1 LEAK         119w n3           87w n3 
+Cartagena (Colombia)              249w n17 LEAK         111w n2           91w n2 
+Charleston (South Carolina)        108w n1 LEAK     184w n2 LEAK   1522w n12 LEAK
+Chicago/Hyde Park                      110w n1      185w n5 LEAK     156w n3 LEAK
+Copenhagen/Østerbro                 87w n0 LEAK         101w n2          126w n1 
+Dalton (Massachusetts)             155w n2 LEAK         124w n1    1466w n16 LEAK
+Havelock Island                   1903w n13 cut          46w n2          120w n3 
+Hot Springs (Arkansas)             196w n3 LEAK          50w n2      123w n4 LEAK
+Libo County                             99w n4           89w n3           71w n4 
+Luganville                             101w n2       48w n1 LEAK         173w n2 
+Monterey (California)               81w n3 LEAK      99w n3 LEAK          62w n5 
+Monterrey                          158w n5 LEAK          45w n3     1910w n9 LEAK
+Monticello (Mississippi)                85w n3           27w n2           52w n3 
+Muscat                             103w n0 LEAK     240w n2 LEAK          67w n3 
+Narragansett                       120w n1 LEAK         153w n4           67w n1 
+Oxford                                 145w n4       67w n3 LEAK         148w n3 
+San Cristóbal de las Casas         1639w n1 cut          84w n2           64w n1 
+San Sebastián                    2155w n11 LEAK      97w n3 LEAK          79w n3 
+Singapore/Sentosa and Harbour           98w n0          126w n3      248w n4 LEAK
+Valle de Cocora                    210w n4 LEAK         101w n2          124w n3 
+Victoria (British Columbia)      1497w n16 LEAK         138w n2          134w n3 
+Vladimir                              167w n11          109w n2           92w n3 
+Vonyarcvashegy                         108w n1           77w n0           79w n2 
+Walt Disney World/Hollywood S       93w n3 LEAK          80w n1           43w n1 
+Yantai                             102w n3 LEAK          75w n3          154w n2 
+Yuryev-Polsky                       91w n2 LEAK          69w n2          106w n3 
+
+baseline: Cambridge (Massachusetts) → American · Baku → Baku, Azerbaijan, Azerbaijani, azeri · Muscat → Oman · Hot Springs (Arkansas) → Hot Springs, Arkansas · Monterrey → Monterrey · Copenhagen/Østerbro → Denmark · San Sebastián → Spanish · Dalton (Massachusetts) → Massachusetts, United States · Buffalo/West Side → American · Charleston (South Carolina) → South Carolina, United States · Air Itam → Malaysia · Yuryev-Polsky → Russian · Yantai → china · Victoria (British Columbia) → British Columbia · Narragansett → Narragansett · Walt Disney World/Hollywood Studios → Walt Disney World · Cartagena (Colombia) → Cartagena, Spanish · Valle de Cocora → Colombia · Monterey (California) → California
+default: Luganville → Luganville · Muscat → Oman · Chicago/Hyde Park → Chicago · San Sebastián → San Sebastián · Oxford → Oxford · Charleston (South Carolina) → United States · Monterey (California) → California
+sampled-rotate-floor: Baku → Azerbaijan · Hot Springs (Arkansas) → Hot Springs · Monterrey → Mexican · Chicago/Hyde Park → Chicago, Hyde Park, United States · Dalton (Massachusetts) → Dalton · Charleston (South Carolina) → Charleston, South Carolina, United States, American · Singapore/Sentosa and Harbourfront → Singapore

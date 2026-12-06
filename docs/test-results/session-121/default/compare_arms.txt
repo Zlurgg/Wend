@@ -1,0 +1,61 @@
+3 arms · 30 anchors · baseline = 'baseline'
+
+row                                        baseline          sampled sampled-rotate-n
+─────────────────────────────────────────────────────────────────────────────────────
+games that RUN                                30/30            30/30            30/30
+openers leaking                               16/30             8/30            11/30
+ends_clean                                    26/30            28/30            28/30
+words, median                                 130.5            156.0            131.5
+words, max                                     2020             1101             1362
+openers over 600 words                            4                3                2
+worst sentence repeat                            52              202               14
+openers repeating a line 3x+                      6                5                2
+RUNAWAY (>600w AND rep 3x+)                       4                3                2
+menu items fed, median                         18.0             18.0             18.0
+fed items named, median                         3.0              2.0              3.0
+generations (retries incl.)                      46               44               48
+seconds, ALL attempts                           388              323              270
+feed identical                                    —            30/30            30/30
+  feed−menu identical                             —            30/30            30/30
+  menu identical                                  —            30/30            30/30
+system identical                                  —            30/30             0/30
+task identical                                    —            30/30             0/30
+angles used                                       1                1                5
+identical to baseline                             —             0/30             0/30
+
+anchor                                 baseline          sampled sampled-rotate-n
+─────────────────────────────────────────────────────────────────────────────────
+Air Itam                            75w n0 LEAK          61w n0          134w n4 
+Bandung/North                      158w n5 LEAK         190w n5           27w n3 
+Bangkok/Ratchadaphisek             124w n1 LEAK      927w n1 cut      84w n1 LEAK
+Bangkok/Siam Square                185w n1 LEAK     153w n2 LEAK         168w n1 
+Barentsburg                            137w n8          182w n2           87w n2 
+Budapest                          2020w n4 LEAK          99w n2      265w n2 LEAK
+Canberra/Tuggeranong and Coun          119w n2           53w n1          118w n2 
+Cheyenne                           118w n5 LEAK          60w n3          129w n3 
+Chicago/Loop                            82w n0         1060w n0          147w n2 
+Colonia                                119w n2      177w n3 LEAK     126w n4 LEAK
+Columbia (South Carolina)              262w n1          189w n1           36w n1 
+Gaspé                                   62w n2          146w n2           73w n3 
+Hong Kong/Kowloon                      169w n3          128w n0           83w n3 
+Igls                                   181w n4          163w n3           18w n1 
+Kraainem                          758w n10 LEAK     225w n2 LEAK    715w n13 LEAK
+Nairobi                            186w n2 LEAK     248w n3 LEAK     195w n0 LEAK
+Putnok                                  79w n2          116w n3          147w n3 
+San Francisco/Haight                66w n3 LEAK         168w n2          153w n2 
+Semarang                          181w n13 LEAK     137w n3 LEAK     182w n2 LEAK
+Seoul/Yongsan                       42w n3 LEAK         120w n1       99w n3 LEAK
+Sheffield                          167w n3 LEAK         125w n3      183w n4 LEAK
+Stockholm                              107w n2           46w n1           63w n3 
+Tallinn                          1479w n14 LEAK         105w n1      166w n4 LEAK
+Tokyo/Asakusa                      118w n2 LEAK   1101w n11 LEAK     165w n2 LEAK
+Uppsala                            257w n4 LEAK         100w n3          148w n2 
+Vientiane                        1229w n16 LEAK     203w n2 LEAK   1362w n17 LEAK
+Visegrád                              181w n15          159w n1          142w n3 
+Walnut Creek                           114w n1      108w n3 LEAK         114w n3 
+Walt Disney World                       66w n4          225w n3           86w n3 
+Xi'an                                   82w n2          213w n4           43w n2 
+
+baseline: Tallinn → Tallinn, Estonia · Bangkok/Ratchadaphisek → Thailand · Bangkok/Siam Square → Bangkok · Vientiane → Vientiane, Laos, Lao · Uppsala → Uppsala, Sweden · Sheffield → Sheffield · Cheyenne → Cheyenne · Tokyo/Asakusa → Tokyo, Japan · Air Itam → Malaysia · Bandung/North → Indonesia · San Francisco/Haight → San Francisco · Kraainem → Belgian · Seoul/Yongsan → Seoul · Budapest → Budapest · Nairobi → Nairobi, Kenya · Semarang → Indonesian
+sampled: Bangkok/Siam Square → Thai · Vientiane → Laos · Tokyo/Asakusa → Japan · Walnut Creek → Walnut Creek, American · Kraainem → Belgium · Nairobi → Kenya · Colonia → Colonia, Uruguay · Semarang → Semarang
+sampled-rotate-no-short-note: Tallinn → Tallinn, Estonia · Bangkok/Ratchadaphisek → Thai · Vientiane → Vientiane, Laos, Lao · Sheffield → Sheffield · Tokyo/Asakusa → Japan, Japanese · Kraainem → Belgian · Seoul/Yongsan → Korean · Budapest → Budapest, Hungary, Hungarian · Nairobi → Kenya, Kenyan · Colonia → Colonia, Uruguay · Semarang → Semarang

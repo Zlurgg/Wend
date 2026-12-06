@@ -1,0 +1,162 @@
+[
+    {
+        "label": "Awashima",
+        "lat": 38.461,
+        "lng": 139.241,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Awashima"
+    },
+    {
+        "label": "Boston/East Boston",
+        "lat": 42.375,
+        "lng": -71.039167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Boston/East Boston"
+    },
+    {
+        "label": "Walt Disney World/Hollywood Studios",
+        "lat": 28.357,
+        "lng": -81.5602,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Walt Disney World/Hollywood Studios"
+    },
+    {
+        "label": "Legian",
+        "lat": -8.700556,
+        "lng": 115.165,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Legian"
+    },
+    {
+        "label": "Seattle/Capitol Hill-Central District",
+        "lat": 47.64,
+        "lng": -122.3,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Seattle/Capitol Hill-Central District"
+    },
+    {
+        "label": "Tromsø",
+        "lat": 69.64936,
+        "lng": 18.95622,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tromsø"
+    },
+    {
+        "label": "Munich/Maxvorstadt",
+        "lat": 48.145753,
+        "lng": 11.565375,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Munich/Maxvorstadt"
+    },
+    {
+        "label": "Tykocin",
+        "lat": 53.205556,
+        "lng": 22.770833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tykocin"
+    },
+    {
+        "label": "Eindhoven",
+        "lat": 51.44163,
+        "lng": 5.47931,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Eindhoven"
+    },
+    {
+        "label": "Torquay (Victoria)",
+        "lat": -38.323,
+        "lng": 144.312,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Torquay (Victoria)"
+    },
+    {
+        "label": "Copenhagen",
+        "lat": 55.6762,
+        "lng": 12.5675,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen"
+    },
+    {
+        "label": "Nantucket",
+        "lat": 41.28333,
+        "lng": -70.09944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nantucket"
+    },
+    {
+        "label": "Saas-Fee",
+        "lat": 46.1097222,
+        "lng": 7.9291667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Saas-Fee"
+    },
+    {
+        "label": "La Tuque",
+        "lat": 47.437,
+        "lng": -72.785,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "La Tuque"
+    },
+    {
+        "label": "Chapel Hill",
+        "lat": 35.9333,
+        "lng": -79.0333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chapel Hill"
+    },
+    {
+        "label": "New Orleans/Bywater",
+        "lat": 29.964,
+        "lng": -90.037,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "New Orleans/Bywater"
+    },
+    {
+        "label": "Boston/South Boston",
+        "lat": 42.33596,
+        "lng": -71.04773,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Boston/South Boston"
+    },
+    {
+        "label": "Budapest/Belváros",
+        "lat": 47.498,
+        "lng": 19.052,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Budapest/Belváros"
+    },
+    {
+        "label": "Padang Bai",
+        "lat": -8.53244,
+        "lng": 115.5101,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Padang Bai"
+    },
+    {
+        "label": "Ames",
+        "lat": 42.027,
+        "lng": -93.628,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ames"
+    }
+]

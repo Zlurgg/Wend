@@ -1,0 +1,199 @@
+{
+  "captured_at": "2026-06-28T10:19:12Z",
+  "source_batch_id": "session-31-probe-probe-20260628-1019",
+  "source_prompt_strategy": "gemma4-e2b-temp08-opener-writer-v4-appetite-form",
+  "openers": [
+    {
+      "opener_cell_id": "Kyoto-j1",
+      "anchor_label": "Kyoto",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 35.0116,
+        "lng": 135.7681
+      },
+      "menu": [
+        "Kyoto Imperial Palace",
+        "Kinkaku-ji",
+        "Fushimi Inari-taisha",
+        "Gion district",
+        "Kodai-ji Temple",
+        "Ryoan-ji Temple",
+        "Funanoka Onsen",
+        "Toei Kyoto Studio Park"
+      ],
+      "opener_text": "The scent of pickled vegetables hit me first, sharp and sweet, just off the main thoroughfare in Gion. I stopped at a stall overflowing with dyed tofu, the colors bleeding into the damp pavement. I picked up a piece, the texture yielding instantly, and paid for it in small, crumpled bills.\n\nI moved toward Kodai-ji. The wooden slats of the temple entrance were dark, the air inside thick with the smell of old wood and incense clinging to the stone steps. I didn't sit long; the way the light hit the bamboo screening was too bright, and the quiet required movement. I focused on the way the moss grew in the crevices of the main hall, a deep, velvety green that hadn't been disturbed by foot traffic.\n\nThe real focus was Fushimi Inari-taisha. I started at the base of the mountain path, the thousands of vermillion gates stretching up the incline. I didn't rush up the main spine immediately. I walked sideways, into the narrower paths where the shadow of the gates fell deep and cool. I found a small shop tucked behind a cluster of bamboo stalks, selling small, wrapped sweets—a sticky, sweet thing made with rice flour. I bought one and ate it while leaning against a rough stone wall, watching the light filter through the dense green foliage above.\n\nLater, near the Nishiki Market, I watched a vendor expertly slice sea bream and sprinkle it with something bright and acidic. The noise of the market was constant, a layered sound of shouting and clattering. I didn't buy much; I just tasted a small bowl of dashi broth, the savory depth hitting my tongue right. It was the taste of the day, the stuff that was put together.\n\nI ended up back near the temple grounds, the light fading, and I pulled out a small, wrapped package I’d bought earlier—a dark, dense confection made with beans. I unwrapped it and bit into it, the flavor grounding me. The last thing I noticed was the way the shadows lengthened across the packed earth near the torii gates.",
+      "identified_clues": [],
+      "picked_items": [
+        "Gion district",
+        "Kodai-ji Temple",
+        "Fushimi Inari-taisha"
+      ],
+      "get_around": "The sheer size of the city of Kyoto, and the distribution of tourist attractions around the periphery of the city, make the city's public transport system invaluable. One of the easiest ways to plan a route is through Navitime. This website contains station-to-station route plans, which reference public and private trains and subways as well as buses throughout Japan. If you are planning to travel beyond city limits you might consider using the tickets from Surutto Kansai. For use in west Japan, including Kyoto, there are some other useful tickets: a rechargeable smart card, ICOCA, can be used on rail, subway and bus networks in the Kansai area and also Okayama, Hiroshima, Nagoya (Kintetsu trains) and Tokyo (JR East trains). These cards are available at vending machines at these rail stati"
+    },
+    {
+      "opener_cell_id": "Lyon-j1",
+      "anchor_label": "Lyon",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 45.764,
+        "lng": 4.8357
+      },
+      "menu": [
+        "Fourvière basilica",
+        "Musée de l'Imprimerie",
+        "Musée Miniature et Cinéma",
+        "Roman theatres",
+        "Institut Lumière - Musée vivant du Cinéma",
+        "Théâtre Tête d'Or",
+        "Rue Auguste Comte",
+        "Antic Wine",
+        "Pralus",
+        "Wallace Bar",
+        "La Cave des Voyageurs"
+      ],
+      "opener_text": "The Imprimerie museum. I traced the lines on the old printing blocks, the smell of ink still clinging to the wood. Felt like I was handling something precise.\n\nThen the Lumière Institute. Watching the old film reels turn, the way the light hit the projection screen in that old theatre. Felt kinetic.\n\nSpent a while at the Théâtre Tête d'Or. The velvet seats, the way the audience shifted. The air was thick with old stories, not just noise.\n\nWalked down Rue Auguste Comte. Saw the little shops crammed together. One stall had spices piled high—saffron threads catching the light. Another sold leather goods, the smell of tanned hide sharp.\n\nAntic Wine. Sipped something dark, something robust. The glass was heavy. Focused on the way the tannins hit the back of my throat.\n\nBack towards the city centre, I found a small market near the Croix-Rousse area. The noise was different now, a constant hum of bartering. I watched a woman expertly slice a baguette, the steam rising off the crust. The way she handled the knife, the rhythm of it.\n\nStopped at a small *boulangerie* down a side street. Bought some local cheese, a hard, grey thing that smelled sharp and earthy. The texture was dense.\n\nLater, near the Place Brotteaux, I found a little shop selling handmade ceramics. A bowl, uneven, painted in deep blues and ochres. Felt the weight of the clay in my hands.\n\nThe sun dipped, painting the old stone buildings in deep reds. I stood by the edge of the Rhône, watching the boats move past, the silhouettes sharp against the darkening water.\n\nThe last thing I did was walk past a stall selling candied violets. The sugar was brittle, the scent a fleeting, sweet sting.",
+      "identified_clues": [],
+      "picked_items": [
+        "Musée de l'Imprimerie",
+        "Institut Lumière - Musée vivant du Cinéma",
+        "Théâtre Tête d'Or",
+        "Rue Auguste Comte",
+        "Antic Wine"
+      ],
+      "get_around": "=== On foot === The city centre is not so big and most attractions can be reached from each other on foot. The walk from Place des Terreaux to Place Bellecour, for example, is about 20 min. The rule of thumb is that metro stations are generally about 10 min walk apart. Be careful when crossing major axes: traffic is dense and running red lights is a very popular sport. ===By public transport=== Lyon's public transportation system, known as TCL, is regarded as one of the most efficient in the country. Central areas are very well served; so are the campuses and eastern suburbs, where many jobs are concentrated. The western suburbs are more residential and can be difficult to reach. As everywhere in France, the network can be perturbed by strikes from time to time. The network is divided into"
+    },
+    {
+      "opener_cell_id": "Fez-j1",
+      "anchor_label": "Fez",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 34.061,
+        "lng": -4.9787
+      },
+      "menu": [
+        "Fez el-Bali",
+        "Garden Jnan Sbil",
+        "Dar Batha Museum",
+        "Al Attarine Madrasa",
+        "Borj Nord",
+        "Merenid Tombs",
+        "Nejjarine Museum",
+        "Bou Inania Madrasa",
+        "Zellige Backsplash Atelier",
+        "Maison Fassi",
+        "The White Souk",
+        "Fez Stadium"
+      ],
+      "opener_text": "I spent the morning navigating the labyrinth of Fez el-Bali. The narrow alleys pressed close, and I kept turning, looking for the place where the spice merchants laid out their saffron and turmeric in mounds the color of dried earth. I found a stall where someone was grinding mint for tea; the scent hit me immediately, sharp and green.\n\nThen I moved toward the White Souk. The stone under my feet was uneven, worn smooth in places by centuries of foot traffic. I watched a woman carefully arrange bolts of bleached linen near a fountain, the sound of her haggling mixing with the distant call to prayer echoing off the ancient walls.\n\nI spent time at the Zellige Backsplash Atelier. The workshop was loud with the rhythmic chipping of tile cutters. I watched the artisans work with the vibrant blues and greens, seeing the precision in how they fitted the small geometric pieces together. I picked up a piece of patterned ceramic, the glaze cool and smooth under my fingers.\n\nLater, I found a spot near the Jemaa el-Fnaa where food vendors were setting up their stalls. I stopped at a small kitchen where olives were being marinated in a thick oil, the smell rich and pungent. I ate a plate of tagine—sweet potatoes and preserved lemon—the texture of the meat yielding just right.\n\nI walked into Maison Fassi. The interior was cool, filled with intricate carvings and textiles draped over cedarwood shelves. I paused by a display of leather slippers, their patterns impossibly detailed. I picked up a pair of soft, supple leather, feeling the weight and the craftsmanship of the stitching.\n\nAs the light began to slant, I sat at a low table near a doorway, watching a donkey laden with baskets pass by, the dust kicked up swirling around its hooves. I took a sip of strong, sweet mint tea, the heat warming my throat before I moved on.\n\nI left the souk just as the shadows lengthened, the sound of metalwork fading into the evening chatter. I kept the scent of cumin clinging to my clothes.",
+      "identified_clues": [],
+      "picked_items": [
+        "Fez el-Bali",
+        "The White Souk",
+        "Zellige Backsplash Atelier",
+        "Maison Fassi"
+      ],
+      "get_around": "===Orientation=== The main street is the Talaa Kbira, which runs from Bab Boujeloud to the Kairouine mosque in the heart of the medina. The Talaa Sghira also begins at Bab Boujeloud and eventually merges back into the Talaa Kbira. Once you get into the narrow, winding heart of the medina, you can also find your way out again by constantly heading downhill, which will eventually lead to the Place R'cif, a dropoff for buses and taxis, where you can get a petit taxi out of the medina. For more detailed tours and directions, look for the book Fez from Bab to Bab (Hammad Berrada). It has a complete map of the medina and several well-described walking tours. It can be found in most bookshops, both on the Talaa Sghira or at the large bookstore on the Avenue Hassan II in the ville nouvelle. Howeve"
+    },
+    {
+      "opener_cell_id": "Salvador-j1",
+      "anchor_label": "Salvador",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": -12.9777,
+        "lng": -38.5016
+      },
+      "menu": [
+        "Pelourinho",
+        "Mercado Modelo",
+        "Igreja de São Francisco",
+        "Farol da Barra",
+        "Museu Afro-Brasileiro",
+        "Igreja do Nosso Senhor do Bonfim",
+        "Bistrô PortoSol",
+        "Off Clube",
+        "Largo do Pelourinho",
+        "Baía de Todos os Santos",
+        "Solar do Unhão",
+        "Dorival Caymmi",
+        "Gilberto Gil"
+      ],
+      "opener_text": "The salt spray hit my face as I stood on the edge of the Baía de Todos os Santos, watching the terracotta roofs cluster toward the horizon.\n\nI’d just finished a plate of seafood, the lime juice cutting right through the richness of the grilled snapper.\n\nThat was after I’d spent an hour wrestling with the spice stall at Mercado Modelo, the smell of dried peppers and cured fish heavy in the humid air. I remember the way the light hit the stacked crates of brightly coloured tropical fruits.\n\nBefore that, I’d been navigating the narrow alleys of the Pelourinho, my feet shuffling over cobblestones slick with dampness. I stopped near a small artisan stall where someone was meticulously carving wood into intricate shapes.\n\nThen, I found myself drawn to the church, Igreja de São Francisco. The gold leaf on the altar felt cool beneath my fingertips when I ran my hand over the carved baroque ornamentation.\n\nI’d spent a good chunk of the afternoon settling into PortoSol. The noise of the street faded into a low hum inside the small restaurant as I watched the locals move through the space, the clinking of glasses the main soundtrack.\n\nThat’s how it started—the scent of roasting coffee drifting over the busy square of Largo do Pelourinho.",
+      "identified_clues": [],
+      "picked_items": [
+        "Mercado Modelo",
+        "Igreja de São Francisco",
+        "Bistrô PortoSol",
+        "Largo do Pelourinho",
+        "Baía de Todos os Santos"
+      ],
+      "get_around": "===By foot=== There are a number of transportation options available in Salvador, including taxis, buses and car rentals. the bus fares are quite affordable, although the taxi fares can be quite expensive if one is traveling a long distance. thumb|The Lacerda Elevator The old city center can be easily explored on foot. To get between the upper and lower sections, take the Elevador Lacerda or the cable car, remember to take small change as the fare is just R$0.15. The streets between the two are considered dangerous even during the day. ===By bus=== City buses, as in other Brazilian cities, are constant and confusing. Fares are normally R$3.70, as of July 2018 (even for buses into the neighboring city of Lauro de Freitas). There is also the option of the air-conditioned executive buses for "
+    },
+    {
+      "opener_cell_id": "NewOrleans-j1",
+      "anchor_label": "New Orleans",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 29.9511,
+        "lng": -90.0715
+      },
+      "menu": [
+        "Bourbon Street",
+        "St. Louis Cathedral",
+        "Aombrados Encampment",
+        "Island of Salvation Botanica",
+        "San Fermin in Nueva Orleans",
+        "New Orleans Pedal Barge",
+        "French Quarter Festival",
+        "Essence Festival",
+        "Steamboat Natchez Riverboat Harbor Jazz Sightseeing Cruise",
+        "New Orleans Jazz and Heritage Festival",
+        "Carousel Gardens Amusement Park",
+        "Tales of the Cocktail"
+      ],
+      "opener_text": "Bourbon Street was loud. I walked past the crowds, the smell of stale beer and something sweet and heavy hanging in the air. I didn't stop much, just moved down the street, watching the people, the way they moved. Then I found the edge of the French Quarter, where the noise shifted. I went toward St. Louis Cathedral. The stone was cool under my hand, rough, and old. I just stood there for a while, looking at the carvings around the entrance, the way the shadows fell across the stained glass.\n\nI needed something different. I found the Aombrados Encampment. It was a different kind of commerce, more raw. I watched people setting up stalls, the way they arranged the goods—jars of spices, dried herbs, things that looked like they’d been picked from the riverbank. I picked up a handful of dried hibiscus, the colour deep red, and tasted it. It was sharp, earthy.\n\nThe next thing I did was head over to the Island of Salvation Botanica. It was humid there, thick with the scent of things growing close together. I moved through the rows of plants, touching the velvety leaves of some unknown vine, watching a woman carefully prune a large, broad-leafed specimen. I bought a small packet of something that smelled intensely green and pungent.\n\nLater, I found the New Orleans Pedal Barge. It was slow, the engine a steady thrum beneath me. We moved through the quieter parts of the Quarter, the architecture getting more intricate. I watched the locals, the way they pointed, the way they laughed at the slow pace.\n\nThe French Quarter Festival was next. The noise was different now, less aggressive than Bourbon Street, more like a sustained hum of conversation and music. I stopped at a stand where someone was grilling something thick and dark over charcoal. The smoke smelled like rendered fat and something smoky, maybe peppers. I didn't order much, just leaned against the railing, watching the crowd gather around the food, watching how they shared it. I picked up a small piece of something fried, the texture cracking under my fingers, and chewed it slowly, letting the flavour settle. The heat of the day was finally starting to settle on my skin.\n\nI stayed near the edge of the festival grounds, watching the way the light hit the brass on the railings. I took a sip of something cold and sweet from a vendor’s glass, the ice clinking against the ceramic. I walked toward the end of the festival, where the shadows lengthened over the old wrought-iron balconies. I watched a street musician adjust his instrument, the sound cutting through the general buzz. I stopped by a small shop selling dried bougainvillea, the petals bright purple and brittle, and just looked at the colour until the light faded.",
+      "identified_clues": [],
+      "picked_items": [
+        "Bourbon Street",
+        "St. Louis Cathedral",
+        "Aombrados Encampment",
+        "Island of Salvation Botanica",
+        "New Orleans Pedal Barge",
+        "French Quarter Festival"
+      ],
+      "get_around": "If you are visiting the French Quarter, casinos, or just the Central Business District, a car may be more of a burden than an asset. Most hotel parking is valet/remote/expensive/difficult at best. New Orleans is ready for visitors, and the rapid transit, trolley cars and buses are plentiful 24/7. Walking is fun and healthy during daylight and early evening. After midnight, you may want to call a taxi, but likely it will be a short trip at reasonable cost. For a great way to see the city, try renting a bike from one of the several bike rental companies in the French Quarter or Marigny. Be very aware when riding a bike; the drivers can be quite aggressive. However, outside the French Quarter or areas served by the streetcar, public transport tends to be unreliable, so renting a car would be "
+    },
+    {
+      "opener_cell_id": "Sydney-j1",
+      "anchor_label": "Sydney",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": -33.8688,
+        "lng": 151.2093
+      },
+      "menu": [
+        "Taronga Zoo",
+        "The Rocks",
+        "Australia Day",
+        "Arthur Phillip",
+        "Sydney",
+        "Manly to Spit Bridge Walk",
+        "Sydney Harbour",
+        "Bradleys Head",
+        "Sydney's love affair with coffee",
+        "artisan coffee stalls",
+        "Sydney Old Government House",
+        "Arthur Phillip's settlement"
+      ],
+      "opener_text": "The smell of roasted beans hit me first, sharp and dark, right off the curb near Circular Quay. I stopped at a stall near the water, watching a woman expertly pour a shot of something with a thick, creamy foam onto a chipped ceramic mug.\n\nThen I went into The Rocks. Cobblestones underfoot, the damp smell of old wood and brine mixing with something sweet from a nearby bakery. I didn't stay long at the pubs; I moved past the heavy stone walls and into a tiny gap between two warehouses where a vendor was setting up a tray of small pastries dusted with cinnamon.\n\nI spent a solid hour just watching the harbour. It wasn't just water; it was the dark blue reflecting the steel of the ferry slips. I found a spot on the edge, near the ferry terminal, and just sat, listening to the low thrum of the ships and the distant clatter of something being loaded.\n\nAt Taronga Zoo, I didn't try to see everything. I went straight to the edge of the enclosure where the large, grey kangaroos were grazing. I watched how they moved, the way the sunlight caught the dust on their fur. Later, I spent time in the botanical gardens section, just looking at the specific, intensely coloured succulents growing in the rockeries.\n\nI found a coffee spot tucked away on a side street in Surry Hills. The grinder whirred, and I ordered a flat white. The milk was rich, the coffee bitter. I took a few slow sips, focusing on the texture of the crema.\n\nLater, I walked past Sydney Old Government House. It was just a building, solid brick, quiet on the street. I didn't go inside; I just looked at the facade, noticing the way the light hit the weathered sandstone.\n\nThe afternoon dragged a bit. I found myself back near the harbour, not walking, just lingering by the edge of the promenade, watching a street vendor sell something small, something made fresh—a handful of dried figs, sticky and dark. The taste of the dried fruit was intense, sweet, and chewy.\n\nI bought a small bag of those figs and headed back towards the main waterfront, the weight of the bag in my hand. The air was getting cooler now, carrying that specific, salty scent of the water meeting the city. I stopped by the fish market area near the pier, just to watch the men moving crates of fresh catch.",
+      "identified_clues": [],
+      "picked_items": [
+        "Taronga Zoo",
+        "The Rocks",
+        "Sydney Old Government House",
+        "artisan coffee stalls",
+        "Sydney Harbour"
+      ],
+      "get_around": "===By public transport=== The public transport system consists of train, metro, light rail, ferry, and bus services, and can get you virtually anywhere in the city as well as the outer regions. Public transportation in Sydney can be complicated, even when travelling solely in the CBD and inner suburbs. For short distances in the CBD it can be faster to walk than taking public transport. Smartphone applications such as Google Maps, Citymapper, and TripView use live transit information for all modes of transport are very useful for public transport trips within the Sydney region. Tripview is best for a known route that you want the latest times. Moovit or Google Maps are best if you don't know the route, and need timing and stop-by-stop information. These apps are available on iOS and Androi"
+    }
+  ]
+}

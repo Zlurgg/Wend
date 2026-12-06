@@ -1,0 +1,34 @@
+*.iml
+.kotlin
+.gradle
+**/build/
+xcuserdata
+!src/**/build/
+local.properties
+.idea
+.DS_Store
+captures
+.externalNativeBuild
+.cxx
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+!*.xcodeproj/xcshareddata/
+!*.xcodeproj/project.xcworkspace/
+!*.xcworkspace/contents.xcworkspacedata
+**/xcshareddata/WorkspaceSettings.xcsettings
+node_modules/
+
+# Per-batch test artifacts produced by the harness — large, not source (63 MB and growing).
+# The rule stands: records stay local by default, and the repo carries the CONCLUSIONS.
+#
+# One deliberate exception, S94: docs/test-results/session-94/ is tracked (404 KB), because those
+# records are the evidence for a finding that re-ordered the plan — the ladder batch's wrong-country
+# verdicts. Already-tracked files are unaffected by this rule, so nothing here needs to change to
+# keep them; a future run is only committed if someone decides it earns it, with `git add -f`.
+#
+# S95 applied that test and split it. TRACKED: every run's README (they are the conclusions, and the
+# session file and CLAUDE.md link to them), plus the RAW RECORDS of session-95/ladder-constrained
+# (480 KB) — the evidence that the map constraint did not make the game trivial, which is the finding
+# S96 is built on. NOT tracked: the raw records of ladder-verdict-routed and
+# ladder-constrained-contaminated, whose conclusions their READMEs carry in full.
+docs/test-results/

@@ -1,0 +1,304 @@
+{
+    "session_id": "game-20260906-172142-budapest",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T17:21:42Z",
+    "ended_iso": "2026-09-06T17:22:09Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": false,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Budapest",
+    "jittered_coord": {
+        "lat": 47.4908,
+        "lng": 19.081
+    },
+    "opener_cell": {
+        "anchor_label": "Budapest",
+        "jittered_coord": {
+            "lat": 47.4908,
+            "lng": 19.081
+        },
+        "menu": [
+            {
+                "name": "Firework above Danube River",
+                "type": "DO",
+                "description": "National Holiday. Sound & light show with fireworks. Around half hour open air show.",
+                "alt": "Tűzijáték",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Between Petőfi Bridge and Árpád Bridge",
+                "hours": "21:00 on 20 Aug",
+                "price": "Free except if you wish to see from the air",
+                "wikidata": null
+            },
+            {
+                "name": "Leroy Cafe",
+                "type": "EAT",
+                "description": "(See district article Pest for details) Mid- to high-priced restaurant chain that offers Hungarian classics with other Italian and European cuisine. Very fashionable interiors and popular with the well-paid white collar crowd. Reservations are recommended during traditional peak times. When eating here, always make sure that you won't be slapped on an extra 100% service charge. Read the menu before entering the restaurant carefully and insist on talking to someone who speaks English.",
+                "alt": null,
+                "address": "Pest (5 locations), Buda (3 locations)",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hungaria Koncert",
+                "type": "DO",
+                "description": "Operates cruises with lunch or dinner daily at 14:00, 19:00 and 20:00. This service is 90 minutes with hot buffet lunch or dinner. During the cruise, the Parliament, Chain Bridge, Royal Castle, Palace of Arts, etc. can be seen.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Trófea Grill",
+                "type": "EAT",
+                "description": "The best among all-you-can-eat (buffet) and all the alcohol you can drink. Best to book a table in advance. Has 4 locations. 1 on Buda downtown by Margaret Bridge (Margit körút 2)",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Budapest Spring Festival",
+                "type": "DO",
+                "description": "In March, a dazzling variety of cultural events mainly revolving around classical music and performing arts - including folklore.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q851208"
+            },
+            {
+                "name": "Jewish Summer Festival",
+                "type": "DO",
+                "description": "Another array of cultural and music events, with a Jewish touch.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Firework above Danube River",
+                "type": "DO",
+                "description": "National Holiday. Sound & light show with fireworks. Around half hour open air show.",
+                "alt": "Tűzijáték",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Between Petőfi Bridge and Árpád Bridge",
+                "hours": "21:00 on 20 Aug",
+                "price": "Free except if you wish to see from the air",
+                "wikidata": null
+            },
+            {
+                "name": "Leroy Cafe",
+                "type": "EAT",
+                "description": "(See district article Pest for details) Mid- to high-priced restaurant chain that offers Hungarian classics with other Italian and European cuisine. Very fashionable interiors and popular with the well-paid white collar crowd. Reservations are recommended during traditional peak times. When eating here, always make sure that you won't be slapped on an extra 100% service charge. Read the menu before entering the restaurant carefully and insist on talking to someone who speaks English.",
+                "alt": null,
+                "address": "Pest (5 locations), Buda (3 locations)",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hungaria Koncert",
+                "type": "DO",
+                "description": "Operates cruises with lunch or dinner daily at 14:00, 19:00 and 20:00. This service is 90 minutes with hot buffet lunch or dinner. During the cruise, the Parliament, Chain Bridge, Royal Castle, Palace of Arts, etc. can be seen.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Trófea Grill",
+                "type": "EAT",
+                "description": "The best among all-you-can-eat (buffet) and all the alcohol you can drink. Best to book a table in advance. Has 4 locations. 1 on Buda downtown by Margaret Bridge (Margit körút 2)",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Budapest Spring Festival",
+                "type": "DO",
+                "description": "In March, a dazzling variety of cultural events mainly revolving around classical music and performing arts - including folklore.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q851208"
+            },
+            {
+                "name": "Jewish Summer Festival",
+                "type": "DO",
+                "description": "Another array of cultural and music events, with a Jewish touch.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Hungary. Lean into what is particular to here.\n\nThings you saw and did today:\n- St. Stephen's Basilica — St. Stephen's Basilica (Hungarian: Szent István-bazilika [ˈsɛnt iʃtvaːn ˈbɒzilikɒ]) is a Roman Catholic basilica in , Hungary. It is named in honour of Stephen, the first King of Hungary (c.\n- Margaret Island — Margaret Island (Hungarian: Margitsziget [ˈmɒrɡit.siɡɛt]; German: Margareteninsel) is a 2.5 km (1.\n- Lake Feneketlen — Lake Feneketlen (Feneketlen-tó, \"Bottomless Lake\") is a pond in the 11th district of , Hungary. The lake was formed in 1877, when clay was removed from the site to supply a brick factory that was situated at nearby Kosztolányi Dezső tér. The lake's water quality in the 1980s began to deteriorate, until a water circulation device was built. The fishing is forbidden on this lake.\n- Firework above Danube River — National Holiday. Sound & light show with fireworks. Around half hour open air show.\n- Hungaria Koncert — Operates cruises with lunch or dinner daily at 14:00, 19:00 and 20:00. This service is 90 minutes with hot buffet lunch or dinner. During the cruise, the Parliament, Chain Bridge, Royal Castle, Palace of Arts, etc. can be seen.\n- Budapest Spring Festival — In March, a dazzling variety of cultural events mainly revolving around classical music and performing arts - including folklore.\n- Jewish Summer Festival — Another array of cultural and music events, with a Jewish touch.\n\nPlaces you could eat and drink:\n- Leroy Cafe — (See district article Pest for details) Mid- to high-priced restaurant chain that offers Hungarian classics with other Italian and European cuisine. Very fashio\n- Trófea Grill — The best among all-you-can-eat (buffet) and all the alcohol you can drink. Best to book a table in advance. Has 4 locations. 1 on Buda downtown by Margaret Brid\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 25°C now, feels like 21°C\n- high 26°C, low 18°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with something you took part in, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 668151,
+                "text": "Today was a beautiful day in Budapest, with clear skies and a pleasant 21°C. I started my day at the St. Stephen's Basilica, a stunning Roman Catholic basilica dedicated to the first King of Hungary. As I walked through the beautiful gardens surrounding the basilica, I felt a sense of peace and reverence for the history and culture of the city.\n\nAfter the basilica, I headed to Margaret Island, a beautiful 2.5 km long island in the middle of the Danube River. I spent the afternoon exploring the island, visiting the Margaret Island Zoo and enjoying the beautiful scenery. As the sun began to set, I took a leisurely walk along the Danube River, enjoying the beautiful views of the city skyline.\n\nAs the evening approached, I headed to the Parliament Building, a stunning example of Gothic Revival architecture. I took a guided tour of the building, learning about its history and architecture. After the tour, I headed to the Leroy Cafe, a mid- to high-priced restaurant chain that offers Hungarian classics with other Italian and European cuisine. I enjoyed a delicious meal of goulash and pörkölt, along with a glass of local wine.\n\nAs the night came to an end, I headed to the Budapest Spring Festival, a dazzling array of cultural events revolving around classical music and performing arts. I enjoyed a variety of performances, including a concert of traditional Hungarian folk music and a ballet performance. As the festival came to an end, I felt a sense of excitement and anticipation for the future, knowing that Budapest has so much to offer.",
+                "duration_ms": 6534,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 6,
+                    "words": 265,
+                    "leaked": [
+                        "Budapest",
+                        "Hungary",
+                        "Hungarian"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 668153,
+                "text": "Today I went to the Parliament. I walked around, listened to the music, and saw the castle. I took this picture of the castle.\n\nI had lunch at Leroy Cafe. I had a chicken salad sandwich. I also had a chocolate croissant.\n\nI went to the lake. I saw a lot of ducks. I saw a lot of people fishing.",
+                "duration_ms": 2230,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 6,
+                    "words": 60,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q338665",
+                "category": "religious building",
+                "label": "St. Stephen's Basilica",
+                "title": "St. Stephen's Basilica",
+                "sitelinks": 42,
+                "km": 2.3,
+                "description": "St. Stephen's Basilica (Hungarian: Szent István-bazilika [ˈsɛnt iʃtvaːn ˈbɒzilikɒ]) is a Roman Catholic basilica in , Hungary. It is named in honour of Stephen, the first King of Hungary (c. 975–1038), whose right hand is housed in the reliquary. Since the renaming of the primatial see, it has been the co-cathedral of the Roman Catholic Archdiocese of Esztergom-. Today, it is the third largest church building in present-day Hungary. It is the largest church in and a significant historical landmark within the city's UNESCO World Heritage Site Buffer Zone."
+            },
+            {
+                "qid": "Q18816",
+                "category": "landform",
+                "label": "Margaret Island",
+                "title": "Margaret Island",
+                "sitelinks": 37,
+                "km": 4.8,
+                "description": "Margaret Island (Hungarian: Margitsziget [ˈmɒrɡit.siɡɛt]; German: Margareteninsel) is a 2.5 km (1.6 mi) long island, 500 m (550 yd) wide, (0.965 km2 (238 acres) in area) in the middle of the Danube in central , Hungary. The island is mostly covered by landscape parks, and is a popular recreational area. Its medieval ruins are reminders of its importance in the Middle Ages as a religious centre. The island spans the area between the Margaret Bridge (south) and the Árpád Bridge (north). Before the 14th century the island was called Insula leporum (Island of Rabbits). Administratively Margaret Island used to belong to the 13th district, but now is directly under the control of the city. Its appearance today was developed through the connection of three separate islands, the Festő (Painter), the Fürdő (Bath) and the Nyulak (Rabbits), during the end of the 19th century, to control the flow of the Danube. Originally, the island was 102.5 metres above sea level, but now has been built up to 104.85 metres above sea level to control flooding."
+            },
+            {
+                "qid": "Q736408",
+                "category": "body of water",
+                "label": "Lake Feneketlen",
+                "title": "Lake Feneketlen",
+                "sitelinks": 15,
+                "km": 3.4,
+                "description": "Lake Feneketlen (Feneketlen-tó, \"Bottomless Lake\") is a pond in the 11th district of , Hungary. The lake was formed in 1877, when clay was removed from the site to supply a brick factory that was situated at nearby Kosztolányi Dezső tér. The lake's water quality in the 1980s began to deteriorate, until a water circulation device was built. The fishing is forbidden on this lake."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q623345",
+                "category": "archaeological site",
+                "label": "Aquincum",
+                "title": "Aquincum",
+                "sitelinks": 43,
+                "km": 8.5,
+                "description": "Aquincum (Latin: [aˈkᶣɪŋkũː], Hungarian: [ˈɒkviŋkum]) was an ancient city, situated on the northeastern borders of the province of Pannonia within the Roman Empire. The ruins of the city can be found in the Óbuda district of , the capital city of Hungary. It is believed that Marcus Aurelius wrote at least part of his book Meditations at Aquincum."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "DID",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

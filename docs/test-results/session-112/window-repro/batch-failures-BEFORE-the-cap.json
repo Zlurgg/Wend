@@ -1,0 +1,16 @@
+[
+    {
+        "anchor_label": "Bilbao",
+        "error": "No usable itinerary for Bilbao",
+        "error_type": "OpenerFailure",
+        "prompt_chars": 7150,
+        "arm_rails": { "opener_rail": "V11", "retries": true, "max_menu_lines": 18 }
+    },
+    {
+        "anchor_label": "Washington, D.C./Shaw",
+        "error": "No usable itinerary for Washington, D.C./Shaw",
+        "error_type": "OpenerFailure",
+        "prompt_chars": 6485,
+        "arm_rails": { "opener_rail": "V11", "retries": true, "max_menu_lines": 18 }
+    }
+]

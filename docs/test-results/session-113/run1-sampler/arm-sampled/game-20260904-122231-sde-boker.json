@@ -1,0 +1,297 @@
+{
+    "session_id": "game-20260904-122231-sde-boker",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T12:22:31Z",
+    "ended_iso": "2026-09-04T12:22:41Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true
+    },
+    "anchor_label": "Sde Boker",
+    "jittered_coord": {
+        "lat": 30.868889,
+        "lng": 34.7925
+    },
+    "opener_cell": {
+        "anchor_label": "Sde Boker",
+        "jittered_coord": {
+            "lat": 30.868889,
+            "lng": 34.7925
+        },
+        "menu": [
+            {
+                "name": "Sde Boker Winery",
+                "type": "SEE",
+                "description": "The vineyard owned by the kibbutz was started as an agricultural experiment for growing vines using brackish water. This hasn't turned-out well, but the vineyard and winery still operate, now using fresh water. It is operated by Zvi Remak, originally from San Francisco and a B.Sc. of agronomy. He sells the products there and conducts tours of the winery; better to arrange in advance.",
+                "alt": null,
+                "address": "Sde Boker",
+                "lat": 30.874086,
+                "lng": 34.789098,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Avdat",
+                "type": "DO",
+                "description": "Avdat was a Nabataean city and central trade post in the first centuries CE and BCE. Today it's an Israeli national park and one of the four locations included in the UNESCO World Heritage Site of the Incense Route in the Negev. The excavations and restoration work reveal a beautiful city of stone walls, columns, arches and decorations.",
+                "alt": "pronounced Ovdat עֹבדת",
+                "address": null,
+                "lat": 30.791931,
+                "lng": 34.769111,
+                "directions": "Highway 40, 15 minutes south of Sde Boker; not the same as Ein Avdat",
+                "hours": "Su-Th Sa 8AM-4PM, F 8AM-5PM; during DST open for 1 additional hour",
+                "price": "Adult ₪29, student ₪23, child/senior ₪15; combined tickets with Ein Avdat are available",
+                "wikidata": "Q791665"
+            },
+            {
+                "name": "The Avdat gas station",
+                "type": "EAT",
+                "description": "A convenience store and the café Aroma, offering hot drinks, sandwiches, salads and breakfasts.",
+                "alt": null,
+                "address": null,
+                "lat": 30.792447,
+                "lng": 34.768317,
+                "directions": "Highway 40, 15 minutes south of Sde Boker; large gas station on your left",
+                "hours": "24 hours",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Iso-Pub",
+                "type": "DRINK",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "at the shopping center",
+                "hours": "Th 7PM-midnight, F 10PM to last customer, Sa 7PM-midnight; closed Su-W",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ben-Gurion's Desert Home",
+                "type": "SEE",
+                "description": "The house where the first prime minister of Israel, David Ben-Gurion, lived with his wife Paula, after leaving his office. It was preserved in almost the same shape as it was when Ben-Gurion lived there. Guided tours are available.",
+                "alt": null,
+                "address": "Sde Boker",
+                "lat": 30.873787,
+                "lng": 34.790282,
+                "directions": "Following the signs from the Kibbutz entrance",
+                "hours": "Su-Th 8:30AM-4PM, F 8:30AM-2PM, Sa 10AM-4PM",
+                "price": "Paid entrance",
+                "wikidata": "Q12410917"
+            },
+            {
+                "name": "Ein Avdat",
+                "type": "DO",
+                "description": "A creek in the cliff side where the mighty Zin stream, going west to east, descends from the highland and starts forming the deep Zin basin. This is the only section of the stream which flows all year long, thanks to the Avdat spring at its top. The water are brackish (that is, midway between salt and sweet water) and it is forbidden to enter the ponds (a regulation constantly enforced by the local rangers), but they do create a beautiful sight and attract a lot of animals, mainly ibexes, hyraxes and several bird species. Coming from the top entrance, you'll only be allowed to reach the viewpoint on the ridge, offering a great view of the creek and the basin, then you'll have to turn and go back. However, coming from the bottom, you can walk inside the creek itself, along the water, then either turn back or ascend the Via Ferrata steps out of the creek, to reach the top entrance. The walk is fit for children and should take a family around 30 minutes. However, in high season (mainly the Passover holiday in April) the place could be packed, and hiker \"traffic jams\" are likely to occur.",
+                "alt": null,
+                "address": null,
+                "lat": 30.828421,
+                "lng": 34.766428,
+                "directions": "Either reach the bottom entrance of the creek following the signs from the Ben Gurion College; or drive 15 minutes south of there on Highway 40 to reach the top. At least during busy days, the south entrance is closed for entrance and access/walk is only possible in north to south direction.",
+                "hours": "Su-Th Sa 8AM-4PM, F 8AM-5PM; during DST open for 1 additional hour",
+                "price": "Adult ₪28, student ₪23, child/senior ₪14; combined tickets with Avdat are available",
+                "wikidata": "Q1339871"
+            },
+            {
+                "name": "Tomb of David and Paula Ben-Gurion",
+                "type": "SEE",
+                "description": "A small, green, beautiful park, at the edge of which are the tombs of the first Israeli prime minister and his wife. The graves are located just near the ridge of the Zin valley, offering a great view, so this can definitely be considered both a place of heritage for the Israelis and a genuine tourist attraction. Various trees and plants are grown in the park, and a large number of ibexes wander at its edges. Do not feed them, as it is unhealthy for this endangered species.",
+                "alt": null,
+                "address": "Ben-Gurion College",
+                "lat": 30.848042,
+                "lng": 34.782125,
+                "directions": "On Highway 40, 5 minutes south of Sde Boker, turn towards the college. At the traffic circle before the gate, turn right, then left. Park vehicle and follow signs to tomb",
+                "hours": "24 hours",
+                "price": "Free entrance",
+                "wikidata": "Q27882145"
+            },
+            {
+                "name": "Ein Akev",
+                "type": "DO",
+                "description": "A spring forming a small pool and a nice oasis in the Zin basin. The pool is about 4 meters in diameter and very deep even in summertime. To reach it by Jeep, drive on Highway 40 between Sde Boker and the College, then turn south to a black-marked dirt road with a sign towards Ein Akev. After about 6 km, turn right to a blue road ; this one will end within 4 km, then walk the remaining 1 km of the blue trail by foot. If you don't have a 4×4 vehicle, the place can be reached in a 2-hour hike each way from the Ben-Gurion College. From near the tomb, go down to the basin following the signs towards Ein Avdat, then when you reach the bottom, turn left on a red dirt road . After about an hour you'll encounter the aforementioned blue road , where you have to turn right and walk for another 45 minutes or so, until you reach the oasis. The hike is fairly easy, only that on your way back you'll have to make the steep climb back up to the College. Please review the guidelines for hiking in Israel, and keep in mind that this is a nature reserve and access is only allowed during daytime.",
+                "alt": null,
+                "address": null,
+                "lat": 30.814951,
+                "lng": 34.813528,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q6621126"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Sde Boker Winery",
+                "type": "SEE",
+                "description": "The vineyard owned by the kibbutz was started as an agricultural experiment for growing vines using brackish water. This hasn't turned-out well, but the vineyard and winery still operate, now using fresh water. It is operated by Zvi Remak, originally from San Francisco and a B.Sc. of agronomy. He sells the products there and conducts tours of the winery; better to arrange in advance.",
+                "alt": null,
+                "address": "Sde Boker",
+                "lat": 30.874086,
+                "lng": 34.789098,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Avdat",
+                "type": "DO",
+                "description": "Avdat was a Nabataean city and central trade post in the first centuries CE and BCE. Today it's an Israeli national park and one of the four locations included in the UNESCO World Heritage Site of the Incense Route in the Negev. The excavations and restoration work reveal a beautiful city of stone walls, columns, arches and decorations.",
+                "alt": "pronounced Ovdat עֹבדת",
+                "address": null,
+                "lat": 30.791931,
+                "lng": 34.769111,
+                "directions": "Highway 40, 15 minutes south of Sde Boker; not the same as Ein Avdat",
+                "hours": "Su-Th Sa 8AM-4PM, F 8AM-5PM; during DST open for 1 additional hour",
+                "price": "Adult ₪29, student ₪23, child/senior ₪15; combined tickets with Ein Avdat are available",
+                "wikidata": "Q791665"
+            },
+            {
+                "name": "The Avdat gas station",
+                "type": "EAT",
+                "description": "A convenience store and the café Aroma, offering hot drinks, sandwiches, salads and breakfasts.",
+                "alt": null,
+                "address": null,
+                "lat": 30.792447,
+                "lng": 34.768317,
+                "directions": "Highway 40, 15 minutes south of Sde Boker; large gas station on your left",
+                "hours": "24 hours",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Iso-Pub",
+                "type": "DRINK",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "at the shopping center",
+                "hours": "Th 7PM-midnight, F 10PM to last customer, Sa 7PM-midnight; closed Su-W",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ben-Gurion's Desert Home",
+                "type": "SEE",
+                "description": "The house where the first prime minister of Israel, David Ben-Gurion, lived with his wife Paula, after leaving his office. It was preserved in almost the same shape as it was when Ben-Gurion lived there. Guided tours are available.",
+                "alt": null,
+                "address": "Sde Boker",
+                "lat": 30.873787,
+                "lng": 34.790282,
+                "directions": "Following the signs from the Kibbutz entrance",
+                "hours": "Su-Th 8:30AM-4PM, F 8:30AM-2PM, Sa 10AM-4PM",
+                "price": "Paid entrance",
+                "wikidata": "Q12410917"
+            },
+            {
+                "name": "Ein Avdat",
+                "type": "DO",
+                "description": "A creek in the cliff side where the mighty Zin stream, going west to east, descends from the highland and starts forming the deep Zin basin. This is the only section of the stream which flows all year long, thanks to the Avdat spring at its top. The water are brackish (that is, midway between salt and sweet water) and it is forbidden to enter the ponds (a regulation constantly enforced by the local rangers), but they do create a beautiful sight and attract a lot of animals, mainly ibexes, hyraxes and several bird species. Coming from the top entrance, you'll only be allowed to reach the viewpoint on the ridge, offering a great view of the creek and the basin, then you'll have to turn and go back. However, coming from the bottom, you can walk inside the creek itself, along the water, then either turn back or ascend the Via Ferrata steps out of the creek, to reach the top entrance. The walk is fit for children and should take a family around 30 minutes. However, in high season (mainly the Passover holiday in April) the place could be packed, and hiker \"traffic jams\" are likely to occur.",
+                "alt": null,
+                "address": null,
+                "lat": 30.828421,
+                "lng": 34.766428,
+                "directions": "Either reach the bottom entrance of the creek following the signs from the Ben Gurion College; or drive 15 minutes south of there on Highway 40 to reach the top. At least during busy days, the south entrance is closed for entrance and access/walk is only possible in north to south direction.",
+                "hours": "Su-Th Sa 8AM-4PM, F 8AM-5PM; during DST open for 1 additional hour",
+                "price": "Adult ₪28, student ₪23, child/senior ₪14; combined tickets with Avdat are available",
+                "wikidata": "Q1339871"
+            },
+            {
+                "name": "Tomb of David and Paula Ben-Gurion",
+                "type": "SEE",
+                "description": "A small, green, beautiful park, at the edge of which are the tombs of the first Israeli prime minister and his wife. The graves are located just near the ridge of the Zin valley, offering a great view, so this can definitely be considered both a place of heritage for the Israelis and a genuine tourist attraction. Various trees and plants are grown in the park, and a large number of ibexes wander at its edges. Do not feed them, as it is unhealthy for this endangered species.",
+                "alt": null,
+                "address": "Ben-Gurion College",
+                "lat": 30.848042,
+                "lng": 34.782125,
+                "directions": "On Highway 40, 5 minutes south of Sde Boker, turn towards the college. At the traffic circle before the gate, turn right, then left. Park vehicle and follow signs to tomb",
+                "hours": "24 hours",
+                "price": "Free entrance",
+                "wikidata": "Q27882145"
+            },
+            {
+                "name": "Ein Akev",
+                "type": "DO",
+                "description": "A spring forming a small pool and a nice oasis in the Zin basin. The pool is about 4 meters in diameter and very deep even in summertime. To reach it by Jeep, drive on Highway 40 between Sde Boker and the College, then turn south to a black-marked dirt road with a sign towards Ein Akev. After about 6 km, turn right to a blue road ; this one will end within 4 km, then walk the remaining 1 km of the blue trail by foot. If you don't have a 4×4 vehicle, the place can be reached in a 2-hour hike each way from the Ben-Gurion College. From near the tomb, go down to the basin following the signs towards Ein Avdat, then when you reach the bottom, turn left on a red dirt road . After about an hour you'll encounter the aforementioned blue road , where you have to turn right and walk for another 45 minutes or so, until you reach the oasis. The hike is fairly easy, only that on your way back you'll have to make the steep climb back up to the College. Please review the guidelines for hiking in Israel, and keep in mind that this is a nature reserve and access is only allowed during daytime.",
+                "alt": null,
+                "address": null,
+                "lat": 30.814951,
+                "lng": 34.813528,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q6621126"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Israel. Lean into what is particular to here.\n\nThings you saw and did today:\n- Besor River — Wadi Gaza (Arabic: وادي غزة, romanized: Wadi Ghazza) and Besor Stream (Hebrew: נחל הבשור, romanized: Nahal HaBesor, Ancient Greek: Ἀβεσσά, romanized: Habessá) are parts of a river system in the Gaza Strip in Palestine and the Negev region of Israel. Wadi Gaza is a wadi (river valley) that divides the northern and southern ends of the Gaza Strip, whose major tributary is Besor Stream.\n- Sde Boker Winery — The vineyard owned by the kibbutz was started as an agricultural experiment for growing vines using brackish water. This hasn't turned-out well, but the vineyard and winery still operate, now using fresh water. It is operated by Zvi Remak, originally from San Francisco and a B.Sc. of agronomy. He sells the products there and conducts tours of the winery; better to arrange in advance.\n- Avdat — Avdat was a Nabataean city and central trade post in the first centuries CE and BCE. Today it's an Israeli national park and one of the four locations included in the UNESCO World Heritage Site of the Incense Route in the Negev. The excavations and restoration work reveal a beautiful city of stone walls, columns, arches and decorations.\n- Ben-Gurion's Desert Home — The house where the first prime minister of Israel, David Ben-Gurion, lived with his wife Paula, after leaving his office. It was preserved in almost the same shape as it was when Ben-Gurion lived there. Guided tours are available.\n- Ein Avdat — A creek in the cliff side where the mighty Zin stream, going west to east, descends from the highland and starts forming the deep Zin basin. This is the only section of the stream which flows all year long, thanks to the Avdat spring at its top.\n- Tomb of David and Paula Ben-Gurion — A small, green, beautiful park, at the edge of which are the tombs of the first Israeli prime minister and his wife. The graves are located just near the ridge of the Zin valley, offering a great view, so this can definitely be considered both a place of heritage for the Israelis and a genuine tourist attraction. Various trees and plants are grown in the park, and a large number of ibexes wander at its edges. Do not feed them, as it is unhealthy for this endangered species.\n- Ein Akev — A spring forming a small pool and a nice oasis in the Zin basin. The pool is about 4 meters in diameter and very deep even in summertime. To reach it by Jeep, drive on Highway 40 between Sde Boker and the College, then turn south to a black-marked dirt road with a sign towards Ein Akev.\n\nPlaces you could eat and drink:\n- The Avdat gas station — A convenience store and the café Aroma, offering hot drinks, sandwiches, salads and breakfasts.\n- Iso-Pub\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- partly cloudy over the day\n- 33°C now, feels like 33°C\n- high 33°C, low 20°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 810795,
+                "text": "Today, I arrived at the Avdat gas station. The air was warm, and the sun was shining. I grabbed a sandwich and a coffee.\n\nNext, I went to the Tomb of David and Paula Ben-Gurion. The graves were beautiful, and the view was great. I saw a lot of ibexes wandering around.\n\nFinally, I went to the Ben-Gurion's Desert Home. It was a nice house, and it was preserved in almost the same shape as it was when Ben-Gurion lived there. I learned a lot about him and his life.",
+                "duration_ms": 3279,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 8,
+                    "words": 90,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q2668577",
+                "category": "body of water",
+                "label": "Besor River",
+                "title": "Wadi Gaza",
+                "sitelinks": 21,
+                "km": 8.5,
+                "description": "Wadi Gaza (Arabic: وادي غزة, romanized: Wadi Ghazza) and Besor Stream (Hebrew: נחל הבשור, romanized: Nahal HaBesor, Ancient Greek: Ἀβεσσά, romanized: Habessá) are parts of a river system in the Gaza Strip in Palestine and the Negev region of Israel. Wadi Gaza is a wadi (river valley) that divides the northern and southern ends of the Gaza Strip, whose major tributary is Besor Stream."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

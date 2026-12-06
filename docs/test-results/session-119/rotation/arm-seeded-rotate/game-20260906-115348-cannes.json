@@ -1,0 +1,394 @@
+{
+    "session_id": "game-20260906-115348-cannes",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T11:53:48Z",
+    "ended_iso": "2026-09-06T11:54:03Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Cannes",
+    "jittered_coord": {
+        "lat": 43.55,
+        "lng": 7.0166667
+    },
+    "opener_cell": {
+        "anchor_label": "Cannes",
+        "jittered_coord": {
+            "lat": 43.55,
+            "lng": 7.0166667
+        },
+        "menu": [
+            {
+                "name": "French Riviera",
+                "type": "DO",
+                "description": "Enjoy the view of Cannes from this luxury ship. You can choose to do either a lunch tour or an evening dinner tour. For a one flat fee you receive lunch or dinner and a tour whilst enjoying live music. The tours run daily from 12:30-15:00, 20:30-23:30.",
+                "alt": null,
+                "address": "CMC Cannes Riviera Gastronomie Maritime, Gare Maritime, jet Albert-Edouard, Cannes 06400",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cannes English Bookshop",
+                "type": "BUY",
+                "description": "If you are getting desperate to read something in English",
+                "alt": null,
+                "address": "11 rue Bivouac Napoléon",
+                "lat": null,
+                "lng": null,
+                "directions": "just by the Palais des Festivals",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Philcat",
+                "type": "EAT",
+                "description": "Sells Pan Bagnat, but quite expensive for €6.",
+                "alt": null,
+                "address": null,
+                "lat": 43.55107,
+                "lng": 7.01386,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Molinard",
+                "type": "DO",
+                "description": "Follow your nose down this flower-strewn villa to learn how perfume is made and manufactured. It's an olfactory and visual feast, as well as smelling some of the world's finest perfumes. Famous perfume bottles are also on display.",
+                "alt": null,
+                "address": "60, boulevard Victor-Hugo, Grasse 06130",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "La Palme d'Or",
+                "type": "EAT",
+                "description": "Great location overlooking the bay of Cannes. Food is of an extremely high standard, the stylish and contemporary decor impresses, and the service is impeccable. Two Michelin stars have been awarded to this restaurant.",
+                "alt": null,
+                "address": "Hôtel Martinez, 73 boulevard de la Croisette",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Croix des gardes",
+                "type": "DO",
+                "description": "Natural park area, trails and vistas",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tour du Masque",
+                "type": "DO",
+                "description": "A popular attraction for history and literary buffs, the Tour du Masque is said to be haunted by the ghost of the mythical, mysterious figure known as the \"Man in the Iron Mask.\"",
+                "alt": null,
+                "address": "9, rue du Mont Chevalier, Cannes 06401",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Musée d'Art et d'Histoire de Provence",
+                "type": "DO",
+                "description": "The museum retraces everyday life in Provence from prehistoric times to the present day. The Provençal way of life is illustrated through furniture, pottery, paintings, traditional costumes and santons (Christmas crib figures). There's also an authentic formal garden for you to enjoy.",
+                "alt": null,
+                "address": "2 rue Mirabeau",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Notre-Dame d'Esperance",
+                "type": "DO",
+                "description": "Provençal Gothic church with wood paneling dating back to the 14th and 15th century. Also worth a look is the collection of 19th century paintings, which includes a fresco by George Roux that portrays the baptism of Christ. The church is situated on top of Suquet hill in old Cannes, the church offers visitors a fabulous view of the town and its bay.",
+                "alt": null,
+                "address": "Place de la Castre",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Festival de Cannes",
+                "type": "DO",
+                "description": "The most famous film festival in the world takes place in mid-May every year. The world's biggest celebrities are on hand to walk the red carpet, and thousands of international films are screened in the festival and the Marché du Film, the world's biggest film market.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "French Riviera",
+                "type": "DO",
+                "description": "Enjoy the view of Cannes from this luxury ship. You can choose to do either a lunch tour or an evening dinner tour. For a one flat fee you receive lunch or dinner and a tour whilst enjoying live music. The tours run daily from 12:30-15:00, 20:30-23:30.",
+                "alt": null,
+                "address": "CMC Cannes Riviera Gastronomie Maritime, Gare Maritime, jet Albert-Edouard, Cannes 06400",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cannes English Bookshop",
+                "type": "BUY",
+                "description": "If you are getting desperate to read something in English",
+                "alt": null,
+                "address": "11 rue Bivouac Napoléon",
+                "lat": null,
+                "lng": null,
+                "directions": "just by the Palais des Festivals",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Philcat",
+                "type": "EAT",
+                "description": "Sells Pan Bagnat, but quite expensive for €6.",
+                "alt": null,
+                "address": null,
+                "lat": 43.55107,
+                "lng": 7.01386,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Molinard",
+                "type": "DO",
+                "description": "Follow your nose down this flower-strewn villa to learn how perfume is made and manufactured. It's an olfactory and visual feast, as well as smelling some of the world's finest perfumes. Famous perfume bottles are also on display.",
+                "alt": null,
+                "address": "60, boulevard Victor-Hugo, Grasse 06130",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "La Palme d'Or",
+                "type": "EAT",
+                "description": "Great location overlooking the bay of Cannes. Food is of an extremely high standard, the stylish and contemporary decor impresses, and the service is impeccable. Two Michelin stars have been awarded to this restaurant.",
+                "alt": null,
+                "address": "Hôtel Martinez, 73 boulevard de la Croisette",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Croix des gardes",
+                "type": "DO",
+                "description": "Natural park area, trails and vistas",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tour du Masque",
+                "type": "DO",
+                "description": "A popular attraction for history and literary buffs, the Tour du Masque is said to be haunted by the ghost of the mythical, mysterious figure known as the \"Man in the Iron Mask.\"",
+                "alt": null,
+                "address": "9, rue du Mont Chevalier, Cannes 06401",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Musée d'Art et d'Histoire de Provence",
+                "type": "DO",
+                "description": "The museum retraces everyday life in Provence from prehistoric times to the present day. The Provençal way of life is illustrated through furniture, pottery, paintings, traditional costumes and santons (Christmas crib figures). There's also an authentic formal garden for you to enjoy.",
+                "alt": null,
+                "address": "2 rue Mirabeau",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Notre-Dame d'Esperance",
+                "type": "DO",
+                "description": "Provençal Gothic church with wood paneling dating back to the 14th and 15th century. Also worth a look is the collection of 19th century paintings, which includes a fresco by George Roux that portrays the baptism of Christ. The church is situated on top of Suquet hill in old Cannes, the church offers visitors a fabulous view of the town and its bay.",
+                "alt": null,
+                "address": "Place de la Castre",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Festival de Cannes",
+                "type": "DO",
+                "description": "The most famous film festival in the world takes place in mid-May every year. The world's biggest celebrities are on hand to walk the red carpet, and thousands of international films are screened in the festival and the Marché du Film, the world's biggest film market.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in France. Lean into what is particular to here.\n\nThings you saw and did today:\n- Picasso Museum — The Musée Picasso (French: [myze pikaso]), formerly the Château Grimaldi at Antibes, is built upon the foundations of the ancient Greek town of Antipolis. Antibes is a resort town in the Alpes-Maritimes department in Southeastern France, on the Mediterranean Sea. The castle has been classified as a historical monument since 29 April 1928.\n- Marineland — The Marineland of Antibes was a theme park founded in 1970 by Count Roland de La Poype in Antibes (Alpes-Maritimes), in the French Riviera. It included a marine zoological park with dolphinarium, a water park (Aquasplash), a children's play park (Kid's Island), mini golf (Adventure Golf) and a hotel (Marineland Resort). It was property of the Spanish multinational company Parques Reunidos.\n- Loup — The Loup (French pronunciation: [lu] ; Occitan: Lop) is a river in the Alpes-Maritimes department, Southeastern France. With a length of 49 kilometres (30 mi), it ends in the Mediterranean Sea in Villeneuve-Loubet, near Cagnes-sur-Mer. It takes its source in Andon.\n- French Riviera — Enjoy the view of Cannes from this luxury ship. You can choose to do either a lunch tour or an evening dinner tour. For a one flat fee you receive lunch or dinner and a tour whilst enjoying live music. The tours run daily from 12:30-15:00, 20:30-23:30.\n- Cannes English Bookshop — If you are getting desperate to read something in English\n- Molinard — Follow your nose down this flower-strewn villa to learn how perfume is made and manufactured. It's an olfactory and visual feast, as well as smelling some of the world's finest perfumes. Famous perfume bottles are also on display.\n- Croix des gardes — Natural park area, trails and vistas\n- Tour du Masque — A popular attraction for history and literary buffs, the Tour du Masque is said to be haunted by the ghost of the mythical, mysterious figure known as the \"Man in the Iron Mask.\"\n- Musée d'Art et d'Histoire de Provence — The museum retraces everyday life in Provence from prehistoric times to the present day. The Provençal way of life is illustrated through furniture, pottery, paintings, traditional costumes and santons (Christmas crib figures). There's also an authentic formal garden for you to enjoy.\n- Notre-Dame d'Esperance — Provençal Gothic church with wood paneling dating back to the 14th and 15th century. Also worth a look is the collection of 19th century paintings, which includes a fresco by George Roux that portrays the baptism of Christ. The church is situated on top of Suquet hill in old Cannes, the church offers visitors a fabulous view of the town and its bay.\n- Festival de Cannes — The most famous film festival in the world takes place in mid-May every year. The world's biggest celebrities are on hand to walk the red carpet, and thousands of international films are screened in the festival and the Marché du Film, the world's biggest film market.\n\nPlaces you could eat and drink:\n- Philcat — Sells Pan Bagnat, but quite expensive for €6.\n- La Palme d'Or — Great location overlooking the bay of Cannes. Food is of an extremely high standard, the stylish and contemporary decor impresses, and the service is impeccable\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- overcast\n- 30°C now, feels like 32°C\n- high 30°C, low 24°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting at the water's edge, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 699325,
+                "text": "Today was Sunday, September 6, 2026. It was overcast, and I felt like 32°C, although it was actually 30°C.\n\nI visited the Musée Picasso in Antibes. It was a beautiful museum, with paintings and sculptures by Picasso. I learned a lot about his life and work.\n\nAfter that, I went to the Marineland of Antibes. It was a fun place to visit, with dolphins and other marine animals. I also went for a walk along the beach, enjoying the views.\n\nI stopped for lunch at La Palme d'Or. It was a great place to eat, with delicious food and excellent service. I also visited the Festival de Cannes, which was in full swing. It was a fascinating event, with celebrities and filmmakers from around the world.",
+                "duration_ms": 4355,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 10,
+                    "words": 126,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1368360",
+                "category": "museum",
+                "label": "Picasso Museum",
+                "title": "Musée Picasso (Antibes)",
+                "sitelinks": 13,
+                "km": 9.6,
+                "description": "The Musée Picasso (French: [myze pikaso]), formerly the Château Grimaldi at Antibes, is built upon the foundations of the ancient Greek town of Antipolis. Antibes is a resort town in the Alpes-Maritimes department in Southeastern France, on the Mediterranean Sea. The castle has been classified as a historical monument since 29 April 1928."
+            },
+            {
+                "qid": "Q1898465",
+                "category": "tourist attraction",
+                "label": "Marineland",
+                "title": "Marineland of Antibes",
+                "sitelinks": 12,
+                "km": 11.3,
+                "description": "The Marineland of Antibes was a theme park founded in 1970 by Count Roland de La Poype in Antibes (Alpes-Maritimes), in the French Riviera. It included a marine zoological park with dolphinarium, a water park (Aquasplash), a children's play park (Kid's Island), mini golf (Adventure Golf) and a hotel (Marineland Resort). It was property of the Spanish multinational company Parques Reunidos. It was one of the four French dolphinariums and one of the two European dolphinariums presenting orcas. With over 850,000 visitors in 2018, it was the most visited site in the Provence-Alpes-Côte d'Azur region. Since 2010, it has been accused of cetacean mistreatment, with the claim that dolphinariums can't assure proper and healthy captivity conditions for that species. Following a 2021 law banning marine mammal performances as of 2026, Marineland of Antibes closed permanently on 5 January 2025 due to declining attendance and increased regulation of animal captivity in France. When the facility closed, arrangements were not made for the transfer of the animals and at least 14 animals, including mother and son orcas Wikie and Keijo, remain in the facility. Drone footage that has been captured reveals that rust and thick green algae were present in the tank. The Whale Sanctuary Project in Nova Scotia, which is not yet built, hopes the orcas can find placement there. This solution was previously rejected by the French government, yet the Project made clear in 2024 that they were continuing their efforts in France for Wikie and Keijo."
+            },
+            {
+                "qid": "Q549450",
+                "category": "body of water",
+                "label": "Loup",
+                "title": "Loup (river)",
+                "sitelinks": 11,
+                "km": 14.6,
+                "description": "The Loup (French pronunciation: [lu] ; Occitan: Lop) is a river in the Alpes-Maritimes department, Southeastern France. With a length of 49 kilometres (30 mi), it ends in the Mediterranean Sea in Villeneuve-Loubet, near Cagnes-sur-Mer. It takes its source in Andon."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q292642",
+                "category": "landform",
+                "label": "Lérins Islands",
+                "title": "Lérins Islands",
+                "sitelinks": 28,
+                "km": 4.3,
+                "description": "The Lérins Islands (in French: les Îles de Lérins, pronounced [lɛz‿il də leʁɛ̃s]) are a group of five Mediterranean islands off the French Riviera, in . The two largest islands in this group are Île Sainte-Marguerite and Île Saint-Honorat. The smaller Îlot Saint-Ferréol, Îlot de la Tradelière and Îlot de l'Ilon (also called l'Îlot) are uninhabited. Administratively, the islands belong to the commune of . The islands are first known to have been inhabited during Roman times. The Île de Saint-Honorat bears the name of the founder of the monastery of Lérins, Saint Honoratus. It was founded around the year 410. According to tradition, Saint Patrick, patron of Ireland, studied there in the fifth century. Around 500, the community was led by Porcarius I. Around 732, the Abbot Porcarius II was killed during a Saracen raid. In 1047 the islands were raided by pirates from Andalusia. Thereafter, a fortified monastery was built between the eleventh and fourteenth centuries. The monastic community today lives in a monastery built during the nineteenth century. The Île Sainte-Marguerite held a fortress where the Man in the Iron Mask was held captive for a time. During the Thirty Years' War, Spain was in possession of the islands between September 1635 and May 1637, and built or rebuilt four fortresses on Santa Margarita. In 1707 the Lérins were occupied by the English navy, under the command of Sir Cloudesley Shovell. This was done in order to block the military port of Toulon to help the army of Victor Amadeus II Duke of Savoy and his cousin Eugene besiege that city. Under the French Revolution, the Île Sainte-Marguerite and the Île Saint-Honorat were renamed the Île Marat and the Île Lepeletier, after secular martyrs."
+            },
+            {
+                "qid": "Q334008",
+                "category": "religious building",
+                "label": "Abbaye Saint-Honorat de Lérins",
+                "title": "Lérins Abbey",
+                "sitelinks": 16,
+                "km": 5.4,
+                "description": "Lérins Abbey (pronounced [leʁɛ̃]) is a Cistercian monastery on the island of Saint-Honorat, one of the Lérins Islands, on the French Riviera, with an active monastic community. There has been a monastic community there since the 5th century. The construction of the current monastery buildings began around 1073. Today the monks cultivate vineyards and produce wine and liqueur."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WATER",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

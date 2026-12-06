@@ -1,0 +1,215 @@
+{
+    "session_id": "game-20260907-163313-munga-thirri-simpson-desert-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T16:33:13Z",
+    "ended_iso": "2026-09-07T16:48:28Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": false,
+        "mask_answer_terms": true
+    },
+    "anchor_label": "Munga-Thirri–Simpson Desert National Park",
+    "jittered_coord": {
+        "lat": -26.246149,
+        "lng": 137.872968
+    },
+    "opener_cell": {
+        "anchor_label": "Munga-Thirri–Simpson Desert National Park",
+        "jittered_coord": {
+            "lat": -26.246149,
+            "lng": 137.872968
+        },
+        "menu": [
+            {
+                "name": "Approdinna Attora Knolls",
+                "type": "SEE",
+                "description": "A rather rare and unusual set of scientific gypsum outcrops. At one point in time, they were the highest dune crests in that area. Because of this, going off the designated vehicle trails is not permitted unless you would want to cop some hefty fines.",
+                "alt": null,
+                "address": "Knolls Track, Simpson Desert",
+                "lat": -26.068526,
+                "lng": 137.612493,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lone Gum",
+                "type": "SEE",
+                "description": "A thriving Coolabah that's in the middle of Rig Road today. These types of trees usually grow near watercourses, but unusually, this one is far from one but rather on top of heavy clay soils. How is it surviving and how did it come there? – no-one knows.",
+                "alt": null,
+                "address": "Rig Rd, Simpson Desert",
+                "lat": -26.48288,
+                "lng": 137.389221,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Peera Peera Poolanna Lake",
+                "type": "SEE",
+                "description": "An area that is almost completely covered in desert and wilderness with less than 2 people per square kilometre around the lake. It rarely gets rain in the first place, but on the occasion it's full, it's because of flooding from Queensland.",
+                "alt": null,
+                "address": null,
+                "lat": -26.746944,
+                "lng": 137.854444,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q21887893"
+            },
+            {
+                "name": "Poeppel Corner",
+                "type": "SEE",
+                "description": "Where the state of Queensland meets South Australia and the Northern Territory. Rather interestingly, New Year's Eve occurs three times each year at thirty minute intervals in Poeppel Corner, similar to Cameron Corner and Surveyor Generals Corner, since it is at the intersection of three time zones. Unfortunately, this is only for four-wheel-drive tourists as 2WDs won't be able to get through the road.",
+                "alt": "Poeppel's Corner",
+                "address": "French Line",
+                "lat": -25.9969,
+                "lng": 137.999,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2100437"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Approdinna Attora Knolls",
+                "type": "SEE",
+                "description": "A rather rare and unusual set of scientific gypsum outcrops. At one point in time, they were the highest dune crests in that area. Because of this, going off the designated vehicle trails is not permitted unless you would want to cop some hefty fines.",
+                "alt": null,
+                "address": "Knolls Track, Simpson Desert",
+                "lat": -26.068526,
+                "lng": 137.612493,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lone Gum",
+                "type": "SEE",
+                "description": "A thriving Coolabah that's in the middle of Rig Road today. These types of trees usually grow near watercourses, but unusually, this one is far from one but rather on top of heavy clay soils. How is it surviving and how did it come there? – no-one knows.",
+                "alt": null,
+                "address": "Rig Rd, Simpson Desert",
+                "lat": -26.48288,
+                "lng": 137.389221,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Peera Peera Poolanna Lake",
+                "type": "SEE",
+                "description": "An area that is almost completely covered in desert and wilderness with less than 2 people per square kilometre around the lake. It rarely gets rain in the first place, but on the occasion it's full, it's because of flooding from Queensland.",
+                "alt": null,
+                "address": null,
+                "lat": -26.746944,
+                "lng": 137.854444,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q21887893"
+            },
+            {
+                "name": "Poeppel Corner",
+                "type": "SEE",
+                "description": "Where the state of Queensland meets South Australia and the Northern Territory. Rather interestingly, New Year's Eve occurs three times each year at thirty minute intervals in Poeppel Corner, similar to Cameron Corner and Surveyor Generals Corner, since it is at the intersection of three time zones. Unfortunately, this is only for four-wheel-drive tourists as 2WDs won't be able to get through the road.",
+                "alt": "Poeppel's Corner",
+                "address": "French Line",
+                "lat": -25.9969,
+                "lng": 137.999,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2100437"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Approdinna Attora Knolls — A rather rare and unusual set of scientific gypsum outcrops. At one point in time, they were the highest dune crests in that area. Because of this, going off the designated vehicle trails is not permitted unless you would want to cop some hefty fines.\n- Lone Gum — A thriving Coolabah that's in the middle of Rig Road today. These types of trees usually grow near watercourses, but unusually, this one is far from one but rather on top of heavy clay soils. How is it surviving and how did it come there? – no-one knows.\n- Peera Peera Poolanna Lake — An area that is almost completely covered in desert and wilderness with less than 2 people per square kilometre around the lake. It rarely gets rain in the first place, but on the occasion it's full, it's because of flooding from Queensland.\n- Poeppel Corner — Where the state of Queensland meets South Australia and the Northern Territory. Rather interestingly, New Year's Eve occurs three times each year at thirty minute intervals in Poeppel Corner, similar to Cameron Corner and Surveyor Generals Corner, since it is at the intersection of three time zones. Unfortunately, this is only for four-wheel-drive tourists as 2WDs won't be able to get through the road.\n\nToday is Tuesday 8 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- 19°C now, feels like 14°C\n- high 29°C, low 16°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 740251,
+                "text": "Today was a great day for a trip, as the weather was clear and we were able to drive to the Approdinna Attora Knolls. The gypsum outcrops were quite rare and unusual, and I was impressed with how well they had survived despite the harsh conditions. After visiting the knolls, we drove to the Lone Gum, a thriving Coolabah tree that was growing on top of heavy clay soils. I was curious about how it had managed to survive there, and I couldn't help but wonder how it had come to be there.\n\nAfter a short break, we drove to the Peera Peera Poolanna Lake, a vast area that was almost completely covered in desert and wilderness. The lake was surrounded by sparse vegetation, and I couldn't help but feel a sense of awe at its beauty. I also noticed that the lake was rarely filled, and I wondered how it had managed to survive in such a remote area.\n\nFinally, we drove to Poeppel Corner, where the state of Queensland meets South Australia and the Northern Territory. I was impressed by the fact that New Year's Eve occurred three times each year at thirty-minute intervals in Poeppel Corner, similar to Cameron Corner and Surveyor Generals Corner. Unfortunately, this was only for four-wheel-drive tourists as 2WDs won't be able to get through the road.\n\nAs we drove back home, I couldn't help but feel a sense of accomplishment. We had seen some of the most unique and interesting places in the region, and I was grateful for the opportunity to explore. I also felt a sense of wonder about the natural world and the incredible things that it had to offer.",
+                "duration_ms": 6386,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 4,
+                    "words": 281,
+                    "leaked": [
+                        "Australia"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 740253,
+                "text": "Today, I went to Approdinna Attora Knolls. I saw some gypsum outcrops. They were pretty cool.\n\nNext, I went to Lone Gum. I saw a Coolabah tree. It was big.\n\nFinally, I went to Peera Peera Poolanna Lake. I saw a lot of desert. I saw a lot of water.",
+                "duration_ms": 900085,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 4,
+                    "words": 50,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "PLAIN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

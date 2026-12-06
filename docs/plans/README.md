@@ -1,0 +1,75 @@
+# Plans — what each doc is for, and whether it is live
+
+**Read on demand. Not auto-loaded** (S106) — this is a lookup table, and a lookup table carried in
+every context window is the shape CLAUDE.md's own prune taxonomy calls *detail only needed on demand*.
+
+CLAUDE.md keeps only the **live** ones inline. Everything below is here.
+
+**Nothing in this file is ever "NEXT"** — the *Next session brief* in CLAUDE.md is for that, and a
+kickoff marked NEXT is how this index went stale twice.
+
+---
+
+## Live (S134 — the project is the web game, the blog, and the method behind them)
+
+| doc | what it is |
+|---|---|
+| [`session-148-kickoff`](session-148-kickoff.md) | **`@`-loaded.** Apple tuning for story around the facts; the batch follows at S149 on the winner. |
+| [`map-camera-parity`](map-camera-parity.md) | **S146, partly done (S147: the tap zoom matches).** The apps' camera moves against the page's: the user names the moment, both screenshotted, each difference judged. |
+| [`session-147-kickoff`](archive/session-147-kickoff.md) | **done** — the camera's tap zoom matched; tuning moved ahead of the batch (user). |
+| [`session-146-kickoff`](archive/session-146-kickoff.md) | **done** — the user played; a scale bar added, the camera planned. |
+| [`session-145-kickoff`](archive/session-145-kickoff.md) | **done** — today's percentile and the note box; clues out of the score. |
+| [`session-144-kickoff`](archive/session-144-kickoff.md) | **done** — recording on Firestore, opt-in; a score out of 100. |
+| [`session-143b-kickoff`](archive/session-143b-kickoff.md) | **done** — three fresh games played locally; launch card and dark theme added. |
+| [`session-143-kickoff`](archive/session-143-kickoff.md) | **done** — the page built and played to the reveal. |
+| [`session-142-kickoff`](archive/session-142-kickoff.md) | **done** — the exporter: the city as the answer, a 0.01° error bound. |
+| [`session-141-kickoff`](archive/session-141-kickoff.md) | **done** — the polygon rules and the pin refusal built. |
+| [`session-140-kickoff`](archive/session-140-kickoff.md) | **done** — `game-rules` split out, js(IR) and the `web` module built. |
+| [`session-139-kickoff`](archive/session-139-kickoff.md) | **done** — `wend-gen` built, the mask's misses counted. |
+| [`session-138-kickoff`](archive/session-138-kickoff.md) | **done** — the web plan; became `web-generator-kmp` §2–§3. |
+| [`session-137-kickoff`](archive/session-137-kickoff.md) | **done** — the feasibility checks F1–F7; results in `web-generator-kmp` §1. |
+| [`session-136b-bonsai-rerun-kickoff`](session-136b-bonsai-rerun-kickoff.md) | parallel to S136 — Bonsai on its own opener rail. |
+| [`session-136-kickoff`](archive/session-136-kickoff.md) | **done** — the Mac path; became the harness decision. |
+| [`session-135-kickoff`](session-135-kickoff.md) | **done** — The read: tally blind, then open the key, then apply §2.2. |
+| [`session-134-kickoff`](session-134-kickoff.md) | **done** — the tidy-up and the read file. |
+| [`web-generator-kmp`](web-generator-kmp.md) | **S136, live.** The batch generator and the web page as KMP targets (`jvm()` + web) on the one shared backend; step 1 is the feasibility check (F1–F7). Supersedes the sim harness and §6.1/§6.3's JS port in `web-game-and-site`. |
+| [`web-game-and-site`](web-game-and-site.md) | **THE plan** (S131, built from S132): what a game is as data, the three-way blind read and its pre-registered decision rule (§2.2, rewritten S134 before the read), the review gate, the daily unlock and batches of 10 (§5), the page, the demo's record and its stop criteria (§7.1), the blog, the public repo. |
+
+## Parked — re-open only if the demo's read says an app is worth building
+
+| doc | what it holds |
+|---|---|
+| [`session-roadmap`](session-roadmap.md) | the old main line (run store + backfill, its measured sizes and cadence decisions), the closed exploration branch, the bench/app break. **History, not order** (S134 banner). |
+| [`android-on-device-fork`](android-on-device-fork.md) | S125: why the Android platform model is untestable on an emulator, and the Device Streaming route to a real Pixel 9. |
+| [`track-b-clean-build`](track-b-clean-build.md) | the product build seeded by the bench; E2B-framed, re-based S75/S78, **not re-read since**. |
+| [`test-2-ladder-build`](test-2-ladder-build.md) | the 5-phase ladder build order; **Phase 4 holds the single copy of the S68 bench debts**. |
+| [`image-channel`](image-channel.md) | both supply questions answered S103; its retrieval trap is unchanged. |
+| [`session-93-the-clue-surface`](session-93-the-clue-surface.md) | its session map and the Track-B / write-up split table. |
+
+## Done — kept for their reasoning
+
+| doc | what it settled |
+|---|---|
+| [`clue-selection-arm`](clue-selection-arm.md) | the S105 arm, its shuffle control and why it was reverted. Kept for the negative result. |
+| [`bonsai-pipeline-rebase`](bonsai-pipeline-rebase.md) | un-`@`-ed S99. The model-swap plan and the clue-ladder goal; **its tier table is superseded in its mechanics**. |
+| [`track-b-clean-build`](track-b-clean-build.md) | activates at step 5 of the road; re-based S75/S78 and **not re-read since**. |
+| [`e2b-vs-bonsai-workflow-map`](e2b-vs-bonsai-workflow-map.md) | the stage-by-stage reasoning; §5 records the continent answer. |
+| [`agentic-retrieval-pcc`](agentic-retrieval-pcc.md) | the multi-source data layer spec; its gate was answered S78. |
+| [`on-device-bring-up`](on-device-bring-up.md) | S72–74 results. |
+| [`big-model-control-read`](big-model-control-read.md) | its Result 2 was the S90 gate. |
+| [`extreme-quant-model-spike`](extreme-quant-model-spike.md) | the quantisation spike. |
+| [`wend-product-vision`](wend-product-vision.md) | product framing. |
+| [`game-screen-redesign`](game-screen-redesign.md) | built S62. |
+| [`pip-personas-and-forms`](pip-personas-and-forms.md) | the appetite × form crew (S28-close). |
+
+## Done kickoffs and reads — archived to [`archive/`](archive/) at S134
+
+Every `session-*` plan from S2 to S133 (63 files): kickoffs, pre-registrations and per-session plans.
+**Each one's outcome is in the matching session file** — read `docs/dev-logs/sessions/session-NNN-*.md`,
+not the kickoff, because a kickoff records what a session *intended*. Two worth knowing by name:
+[`session-130-kickoff`](archive/session-130-kickoff.md) §2 is the full route option list (O1–O7) with
+costs, and [`session-128-kickoff`](archive/session-128-kickoff.md) §1 is a worked example of a
+symbol-grep audit naming a real symptom with the wrong cause.
+
+**The rest of this folder** (spikes, arms and passes not listed above) is done bench work, kept for its
+reasoning; find the one you need through [`arc-map.md`](../dev-logs/arc-map.md).

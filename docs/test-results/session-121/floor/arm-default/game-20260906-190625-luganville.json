@@ -1,0 +1,363 @@
+{
+    "session_id": "game-20260906-190625-luganville",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T19:06:25Z",
+    "ended_iso": "2026-09-06T19:06:40Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": false,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Luganville",
+    "jittered_coord": {
+        "lat": -15.5333,
+        "lng": 167.1667
+    },
+    "opener_cell": {
+        "anchor_label": "Luganville",
+        "jittered_coord": {
+            "lat": -15.5333,
+            "lng": 167.1667
+        },
+        "menu": [
+            {
+                "name": "Outdoor produce market",
+                "type": "SEE",
+                "description": "Go to the outdoor produce market in the western end of town and buy some of the organic fruit and vegetables.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5159,
+                "lng": 167.1735,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Aore Island",
+                "type": "DO",
+                "description": "Aore Island, offshore from Luganville, has diving and fishing. There are numerous resorts on the island catering for tourists, weddings and baptisms. Aore Island is a haven for divers with wreck and reef diving. Several of the wreck dives include the SS Tucker, and the MV Henry Bonneaud. Whether at anchor or trolling along the pristine coastline, anglers from novice to the most experienced enjoy outstanding year-round fishing in Aore.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1107772"
+            },
+            {
+                "name": "LCM",
+                "type": "BUY",
+                "description": "If you want groceries there is LCM in the center of town and it is the best store to get any Western goods you might want. It's better to bring as many of your own toiletries as possible and stick to the fresh fruits and vegetables as snacks while in Luganville.",
+                "alt": null,
+                "address": null,
+                "lat": -15.51436,
+                "lng": 167.17642,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chinese restaurants",
+                "type": "EAT",
+                "description": "There are several Chinese restaurants in town as well, one of which serves a westernized style of dish and the other a more authentic style. The latter will prepare Coconut crab depending on the season (this might vary as laws are being put into place to limit the poaching of this endangered species), as well as bush pidgeons and various other dishes. This restaurant can be found next to Aquamarine.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Liquor and beer store",
+                "type": "DRINK",
+                "description": "There is a liquor and beer store in town, but expect to shell out a few thousand extra Vatu for the bottles that you might recognize.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "View from the Big Hill",
+                "type": "SEE",
+                "description": "Take a walk up to the top of the big hill and enjoy the view of Sagond Channel and Aore Island.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5049,
+                "lng": 167.1838,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "SS President Coolidge",
+                "type": "DO",
+                "description": "The biggest draw to the island is the wreck of the SS President Coolidge, a World War II troop carrier sunk by friendly mines in 1942. The majority of people travelling to Santo are divers who come for the expressed purpose of exploring this famous wreck. As such, there aren't many things to do in town other than to visit the local dive shops and organize some diving. Aquamarine is on the road opposite of the Unity Shell station and features a friendly and very experienced staff. They can take care of all your equipment needs and boast wide variety of Padi certified scuba courses at very competitive rates.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5242,
+                "lng": 167.235217,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7394233"
+            },
+            {
+                "name": "Open air market",
+                "type": "SEE",
+                "description": "The open air market is one of them, its open 24 hours a day except for Sunday nights and it includes fresh fruit, vegetables and various other wares that the people of Santo bring to the markets from their village gardens. You can't beat the quality of their produce as it's all organic and incredibly cheap.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5147,
+                "lng": 167.172,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Santo Golf Club",
+                "type": "DO",
+                "description": "There is a golf course on Santo and if you meet up with some of the local expatriates they can give you a rundown of when the best times to go and play are (and if you make a good impression they may even let you know where you can borrow some clubs)!",
+                "alt": null,
+                "address": null,
+                "lat": -15.4844,
+                "lng": 167.232,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Outdoor produce market",
+                "type": "SEE",
+                "description": "Go to the outdoor produce market in the western end of town and buy some of the organic fruit and vegetables.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5159,
+                "lng": 167.1735,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Aore Island",
+                "type": "DO",
+                "description": "Aore Island, offshore from Luganville, has diving and fishing. There are numerous resorts on the island catering for tourists, weddings and baptisms. Aore Island is a haven for divers with wreck and reef diving. Several of the wreck dives include the SS Tucker, and the MV Henry Bonneaud. Whether at anchor or trolling along the pristine coastline, anglers from novice to the most experienced enjoy outstanding year-round fishing in Aore.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1107772"
+            },
+            {
+                "name": "LCM",
+                "type": "BUY",
+                "description": "If you want groceries there is LCM in the center of town and it is the best store to get any Western goods you might want. It's better to bring as many of your own toiletries as possible and stick to the fresh fruits and vegetables as snacks while in Luganville.",
+                "alt": null,
+                "address": null,
+                "lat": -15.51436,
+                "lng": 167.17642,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chinese restaurants",
+                "type": "EAT",
+                "description": "There are several Chinese restaurants in town as well, one of which serves a westernized style of dish and the other a more authentic style. The latter will prepare Coconut crab depending on the season (this might vary as laws are being put into place to limit the poaching of this endangered species), as well as bush pidgeons and various other dishes. This restaurant can be found next to Aquamarine.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Liquor and beer store",
+                "type": "DRINK",
+                "description": "There is a liquor and beer store in town, but expect to shell out a few thousand extra Vatu for the bottles that you might recognize.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "View from the Big Hill",
+                "type": "SEE",
+                "description": "Take a walk up to the top of the big hill and enjoy the view of Sagond Channel and Aore Island.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5049,
+                "lng": 167.1838,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "SS President Coolidge",
+                "type": "DO",
+                "description": "The biggest draw to the island is the wreck of the SS President Coolidge, a World War II troop carrier sunk by friendly mines in 1942. The majority of people travelling to Santo are divers who come for the expressed purpose of exploring this famous wreck. As such, there aren't many things to do in town other than to visit the local dive shops and organize some diving. Aquamarine is on the road opposite of the Unity Shell station and features a friendly and very experienced staff. They can take care of all your equipment needs and boast wide variety of Padi certified scuba courses at very competitive rates.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5242,
+                "lng": 167.235217,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7394233"
+            },
+            {
+                "name": "Open air market",
+                "type": "SEE",
+                "description": "The open air market is one of them, its open 24 hours a day except for Sunday nights and it includes fresh fruit, vegetables and various other wares that the people of Santo bring to the markets from their village gardens. You can't beat the quality of their produce as it's all organic and incredibly cheap.",
+                "alt": null,
+                "address": null,
+                "lat": -15.5147,
+                "lng": 167.172,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Santo Golf Club",
+                "type": "DO",
+                "description": "There is a golf course on Santo and if you meet up with some of the local expatriates they can give you a rundown of when the best times to go and play are (and if you make a good impression they may even let you know where you can borrow some clubs)!",
+                "alt": null,
+                "address": null,
+                "lat": -15.4844,
+                "lng": 167.232,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Vanuatu. Lean into what is particular to here.\n\nThings you saw and did today:\n- Naval Advance Base Espiritu Santo — Naval Advance Base Espiritu Santo or Naval Base Espiritu Santo, most often just called Espiritu Santo, was a major advance Naval base that the U.S. Navy Seabees built during World War II to support the Allied effort in the Pacific.\n- South Pacific WWII Museum — The South Pacific WWII Museum is a military history museum located on the South Pacific island of Espiritu Santo in Vanuatu. The museum is dedicated to preserving and showcasing the history of World War II in the South Pacific region. It serves as an educational and commemorative destination, highlighting the island's role in the Pacific Theatre and rediscovering the lost history of the region.\n- Outdoor produce market — Go to the outdoor produce market in the western end of town and buy some of the organic fruit and vegetables.\n- Aore Island — Aore Island, offshore from Luganville, has diving and fishing. There are numerous resorts on the island catering for tourists, weddings and baptisms. Aore Island is a haven for divers with wreck and reef diving. Several of the wreck dives include the SS Tucker, and the MV Henry Bonneaud. Whether at anchor or trolling along the pristine coastline, anglers from novice to the most experienced enjoy outstanding year-round fishing in Aore.\n- LCM — If you want groceries there is LCM in the center of town and it is the best store to get any Western goods you might want. It's better to bring as many of your own toiletries as possible and stick to the fresh fruits and vegetables as snacks while in Luganville.\n- View from the Big Hill — Take a walk up to the top of the big hill and enjoy the view of Sagond Channel and Aore Island.\n- SS President Coolidge — The biggest draw to the island is the wreck of the SS President Coolidge, a World War II troop carrier sunk by friendly mines in 1942. The majority of people travelling to Santo are divers who come for the expressed purpose of exploring this famous wreck. As such, there aren't many things to do in town other than to visit the local dive shops and organize some diving.\n- Open air market — The open air market is one of them, its open 24 hours a day except for Sunday nights and it includes fresh fruit, vegetables and various other wares that the people of Santo bring to the markets from their village gardens. You can't beat the quality of their produce as it's all organic and incredibly cheap.\n- Santo Golf Club — There is a golf course on Santo and if you meet up with some of the local expatriates they can give you a rundown of when the best times to go and play are (and if you make a good impression they may even let you know where you can borrow some clubs)!\n\nPlaces you could eat and drink:\n- Chinese restaurants — There are several Chinese restaurants in town as well, one of which serves a westernized style of dish and the other a more authentic style. The latter will pre\n- Liquor and beer store — There is a liquor and beer store in town, but expect to shell out a few thousand extra Vatu for the bottles that you might recognize.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- light drizzle\n- 21°C now, feels like 25°C\n- high 26°C, low 21°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 27684,
+                "text": "Monday 7 September 2026.\n\nI ate at a Chinese restaurant in Luganville. They had a westernized style of dish. The food was good. \n\nI walked to the South Pacific WWII Museum. It was a long walk. \n\nI went to the open air market. It was a long walk.",
+                "duration_ms": 2529,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 9,
+                    "words": 48,
+                    "leaked": [
+                        "Luganville"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 27686,
+                "text": "I walked into the Chinese restaurant, the smell of soy sauce and garlic filling the air. I ordered the spicy beef and vegetables, and it was just what I needed to warm up from the drizzle. I sat down at a table by the window and watched the rain pour down on the street below.\n\nAfter dinner, I walked to the liquor and beer store to buy some drinks for the evening. I picked up a bottle of local beer and a bottle of vodka, and I felt a sense of excitement for the night ahead. I headed back to my hotel and took a shower to freshen up before going out.\n\nI spent the evening at the open air market, browsing the stalls and picking up some fresh produce. I also bought a few souvenirs to remember my trip by, and I felt a sense of contentment as I walked home. I went to bed feeling happy and satisfied, ready for another day of exploring Vanuatu.",
+                "duration_ms": 4269,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 9,
+                    "words": 167,
+                    "leaked": [
+                        "Vanuatu"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q106611220",
+                "category": "body of water",
+                "label": "Naval Advance Base Espiritu Santo",
+                "title": "Naval Advance Base Espiritu Santo",
+                "sitelinks": 3,
+                "km": 2.4,
+                "description": "Naval Advance Base Espiritu Santo or Naval Base Espiritu Santo, most often just called Espiritu Santo, was a major advance Naval base that the U.S. Navy Seabees built during World War II to support the Allied effort in the Pacific. The base was located on the island of Espiritu Santo in the New Hebrides, now Vanuatu, in the South Pacific. The base also supported the U.S. Army and Army Air Corps, U.S. Coast Guard, and US Marine Corps. It was the first large advance base built in the Pacific. By the end of the war it had become the second-largest base in the theater. To keep ships tactically available there was a demand for bases that could repair and resupply the fleet at advance locations, rather than return them to the United States. Prior to December 7th, Pearl Harbor was the U.S. fleet's largest advance base in the Pacific. Espiritu became capable of all aspects necessary to support the Fleet's operations from fleet logistics in fuel, food, and ammunition, to transport embarkation for combat operations or returning to the continental United States. The ship repair facilities and drydocks were capable of attending to most damage and routine maintenance. Had it not existed, ships would have had to return to Pearl Harbor, Brisbane, or Sydney for major repairs and resupply. The base became a major R and R destination for the fleet."
+            },
+            {
+                "qid": "Q119438326",
+                "category": "museum",
+                "label": "South Pacific WWII Museum",
+                "title": "South Pacific WWII Museum",
+                "sitelinks": 1,
+                "km": 2.1,
+                "description": "The South Pacific WWII Museum is a military history museum located on the South Pacific island of Espiritu Santo in Vanuatu. The museum is dedicated to preserving and showcasing the history of World War II in the South Pacific region. It serves as an educational and commemorative destination, highlighting the island's role in the Pacific Theatre and rediscovering the lost history of the region."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

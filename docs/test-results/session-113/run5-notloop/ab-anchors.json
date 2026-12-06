@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Monterrey/Western suburbs",
+        "lat": 25.664166666667,
+        "lng": -100.40166666667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Monterrey/Western suburbs"
+    },
+    {
+        "label": "George Town (Malaysia)",
+        "lat": 5.41646,
+        "lng": 100.33041,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "George Town (Malaysia)"
+    },
+    {
+        "label": "Vonyarcvashegy",
+        "lat": 46.7621,
+        "lng": 17.3155,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Vonyarcvashegy"
+    },
+    {
+        "label": "Bangkok/Pratunam",
+        "lat": 13.760603,
+        "lng": 100.536869,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bangkok/Pratunam"
+    },
+    {
+        "label": "Stuttgart",
+        "lat": 48.783,
+        "lng": 9.183,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Stuttgart"
+    },
+    {
+        "label": "Brownsville (Texas)",
+        "lat": 25.930278,
+        "lng": -97.484444,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Brownsville (Texas)"
+    },
+    {
+        "label": "Copenhagen/Frederiksberg",
+        "lat": 55.6667,
+        "lng": 12.5333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Frederiksberg"
+    },
+    {
+        "label": "Somerville",
+        "lat": 42.3875,
+        "lng": -71.09944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Somerville"
+    },
+    {
+        "label": "Montevideo",
+        "lat": -34.8836,
+        "lng": -56.1819,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Montevideo"
+    },
+    {
+        "label": "Lijiang",
+        "lat": 26.87017,
+        "lng": 100.23437,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Lijiang"
+    },
+    {
+        "label": "Grand Junction",
+        "lat": 39.06389,
+        "lng": -108.55056,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Grand Junction"
+    },
+    {
+        "label": "Zacatecas",
+        "lat": 22.766667,
+        "lng": -102.55,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Zacatecas"
+    }
+]

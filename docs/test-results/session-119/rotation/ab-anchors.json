@@ -1,0 +1,242 @@
+[
+    {
+        "label": "San Miguel de Allende",
+        "lat": 20.9333,
+        "lng": -100.8,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Miguel de Allende"
+    },
+    {
+        "label": "Washington, D.C./Adams Morgan-Columbia Heights",
+        "lat": 38.925262,
+        "lng": -77.036826,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Washington, D.C./Adams Morgan-Columbia Heights"
+    },
+    {
+        "label": "Siem Reap",
+        "lat": 13.362222,
+        "lng": 103.859722,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Siem Reap"
+    },
+    {
+        "label": "Melilla",
+        "lat": 35.3,
+        "lng": -2.95,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Melilla"
+    },
+    {
+        "label": "Salem (Massachusetts)",
+        "lat": 42.51944,
+        "lng": -70.89667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Salem (Massachusetts)"
+    },
+    {
+        "label": "Chicago/Near South",
+        "lat": 41.8604,
+        "lng": -87.6265,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chicago/Near South"
+    },
+    {
+        "label": "Quito",
+        "lat": -0.25,
+        "lng": -78.5833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Quito"
+    },
+    {
+        "label": "Cannes",
+        "lat": 43.55,
+        "lng": 7.0166667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cannes"
+    },
+    {
+        "label": "Victoria (British Columbia)",
+        "lat": 48.4286,
+        "lng": -123.3655,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Victoria (British Columbia)"
+    },
+    {
+        "label": "Baltimore/Downtown",
+        "lat": 39.289444,
+        "lng": -76.616667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Baltimore/Downtown"
+    },
+    {
+        "label": "Nusa Penida",
+        "lat": -8.7333,
+        "lng": 115.5333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nusa Penida"
+    },
+    {
+        "label": "Hamilton (Ontario)",
+        "lat": 43.26099,
+        "lng": -79.888455,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hamilton (Ontario)"
+    },
+    {
+        "label": "Washington, D.C./National Mall",
+        "lat": 38.890031,
+        "lng": -77.035109,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Washington, D.C./National Mall"
+    },
+    {
+        "label": "York",
+        "lat": 53.9626,
+        "lng": -1.0776,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "York"
+    },
+    {
+        "label": "Budapest/Csepel",
+        "lat": 47.4313,
+        "lng": 19.0697,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Budapest/Csepel"
+    },
+    {
+        "label": "Paris/4th arrondissement",
+        "lat": 48.8537,
+        "lng": 2.358,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Paris/4th arrondissement"
+    },
+    {
+        "label": "Kurjenrahka National Park",
+        "lat": 60.7247,
+        "lng": 22.3944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kurjenrahka National Park"
+    },
+    {
+        "label": "Nanao (Japan)",
+        "lat": 37.0333,
+        "lng": 136.9667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nanao (Japan)"
+    },
+    {
+        "label": "Copenhagen/Christiania",
+        "lat": 55.6735889,
+        "lng": 12.5997111,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Christiania"
+    },
+    {
+        "label": "Iriomote",
+        "lat": 24.33395833,
+        "lng": 123.7994389,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Iriomote"
+    },
+    {
+        "label": "Mangshi",
+        "lat": 24.27,
+        "lng": 98.36,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mangshi"
+    },
+    {
+        "label": "Birmingham (Alabama)",
+        "lat": 33.51936,
+        "lng": -86.79646,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Birmingham (Alabama)"
+    },
+    {
+        "label": "Listvyanka",
+        "lat": 51.85,
+        "lng": 104.8667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Listvyanka"
+    },
+    {
+        "label": "Stratford (Victoria)",
+        "lat": -37.9667,
+        "lng": 147.0833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Stratford (Victoria)"
+    },
+    {
+        "label": "Xi'an",
+        "lat": 34.26096,
+        "lng": 108.94233,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Xi'an"
+    },
+    {
+        "label": "Arches National Park",
+        "lat": 38.72,
+        "lng": -109.595,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Arches National Park"
+    },
+    {
+        "label": "Cape Town",
+        "lat": -33.933,
+        "lng": 18.467,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cape Town"
+    },
+    {
+        "label": "Sopron",
+        "lat": 47.684,
+        "lng": 16.583,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sopron"
+    },
+    {
+        "label": "Saariselkä",
+        "lat": 68.4198333333,
+        "lng": 27.4123333333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Saariselkä"
+    },
+    {
+        "label": "Cambridge",
+        "lat": 52.2053,
+        "lng": 0.1218,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cambridge"
+    }
+]

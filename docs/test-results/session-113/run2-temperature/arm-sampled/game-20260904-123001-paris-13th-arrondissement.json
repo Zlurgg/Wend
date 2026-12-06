@@ -1,0 +1,347 @@
+{
+    "session_id": "game-20260904-123001-paris-13th-arrondissement",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T12:30:01Z",
+    "ended_iso": "2026-09-04T12:30:34Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5
+    },
+    "anchor_label": "Paris/13th arrondissement",
+    "jittered_coord": {
+        "lat": 48.8282,
+        "lng": 2.3641
+    },
+    "opener_cell": {
+        "anchor_label": "Paris/13th arrondissement",
+        "jittered_coord": {
+            "lat": 48.8282,
+            "lng": 2.3641
+        },
+        "menu": [
+            {
+                "name": "La Bibliothèque Nationale de France",
+                "type": "SEE",
+                "description": "The national library preserves collections of historic documents of both French and international origin. It holds 5,000 Greek manuscripts. You can get a day pass to visit or choose to visit only the expositions the library hosts.",
+                "alt": null,
+                "address": null,
+                "lat": 48.833611,
+                "lng": 2.375833,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q193563"
+            },
+            {
+                "name": "Les Frères Tang",
+                "type": "BUY",
+                "description": "The Tang brothers have the biggest Chinese grocery in Paris, occupying several multistory barracks-like buildings tucked into the Olympic housing project. They're known for giving away large balloons during Chinese New Year celebrations. They are one of the rare supermarkets to be open on Sundays.",
+                "alt": null,
+                "address": "av, de Choisy",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Phở 14",
+                "type": "EAT",
+                "description": "For Vietnamese soups, best known in the district.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Across from Sinorama",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sputnik",
+                "type": "DRINK",
+                "description": "",
+                "alt": null,
+                "address": "14, rue Butte-aux-Cailles",
+                "lat": 48.828,
+                "lng": 2.351,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "La Cité de la Mode et du Design",
+                "type": "SEE",
+                "description": "Part gallery - part restaurant - part nightclub, La Cite (Les Docks) is a modern building that is instantly recognisable due to being draped on one side with a large neon green shell covering the stairwells and roof the building. Roughly translated in English as The City of Fashion and Design, this is a trendy spot at the weekends and is used for event like Paris Design Week. The restaurant in the building is open all year round.",
+                "alt": "Les Docks",
+                "address": "34 quai d'Austerlitz",
+                "lat": 48.841111,
+                "lng": 2.369722,
+                "directions": "nearest station is Gare d'Austerlitz. Paris Gare de Lyon is just across the bridge though",
+                "hours": "M Th 11:00-19:00, W F 11:00-22:00, Sa Su 10:00-20:00",
+                "price": null,
+                "wikidata": "Q2974772"
+            },
+            {
+                "name": "La Butte aux Cailles",
+                "type": "SEE",
+                "description": "A little district within the district. Very charming little streets on a hill on the west end of the 13 district. Nice for lunching/dining activities. This is the place where the band \"Mano Negra\" was hanging around.",
+                "alt": null,
+                "address": null,
+                "lat": 48.827972,
+                "lng": 2.351568,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1018039"
+            },
+            {
+                "name": "Manufacture des Gobelins",
+                "type": "SEE",
+                "description": "Once the dye works for royalty, it is now a museum.",
+                "alt": null,
+                "address": "42, av des Gobelins",
+                "lat": 48.83495,
+                "lng": 2.35312,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q732312"
+            },
+            {
+                "name": "Stade Charléty",
+                "type": "SEE",
+                "description": "The Stade Charlety is a massive multi-sport arena, hosting football (soccer), tennis, rugby and squash matches.",
+                "alt": null,
+                "address": null,
+                "lat": 48.818611,
+                "lng": 2.346667,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q541391"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "La Bibliothèque Nationale de France",
+                "type": "SEE",
+                "description": "The national library preserves collections of historic documents of both French and international origin. It holds 5,000 Greek manuscripts. You can get a day pass to visit or choose to visit only the expositions the library hosts.",
+                "alt": null,
+                "address": null,
+                "lat": 48.833611,
+                "lng": 2.375833,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q193563"
+            },
+            {
+                "name": "Les Frères Tang",
+                "type": "BUY",
+                "description": "The Tang brothers have the biggest Chinese grocery in Paris, occupying several multistory barracks-like buildings tucked into the Olympic housing project. They're known for giving away large balloons during Chinese New Year celebrations. They are one of the rare supermarkets to be open on Sundays.",
+                "alt": null,
+                "address": "av, de Choisy",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Phở 14",
+                "type": "EAT",
+                "description": "For Vietnamese soups, best known in the district.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Across from Sinorama",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sputnik",
+                "type": "DRINK",
+                "description": "",
+                "alt": null,
+                "address": "14, rue Butte-aux-Cailles",
+                "lat": 48.828,
+                "lng": 2.351,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "La Cité de la Mode et du Design",
+                "type": "SEE",
+                "description": "Part gallery - part restaurant - part nightclub, La Cite (Les Docks) is a modern building that is instantly recognisable due to being draped on one side with a large neon green shell covering the stairwells and roof the building. Roughly translated in English as The City of Fashion and Design, this is a trendy spot at the weekends and is used for event like Paris Design Week. The restaurant in the building is open all year round.",
+                "alt": "Les Docks",
+                "address": "34 quai d'Austerlitz",
+                "lat": 48.841111,
+                "lng": 2.369722,
+                "directions": "nearest station is Gare d'Austerlitz. Paris Gare de Lyon is just across the bridge though",
+                "hours": "M Th 11:00-19:00, W F 11:00-22:00, Sa Su 10:00-20:00",
+                "price": null,
+                "wikidata": "Q2974772"
+            },
+            {
+                "name": "La Butte aux Cailles",
+                "type": "SEE",
+                "description": "A little district within the district. Very charming little streets on a hill on the west end of the 13 district. Nice for lunching/dining activities. This is the place where the band \"Mano Negra\" was hanging around.",
+                "alt": null,
+                "address": null,
+                "lat": 48.827972,
+                "lng": 2.351568,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1018039"
+            },
+            {
+                "name": "Manufacture des Gobelins",
+                "type": "SEE",
+                "description": "Once the dye works for royalty, it is now a museum.",
+                "alt": null,
+                "address": "42, av des Gobelins",
+                "lat": 48.83495,
+                "lng": 2.35312,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q732312"
+            },
+            {
+                "name": "Stade Charléty",
+                "type": "SEE",
+                "description": "The Stade Charlety is a massive multi-sport arena, hosting football (soccer), tennis, rugby and squash matches.",
+                "alt": null,
+                "address": null,
+                "lat": 48.818611,
+                "lng": 2.346667,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q541391"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in France. Lean into what is particular to here.\n\nThings you saw and did today:\n- Louvre Museum — The Louvre (French: Musée du Louvre [myze dy luvʁ] ) is a national art museum in , France. It is located on the Right Bank of the Seine in the city's 1st arrondissement (district) and home to some of the most canonical works of Western art, including the Mona Lisa, Venus de Milo, and Winged Victory. The museum is housed in the Louvre Palace, originally built in the late 12th to 13th century under Philip II.\n- Arc de Triomphe — The Arc de Triomphe de l'Étoile (UK: , US: , French: [aʁk də tʁijɔ̃f də letwal] ; \"Triumphal Arch of the Star\"), often simply called the Arc de Triomphe, is one of the most famous monuments in , France. It is located at the western end of the Champs-Élysées, at the centre of the Place Charles de Gaulle—formerly known as the Place de l'Étoile—named for the star-shaped configuration formed by the convergence of twelve radiating avenues.\n- Arboretum municipal de Verrières-le-Buisson — The Arboretum municipal de Verrières-le-Buisson (1.5 hectares), more formally the Arboretum municipal de Verrières-le-Buisson, Réserve naturelle volontaire Roger de Vilmorin, Maison des Arbres et des Oiseaux, is a municipal arboretum located at 1, voie de l'Aulne, Verrières-le-Buisson, Essonne, Île-de-France, France. It is open weekends without charge.\n- La Bibliothèque Nationale de France — The national library preserves collections of historic documents of both French and international origin. It holds 5,000 Greek manuscripts. You can get a day pass to visit or choose to visit only the expositions the library hosts.\n- Les Frères Tang — The Tang brothers have the biggest Chinese grocery in Paris, occupying several multistory barracks-like buildings tucked into the Olympic housing project. They're known for giving away large balloons during Chinese New Year celebrations. They are one of the rare supermarkets to be open on Sundays.\n- La Cité de la Mode et du Design — Part gallery - part restaurant - part nightclub, La Cite (Les Docks) is a modern building that is instantly recognisable due to being draped on one side with a large neon green shell covering the stairwells and roof the building. Roughly translated in English as The City of Fashion and Design, this is a trendy spot at the weekends and is used for event like Paris Design Week. The restaurant in the building is open all year round.\n- La Butte aux Cailles — A little district within the district. Very charming little streets on a hill on the west end of the 13 district. Nice for lunching/dining activities. This is the place where the band \"Mano Negra\" was hanging around.\n- Manufacture des Gobelins — Once the dye works for royalty, it is now a museum.\n- Stade Charléty — The Stade Charlety is a massive multi-sport arena, hosting football (soccer), tennis, rugby and squash matches.\n\nPlaces you could eat and drink:\n- Phở 14 — For Vietnamese soups, best known in the district.\n- Sputnik\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 55184,
+                "text": "I walked down the Champs-Élysées, the sun shining brightly. The Arc de Triomphe stood tall, a symbol of France's history. I stopped to take a photo, feeling a sense of awe at the grandeur of the monument.\n\nI then made my way to the Musée du Louvre. The museum was vast and filled with incredible art. I spent hours admiring the Mona Lisa, Venus de Milo, and Winged Victory.\n\nI finally stopped for a snack at Phở 14. The pho was delicious, and I enjoyed it while watching people walk by. It was a perfect end to a busy day.",
+                "duration_ms": 3850,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 8,
+                    "words": 100,
+                    "leaked": [
+                        "France"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 55186,
+                "text": "Today I went to the Louvre. The Mona Lisa was there, and I saw Venus de Milo. I walked around the palace, thinking about how beautiful it was.\n\nI went to the Champs-Élysées, and I saw the Arc de Triomphe. I took a picture, and I felt proud. I walked down the street, and I saw people walking.\n\nI went to the Arboretum municipal de Verrières-le-Buisson. I saw trees, and I felt happy. I walked around the trees, and I thought about how big the world is.",
+                "duration_ms": 2817,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 8,
+                    "words": 87,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q19675",
+                "category": "museum",
+                "label": "Louvre Museum",
+                "title": "Louvre",
+                "sitelinks": 169,
+                "km": 4.2,
+                "description": "The Louvre (French: Musée du Louvre [myze dy luvʁ] ) is a national art museum in , France. It is located on the Right Bank of the Seine in the city's 1st arrondissement (district) and home to some of the most canonical works of Western art, including the Mona Lisa, Venus de Milo, and Winged Victory. The museum is housed in the Louvre Palace, originally built in the late 12th to 13th century under Philip II. Remnants of the Medieval Louvre fortress are visible in the basement of the museum. Due to urban expansion, the fortress eventually lost its defensive function, and in 1546 Francis I converted it into the primary residence of the French kings. The building was redesigned and extended many times to form the present Louvre Palace. In 1682, Louis XIV chose the Palace of Versailles for his household, leaving the Louvre primarily as a place to display the royal collection, including, from 1692, a collection of ancient Greek and Roman sculptures. In 1692, the building was occupied by the Académie des Inscriptions et Belles-Lettres and the Académie Royale de Peinture et de Sculpture, which in 1699 held the first of a series of salons. The Académie remained at the Louvre for 100 years. During the French Revolution, the National Assembly decreed that the Louvre should be used as a museum to display the nation's masterpieces. The palace and exhibition space was expanded in the 19th century and again in the 20th. The museum opened on 10 August 1793 with an exhibition of 537 paintings, the majority of the works being royal and confiscated church property. Because of structural problems with the building, the museum was closed from 1796 until 1801. The collection was increased under Napoleon, after the Napoleonic looting of art in Europe, Egypt, and Syria, and the museum was renamed Musée Napoléon, but after Napoleon's abdication, many works seized by his armies were returned to their original owners. The collection was further increased during the reigns of Louis XVIII and Charles X, and during the Second French Empire the museum gained 20,000 pieces. Holdings have grown steadily through donations and bequests since the Third Republic. The collection is divided into eight departments: Egyptian Antiquities; Near Eastern Antiquities; Greek, Etruscan, and Roman Antiquities; Islamic Art; Sculpture; Decorative Arts; Paintings; Prints and Drawings. The Musée du Louvre contains approximately 500,000 objects and displays 35,000 works of art in eight curatorial departments with more than 60,600 m2 (652,000 sq ft) dedicated to the permanent collection. The Louvre exhibits sculptures, objets d'art, paintings, drawings, and archaeological finds. At any given point in time, approximately 38,000 objects from prehistory to the 21st century are being exhibited over an area of 72,735 m2 (782,910 sq ft), making it the largest museum in the world. It received 9.0 million visitors in 2025. It is ranked as the most-visited art museum, and most-visited museum of any category."
+            },
+            {
+                "qid": "Q64436",
+                "category": "monument",
+                "label": "Arc de Triomphe",
+                "title": "Arc de Triomphe",
+                "sitelinks": 85,
+                "km": 7.2,
+                "description": "The Arc de Triomphe de l'Étoile (UK: , US: , French: [aʁk də tʁijɔ̃f də letwal] ; \"Triumphal Arch of the Star\"), often simply called the Arc de Triomphe, is one of the most famous monuments in , France. It is located at the western end of the Champs-Élysées, at the centre of the Place Charles de Gaulle—formerly known as the Place de l'Étoile—named for the star-shaped configuration formed by the convergence of twelve radiating avenues. The monument is situated at the intersection of three arrondissements: the 16th (to the south and west), the 17th (to the north), and the 8th (to the east). Commissioned to honor those who fought and died for France during the French Revolutionary and Napoleonic Wars, the Arc bears the names of French victories and generals engraved on its inner and outer surfaces. Beneath its vault lies the Tomb of the Unknown Soldier from World War I, marked by an eternal flame commemorating unidentified fallen soldiers. The central cohesive element of the Axe historique (\"historical axis\", a sequence of monuments and grand thoroughfares on a route running from the courtyard of the Louvre to the Grande Arche de la Défense), the Arc de Triomphe was designed by Jean-François Chalgrin in 1806; its iconographic programme depicts heroically nude warriors and set the tone for public monuments with triumphant patriotic messages. Inspired by the Arch of Titus in Rome, the Arc de Triomphe has an overall height of 49.54 m (162.5 ft), width of 44.82 m (147.0 ft) and depth of 22.21 m (72.9 ft), while its large vault is 29.19 m (95.8 ft) high and 14.62 m (48.0 ft) wide. The smaller transverse vaults are 18.68 m (61.3 ft) high and 8.44 m (27.7 ft) wide. 's Arc de Triomphe was the tallest triumphal arch until the completion of the Monumento a la Revolución in Mexico City in 1938, which is 67 m (220 ft) high. The Arch of Triumph in Pyongyang, completed in 1982, is modeled on the Arc de Triomphe and is slightly taller at 60 m (197 ft). The Grande Arche in La Défense near is 110 m (361 ft) high, and, if considered to be a triumphal arch, is the world's tallest."
+            },
+            {
+                "qid": "Q2859723",
+                "category": "park / protected area",
+                "label": "Arboretum municipal de Verrières-le-Buisson",
+                "title": "Arboretum municipal de Verrières-le-Buisson",
+                "sitelinks": 3,
+                "km": 10.9,
+                "description": "The Arboretum municipal de Verrières-le-Buisson (1.5 hectares), more formally the Arboretum municipal de Verrières-le-Buisson, Réserve naturelle volontaire Roger de Vilmorin, Maison des Arbres et des Oiseaux, is a municipal arboretum located at 1, voie de l'Aulne, Verrières-le-Buisson, Essonne, Île-de-France, France. It is open weekends without charge. The arboretum was established in 1910 as part of the Arboretum Vilmorin, acquired in 1975 by the municipality, and is now tended by young people 14–25 years in age. It contains more than 200 species of trees from the Northern Hemisphere, as well as several from the Southern Hemisphere. The arboretum is organized as a wooded area, orchard, prairie, pond, and nursery."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q243",
+                "category": "tourist attraction",
+                "label": "Eiffel Tower",
+                "title": "Eiffel Tower",
+                "sitelinks": 191,
+                "km": 6.1,
+                "description": "The Eiffel Tower ( EYE-fəl; French: Tour Eiffel [tuʁ ɛfɛl] ) is a lattice tower on the Champ de Mars in , France. It is named after the engineer Gustave Eiffel, whose company designed and built the tower from 1887 to 1889. Locally nicknamed \"La dame de fer\" (French for \"Iron Lady\") for its use of wrought iron, it was constructed as the centrepiece of the 1889 World's Fair, and to crown the centennial anniversary of the French Revolution. Although initially criticised by some of France's leading artists and intellectuals for its design, it has since become a global cultural icon of France and one of the most recognisable structures in the world. The tower received 5,889,000 visitors in 2022. The Eiffel Tower is the most visited monument with an entrance fee in the world: 6.91 million people ascended it in 2015. It was designated a monument historique in 1964, and was named part of a UNESCO World Heritage Site (\", Banks of the Seine\") in 1991. The tower is 330 metres (1,083 ft) tall, about the same height as an 81-storey building, and the tallest structure in . Its base is square, measuring 125 metres (410 ft) on each side. During its construction, the Eiffel Tower surpassed the Washington Monument to become by far the tallest human-made structure in the world, a title it held for 41 years until the Chrysler Building in New York City was finished in 1930. It was the first structure in the world to surpass both the 200-metre and 300-metre mark in height. Due to the addition of a broadcasting aerial at the top of the tower in 1957, it is now taller than the Chrysler Building by 11 metres (36 ft). Excluding transmitters, the Eiffel Tower is the second tallest free-standing structure in France after the Millau Viaduct. The tower has three levels for visitors, with restaurants on the first and second levels. The top level's upper platform is 276 m (906 ft) above the ground—the highest public observation deck in the European Union. Tickets can be purchased to ascend by stairs or lift to the first and second levels. The climb from ground level to the first level is over 300 steps, as is the climb from the first level to the second, making the entire ascent a 600-step climb. Although there is a staircase to the top level, it is usually accessible only by lift. On this top, third level, is a private apartment built for Gustave Eiffel, who decorated it with furniture made by Jean Lachaise and invited friends such as Thomas Edison."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

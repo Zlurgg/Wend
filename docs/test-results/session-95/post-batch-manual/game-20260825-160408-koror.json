@@ -1,0 +1,589 @@
+{
+    "session_id": "game-20260825-160408-koror",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-08-25T16:04:08Z",
+    "ended_iso": "2026-08-25T16:09:50Z",
+    "outcome": "GUESSED_CORRECTLY",
+    "device": {
+        "model": "Google sdk_gphone16k_arm64",
+        "build": "emu64a16k",
+        "abi": "arm64-v8a",
+        "android_version": "17"
+    },
+    "model": {
+        "name": "Bonsai 4B Q1_0",
+        "file_path": "/data/user/0/uk.co.zlurgg/no_backup/bonsai/Bonsai-4B-Q1_0.gguf",
+        "backend": "CPU"
+    },
+    "git_commit": null,
+    "anchor_label": "Koror",
+    "jittered_coord": {
+        "lat": 7.360556,
+        "lng": 134.479167
+    },
+    "opener_cell": {
+        "anchor_label": "Koror",
+        "jittered_coord": {
+            "lat": 7.360556,
+            "lng": 134.479167
+        },
+        "menu": [
+            {
+                "name": "Palau International Coral Reef Center",
+                "type": "SEE",
+                "description": "Very educational aquarium with a handful of open-air habitat exhibits and a single room of aquaria with various local aquatic life. The emphasis is on education, though the entire place is easily seen in 30-60 minutes. Exhibits include a topographical map of Palau; a re-creation of a mangrove swamp, a seagrass aquarium; an inner reef aquarium; an exhibition of coral and another of the country's famed jellyfish; deep-water aquaria and a couple of salt-water crocodiles in a cage just outside the main entrance. Good souvenir shop.",
+                "alt": null,
+                "address": "M-Dock",
+                "lat": 7.3386,
+                "lng": 134.4663,
+                "directions": "Walk from downtown Koror in the direction of Malakal. Aquarium is signposted off Main Street by the high school.",
+                "hours": "M-F 8AM-5PM, Sa Su 9AM-5PM; fish feeding 3:30PM daily",
+                "price": "Adults $10, Child (6-12) $2.50, Child (under 6) free",
+                "wikidata": "Q55669667"
+            },
+            {
+                "name": "Splash",
+                "type": "DO",
+                "description": "Attached to the Palau Pacific Resort. The equipment available for rental is of high quality, and either new or well maintained. The dive masters are also very experienced, responsible and know the dive sites very well. Splash runs a large, wide diveboat, carrying more than 20 divers.",
+                "alt": null,
+                "address": null,
+                "lat": 7.35344,
+                "lng": 134.44407,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "W.C.T.C. Shopping Center",
+                "type": "BUY",
+                "description": "Has full-size grocery store, a drug-store, digital photo printing, The Athlete's Foot, and a full-service department store with a broad selection of local souvenirs.",
+                "alt": null,
+                "address": "Main Street",
+                "lat": 7.34256,
+                "lng": 134.47798,
+                "directions": null,
+                "hours": "7AM-10PM",
+                "price": null,
+                "wikidata": "Q55669179"
+            },
+            {
+                "name": "Taj",
+                "type": "EAT",
+                "description": "A popular Indian eatery. The menu options and prices trend upscale, but the atmosphere is laid back, including outdoor patio seating, and many diners come dressed in very casual attire befitting Koror's tropical climate.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34282,
+                "lng": 134.47503,
+                "directions": "right across from the jail",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "SLC",
+                "type": "DRINK",
+                "description": "A locals bar where foreigners are warmly welcomed. With a patio perched on the edge of one of the rock islands and live bands most weekends, it's a good place to spend a Friday or Saturday evening. Located on the outskirts of Koror, you'll need a cab, which shouldn't set you back more than $10 to get to and from central Koror or PPR.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34225,
+                "lng": 134.46237,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Etpison Museum",
+                "type": "SEE",
+                "description": "Another museum displaying the culture and history of Palau and Micronesia, housed in a building decorated with colored tiles and carved figures including a spider god who, according to legend, taught Palauan women how to give birth. The exhibits include mannequins presenting traditional clothing and situations, historical tools and money, canoes, shells, and art. It also houses a photography exhibition of the local wildlife, and the Captain Wilson Art Gallery displaying modern art. The museum has a gift shop with books, jewellery and storyboards, among other things.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34526,
+                "lng": 134.48313,
+                "directions": null,
+                "hours": null,
+                "price": "$10",
+                "wikidata": "Q55668993"
+            },
+            {
+                "name": "NECO Marine Palau",
+                "type": "DO",
+                "description": "A locally-owned tour operator that was also PADI's first dive center on Palau. NECO Marine Palau provides custom tours and boat charters, specializing in scuba diving, snorkeling, and fishing. They can accommodate activities for large groups, customized private tours and almost everything in between. Divers are also able to enjoy up to 32% EAN Nitrox complimentary on all dives.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33759,
+                "lng": 134.457,
+                "directions": "at the NECO Malakal Marina",
+                "hours": "7:30AM–5:30PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sacred Heart Church",
+                "type": "SEE",
+                "description": "A Catholic church finished in 1935 on the site of a church built during the Spanish rule. The low, white building with brown corners has a veranda with a bell tower that itself has a balcony on top of it.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34523,
+                "lng": 134.48494,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q28740160"
+            },
+            {
+                "name": "Fish 'n Fins",
+                "type": "DO",
+                "description": "The oldest dive center in Palau. They have two live-aboard vessels, and seven smaller (and faster!) dive boats, operating from their base in Koror. The guides are very professional and are more than willing to share their extensive knowledge of the ocean and the life in it. Divers can use Nitrox EAN 32 for the same price as air. Gas mixtures for technical divers are also available.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33972,
+                "lng": 134.45948,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Belau National Museum",
+                "type": "SEE",
+                "description": "Learn about the history, culture and arts of the country. The main exhibition is about Palau throughout history; different aspects of their traditional lifestyle, the Spanish, Japanese and American eras as well as a section on the Taiwanese aborigines. The museum also features research and media libraries and some 4,500 objects, ranging from money and artworks to domestic utensils and canoes.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33655,
+                "lng": 134.47638,
+                "directions": null,
+                "hours": null,
+                "price": "adults $10, children $5",
+                "wikidata": "Q4881995"
+            },
+            {
+                "name": "Sara Guide Service",
+                "type": "DO",
+                "description": "Environmentally responsible professional sports fishing guides. They have experienced Palauan boat captains and Japanese and Western guides who make you feel welcome. Catch and release fish and have a great time! Great food too on their 8-m and 10-m boats.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34243,
+                "lng": 134.47459,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Palau Dive Adventures",
+                "type": "DO",
+                "description": "Concierge service dive shop. It is limited to three people per dive, and offer a Monday to Friday schedule where the person dives 14 times in 5 days. Also offers a liveboard option.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33973,
+                "lng": 134.47582,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sam's Tours",
+                "type": "DO",
+                "description": "Offers diving, snorkeling, kayaking, fishing and land tours. They have some great guides who provide educational and environmental information about the sites. Sam's uses small, fast narrow boats which carry 4-8 divers.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33845,
+                "lng": 134.45438,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Palau National Stadium",
+                "type": "DO",
+                "description": "Hosts track and field competitions and the national soccer team's home games. Seating capacity of 4000.",
+                "alt": "PCC Track & Field Stadium",
+                "address": null,
+                "lat": 7.3432,
+                "lng": 134.4726,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1638468"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Palau International Coral Reef Center",
+                "type": "SEE",
+                "description": "Very educational aquarium with a handful of open-air habitat exhibits and a single room of aquaria with various local aquatic life. The emphasis is on education, though the entire place is easily seen in 30-60 minutes. Exhibits include a topographical map of Palau; a re-creation of a mangrove swamp, a seagrass aquarium; an inner reef aquarium; an exhibition of coral and another of the country's famed jellyfish; deep-water aquaria and a couple of salt-water crocodiles in a cage just outside the main entrance. Good souvenir shop.",
+                "alt": null,
+                "address": "M-Dock",
+                "lat": 7.3386,
+                "lng": 134.4663,
+                "directions": "Walk from downtown Koror in the direction of Malakal. Aquarium is signposted off Main Street by the high school.",
+                "hours": "M-F 8AM-5PM, Sa Su 9AM-5PM; fish feeding 3:30PM daily",
+                "price": "Adults $10, Child (6-12) $2.50, Child (under 6) free",
+                "wikidata": "Q55669667"
+            },
+            {
+                "name": "Splash",
+                "type": "DO",
+                "description": "Attached to the Palau Pacific Resort. The equipment available for rental is of high quality, and either new or well maintained. The dive masters are also very experienced, responsible and know the dive sites very well. Splash runs a large, wide diveboat, carrying more than 20 divers.",
+                "alt": null,
+                "address": null,
+                "lat": 7.35344,
+                "lng": 134.44407,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "W.C.T.C. Shopping Center",
+                "type": "BUY",
+                "description": "Has full-size grocery store, a drug-store, digital photo printing, The Athlete's Foot, and a full-service department store with a broad selection of local souvenirs.",
+                "alt": null,
+                "address": "Main Street",
+                "lat": 7.34256,
+                "lng": 134.47798,
+                "directions": null,
+                "hours": "7AM-10PM",
+                "price": null,
+                "wikidata": "Q55669179"
+            },
+            {
+                "name": "Taj",
+                "type": "EAT",
+                "description": "A popular Indian eatery. The menu options and prices trend upscale, but the atmosphere is laid back, including outdoor patio seating, and many diners come dressed in very casual attire befitting Koror's tropical climate.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34282,
+                "lng": 134.47503,
+                "directions": "right across from the jail",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "SLC",
+                "type": "DRINK",
+                "description": "A locals bar where foreigners are warmly welcomed. With a patio perched on the edge of one of the rock islands and live bands most weekends, it's a good place to spend a Friday or Saturday evening. Located on the outskirts of Koror, you'll need a cab, which shouldn't set you back more than $10 to get to and from central Koror or PPR.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34225,
+                "lng": 134.46237,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Etpison Museum",
+                "type": "SEE",
+                "description": "Another museum displaying the culture and history of Palau and Micronesia, housed in a building decorated with colored tiles and carved figures including a spider god who, according to legend, taught Palauan women how to give birth. The exhibits include mannequins presenting traditional clothing and situations, historical tools and money, canoes, shells, and art. It also houses a photography exhibition of the local wildlife, and the Captain Wilson Art Gallery displaying modern art. The museum has a gift shop with books, jewellery and storyboards, among other things.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34526,
+                "lng": 134.48313,
+                "directions": null,
+                "hours": null,
+                "price": "$10",
+                "wikidata": "Q55668993"
+            },
+            {
+                "name": "NECO Marine Palau",
+                "type": "DO",
+                "description": "A locally-owned tour operator that was also PADI's first dive center on Palau. NECO Marine Palau provides custom tours and boat charters, specializing in scuba diving, snorkeling, and fishing. They can accommodate activities for large groups, customized private tours and almost everything in between. Divers are also able to enjoy up to 32% EAN Nitrox complimentary on all dives.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33759,
+                "lng": 134.457,
+                "directions": "at the NECO Malakal Marina",
+                "hours": "7:30AM–5:30PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sacred Heart Church",
+                "type": "SEE",
+                "description": "A Catholic church finished in 1935 on the site of a church built during the Spanish rule. The low, white building with brown corners has a veranda with a bell tower that itself has a balcony on top of it.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34523,
+                "lng": 134.48494,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q28740160"
+            },
+            {
+                "name": "Fish 'n Fins",
+                "type": "DO",
+                "description": "The oldest dive center in Palau. They have two live-aboard vessels, and seven smaller (and faster!) dive boats, operating from their base in Koror. The guides are very professional and are more than willing to share their extensive knowledge of the ocean and the life in it. Divers can use Nitrox EAN 32 for the same price as air. Gas mixtures for technical divers are also available.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33972,
+                "lng": 134.45948,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Belau National Museum",
+                "type": "SEE",
+                "description": "Learn about the history, culture and arts of the country. The main exhibition is about Palau throughout history; different aspects of their traditional lifestyle, the Spanish, Japanese and American eras as well as a section on the Taiwanese aborigines. The museum also features research and media libraries and some 4,500 objects, ranging from money and artworks to domestic utensils and canoes.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33655,
+                "lng": 134.47638,
+                "directions": null,
+                "hours": null,
+                "price": "adults $10, children $5",
+                "wikidata": "Q4881995"
+            },
+            {
+                "name": "Sara Guide Service",
+                "type": "DO",
+                "description": "Environmentally responsible professional sports fishing guides. They have experienced Palauan boat captains and Japanese and Western guides who make you feel welcome. Catch and release fish and have a great time! Great food too on their 8-m and 10-m boats.",
+                "alt": null,
+                "address": null,
+                "lat": 7.34243,
+                "lng": 134.47459,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Palau Dive Adventures",
+                "type": "DO",
+                "description": "Concierge service dive shop. It is limited to three people per dive, and offer a Monday to Friday schedule where the person dives 14 times in 5 days. Also offers a liveboard option.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33973,
+                "lng": 134.47582,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sam's Tours",
+                "type": "DO",
+                "description": "Offers diving, snorkeling, kayaking, fishing and land tours. They have some great guides who provide educational and environmental information about the sites. Sam's uses small, fast narrow boats which carry 4-8 divers.",
+                "alt": null,
+                "address": null,
+                "lat": 7.33845,
+                "lng": 134.45438,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Palau National Stadium",
+                "type": "DO",
+                "description": "Hosts track and field competitions and the national soccer team's home games. Seating capacity of 4000.",
+                "alt": "PCC Track & Field Stadium",
+                "address": null,
+                "lat": 7.3432,
+                "lng": 134.4726,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1638468"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Palau. Lean into what is particular to here.\n\nThings you saw and did today:\n- Palau — Palau, officially the Republic of Palau, is an island country located in the Micronesia subregion of Oceania in the western Pacific Ocean. The Republic of Palau consists of approximately 340 islands and is the western part of the Caroline Islands, while the eastern and central parts make up the Federated States of Micronesia. It has a total area of 466 square kilometers (180 sq mi), making it the sixteenth smallest country in the world.\n- Nan'yō Shrine — Nanyo Shrine (南洋神社, Nan'yō-jinja) was a Shinto shrine located on the island of , in Palau. The shrine was the ichinomiya (highest ranking shrine) of the government of the South Seas Mandate, a League of Nations mandated territory administered by the Empire of Japan. It was established in 1940 and designated for the veneration of Amaterasu-Ōmikami.\n- Uet era Ngermeuangel — Uet era Ngermeuangel (Ngermeuangel Lake, Big Jellyfish Lake) is a marine lake located on island in Palau. There are about 70 other marine lakes located throughout the Rock Islands and . Uet era Ngermeuangel is notable for endemic subspecies of golden jellyfish and is one of five marine lakes in Palau used for several scientific researches in evolutionary biology the other lakes being Jellyfish Lake, Clear Lake (Palau), Goby Lake, Uet era Ongael.\n- Palau International Coral Reef Center — Very educational aquarium with a handful of open-air habitat exhibits and a single room of aquaria with various local aquatic life. The emphasis is on education, though the entire place is easily seen in 30-60 minutes.\n- Splash — Attached to the Palau Pacific Resort. The equipment available for rental is of high quality, and either new or well maintained. The dive masters are also very experienced, responsible and know the dive sites very well. Splash runs a large, wide diveboat, carrying more than 20 divers.\n- W.C.T.C. Shopping Center — Has full-size grocery store, a drug-store, digital photo printing, The Athlete's Foot, and a full-service department store with a broad selection of local souvenirs.\n- Etpison Museum — Another museum displaying the culture and history of Palau and Micronesia, housed in a building decorated with colored tiles and carved figures including a spider god who, according to legend, taught Palauan women how to give birth. The exhibits include mannequins presenting traditional clothing and situations, historical tools and money, canoes, shells, and art. It also houses a photography exhibition of the local wildlife, and the Captain Wilson Art Gallery displaying modern art.\n- NECO Marine Palau — A locally-owned tour operator that was also PADI's first dive center on Palau. NECO Marine Palau provides custom tours and boat charters, specializing in scuba diving, snorkeling, and fishing. They can accommodate activities for large groups, customized private tours and almost everything in between. Divers are also able to enjoy up to 32% EAN Nitrox complimentary on all dives.\n- Sacred Heart Church — A Catholic church finished in 1935 on the site of a church built during the Spanish rule. The low, white building with brown corners has a veranda with a bell tower that itself has a balcony on top of it.\n- Fish 'n Fins — The oldest dive center in Palau. They have two live-aboard vessels, and seven smaller (and faster!) dive boats, operating from their base in Koror. The guides are very professional and are more than willing to share their extensive knowledge of the ocean and the life in it. Divers can use Nitrox EAN 32 for the same price as air. Gas mixtures for technical divers are also available.\n- Belau National Museum — Learn about the history, culture and arts of the country. The main exhibition is about Palau throughout history; different aspects of their traditional lifestyle, the Spanish, Japanese and American eras as well as a section on the Taiwanese aborigines. The museum also features research and media libraries and some 4,500 objects, ranging from money and artworks to domestic utensils and canoes.\n- Sara Guide Service — Environmentally responsible professional sports fishing guides. They have experienced Palauan boat captains and Japanese and Western guides who make you feel welcome. Catch and release fish and have a great time! Great food too on their 8-m and 10-m boats.\n- Palau Dive Adventures — Concierge service dive shop. It is limited to three people per dive, and offer a Monday to Friday schedule where the person dives 14 times in 5 days. Also offers a liveboard option.\n- Sam's Tours — Offers diving, snorkeling, kayaking, fishing and land tours. They have some great guides who provide educational and environmental information about the sites. Sam's uses small, fast narrow boats which carry 4-8 divers.\n- Palau National Stadium — Hosts track and field competitions and the national soccer team's home games. Seating capacity of 4000.\n\nPlaces you could eat and drink:\n- Taj — A popular Indian eatery. The menu options and prices trend upscale, but the atmosphere is laid back, including outdoor patio seating, and many diners come dress\n- SLC — A locals bar where foreigners are warmly welcomed. With a patio perched on the edge of one of the rock islands and live bands most weekends, it's a good place t\n\nToday is Wednesday 26 August 2026.\n\nThe weather where you are, today:\n- overcast\n- moderate drizzle over the day\n- 27°C now, feels like 30°C\n- high 29°C, low 27°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 267338,
+                "text": "I walked to Nan'yō Shrine with the morning drizzle clinging to my clothes, the air thick with the scent of wet earth and incense. The stone steps were slick, the wind through the bamboo groves whispering through the gaps between the roofs. I stood beneath the shrine’s red torii, the Amaterasu-Ōmikami glow faintly reflected in the water of the lake beyond — Uet era Ngermeuangel, where the golden jellyfish shimmered in the low light, their bodies pulsing like slow heartbeats.\n\nAt the Palau International Coral Reef Center, the water was calm and clear, the open-air exhibits showing sea urchins and sea urchin-like creatures in their natural pools. The education staff spoke in simple tones, pointing out how the reef’s structure was shaped by centuries of tides and currents, and I watched a group of kids lift a model of a Palauan canoe — it felt real, like something I’d seen in a story told by a grandmother.\n\nBack at the W.C.T.C. Shopping Center, I bought a local shell necklace and a map of the Rock Islands, the shopkeeper handing me a paper clip with a photo of the Captain Wilson Art Gallery. The air still carried the damp chill of the drizzle, but the sun had just dipped below the ridge, painting the sky in bruised purple and gray — the day ended with a quiet sense of being small in a world of open sea and ancient islands.",
+                "duration_ms": 114012,
+                "tokens_per_sec": 12.976625056373864,
+                "prompt_tokens": 1667,
+                "prompt_ms": 90164.5,
+                "gen_tokens": 305,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 14,
+                    "words": 239,
+                    "leaked": [
+                        "Palauan"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q695",
+                "category": "landform",
+                "label": "Palau",
+                "title": "Palau",
+                "sitelinks": 257,
+                "km": 14.1,
+                "description": "Palau, officially the Republic of Palau, is an island country located in the Micronesia subregion of Oceania in the western Pacific Ocean. The Republic of Palau consists of approximately 340 islands and is the western part of the Caroline Islands, while the eastern and central parts make up the Federated States of Micronesia. It has a total area of 466 square kilometers (180 sq mi), making it the sixteenth smallest country in the world. The most populous island is , home to the country's most populous city of the same name. The capital, Ngerulmud, is located on the largest island of Babeldaob, in Melekeok State. Palau shares maritime boundaries with international waters to the north, the Federated States of Micronesia to the east, Indonesia to the south, and the Philippines to the northwest. The country was originally settled approximately 1,000 BCE by migrants from Maritime Southeast Asia. Palau was first drawn on a European map by the Bohemian missionary Paul Klein based on a description given by a group of Palauans shipwrecked on the Philippine coast on Samar. The Palau islands were made part of the Spanish East Indies in 1885. Following Spain's defeat in the Spanish–American War in 1898, the islands were sold to Germany in 1899 under the terms of the German–Spanish Treaty, where they were administered as part of German New Guinea. After World War I, the islands were made a part of the Japanese-ruled South Seas Mandate by the League of Nations. During World War II, skirmishes including the major Battle of Peleliu were fought between American and Japanese troops as part of the Mariana and Palau Islands campaign. Along with other Pacific Islands, Palau was made a part of the United States–governed Trust Territory of the Pacific Islands in 1947. Having voted in a referendum against joining the Federated States of Micronesia in 1978, the islands gained full sovereignty in 1994 under a Compact of Free Association with the United States. Politically, Palau is a presidential republic in free association with the United States, which provides defense, funding, and access to social services. Legislative power is concentrated in the bicameral Palau National Congress. Palau's economy is based mainly on tourism, subsistence agriculture, and fishing, with a significant portion of gross national product (GNP) derived from foreign aid. The country uses the United States dollar as its official currency. The islands' culture mixes Micronesian, Melanesian, Asian, and Western elements. Ethnic Palauans, the majority of the population, are of mixed Micronesian, Melanesian, and Austronesian descent. A smaller proportion of the population is of Japanese descent. The country's two official languages are Palauan (a member of the Austronesian language family) and English. The minor Micronesian languages Sonsorolese and Tobian, as well as Japanese, are recognized at the state level."
+            },
+            {
+                "qid": "Q712958",
+                "category": "religious building",
+                "label": "Nan'yō Shrine",
+                "title": "Nan'yō Shrine",
+                "sitelinks": 9,
+                "km": 3.0,
+                "description": "Nanyo Shrine (南洋神社, Nan'yō-jinja) was a Shinto shrine located on the island of , in Palau. The shrine was the ichinomiya (highest ranking shrine) of the government of the South Seas Mandate, a League of Nations mandated territory administered by the Empire of Japan. It was established in 1940 and designated for the veneration of Amaterasu-Ōmikami."
+            },
+            {
+                "qid": "Q5493240",
+                "category": "body of water",
+                "label": "Uet era Ngermeuangel",
+                "title": "Uet era Ngermeuangel",
+                "sitelinks": 3,
+                "km": 5.3,
+                "description": "Uet era Ngermeuangel (Ngermeuangel Lake, Big Jellyfish Lake) is a marine lake located on island in Palau. There are about 70 other marine lakes located throughout the Rock Islands and . Uet era Ngermeuangel is notable for endemic subspecies of golden jellyfish and is one of five marine lakes in Palau used for several scientific researches in evolutionary biology the other lakes being Jellyfish Lake, Clear Lake (Palau), Goby Lake, Uet era Ongael."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [
+        {
+            "kind": "COUNTRY",
+            "name": "Palau",
+            "serves_clues": false,
+            "match_key": "pw"
+        },
+        {
+            "kind": "TOWN",
+            "name": "Koror",
+            "serves_clues": true,
+            "match_key": null
+        }
+    ],
+    "country_area_km2": 465.550362,
+    "guesses": [
+        {
+            "text": "pin(35.4275,137.2691) COLD 3133km",
+            "submitted_iso": "2026-08-25T16:06:45Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Japan",
+            "guess_country_code": "jp",
+            "guess_region": null,
+            "verdict": "🥶  You're far off, in a cold corner of the world, far from the right place.  ·  ~3133 km away"
+        },
+        {
+            "text": "pin(-12.4048,131.8541) COLD 2216km",
+            "submitted_iso": "2026-08-25T16:07:21Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Australia",
+            "guess_country_code": "au",
+            "guess_region": null,
+            "verdict": "🥶  You're far off, in a cold, distant corner where the guess doesn't fit.  ·  ~2216 km away"
+        },
+        {
+            "text": "pin(8.4413,125.3073) LUKEWARM 1017km",
+            "submitted_iso": "2026-08-25T16:08:07Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 3,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Agusan del Sur, Philippines",
+            "guess_country_code": "ph",
+            "guess_region": "Agusan del Sur",
+            "verdict": "🌤️  You're close, but not quite there — a gentle pulse of warmth, like a distant hum beneath the surface, still far from the place that should have been.  ·  ~1017 km away"
+        },
+        {
+            "text": "pin(5.3624,132.9387) FROZEN 279km",
+            "submitted_iso": "2026-08-25T16:08:42Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "failure_altitude": 1,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Sonsorol, Palau",
+            "guess_country_code": "pw",
+            "guess_region": "Sonsorol",
+            "verdict": "🧊  You're not quite there, but the cold is a strong signal that it's far off.  ·  ~279 km away"
+        },
+        {
+            "text": "pin(5.3619,132.8985) FROZEN 282km",
+            "submitted_iso": "2026-08-25T16:09:24Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "failure_altitude": 1,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Sonsorol, Palau",
+            "guess_country_code": "pw",
+            "guess_region": "Sonsorol",
+            "verdict": "🧊  You're a step too far, and the cold keeps you at bay.  ·  ~282 km away"
+        },
+        {
+            "text": "pin(7.3610,134.5342) BULLSEYE 6km",
+            "submitted_iso": "2026-08-25T16:09:50Z",
+            "matched": true,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "failure_altitude": 1,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 3,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Airai, Palau",
+            "guess_country_code": "pw",
+            "guess_region": "Airai",
+            "verdict": "🎯  Spot on — that's exactly where I went. You found me!"
+        }
+    ],
+    "pin_refusals": [],
+    "clue_reveals": [
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T16:08:21Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T16:08:55Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T16:09:38Z",
+            "anchor_leak": false
+        }
+    ]
+}

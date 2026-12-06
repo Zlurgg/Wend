@@ -1,0 +1,132 @@
+Apple  683 openers   ·   Bonsai  485 openers   ·   5-grams, share of games
+
+====================================================================================
+SHARED — present on BOTH backends under DIFFERENT prompts
+→ the trustworthy column. A small-model universal; a prompt rail is unlikely to move it.
+====================================================================================
+phrase                                                   Apple    Bonsai      diff
+------------------------------------------------------------------------------------
+i sat on a bench                                          3.7%      8.2%     -4.6pp
+i saw a group of                                          2.2%      4.7%     -2.5pp
+i felt like i was                                         1.2%      1.0%     +0.1pp
+air was thick with the                                    1.0%      2.9%     -1.9pp
+the view from the top                                     0.9%      1.2%     -0.4pp
+the air was thick with                                    0.9%      5.6%     -4.7pp
+and the sound of the                                      1.2%      0.8%     +0.3pp
+the water was clear and                                   0.7%      1.2%     -0.5pp
+the sky was overcast and                                  0.7%      0.8%     -0.1pp
+the air was cool and                                      3.5%      0.6%     +2.9pp
+on a bench and watched                                    3.8%      0.6%     +3.2pp
+sat on a bench and                                        3.7%      0.6%     +3.0pp
+sky was overcast and the                                  0.7%      0.6%     +0.1pp
+i watched a group of                                      0.6%      1.9%     -1.3pp
+i walked back to the                                      0.6%      0.8%     -0.2pp
+the heat of the day                                       0.6%      2.1%     -1.5pp
+view from the top was                                     0.6%      1.0%     -0.4pp
+thick with the smell of                                   0.6%      9.5%     -8.9pp
+i sat by the window                                       0.6%      0.6%     -0.0pp
+was thick with the scent                                  0.6%      1.0%     -0.4pp
+thick with the scent of                                   0.6%     13.4%    -12.8pp
+but i didn t mind                                         0.6%      1.0%     -0.4pp
+the sun dipped below the                                  0.4%      1.0%     -0.6pp
+and sat on a bench                                        0.4%      1.4%     -1.0pp
+was thick with the smell                                  0.4%      2.1%     -1.6pp
+
+====================================================================================
+APPLE-LEANING
+→ hypothesis only — confounded with prompt era. Worth a rail ONLY if a read confirms it.
+====================================================================================
+phrase                                                   Apple    Bonsai      diff
+------------------------------------------------------------------------------------
+i felt a sense of                                        24.7%      0.0%    +24.7pp
+and i felt a sense                                       13.0%      0.0%    +13.0pp
+today was a clear day                                    11.3%      0.0%    +11.3pp
+i started my day at                                      11.0%      0.0%    +11.0pp
+i saw a lot of                                           10.8%      0.0%    +10.8pp
+felt a sense of peace                                    10.1%      0.0%    +10.1pp
+day i went to the                                        10.1%      0.0%    +10.1pp
+a sense of peace and                                      9.4%      0.0%     +9.4pp
+finally i went to the                                     9.4%      0.0%     +9.4pp
+today was a good day                                      8.8%      0.0%     +8.8pp
+was a good day i                                          8.8%      0.0%     +8.8pp
+started my day at the                                     8.3%      0.0%     +8.3pp
+learned about the history of                              7.6%      0.0%     +7.6pp
+about the history of the                                  7.6%      0.0%     +7.6pp
+came to an end i                                          7.6%      0.0%     +7.6pp
+i ended my day at                                         7.5%      0.0%     +7.5pp
+day came to an end                                        7.5%      0.0%     +7.5pp
+the day came to an                                        7.5%      0.0%     +7.5pp
+as the day came to                                        7.5%      0.0%     +7.5pp
+i learned a lot about                                     7.2%      0.0%     +7.2pp
+today was a day of                                        6.4%      0.0%     +6.4pp
+felt a sense of awe                                       6.3%      0.0%     +6.3pp
+i learned about the history                               6.3%      0.0%     +6.3pp
+was a clear day but                                       6.1%      0.0%     +6.1pp
+today i went to the                                       6.0%      0.0%     +6.0pp
+
+====================================================================================
+BONSAI-LEANING
+→ shown for symmetry: it is what the Apple column looks like when the model is NOT ours.
+====================================================================================
+phrase                                                   Apple    Bonsai      diff
+------------------------------------------------------------------------------------
+the air thick with the                                    0.3%     18.6%    -18.3pp
+wind carried the scent of                                 0.0%     18.1%    -18.1pp
+the wind carried the scent                                0.0%     18.1%    -18.1pp
+and the wind carried the                                  0.0%     14.8%    -14.8pp
+thick with the scent of                                   0.6%     13.4%    -12.8pp
+air thick with the scent                                  0.0%     11.1%    -11.1pp
+at the edge of the                                        0.0%     10.9%    -10.9pp
+thick with the smell of                                   0.6%      9.5%     -8.9pp
+carried the scent of wet                                  0.0%      8.5%     -8.5pp
+and the air smelled of                                    0.0%      8.2%     -8.2pp
+scent of wet earth and                                    0.0%      7.0%     -7.0pp
+the scent of wet earth                                    0.0%      7.0%     -7.0pp
+the scent of pine and                                     0.1%      7.0%     -6.9pp
+just enough to make the                                   0.0%      6.4%     -6.4pp
+the air smelled of wet                                    0.0%      6.4%     -6.4pp
+air thick with the smell                                  0.1%      6.2%     -6.0pp
+casting long shadows across the                           0.0%      6.0%     -6.0pp
+the wind tugging at my                                    0.0%      5.4%     -5.4pp
+the scent of salt and                                     0.1%      5.4%     -5.2pp
+wind carried the sound of                                 0.0%      5.2%     -5.2pp
+the wind carried the sound                                0.0%      4.9%     -4.9pp
+the wind carried the faint                                0.0%      4.7%     -4.7pp
+the air was thick with                                    0.9%      5.6%     -4.7pp
+i sat on a bench                                          3.7%      8.2%     -4.6pp
+felt the chill of the                                     0.0%      4.5%     -4.5pp
+
+====================================================================================
+PROMPT CONTROL — the same model under V11 vs MINIMAL
+→ the only confound-free column here. V11 n=606, MINIMAL n=32.
+→ a rate that HOLDS across a stripped prompt is the MODEL's and no rail will move it.
+→ MINIMAL is a DIFFERENT anchor draw, so place variance is in this column, not just prompt.
+====================================================================================
+phrase                                       V11   MINIMAL      95% CI (MINIMAL)   verdict
+------------------------------------------------------------------------------------
+i felt a sense of                          25.1%     25.0%            13.3–42.1%     holds
+learned about the history of                7.9%      9.4%             3.2–24.2%     holds
+about the history of the                    7.3%      9.4%             3.2–24.2%     holds
+a sense of peace and                        9.4%      6.2%             1.7–20.1%     holds
+was a clear day but                         6.1%      9.4%             3.2–24.2%     holds
+felt a sense of awe                         6.8%      3.1%             0.6–15.7%     holds
+felt a sense of peace                      10.4%      6.2%             1.7–20.1%     holds
+and i felt a sense                         13.5%      9.4%             3.2–24.2%     holds
+i learned a lot about                       7.9%      3.1%             0.6–15.7%     holds
+today i went to the                         6.6%      0.0%             0.0–10.7%     holds
+today was a clear day                      11.1%     18.8%             8.9–35.3%     holds
+day i went to the                          11.1%      3.1%             0.6–15.7%     holds
+i ended my day at                           7.4%     15.6%             6.9–31.8%     holds
+i saw a lot of                             11.7%      3.1%             0.6–15.7%     holds
+i learned about the history                 6.1%     15.6%             6.9–31.8%    prompt
+today was a good day                        9.9%      0.0%             0.0–10.7%     holds
+was a good day i                            9.9%      0.0%             0.0–10.7%     holds
+finally i went to the                      10.1%      0.0%             0.0–10.7%     holds
+today was a day of                          5.6%     21.9%            11.0–38.8%    prompt
+started my day at the                       7.9%     25.0%            13.3–42.1%    prompt
+came to an end i                            6.6%     28.1%            15.6–45.4%    prompt
+day came to an end                          6.4%     28.1%            15.6–45.4%    prompt
+the day came to an                          6.4%     28.1%            15.6–45.4%    prompt
+as the day came to                          6.4%     28.1%            15.6–45.4%    prompt
+i started my day at                        10.4%     34.4%            20.4–51.7%    prompt
+

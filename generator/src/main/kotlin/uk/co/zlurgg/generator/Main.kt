@@ -1,0 +1,198 @@
+package uk.co.zlurgg.generator
+
+import java.io.File
+import kotlin.system.exitProcess
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import uk.co.zlurgg.game.FileRecordSink
+import uk.co.zlurgg.game.GameSession
+import uk.co.zlurgg.game.Phase
+import uk.co.zlurgg.game.ModelRoute
+import uk.co.zlurgg.game.armRailsFor
+import uk.co.zlurgg.game.buildGameSession
+import uk.co.zlurgg.game.defaultAppScope
+import uk.co.zlurgg.harness.Anchor
+import uk.co.zlurgg.harness.BatchJson
+
+private const val USAGE =
+    "usage: wend-gen --writer apple --fm-writer <binary> --n <count> --out <dir> [--anchors <ab-anchors.json>] [--arm <name>]"
+private const val ANCHORS_FILE = "ab-anchors.json"
+private const val MINUTES_PER_GAME = 5L
+
+private const val EXIT_OK = 0
+private const val EXIT_INCOMPLETE = 1
+private const val EXIT_REFUSED = 2
+
+internal data class Options(val fmWriter: File, val n: Int?, val out: File, val anchors: File?, val arm: String? = null)
+
+/** The options, or the reason they are unusable. `--n` may only be left out when `--anchors` replaces the draw. */
+internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
+    require(args.size % 2 == 0) { "every flag takes a value" }
+    val flags = args.toList().chunked(2).associate { (flag, value) -> flag to value }
+    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm")
+    require(unknown.isEmpty()) { "unknown flag: ${unknown.joinToString()}" }
+    require(flags["--writer"] == "apple") { "--writer accepts only apple, got ${flags["--writer"]}" }
+    val n = flags["--n"]?.let { requireNotNull(it.toIntOrNull()?.takeIf { v -> v > 0 }) { "--n must be a positive count, got $it" } }
+    val anchors = flags["--anchors"]?.let(::File)
+    require(n != null || anchors != null) { "--n is required on a fresh draw" }
+    // S149 — an arm goes through the resolver, so an unknown name is fatal here rather than a silent default.
+    val arm = flags["--arm"]?.also { requireNotNull(armRailsFor(ModelRoute.APPLE, it)) { "--arm: unknown arm $it" } }
+    Options(
+        fmWriter = File(requireNotNull(flags["--fm-writer"]) { "--fm-writer is required" }),
+        n = n,
+        out = File(requireNotNull(flags["--out"]) { "--out is required" }),
+        anchors = anchors,
+        arm = arm,
+    )
+}
+
+/**
+ * Why this `--out` cannot take this run, or null if it can.
+ *
+ * A fresh draw must not find an [ANCHORS_FILE]: capture reaches `BATCH_DONE` even on a failed write,
+ * so a stale list would replay as a "fresh draw". Existing records are refused either way, because
+ * "the records in this directory" is what completion counts and what the review reads.
+ */
+internal fun refusal(options: Options): String? {
+    val held = options.out.listFiles().orEmpty()
+    if (held.any(::isRecord)) return "${options.out} already holds game records — use a new --out"
+    val present = File(options.out, ANCHORS_FILE)
+    if (options.anchors == null) {
+        return if (present.exists()) "${options.out} already holds $ANCHORS_FILE and this is a fresh draw" else null
+    }
+    if (!options.anchors.isFile) return "--anchors: no such file ${options.anchors}"
+    if (present.exists() && present.readText() != options.anchors.readText()) {
+        return "${options.out} already holds a different $ANCHORS_FILE"
+    }
+    return null
+}
+
+internal data class Completion(val missing: List<String>, val clueless: List<String>)
+
+/**
+ * What was WRITTEN against what was captured (S128) — `runLadders` reaches `BATCH_DONE` through
+ * per-game failures. And a written record is not a whole game: a clue that throws is caught per
+ * attempt and the game still finalizes, so a writer lost after the last opener leaves [clueless].
+ */
+internal fun completion(anchorLabels: List<String>, recordTexts: List<String>): Completion {
+    val records = recordTexts.map { Json.parseToJsonElement(it).jsonObject }
+    fun label(record: JsonObject) = record["anchor_label"]!!.jsonPrimitive.content
+    val unclaimed = records.map(::label).toMutableList()
+    return Completion(
+        missing = anchorLabels.filterNot(unclaimed::remove),
+        clueless = records.filter { record ->
+            record["clue_reveals"]!!.jsonArray.none { !it.jsonObject["text"]?.jsonPrimitive?.contentOrNull.isNullOrBlank() }
+        }.map(::label),
+    )
+}
+
+/** Anchors the random picker did not draw: it falls back to the curated list on a failed fetch and sets no `resolvedTitle`. */
+internal fun notDrawn(anchors: List<Anchor>): List<String> = anchors.filter { it.resolvedTitle == null }.map { it.label }
+
+private fun isRecord(file: File) = file.name.startsWith("game-") && file.name.endsWith(".json")
+
+private fun readAnchors(text: String): List<Anchor> =
+    BatchJson.decodeFromString(ListSerializer(Anchor.serializer()), text)
+
+private fun gitCommit(): String? {
+    val git = ProcessBuilder("git", "rev-parse", "--short", "HEAD").redirectErrorStream(true).start()
+    val output = git.inputStream.bufferedReader().readText().trim()
+    return output.takeIf { git.waitFor() == 0 }
+}
+
+/** The phase the session settled in, or null if it did not settle within [minutes]. */
+private fun awaitSettled(session: GameSession, minutes: Long): Phase? = runBlocking {
+    withTimeoutOrNull(minutes * 60_000L) {
+        while (session.state.value.phase != Phase.BATCH_DONE && session.state.value.phase != Phase.ERROR) delay(500)
+        session.state.value.phase
+    }
+}
+
+private fun generate(options: Options): Int {
+    refusal(options)?.let { System.err.println("wend-gen: refused — $it"); return EXIT_REFUSED }
+    val commit = gitCommit()
+        ?: run { System.err.println("wend-gen: refused — not in a git checkout, so the records could not name their commit"); return EXIT_REFUSED }
+
+    // The app's arm unless `--arm` names another, explicitly: `buildGameSession` still defaults to BASELINE (S119/S121/S137).
+    // S162 — the writer is Apple (`--writer apple` is the only one), so the route is Apple.
+    val rails = armRailsFor(ModelRoute.APPLE, options.arm)!!
+    val narrator = runCatching { FmWriterNarrator(options.fmWriter, rails) }.getOrElse {
+        System.err.println("wend-gen: refused — fm-writer at ${options.fmWriter}: ${it.message}")
+        return EXIT_REFUSED
+    }
+    println("writer: ${narrator.modelName} — ${narrator.backend}")
+    println("arm: ${options.arm ?: "default"}")
+    println("git_commit: $commit")
+
+    val sink = FileRecordSink(options.out)
+    fun session() = buildGameSession(narrator = narrator, appScope = defaultAppScope(), recorder = sink, gitCommit = commit, armRails = rails)
+
+    if (options.anchors != null) {
+        runCatching { readAnchors(options.anchors.readText()) }.onFailure {
+            System.err.println("wend-gen: refused — ${options.anchors} is not an anchor list: ${it.message}")
+            return EXIT_REFUSED
+        }
+        if (!sink.writeBlob(ANCHORS_FILE, options.anchors.readText())) {
+            System.err.println("wend-gen: could not write $ANCHORS_FILE to ${options.out}")
+            return EXIT_INCOMPLETE
+        }
+        if (options.n != null) println("replaying ${options.anchors}; --n ignored")
+    } else {
+        val n = options.n!!
+        val capture = session()
+        capture.captureAnchors(n)
+        val phase = awaitSettled(capture, n * MINUTES_PER_GAME)
+        println("capture: ${phase ?: "TIMED OUT"} — ${capture.state.value.loadingDetail}")
+        if (phase != Phase.BATCH_DONE || sink.readBlob(ANCHORS_FILE) == null) {
+            System.err.println("wend-gen: capture did not write $ANCHORS_FILE")
+            return EXIT_INCOMPLETE
+        }
+        val curated = notDrawn(readAnchors(sink.readBlob(ANCHORS_FILE)!!))
+        if (curated.isNotEmpty()) {
+            curated.forEach { println("NOT DRAWN: $it") }
+            System.err.println("wend-gen: the draw fell back to the curated list — run again on a new --out")
+            return EXIT_INCOMPLETE
+        }
+    }
+
+    val labels = readAnchors(sink.readBlob(ANCHORS_FILE)!!).map { it.label }
+    println("anchors: ${labels.size}${options.n?.let { " of $it requested" }.orEmpty()}")
+
+    val session = session()
+    session.generateCapturedLadders()
+    val phase = awaitSettled(session, maxOf(options.n ?: 0, labels.size) * MINUTES_PER_GAME)
+    println("generate: ${phase ?: "TIMED OUT"} — ${session.state.value.loadingDetail}")
+
+    val records = options.out.listFiles().orEmpty().filter(::isRecord).sortedBy { it.name }
+    val done = completion(labels, records.map { it.readText() })
+    records.forEach { println("wrote ${it.path}") }
+    println("records: ${records.size} of ${labels.size} anchors")
+    done.missing.forEach { println("MISSING: $it") }
+    done.clueless.forEach { println("NO CLUES: $it") }
+
+    // Only on a settled batch: after a timeout a game may still be holding the writer.
+    if (phase == Phase.BATCH_DONE) narrator.close()
+    return if (phase == Phase.BATCH_DONE && done.missing.isEmpty() && done.clueless.isEmpty()) EXIT_OK else EXIT_INCOMPLETE
+}
+
+fun main(args: Array<String>) {
+    val options = parseOptions(args).getOrElse {
+        System.err.println("wend-gen: ${it.message}\n$USAGE")
+        exitProcess(EXIT_REFUSED)
+    }
+    // Always through exitProcess: the app scope and OkHttp's threads would keep the JVM alive.
+    exitProcess(
+        runCatching { generate(options) }.getOrElse {
+            System.err.println("wend-gen: failed — $it")
+            EXIT_INCOMPLETE
+        },
+    )
+}

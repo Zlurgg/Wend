@@ -1,0 +1,242 @@
+[
+    {
+        "label": "Rochester (New York)",
+        "lat": 43.1656,
+        "lng": -77.6114,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Rochester (New York)"
+    },
+    {
+        "label": "Berneray",
+        "lat": 57.719444,
+        "lng": -7.186389,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Berneray"
+    },
+    {
+        "label": "Buffalo",
+        "lat": 42.892,
+        "lng": -78.857,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Buffalo"
+    },
+    {
+        "label": "Oulu",
+        "lat": 65.0167,
+        "lng": 25.4667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Oulu"
+    },
+    {
+        "label": "Tombstone Territorial Park",
+        "lat": 64.5756,
+        "lng": -138.479,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tombstone Territorial Park"
+    },
+    {
+        "label": "Bangkok/Phahonyothin",
+        "lat": 13.84441,
+        "lng": 100.57915,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bangkok/Phahonyothin"
+    },
+    {
+        "label": "Nashville",
+        "lat": 36.16223,
+        "lng": -86.77434,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nashville"
+    },
+    {
+        "label": "Budaörs",
+        "lat": 47.46,
+        "lng": 18.9543,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Budaörs"
+    },
+    {
+        "label": "Columbia (South Carolina)",
+        "lat": 34.000556,
+        "lng": -81.044167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Columbia (South Carolina)"
+    },
+    {
+        "label": "Kraków",
+        "lat": 50.06185,
+        "lng": 19.93686,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kraków"
+    },
+    {
+        "label": "Dhilba Guuranda–Innes National Park",
+        "lat": -35.2409,
+        "lng": 136.8866,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dhilba Guuranda–Innes National Park"
+    },
+    {
+        "label": "Sturgeon Bay",
+        "lat": 44.8339,
+        "lng": -87.379,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sturgeon Bay"
+    },
+    {
+        "label": "Arequipa",
+        "lat": -16.39876389,
+        "lng": -71.53688333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Arequipa"
+    },
+    {
+        "label": "Baltimore/Midtown",
+        "lat": 39.3055,
+        "lng": -76.6158,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Baltimore/Midtown"
+    },
+    {
+        "label": "Trabzon",
+        "lat": 41.0,
+        "lng": 39.733,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Trabzon"
+    },
+    {
+        "label": "Canberra/South Canberra",
+        "lat": -35.3155,
+        "lng": 149.151,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Canberra/South Canberra"
+    },
+    {
+        "label": "Mexico City/Chapultepec",
+        "lat": 19.413056,
+        "lng": -99.197778,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mexico City/Chapultepec"
+    },
+    {
+        "label": "Hévíz",
+        "lat": 46.7833,
+        "lng": 17.1833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hévíz"
+    },
+    {
+        "label": "Fordingbridge",
+        "lat": 50.9275,
+        "lng": -1.7901,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Fordingbridge"
+    },
+    {
+        "label": "Tampere",
+        "lat": 61.5,
+        "lng": 23.7667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tampere"
+    },
+    {
+        "label": "Buenos Aires",
+        "lat": -34.603,
+        "lng": -58.382,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Buenos Aires"
+    },
+    {
+        "label": "Hilo",
+        "lat": 19.72972,
+        "lng": -155.09,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hilo"
+    },
+    {
+        "label": "Mungo National Park",
+        "lat": -33.74,
+        "lng": 143.13,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mungo National Park"
+    },
+    {
+        "label": "Franklin (Pennsylvania)",
+        "lat": 41.39806,
+        "lng": -79.83112,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Franklin (Pennsylvania)"
+    },
+    {
+        "label": "Quito",
+        "lat": -0.25,
+        "lng": -78.5833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Quito"
+    },
+    {
+        "label": "Cheongsong County",
+        "lat": 36.368,
+        "lng": 129.072,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cheongsong County"
+    },
+    {
+        "label": "Mount Buller",
+        "lat": -37.14624,
+        "lng": 146.44949,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mount Buller"
+    },
+    {
+        "label": "Paris/1st arrondissement",
+        "lat": 48.8627,
+        "lng": 2.3361,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Paris/1st arrondissement"
+    },
+    {
+        "label": "Nagoya",
+        "lat": 35.181389,
+        "lng": 136.906111,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nagoya"
+    },
+    {
+        "label": "Monterrey/Western suburbs",
+        "lat": 25.664166666667,
+        "lng": -100.40166666667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Monterrey/Western suburbs"
+    }
+]

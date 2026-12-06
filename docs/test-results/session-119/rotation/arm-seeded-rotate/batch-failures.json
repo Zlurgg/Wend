@@ -1,0 +1,21 @@
+[
+    {
+        "anchor_label": "Sopron",
+        "error": "No usable itinerary for Sopron — write: REFUSED — unsupported language or locale",
+        "error_type": "OpenerFailure",
+        "prompt_chars": 5551,
+        "arm_rails": {
+            "opener_rail": "V11",
+            "retries": true,
+            "max_menu_lines": 18,
+            "sampled": true,
+            "temperature": 0.5,
+            "angle_policy": "ROTATE",
+            "loop_aware_pick": false,
+            "deterministic_seed": true,
+            "menu_filter": false,
+            "sampling_mode": "TOP_K",
+            "pin_framing": "STOPS"
+        }
+    }
+]

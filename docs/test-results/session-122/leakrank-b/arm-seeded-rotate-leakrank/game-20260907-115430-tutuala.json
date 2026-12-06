@@ -1,0 +1,348 @@
+{
+    "session_id": "game-20260907-115430-tutuala",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T11:54:30Z",
+    "ended_iso": "2026-09-07T11:54:53Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Tutuala",
+    "jittered_coord": {
+        "lat": -8.39353,
+        "lng": 127.25508
+    },
+    "opener_cell": {
+        "anchor_label": "Tutuala",
+        "jittered_coord": {
+            "lat": -8.39353,
+            "lng": 127.25508
+        },
+        "menu": [
+            {
+                "name": "Old fortifications",
+                "type": "SEE",
+                "description": "Once the Fataluku people built several fortifications (lata irinu) around their settlements in the region. Walls and foundations of these still remain here and there. Right in Tutuala are remains of the Haro fortification, a bit to the west Lochami. At Ile Kére Kére is Mua Mimiraka, and at Lena Hara Ili Mimiraka. Other fortifications include Lorilata, Tutunchau and Upper and Lower Lopomalai.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jaco Island and Valu Beach",
+                "type": "DO",
+                "description": "Valu Beach with its white sands is a tropical dream, and the same goes for the beach at the adjacent Jaco Island. Jaco is a holy place that one formerly could not visit, nowadays fishermen can take you there for a few dollars. It's also possible to go fishing with them. The sea is excellent for snorkeling. Totems on Valu Beach reveal that this too is a holy place. Despite the fact that East Timor is a Catholic country, the native religion is still very much alive. This can also be seen on the local cemetery where many graves don't just have crosses but also buffalo skulls.",
+                "alt": null,
+                "address": null,
+                "lat": -8.4125,
+                "lng": 127.3002,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jerimalai cave",
+                "type": "SEE",
+                "description": "In 2006 scientists discovered remains of human inhabitation that are at least 42,000 years old. This discovery supports the theory that modern humans migrated to Australia through the Lesser Sunda Islands.",
+                "alt": null,
+                "address": null,
+                "lat": -8.4132,
+                "lng": 127.2933,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Nino Konis National Park",
+                "type": "DO",
+                "description": "Established in 2007 and named after resistance fighter Nino Konis Santana (1957-1998) who was born in Tutuala, this park of 1,236 km2 covers six subdistricts including Tutuala and the seas outside. The park protects both nature and the cultural and historical heritage of the region. This includes coral reefs and the largest intact rainforest in the region with countless orchid species. Twenty-five bird species endemic to the Lesser Sunda Islands live here including the endangered yellow-crested cockatoo (Cacatua sulphurea) and Timor green pigeon (Treron psittaceus) making the park a great birdwatching destination. Rusa deer (Rusa timorensis) can be seen in the forest, saltwater crocodiles (Crocodylus porosus) and flatback sea turtles (Natator depressus) on the coasts. In the sea there are corals and marine life. There are also palolo worms (Palola viridis), mechi in the local language. In February and March locals collect them on the coast, marking the beginning of the harvest season, which is a reason for the biggest festivities of the year in the region (see next listing). In the park there are also sites related to native religion, from the Portuguese colonial times and the Japanese occupation during WWII.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1534693"
+            },
+            {
+                "name": "Ile Kére Kére and O Hi caves",
+                "type": "SEE",
+                "description": "These limestone caves have paintings that are estimated to be 2000-6000 years old, it hasn't been possible to confirm their age. The paintings show hunting scenes, animist symbols - turtles in particular, boats and handprints. The depicted boats are of Austronesian type so it's unclear if the creators have painted their own boats or boats they've seen passing by. There are also pictures of horses and other domestic animals that early settlers brought with them. Visiting the caves entail long walks in tropical heat and the paths are not signposted. Nevertheless you will be rewarded with great views of the sea and Jaco Island in addition to the cave experience.",
+                "alt": null,
+                "address": null,
+                "lat": -8.3937,
+                "lng": 127.2895,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mechi celebrations",
+                "type": "DO",
+                "description": "The Valu Beach is the venue for the Mechi celebrations, related to beginning of the harvest season. The smaller Mechi kiik is celebrated at the last moon quarter in February and the larger Mechi boot at new moon in March. During this time of the year, palolo worms (mechi in the local language) are collected, or rather their reproductive organs that the worms release. They are marinated with chili and lemon and eaten, but this festive meal also includes other foods - fish, corn, rice, beans, palm wine and betel nuts. Celebrations include song and dance, and on the day after the harvest, the fane ritual where food is offered to the spirits.",
+                "alt": null,
+                "address": "Valu Beach",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lena Hara Cave",
+                "type": "SEE",
+                "description": "Further south from the former and along the road to the beach, discovered in 1963. In this cave there's a 10000 year old engraving depicting a human face and scientists have found evidence of the cave being inhabited about 30,000-35,000 years ago.",
+                "alt": null,
+                "address": null,
+                "lat": -8.4079,
+                "lng": 127.2906,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tutuala church",
+                "type": "SEE",
+                "description": "The tower of the small village church has a roof similar to a uma lulik, a native holy house that is also one of the national symbols.",
+                "alt": null,
+                "address": null,
+                "lat": -8.39358,
+                "lng": 127.25597,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Old fortifications",
+                "type": "SEE",
+                "description": "Once the Fataluku people built several fortifications (lata irinu) around their settlements in the region. Walls and foundations of these still remain here and there. Right in Tutuala are remains of the Haro fortification, a bit to the west Lochami. At Ile Kére Kére is Mua Mimiraka, and at Lena Hara Ili Mimiraka. Other fortifications include Lorilata, Tutunchau and Upper and Lower Lopomalai.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jaco Island and Valu Beach",
+                "type": "DO",
+                "description": "Valu Beach with its white sands is a tropical dream, and the same goes for the beach at the adjacent Jaco Island. Jaco is a holy place that one formerly could not visit, nowadays fishermen can take you there for a few dollars. It's also possible to go fishing with them. The sea is excellent for snorkeling. Totems on Valu Beach reveal that this too is a holy place. Despite the fact that East Timor is a Catholic country, the native religion is still very much alive. This can also be seen on the local cemetery where many graves don't just have crosses but also buffalo skulls.",
+                "alt": null,
+                "address": null,
+                "lat": -8.4125,
+                "lng": 127.3002,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jerimalai cave",
+                "type": "SEE",
+                "description": "In 2006 scientists discovered remains of human inhabitation that are at least 42,000 years old. This discovery supports the theory that modern humans migrated to Australia through the Lesser Sunda Islands.",
+                "alt": null,
+                "address": null,
+                "lat": -8.4132,
+                "lng": 127.2933,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Nino Konis National Park",
+                "type": "DO",
+                "description": "Established in 2007 and named after resistance fighter Nino Konis Santana (1957-1998) who was born in Tutuala, this park of 1,236 km2 covers six subdistricts including Tutuala and the seas outside. The park protects both nature and the cultural and historical heritage of the region. This includes coral reefs and the largest intact rainforest in the region with countless orchid species. Twenty-five bird species endemic to the Lesser Sunda Islands live here including the endangered yellow-crested cockatoo (Cacatua sulphurea) and Timor green pigeon (Treron psittaceus) making the park a great birdwatching destination. Rusa deer (Rusa timorensis) can be seen in the forest, saltwater crocodiles (Crocodylus porosus) and flatback sea turtles (Natator depressus) on the coasts. In the sea there are corals and marine life. There are also palolo worms (Palola viridis), mechi in the local language. In February and March locals collect them on the coast, marking the beginning of the harvest season, which is a reason for the biggest festivities of the year in the region (see next listing). In the park there are also sites related to native religion, from the Portuguese colonial times and the Japanese occupation during WWII.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1534693"
+            },
+            {
+                "name": "Ile Kére Kére and O Hi caves",
+                "type": "SEE",
+                "description": "These limestone caves have paintings that are estimated to be 2000-6000 years old, it hasn't been possible to confirm their age. The paintings show hunting scenes, animist symbols - turtles in particular, boats and handprints. The depicted boats are of Austronesian type so it's unclear if the creators have painted their own boats or boats they've seen passing by. There are also pictures of horses and other domestic animals that early settlers brought with them. Visiting the caves entail long walks in tropical heat and the paths are not signposted. Nevertheless you will be rewarded with great views of the sea and Jaco Island in addition to the cave experience.",
+                "alt": null,
+                "address": null,
+                "lat": -8.3937,
+                "lng": 127.2895,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mechi celebrations",
+                "type": "DO",
+                "description": "The Valu Beach is the venue for the Mechi celebrations, related to beginning of the harvest season. The smaller Mechi kiik is celebrated at the last moon quarter in February and the larger Mechi boot at new moon in March. During this time of the year, palolo worms (mechi in the local language) are collected, or rather their reproductive organs that the worms release. They are marinated with chili and lemon and eaten, but this festive meal also includes other foods - fish, corn, rice, beans, palm wine and betel nuts. Celebrations include song and dance, and on the day after the harvest, the fane ritual where food is offered to the spirits.",
+                "alt": null,
+                "address": "Valu Beach",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lena Hara Cave",
+                "type": "SEE",
+                "description": "Further south from the former and along the road to the beach, discovered in 1963. In this cave there's a 10000 year old engraving depicting a human face and scientists have found evidence of the cave being inhabited about 30,000-35,000 years ago.",
+                "alt": null,
+                "address": null,
+                "lat": -8.4079,
+                "lng": 127.2906,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tutuala church",
+                "type": "SEE",
+                "description": "The tower of the small village church has a roof similar to a uma lulik, a native holy house that is also one of the national symbols.",
+                "alt": null,
+                "address": null,
+                "lat": -8.39358,
+                "lng": 127.25597,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Timor-Leste. Lean into what is particular to here.\n\nThings you saw and did today:\n- Jaco — Jaco Island (Portuguese: Ilha de Jaco, Tetum: Illa Jako, Fataluku: Totina or Tontina) is an uninhabited island in Timor-Leste, a country occupying the eastern end of the island of Timor in the Lesser Sunda Islands in Southeast Asia. It lies off the eastern tip with Cape Cutcha of the island of Timor (Aldeia Pitileti, Suco , administrative post , municipality Lautém).\n- Jerimalai — Jerimalai is a limestone cave southeast of , on the eastern tip of East Timor. Fish remains and fish hooks excavated in Jerimalai provide evidence for advanced fishing technique by inhabitants of Timor 42,000 years ago. Jerimalai has the third oldest findings discovered in Wallacea, after Madjedbebe in mainland Northern Australia and the Laili cave near Manatuto on Timor.\n- Ira Lalaro — Lake Ira Lalaro (also Iralalaro, Ira-Lalaro, Surubec, Suro Bec) is a freshwater lake in Mehara, Subdistrict , Lautém District, East Timor. It is the largest of the island of Timor, and thus too of the country. The lake is part of the Mount Paitchau Important Bird Area.\n- Old fortifications — Once the Fataluku people built several fortifications (lata irinu) around their settlements in the region. Walls and foundations of these still remain here and there. Right in Tutuala are remains of the Haro fortification, a bit to the west Lochami. At Ile Kére Kére is Mua Mimiraka, and at Lena Hara Ili Mimiraka. Other fortifications include Lorilata, Tutunchau and Upper and Lower Lopomalai.\n- Jaco Island and Valu Beach — Valu Beach with its white sands is a tropical dream, and the same goes for the beach at the adjacent Jaco Island. Jaco is a holy place that one formerly could not visit, nowadays fishermen can take you there for a few dollars. It's also possible to go fishing with them.\n- Jerimalai cave — In 2006 scientists discovered remains of human inhabitation that are at least 42,000 years old. This discovery supports the theory that modern humans migrated to Australia through the Lesser Sunda Islands.\n- Nino Konis National Park — Established in 2007 and named after resistance fighter Nino Konis Santana (1957-1998) who was born in Tutuala, this park of 1,236 km2 covers six subdistricts including Tutuala and the seas outside. The park protects both nature and the cultural and historical heritage of the region. This includes coral reefs and the largest intact rainforest in the region with countless orchid species.\n- Ile Kére Kére and O Hi caves — These limestone caves have paintings that are estimated to be 2000-6000 years old, it hasn't been possible to confirm their age. The paintings show hunting scenes, animist symbols - turtles in particular, boats and handprints. The depicted boats are of Austronesian type so it's unclear if the creators have painted their own boats or boats they've seen passing by.\n- Mechi celebrations — The Valu Beach is the venue for the Mechi celebrations, related to beginning of the harvest season. The smaller Mechi kiik is celebrated at the last moon quarter in February and the larger Mechi boot at new moon in March. During this time of the year, palolo worms (mechi in the local language) are collected, or rather their reproductive organs that the worms release.\n- Lena Hara Cave — Further south from the former and along the road to the beach, discovered in 1963. In this cave there's a 10000 year old engraving depicting a human face and scientists have found evidence of the cave being inhabited about 30,000-35,000 years ago.\n- Tutuala church — The tower of the small village church has a roof similar to a uma lulik, a native holy house that is also one of the national symbols.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- partly cloudy\n- overcast over the day\n- 22°C now, feels like 24°C\n- high 27°C, low 21°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting at the water's edge, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 304323,
+                "text": "I arrived at the shore of Lake Ira Lalaro, a vast expanse of water surrounded by lush greenery. The air was warm and humid, with a gentle breeze carrying the scent of tropical plants. I sat on a rocky outcrop and watched the sun dip below the horizon, casting a golden glow over the lake.\n\nAs the day came to an end, I made my way to the nearby village of Tutuala. The village was a small and charming place, with narrow streets lined with colorful houses and shops. I stopped by a local market to buy some fresh produce and spices, and then I headed to the Tutuala church to pray.\n\nThe church was a beautiful place, with a tall tower that reached towards the sky. I climbed the tower and looked out over the village, taking in the stunning views of the surrounding mountains and valleys. After praying, I made my way back to my hotel and settled in for the night.",
+                "duration_ms": 4574,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 8,
+                    "words": 164,
+                    "leaked": [
+                        "Tutuala"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 304325,
+                "text": "It was a cloudy day in the Timor-Leste. I arrived at the beach early, before the crowds. The water was warm, and the sand was soft. I walked along the shore, feeling the cool breeze on my skin.\n\nI then headed to the old fortifications. I walked through the ruins, feeling a sense of history and mystery. I saw the remains of the walls and foundations, and I imagined the people who had lived there. I felt a connection to the past, and I felt a sense of pride.\n\nFinally, I headed to the lake. I walked to the shore, and I saw the beautiful lake. I felt a sense of peace and tranquility, and I felt a sense of wonder. I saw the birds flying above the lake, and I saw the fish swimming below. I felt a sense of happiness, and I felt a sense of contentment.\n\nI then headed to the church. I walked to the church, and I saw the tower. I felt a sense of reverence, and I felt a sense of peace. I walked inside the church, and I saw the stained glass windows. I felt a sense of beauty, and I felt a sense of wonder.\n\nI then headed to the cave. I walked to the cave, and I saw the paintings. I felt a sense of awe, and I felt a sense of wonder. I saw the hunting scenes, and I saw the animist symbols. I felt a sense of connection to the past, and I felt a sense of pride.\n\nI then headed to the beach. I walked to the beach, and I saw the water. I felt a sense of peace and tranquility, and I felt a sense of wonder. I saw the birds flying above the lake, and I saw the fish swimming below. I felt a sense of happiness, and I felt a sense of contentment.",
+                "duration_ms": 6738,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 8,
+                    "words": 318,
+                    "leaked": [
+                        "Timor-Leste"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q960906",
+                "category": "landform",
+                "label": "Jaco",
+                "title": "Jaco Island",
+                "sitelinks": 26,
+                "km": 8.4,
+                "description": "Jaco Island (Portuguese: Ilha de Jaco, Tetum: Illa Jako, Fataluku: Totina or Tontina) is an uninhabited island in Timor-Leste, a country occupying the eastern end of the island of Timor in the Lesser Sunda Islands in Southeast Asia. It lies off the eastern tip with Cape Cutcha of the island of Timor (Aldeia Pitileti, Suco , administrative post , municipality Lautém)."
+            },
+            {
+                "qid": "Q1687660",
+                "category": "archaeological site",
+                "label": "Jerimalai",
+                "title": "Jerimalai (cave)",
+                "sitelinks": 10,
+                "km": 1.5,
+                "description": "Jerimalai is a limestone cave southeast of , on the eastern tip of East Timor. Fish remains and fish hooks excavated in Jerimalai provide evidence for advanced fishing technique by inhabitants of Timor 42,000 years ago. Jerimalai has the third oldest findings discovered in Wallacea, after Madjedbebe in mainland Northern Australia and the Laili cave near Manatuto on Timor."
+            },
+            {
+                "qid": "Q1672323",
+                "category": "body of water",
+                "label": "Ira Lalaro",
+                "title": "Ira Lalaro",
+                "sitelinks": 5,
+                "km": 14.8,
+                "description": "Lake Ira Lalaro (also Iralalaro, Ira-Lalaro, Surubec, Suro Bec) is a freshwater lake in Mehara, Subdistrict , Lautém District, East Timor. It is the largest of the island of Timor, and thus too of the country. The lake is part of the Mount Paitchau Important Bird Area. The lake waters and that of Irasiquero River are a closed aquatic system; they lie within a huge polje. It covers between 10–55 square kilometres (3.9–21.2 sq mi) while the authigenic catchment basin covers 406 square kilometres (157 sq mi)."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WATER",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

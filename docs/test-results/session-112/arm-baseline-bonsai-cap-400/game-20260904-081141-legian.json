@@ -1,0 +1,300 @@
+{
+    "session_id": "game-20260904-081141-legian",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T08:11:41Z",
+    "ended_iso": "2026-09-04T08:12:05Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18
+    },
+    "anchor_label": "Legian",
+    "jittered_coord": {
+        "lat": -8.700556,
+        "lng": 115.165
+    },
+    "opener_cell": {
+        "anchor_label": "Legian",
+        "jittered_coord": {
+            "lat": -8.700556,
+            "lng": 115.165
+        },
+        "menu": [
+            {
+                "name": "Mahadeva Art Gallery",
+                "type": "SEE",
+                "description": "Has a collection of interesting paintings. You can also get custom-made paintings here.",
+                "alt": null,
+                "address": "Jln Legian",
+                "lat": -8.6996,
+                "lng": 115.1695,
+                "directions": null,
+                "hours": "M-Sa 9AM-6PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Calming Spa",
+                "type": "DO",
+                "description": "A full range of treatments on offer including from basic therapeutic massage, to Javanese 'Lulur' body scrub and \"Rempah and Honey\" treatment, a traditional massage followed by a body mask of honey, clay, flowers and roots.",
+                "alt": null,
+                "address": "Jl Melasti",
+                "lat": null,
+                "lng": null,
+                "directions": "at the Legian Beach Hotel",
+                "hours": "09:00-19:09",
+                "price": "Massage from Rp 200,000, waxing from Rp 80,000",
+                "wikidata": null
+            },
+            {
+                "name": "Seaside",
+                "type": "EAT",
+                "description": "Open from mid-afternoon. Food is decent, beachside setting very good indeed, and they have great bar. Closest restaurant to Hotel Jayakarta.",
+                "alt": "formerly Cafe Warna",
+                "address": "Jl Pantai Legian 14",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "de ja vu",
+                "type": "DRINK",
+                "description": "A happening beach-side dance bar. Popular with the pre Double Six crowd from about midnight-03:00. Lightweight clubwear is appropriate and they can get sniffy about singlets and sandals. Check local listings for special events and name DJs.",
+                "alt": null,
+                "address": "Jalan Blue Ocean 7X (Jalan Pantai), Legian",
+                "lat": null,
+                "lng": null,
+                "directions": "go to the beach end of Jalan Double Six, turn left and it is 50 m on the left hand side",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Quiksilver surf school",
+                "type": "DO",
+                "description": "Offers lessons lasting 2½ hours for Rp 390,000. They also rent boards for Rp 50,000 per hour, but if you have taken lessons with them, you can get a reduced rate of Rp 20,000 per hour. If renting from locals on the beach, be sure to use this fact to get a good price.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Glow Spa At Mandira",
+                "type": "DO",
+                "description": "A spa treatment based upon the principles of restoring balance, beauty and harmony to mind and body.",
+                "alt": null,
+                "address": "Jalan Padma 2",
+                "lat": null,
+                "lng": null,
+                "directions": "opposite Padma Hotel",
+                "hours": "10:00-20:00 daily",
+                "price": "From Rp 205,000",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Mahadeva Art Gallery",
+                "type": "SEE",
+                "description": "Has a collection of interesting paintings. You can also get custom-made paintings here.",
+                "alt": null,
+                "address": "Jln Legian",
+                "lat": -8.6996,
+                "lng": 115.1695,
+                "directions": null,
+                "hours": "M-Sa 9AM-6PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Calming Spa",
+                "type": "DO",
+                "description": "A full range of treatments on offer including from basic therapeutic massage, to Javanese 'Lulur' body scrub and \"Rempah and Honey\" treatment, a traditional massage followed by a body mask of honey, clay, flowers and roots.",
+                "alt": null,
+                "address": "Jl Melasti",
+                "lat": null,
+                "lng": null,
+                "directions": "at the Legian Beach Hotel",
+                "hours": "09:00-19:09",
+                "price": "Massage from Rp 200,000, waxing from Rp 80,000",
+                "wikidata": null
+            },
+            {
+                "name": "Seaside",
+                "type": "EAT",
+                "description": "Open from mid-afternoon. Food is decent, beachside setting very good indeed, and they have great bar. Closest restaurant to Hotel Jayakarta.",
+                "alt": "formerly Cafe Warna",
+                "address": "Jl Pantai Legian 14",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "de ja vu",
+                "type": "DRINK",
+                "description": "A happening beach-side dance bar. Popular with the pre Double Six crowd from about midnight-03:00. Lightweight clubwear is appropriate and they can get sniffy about singlets and sandals. Check local listings for special events and name DJs.",
+                "alt": null,
+                "address": "Jalan Blue Ocean 7X (Jalan Pantai), Legian",
+                "lat": null,
+                "lng": null,
+                "directions": "go to the beach end of Jalan Double Six, turn left and it is 50 m on the left hand side",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Quiksilver surf school",
+                "type": "DO",
+                "description": "Offers lessons lasting 2½ hours for Rp 390,000. They also rent boards for Rp 50,000 per hour, but if you have taken lessons with them, you can get a reduced rate of Rp 20,000 per hour. If renting from locals on the beach, be sure to use this fact to get a good price.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Glow Spa At Mandira",
+                "type": "DO",
+                "description": "A spa treatment based upon the principles of restoring balance, beauty and harmony to mind and body.",
+                "alt": null,
+                "address": "Jalan Padma 2",
+                "lat": null,
+                "lng": null,
+                "directions": "opposite Padma Hotel",
+                "hours": "10:00-20:00 daily",
+                "price": "From Rp 205,000",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Indonesia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Ayung River — The Ayung River is the longest river on the Indonesian island of Bali. It runs 68.5 km from the northern mountain ranges, passing the Bangli, Badung, Gianyar regencies and the city of Denpasar, before discharging into the Badung Strait at Sanur. The river is famous for white water rafting.\n- Bali Museum — The Bali Museum is a museum of art and history located in Denpasar, Bali, Indonesia.\n- Bali Bird Park — Bali Bird Park (Indonesian: Taman Burung Bali) is a tourist attraction in Bali, Indonesia. It is located at the Gianyar Regency and has an area of 2 hectares (20,000 m2). The park houses more than 1,300 birds representing more than 250 species in an enclosed aviary.\n- Mahadeva Art Gallery — Has a collection of interesting paintings. You can also get custom-made paintings here.\n- Calming Spa — A full range of treatments on offer including from basic therapeutic massage, to Javanese 'Lulur' body scrub and \"Rempah and Honey\" treatment, a traditional massage followed by a body mask of honey, clay, flowers and roots.\n- Quiksilver surf school — Offers lessons lasting 2½ hours for Rp 390,000. They also rent boards for Rp 50,000 per hour, but if you have taken lessons with them, you can get a reduced rate of Rp 20,000 per hour. If renting from locals on the beach, be sure to use this fact to get a good price.\n- Glow Spa At Mandira — A spa treatment based upon the principles of restoring balance, beauty and harmony to mind and body.\n\nPlaces you could eat and drink:\n- Seaside — Open from mid-afternoon. Food is decent, beachside setting very good indeed, and they have great bar. Closest restaurant to Hotel Jayakarta.\n- de ja vu — A happening beach-side dance bar. Popular with the pre Double Six crowd from about midnight-03:00. Lightweight clubwear is appropriate and they can get sniffy a\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- light drizzle over the day\n- 27°C now, feels like 28°C\n- high 28°C, low 22°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 6133,
+                "text": "Today was a good day. I went to the Bali Bird Park, and I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds.",
+                "duration_ms": 6279,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 6,
+                    "words": 343,
+                    "leaked": []
+                },
+                "error": null
+            },
+            {
+                "seed": 6134,
+                "text": "Today was a good day. I went to the Bali Bird Park, and I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds. I saw a lot of birds.",
+                "duration_ms": 5599,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 6,
+                    "words": 343,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1863583",
+                "category": "body of water",
+                "label": "Ayung River",
+                "title": "Ayung River",
+                "sitelinks": 17,
+                "km": 13.0,
+                "description": "The Ayung River is the longest river on the Indonesian island of Bali. It runs 68.5 km from the northern mountain ranges, passing the Bangli, Badung, Gianyar regencies and the city of Denpasar, before discharging into the Badung Strait at Sanur. The river is famous for white water rafting."
+            },
+            {
+                "qid": "Q1992789",
+                "category": "museum",
+                "label": "Bali Museum",
+                "title": "Bali Museum",
+                "sitelinks": 15,
+                "km": 7.6,
+                "description": "The Bali Museum is a museum of art and history located in Denpasar, Bali, Indonesia."
+            },
+            {
+                "qid": "Q16744229",
+                "category": "tourist attraction",
+                "label": "Bali Bird Park",
+                "title": "Bali Bird Park",
+                "sitelinks": 8,
+                "km": 14.6,
+                "description": "Bali Bird Park (Indonesian: Taman Burung Bali) is a tourist attraction in Bali, Indonesia. It is located at the Gianyar Regency and has an area of 2 hectares (20,000 m2). The park houses more than 1,300 birds representing more than 250 species in an enclosed aviary."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q515253",
+                "category": "religious building",
+                "label": "Tanah Lot",
+                "title": "Tanah Lot",
+                "sitelinks": 33,
+                "km": 12.3,
+                "description": "Tanah Lot (Balinese: ᬢᬦᬄᬮᭀᬢ᭄) is a rock formation off the Indonesian island of Bali. It is home to the ancient Hindu pilgrimage temple Pura Tanah Lot (literally \"Tanah Lot temple\"), a popular tourist and cultural icon for photography."
+            },
+            {
+                "qid": "Q277598",
+                "category": "landform",
+                "label": "Nusa Dua",
+                "title": "Nusa Dua",
+                "sitelinks": 23,
+                "km": 13.3,
+                "description": "Nusa Dua is a resort area built in the 1970s in the southern part of Bali, Indonesia. Known as an enclave of large five-star resorts, it covers 350 hectares of land and encloses more than 20 resorts. It is located 22 kilometers from Denpasar, the provincial capital of Bali, and is administered as part of Benoa urban village (kelurahan) in South Kuta District of Badung Regency. Nusa Dua means two islands (nusa 'island', dua 'two'), because there are two islands in the bay of the Indonesia Tourism Development Corporation (ITDC) area. On the southern side lies Peninsula Island, and on the northern side lies Nusa Dharma Island, which is smaller but shadier, and which contains the Pura/Temple Nusa Dharma. The core area of ITDC Nusa Dua is a gated community. There are security checkpoints, and visitors are charged a fee to enter."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

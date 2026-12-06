@@ -1,0 +1,82 @@
+[
+    {
+        "label": "Igls",
+        "lat": 47.2308,
+        "lng": 11.4099,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Igls"
+    },
+    {
+        "label": "Washington, D.C./Brookland-Petworth-Takoma",
+        "lat": 38.9568,
+        "lng": -77.0239,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Washington, D.C./Brookland-Petworth-Takoma"
+    },
+    {
+        "label": "Mecca",
+        "lat": 21.4,
+        "lng": 39.8,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mecca"
+    },
+    {
+        "label": "Montserrat",
+        "lat": 16.75,
+        "lng": -62.2,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Montserrat"
+    },
+    {
+        "label": "Soltau",
+        "lat": 52.98697,
+        "lng": 9.84231,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Soltau"
+    },
+    {
+        "label": "Andorra la Vella",
+        "lat": 42.5,
+        "lng": 1.5167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Andorra la Vella"
+    },
+    {
+        "label": "Berkeley",
+        "lat": 37.87079,
+        "lng": -122.29276,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Berkeley"
+    },
+    {
+        "label": "Tokyo/Roppongi",
+        "lat": 35.66314,
+        "lng": 139.73242,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tokyo/Roppongi"
+    },
+    {
+        "label": "Rome/Vatican",
+        "lat": 41.904,
+        "lng": 12.453,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Rome/Vatican"
+    },
+    {
+        "label": "New Orleans/Algiers",
+        "lat": 29.9380556,
+        "lng": -90.0330556,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "New Orleans/Algiers"
+    }
+]

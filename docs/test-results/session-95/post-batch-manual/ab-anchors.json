@@ -1,0 +1,82 @@
+[
+    {
+        "label": "Monterrey/Centro",
+        "lat": 25.667,
+        "lng": -100.3084,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Monterrey/Centro"
+    },
+    {
+        "label": "Cancún",
+        "lat": 21.17429,
+        "lng": -86.84656,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cancún"
+    },
+    {
+        "label": "Canberra/Civic",
+        "lat": -35.2812,
+        "lng": 149.1304,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Canberra/Civic"
+    },
+    {
+        "label": "Provo",
+        "lat": 40.244422,
+        "lng": -111.660803,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Provo"
+    },
+    {
+        "label": "Bedugul",
+        "lat": -8.2833,
+        "lng": 115.1667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bedugul"
+    },
+    {
+        "label": "Angkor Archaeological Park",
+        "lat": 13.4333,
+        "lng": 103.8333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Angkor Archaeological Park"
+    },
+    {
+        "label": "Cairns",
+        "lat": -16.925556,
+        "lng": 145.775278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cairns"
+    },
+    {
+        "label": "Bath",
+        "lat": 51.38,
+        "lng": -2.36,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bath"
+    },
+    {
+        "label": "Kanazawa",
+        "lat": 36.566,
+        "lng": 136.65,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kanazawa"
+    },
+    {
+        "label": "Johor Bahru",
+        "lat": 1.4833,
+        "lng": 103.7333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Johor Bahru"
+    }
+]

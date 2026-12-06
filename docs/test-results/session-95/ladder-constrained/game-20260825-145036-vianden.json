@@ -1,0 +1,714 @@
+{
+    "session_id": "game-20260825-145036-vianden",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-08-25T14:50:36Z",
+    "ended_iso": "2026-08-25T14:55:46Z",
+    "outcome": "GAVE_UP",
+    "device": {
+        "model": "Google sdk_gphone16k_arm64",
+        "build": "emu64a16k",
+        "abi": "arm64-v8a",
+        "android_version": "17"
+    },
+    "model": {
+        "name": "Bonsai 4B Q1_0",
+        "file_path": "/data/user/0/uk.co.zlurgg/no_backup/bonsai/Bonsai-4B-Q1_0.gguf",
+        "backend": "CPU"
+    },
+    "git_commit": null,
+    "anchor_label": "Vianden",
+    "jittered_coord": {
+        "lat": 49.9333,
+        "lng": 6.2167
+    },
+    "opener_cell": {
+        "anchor_label": "Vianden",
+        "jittered_coord": {
+            "lat": 49.9333,
+            "lng": 6.2167
+        },
+        "menu": [
+            {
+                "name": "City ramparts",
+                "type": "SEE",
+                "description": "In the Middle Ages, Vianden was a fully fortified town, surrounded by city walls with 24 half-round towers and five gates. Most of those ramparts are now gone, taken down by Marechal de Bouffiers in 1679. A few restored ruins and a bell tower remain, however. Take a quick detour via the small stairway between Grand Rue numbers 58 and 60. It will lead you to the 1603 belfry and some nice views over the village.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Indian Forest Adventure Park",
+                "type": "DO",
+                "description": "Near the castle, the park can be reached either on foot (there are clear signs near the path to the castle, best to park your car at the castle parking) or by taking the chairlift and walking downhill (about 15min). They offer about 60 different climbing routes and courses at different difficulty levels, allowing beginners and children and advanced climbers alike to have a go. It's not just a climbing wall, but rather adventure routes including different kinds of obstacle courses, typically a few metres off the ground. Of course, all participants are secured. Reservations are usually required, especially in high-season. English-language instruction and introduction is available, but limited, so it's best to call well ahead.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Mar 30-Oct 31: 10:00-18:00; 1 Nov-29 Mar: W-M 10:00-18:00",
+                "price": "€18, €13 (5-15), €5 (0-4)",
+                "wikidata": null
+            },
+            {
+                "name": "Saveurs des Ardennes Delicatessen Shop",
+                "type": "BUY",
+                "description": "The shop window of this place has a mouth-watering effect on meat-lovers, as it show a fine collection of regional delicacies, in particular all kinds of fresh and cured meats. They also sell some good wines and liquors. It's located next to the bridge, in the same building as the Auberge de l'Our. If you really can't wait, they're happy to serve you a platter on its terrace.",
+                "alt": null,
+                "address": "35, rue de la Gare",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cafe Du Pont",
+                "type": "EAT",
+                "description": "All the way down at the river, this place offers nice views over the water. It's run by a Dutch owner and as many of the guests are Dutch, so are some of the options on the menu. They whip up a pretty good schnitzel too.",
+                "alt": null,
+                "address": "1 Grand-Rue",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "Soup €4.75, salad €9, mains from €12",
+                "wikidata": null
+            },
+            {
+                "name": "Buvette du Télésiège",
+                "type": "DRINK",
+                "description": "This establishment high up the hill awaits you with beer, coffee and other drinks as you get out of the télésiège. Its terrace offers some stunning views. They also serve some small, mostly sweet dishes to go with your drink.",
+                "alt": null,
+                "address": null,
+                "lat": 49.93734,
+                "lng": 6.20017,
+                "directions": null,
+                "hours": null,
+                "price": "€2.10 for a coffee, €2.75 for a beer",
+                "wikidata": null
+            },
+            {
+                "name": "Stadtmuseum",
+                "type": "SEE",
+                "description": "A charmingly small museum, housed in two adjoining buildings on the main street. One of the buildings still has its 19th-century interiors, while the other serves as a bakery museum, with part of the décor of the 1950s bakery that was housed here on display. The house that now has the bakery museum, was once the home of famous poet Edmond de la Fontaine, famous under his pen-name Dicks. A tablet on the façade reminds of the buildings famous former inhabitant. All the text in the museum is in German, but there's an English translation text available on request. The entrance ticket also gives free access to the copper mine museum in Stolzembourg, about 6&nbsp;km out of Vianden.",
+                "alt": "Musée d’Histoire de la Ville de Vianden",
+                "address": "96-98 Grand-Rue",
+                "lat": 49.93354,
+                "lng": 6.20267,
+                "directions": null,
+                "hours": "Open Easter to Oct., daily 11-17, although in low season it's closed on Mondays",
+                "price": "€3, child €1.50",
+                "wikidata": null
+            },
+            {
+                "name": "Télésiège",
+                "type": "DO",
+                "description": "Take the 11-min chairlift ride up for a scenic view over town or to spare you a fairly steep hike. To get to the start, follow the Grand-Rue down, cross the river and go left. Follow that street and you'll find it after about 500&nbsp;m. If you only want to go one way, for logistic convenience it's best to take the lift up and stroll down to the castle and then back to the village. In terms of the view, however, going down it's easier to look around and take pictures. Note that as you go upwards and get close to the exit point, a picture is taken of you, with the Our valley and the town as a backdrop. You can buy a copy for €6.50 as you get out.",
+                "alt": null,
+                "address": null,
+                "lat": 49.93633,
+                "lng": 6.20625,
+                "directions": null,
+                "hours": null,
+                "price": "€4.90/3.60 for a return/single ticket",
+                "wikidata": null
+            },
+            {
+                "name": "Modell Auto Shop \"Den Dinky\"",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": "29, rue du Sanatorium",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "M Tu Th-Sa 08:30-12:00, M Tu Th F 13:30-18:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Vianden Castle",
+                "type": "SEE",
+                "description": "There's no way to miss the grand castle of Vianden, overlooking and dominating the little town beneath it. It was impressively restored in 1977 and has been a real visitor magnet ever since. A route leads visitors through 20 different historic castle rooms, after passing the modern entrance and soon to be opened visitors centre. Some of the rooms (including the kitchen) have been fully refurbished, in order to give a real peek into life as it would have been in the castle in the middle ages. Others have been restored but leave more to the imagination, including the upper chapel, the impressive Knight's hall and the beautiful Byzantine Gallery. There's an arms room and a genealogy room, where the family history of the castle masters is explained. In short, take your time to wander through these ancient halls. It's a fine trip for adults and children alike.",
+                "alt": null,
+                "address": null,
+                "lat": 49.935,
+                "lng": 6.202778,
+                "directions": null,
+                "hours": "Apr-Sep: 10:00-18:00; Mar Oct: 10:00-17:00; Nov-Feb: 10:00-16:00",
+                "price": "€6, student €4.50, senior €5, child (6-12) €2, children (<6) free",
+                "wikidata": "Q1014402"
+            },
+            {
+                "name": "Nut market",
+                "type": "DO",
+                "description": "If you happen to be here the second Sunday in October, you'll be able to join in the charming local nut festival. The Vianden region has a long history of nut productions, most notable walnuts, and this annual festival is a celebration of that tradition. The streets of the village fill with music, lots of walnuts and anything you can make using nuts, from liquor to candy and cheese.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Boulangerie-Patisserie Au croissant d'or",
+                "type": "BUY",
+                "description": "Good for self-caterers or those who want to pack a lunch. It sells sandwiches, drinks and lush sweet pastries, as well as the usual breads. It can also serve as a cheap lunch of breakfast spot and has a few plastic chairs to sit.",
+                "alt": "Bakery",
+                "address": "31 Grand-Rue",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Maison Victor Hugo",
+                "type": "SEE",
+                "description": "During his 19 years of exile from France, Victor Hugo stayed in Vianden a few times, most notably for 3 months in 1871. He left behind a painting of the castle ruins as they were at the time and reportedly got the castle architect fired as he thought his work to be insufficient. The Maison Victor Hugo is a small museum displaying some original works (manuscripts and drawings) as well as the original rooms with furniture as the famous visitor has used it. From the museum windows, there's a lovely view of the castle. Audio guides are available in English, French, Dutch and German.",
+                "alt": null,
+                "address": "37, rue de la Gare",
+                "lat": 49.9339,
+                "lng": 6.20783,
+                "directions": null,
+                "hours": "Tu-Su 11:00-17:00",
+                "price": "€4 for adults, €3.50 for young people (13-25) and €2.50 for children (6-12)",
+                "wikidata": null
+            },
+            {
+                "name": "Swimming pool",
+                "type": "DO",
+                "description": "Dive into the heated, 65&nbsp;m long outdoor swimming pool. This bath with Olympic measures has a slide and is open from the end of May to the beginning of September.",
+                "alt": null,
+                "address": "rue du Sanatorium",
+                "lat": 49.94027,
+                "lng": 6.20978,
+                "directions": null,
+                "hours": null,
+                "price": "€4, €1.50 for children",
+                "wikidata": null
+            },
+            {
+                "name": "Pharmacie de Vianden",
+                "type": "BUY",
+                "description": "The pharmacy is housed in a 1475 towered building, once a mansion for Vianden's nobility.",
+                "alt": null,
+                "address": "27 Rue de la Gare",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Vianden Pumped Storage Plant",
+                "type": "SEE",
+                "description": "If you have a taste for major industrial sights or large water basins, and would like to get away from the crowds, hike a few kilometres up along the river Our, until you reach the Pumped Storage Plant. It has two large reservoirs and was expanded in 2013. The total reservoir capacity is about 10,800,000 m³, making it the largest hydro-electric power plant in Europe. It has a visitors' centre, which allows a peek into its underground power plant. It's a pleasant walk, along the water, but uphill.",
+                "alt": null,
+                "address": null,
+                "lat": 49.95,
+                "lng": 6.178056,
+                "directions": null,
+                "hours": "10:00-16:00, Easter-Sep 10:00-20:00",
+                "price": "Free",
+                "wikidata": "Q328955"
+            },
+            {
+                "name": "Trinitarian church and cloister",
+                "type": "SEE",
+                "description": "This old church of the Trinitarians is an excellent example of Gothic architecture in the country. It was built as early as 1248, with the large choir originating in 1644. The main Rococo-style altar was created by Michel Weiler in 1758. Adjoining is a small former cloister, from the same 13th century origin. Don't miss a peek in its wonderfully tranquil courtyard. The entrance is a simple door on the side of the building, in the alley between hotel Heintz and the church. Note the late 13th century effigy of Marie de Spanheim.",
+                "alt": null,
+                "address": "Grand-Rue",
+                "lat": 49.93323,
+                "lng": 6.20488,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "City ramparts",
+                "type": "SEE",
+                "description": "In the Middle Ages, Vianden was a fully fortified town, surrounded by city walls with 24 half-round towers and five gates. Most of those ramparts are now gone, taken down by Marechal de Bouffiers in 1679. A few restored ruins and a bell tower remain, however. Take a quick detour via the small stairway between Grand Rue numbers 58 and 60. It will lead you to the 1603 belfry and some nice views over the village.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Indian Forest Adventure Park",
+                "type": "DO",
+                "description": "Near the castle, the park can be reached either on foot (there are clear signs near the path to the castle, best to park your car at the castle parking) or by taking the chairlift and walking downhill (about 15min). They offer about 60 different climbing routes and courses at different difficulty levels, allowing beginners and children and advanced climbers alike to have a go. It's not just a climbing wall, but rather adventure routes including different kinds of obstacle courses, typically a few metres off the ground. Of course, all participants are secured. Reservations are usually required, especially in high-season. English-language instruction and introduction is available, but limited, so it's best to call well ahead.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Mar 30-Oct 31: 10:00-18:00; 1 Nov-29 Mar: W-M 10:00-18:00",
+                "price": "€18, €13 (5-15), €5 (0-4)",
+                "wikidata": null
+            },
+            {
+                "name": "Saveurs des Ardennes Delicatessen Shop",
+                "type": "BUY",
+                "description": "The shop window of this place has a mouth-watering effect on meat-lovers, as it show a fine collection of regional delicacies, in particular all kinds of fresh and cured meats. They also sell some good wines and liquors. It's located next to the bridge, in the same building as the Auberge de l'Our. If you really can't wait, they're happy to serve you a platter on its terrace.",
+                "alt": null,
+                "address": "35, rue de la Gare",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cafe Du Pont",
+                "type": "EAT",
+                "description": "All the way down at the river, this place offers nice views over the water. It's run by a Dutch owner and as many of the guests are Dutch, so are some of the options on the menu. They whip up a pretty good schnitzel too.",
+                "alt": null,
+                "address": "1 Grand-Rue",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "Soup €4.75, salad €9, mains from €12",
+                "wikidata": null
+            },
+            {
+                "name": "Buvette du Télésiège",
+                "type": "DRINK",
+                "description": "This establishment high up the hill awaits you with beer, coffee and other drinks as you get out of the télésiège. Its terrace offers some stunning views. They also serve some small, mostly sweet dishes to go with your drink.",
+                "alt": null,
+                "address": null,
+                "lat": 49.93734,
+                "lng": 6.20017,
+                "directions": null,
+                "hours": null,
+                "price": "€2.10 for a coffee, €2.75 for a beer",
+                "wikidata": null
+            },
+            {
+                "name": "Stadtmuseum",
+                "type": "SEE",
+                "description": "A charmingly small museum, housed in two adjoining buildings on the main street. One of the buildings still has its 19th-century interiors, while the other serves as a bakery museum, with part of the décor of the 1950s bakery that was housed here on display. The house that now has the bakery museum, was once the home of famous poet Edmond de la Fontaine, famous under his pen-name Dicks. A tablet on the façade reminds of the buildings famous former inhabitant. All the text in the museum is in German, but there's an English translation text available on request. The entrance ticket also gives free access to the copper mine museum in Stolzembourg, about 6&nbsp;km out of Vianden.",
+                "alt": "Musée d’Histoire de la Ville de Vianden",
+                "address": "96-98 Grand-Rue",
+                "lat": 49.93354,
+                "lng": 6.20267,
+                "directions": null,
+                "hours": "Open Easter to Oct., daily 11-17, although in low season it's closed on Mondays",
+                "price": "€3, child €1.50",
+                "wikidata": null
+            },
+            {
+                "name": "Télésiège",
+                "type": "DO",
+                "description": "Take the 11-min chairlift ride up for a scenic view over town or to spare you a fairly steep hike. To get to the start, follow the Grand-Rue down, cross the river and go left. Follow that street and you'll find it after about 500&nbsp;m. If you only want to go one way, for logistic convenience it's best to take the lift up and stroll down to the castle and then back to the village. In terms of the view, however, going down it's easier to look around and take pictures. Note that as you go upwards and get close to the exit point, a picture is taken of you, with the Our valley and the town as a backdrop. You can buy a copy for €6.50 as you get out.",
+                "alt": null,
+                "address": null,
+                "lat": 49.93633,
+                "lng": 6.20625,
+                "directions": null,
+                "hours": null,
+                "price": "€4.90/3.60 for a return/single ticket",
+                "wikidata": null
+            },
+            {
+                "name": "Modell Auto Shop \"Den Dinky\"",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": "29, rue du Sanatorium",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "M Tu Th-Sa 08:30-12:00, M Tu Th F 13:30-18:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Vianden Castle",
+                "type": "SEE",
+                "description": "There's no way to miss the grand castle of Vianden, overlooking and dominating the little town beneath it. It was impressively restored in 1977 and has been a real visitor magnet ever since. A route leads visitors through 20 different historic castle rooms, after passing the modern entrance and soon to be opened visitors centre. Some of the rooms (including the kitchen) have been fully refurbished, in order to give a real peek into life as it would have been in the castle in the middle ages. Others have been restored but leave more to the imagination, including the upper chapel, the impressive Knight's hall and the beautiful Byzantine Gallery. There's an arms room and a genealogy room, where the family history of the castle masters is explained. In short, take your time to wander through these ancient halls. It's a fine trip for adults and children alike.",
+                "alt": null,
+                "address": null,
+                "lat": 49.935,
+                "lng": 6.202778,
+                "directions": null,
+                "hours": "Apr-Sep: 10:00-18:00; Mar Oct: 10:00-17:00; Nov-Feb: 10:00-16:00",
+                "price": "€6, student €4.50, senior €5, child (6-12) €2, children (<6) free",
+                "wikidata": "Q1014402"
+            },
+            {
+                "name": "Nut market",
+                "type": "DO",
+                "description": "If you happen to be here the second Sunday in October, you'll be able to join in the charming local nut festival. The Vianden region has a long history of nut productions, most notable walnuts, and this annual festival is a celebration of that tradition. The streets of the village fill with music, lots of walnuts and anything you can make using nuts, from liquor to candy and cheese.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Boulangerie-Patisserie Au croissant d'or",
+                "type": "BUY",
+                "description": "Good for self-caterers or those who want to pack a lunch. It sells sandwiches, drinks and lush sweet pastries, as well as the usual breads. It can also serve as a cheap lunch of breakfast spot and has a few plastic chairs to sit.",
+                "alt": "Bakery",
+                "address": "31 Grand-Rue",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Maison Victor Hugo",
+                "type": "SEE",
+                "description": "During his 19 years of exile from France, Victor Hugo stayed in Vianden a few times, most notably for 3 months in 1871. He left behind a painting of the castle ruins as they were at the time and reportedly got the castle architect fired as he thought his work to be insufficient. The Maison Victor Hugo is a small museum displaying some original works (manuscripts and drawings) as well as the original rooms with furniture as the famous visitor has used it. From the museum windows, there's a lovely view of the castle. Audio guides are available in English, French, Dutch and German.",
+                "alt": null,
+                "address": "37, rue de la Gare",
+                "lat": 49.9339,
+                "lng": 6.20783,
+                "directions": null,
+                "hours": "Tu-Su 11:00-17:00",
+                "price": "€4 for adults, €3.50 for young people (13-25) and €2.50 for children (6-12)",
+                "wikidata": null
+            },
+            {
+                "name": "Swimming pool",
+                "type": "DO",
+                "description": "Dive into the heated, 65&nbsp;m long outdoor swimming pool. This bath with Olympic measures has a slide and is open from the end of May to the beginning of September.",
+                "alt": null,
+                "address": "rue du Sanatorium",
+                "lat": 49.94027,
+                "lng": 6.20978,
+                "directions": null,
+                "hours": null,
+                "price": "€4, €1.50 for children",
+                "wikidata": null
+            },
+            {
+                "name": "Pharmacie de Vianden",
+                "type": "BUY",
+                "description": "The pharmacy is housed in a 1475 towered building, once a mansion for Vianden's nobility.",
+                "alt": null,
+                "address": "27 Rue de la Gare",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Vianden Pumped Storage Plant",
+                "type": "SEE",
+                "description": "If you have a taste for major industrial sights or large water basins, and would like to get away from the crowds, hike a few kilometres up along the river Our, until you reach the Pumped Storage Plant. It has two large reservoirs and was expanded in 2013. The total reservoir capacity is about 10,800,000 m³, making it the largest hydro-electric power plant in Europe. It has a visitors' centre, which allows a peek into its underground power plant. It's a pleasant walk, along the water, but uphill.",
+                "alt": null,
+                "address": null,
+                "lat": 49.95,
+                "lng": 6.178056,
+                "directions": null,
+                "hours": "10:00-16:00, Easter-Sep 10:00-20:00",
+                "price": "Free",
+                "wikidata": "Q328955"
+            },
+            {
+                "name": "Trinitarian church and cloister",
+                "type": "SEE",
+                "description": "This old church of the Trinitarians is an excellent example of Gothic architecture in the country. It was built as early as 1248, with the large choir originating in 1644. The main Rococo-style altar was created by Michel Weiler in 1758. Adjoining is a small former cloister, from the same 13th century origin. Don't miss a peek in its wonderfully tranquil courtyard. The entrance is a simple door on the side of the building, in the alley between hotel Heintz and the church. Note the late 13th century effigy of Marie de Spanheim.",
+                "alt": null,
+                "address": "Grand-Rue",
+                "lat": 49.93323,
+                "lng": 6.20488,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Luxembourg. Lean into what is particular to here.\n\nThings you saw and did today:\n- Alzette — The Alzette (French pronunciation: [alzɛt] ; Luxembourgish: Uelzecht [ˈu̯əltsəɕt] ; German: Alzig [ˈaltsɪç]) is a river with a length of 73 kilometres (45 mi) in France and Luxembourg. It is a right tributary of the Sauer (a tributary to the Moselle), and ultimately to the Rhine. It rises in Thil near the town Villerupt in the Meurthe-et-Moselle département, France.\n- National Museum of Military History — The National Museum of Military History (Luxembourgish: Nationale Militärgeschichtsmusée, French: Musée national d'histoire militaire, German: Nationales Museum für Militärgeschichte), abbreviated to MNHM, is a national museum in Diekirch, in north-eastern Luxembourg, that includes amongst its exhibits military vehicles and weaponry, a photographic archive, and lifesize dioramas displaying military servicemen and actions.\n- German-Luxembourg Nature Park — The German-Luxembourg Nature Park (German: Deutsch-Luxemburgische Naturpark) is a cross-border nature park, which was established on 17 April 1964 by state treaty between the German state of Rhineland-Palatinate and the Grand Duchy of Luxembourg. It thus became the first cross-border nature park in Western Europe. On the German side Naturpark Südeifel is providing services for visitors.\n- Herrenberg — Herrenberg (Luxembourgish: Härebierg) is a hill in the commune of Diekirch, in north-eastern Luxembourg. It is 394 metres (1,293 ft) tall, and lies between the towns of Diekirch, Bastendorf, and Gilsdorf. It is the site of the headquarters of the Luxembourg military, Centre Militaire (Military Centre), located in the \"Caserne Grand-Duc Jean\" barracks.\n- Fraubillen cross — The Fraubillen cross (German: Fraubillenkreuz) is a menhir, which has been resculpted into a cross. It stands by a wayside on the Ferschweiler Plateau in the Eifel mountains in Germany, between Ferschweiler, Schankweiler, Nusbaum-Rohrbach and Bollendorf. According to tradition, the celebrated missionary in the Eifel region, Willibrord refashioned the roughly 5,000-year-old menhir by hand into the shape of a cross as a Christian monument.\n- City ramparts — In the Middle Ages, Vianden was a fully fortified town, surrounded by city walls with 24 half-round towers and five gates. Most of those ramparts are now gone, taken down by Marechal de Bouffiers in 1679. A few restored ruins and a bell tower remain, however. Take a quick detour via the small stairway between Grand Rue numbers 58 and 60. It will lead you to the 1603 belfry and some nice views over the village.\n- Indian Forest Adventure Park — Near the castle, the park can be reached either on foot (there are clear signs near the path to the castle, best to park your car at the castle parking) or by taking the chairlift and walking downhill (about 15min). They offer about 60 different climbing routes and courses at different difficulty levels, allowing beginners and children and advanced climbers alike to have a go.\n- Saveurs des Ardennes Delicatessen Shop — The shop window of this place has a mouth-watering effect on meat-lovers, as it show a fine collection of regional delicacies, in particular all kinds of fresh and cured meats. They also sell some good wines and liquors. It's located next to the bridge, in the same building as the Auberge de l'Our. If you really can't wait, they're happy to serve you a platter on its terrace.\n- Stadtmuseum — A charmingly small museum, housed in two adjoining buildings on the main street. One of the buildings still has its 19th-century interiors, while the other serves as a bakery museum, with part of the décor of the 1950s bakery that was housed here on display. The house that now has the bakery museum, was once the home of famous poet Edmond de la Fontaine, famous under his pen-name Dicks.\n- Télésiège — Take the 11-min chairlift ride up for a scenic view over town or to spare you a fairly steep hike. To get to the start, follow the Grand-Rue down, cross the river and go left. Follow that street and you'll find it after about 500&nbsp;m.\n- Modell Auto Shop \"Den Dinky\"\n- Vianden Castle — There's no way to miss the grand castle of Vianden, overlooking and dominating the little town beneath it. It was impressively restored in 1977 and has been a real visitor magnet ever since. A route leads visitors through 20 different historic castle rooms, after passing the modern entrance and soon to be opened visitors centre.\n- Nut market — If you happen to be here the second Sunday in October, you'll be able to join in the charming local nut festival. The Vianden region has a long history of nut productions, most notable walnuts, and this annual festival is a celebration of that tradition. The streets of the village fill with music, lots of walnuts and anything you can make using nuts, from liquor to candy and cheese.\n- Boulangerie-Patisserie Au croissant d'or — Good for self-caterers or those who want to pack a lunch. It sells sandwiches, drinks and lush sweet pastries, as well as the usual breads. It can also serve as a cheap lunch of breakfast spot and has a few plastic chairs to sit.\n- Maison Victor Hugo — During his 19 years of exile from France, Victor Hugo stayed in Vianden a few times, most notably for 3 months in 1871. He left behind a painting of the castle ruins as they were at the time and reportedly got the castle architect fired as he thought his work to be insufficient. The Maison Victor Hugo is a small museum displaying some original works (manuscripts and drawings) as well as the original rooms with furniture as the famous visitor has used it.\n- Swimming pool — Dive into the heated, 65&nbsp;m long outdoor swimming pool. This bath with Olympic measures has a slide and is open from the end of May to the beginning of September.\n- Pharmacie de Vianden — The pharmacy is housed in a 1475 towered building, once a mansion for Vianden's nobility.\n- Vianden Pumped Storage Plant — If you have a taste for major industrial sights or large water basins, and would like to get away from the crowds, hike a few kilometres up along the river Our, until you reach the Pumped Storage Plant. It has two large reservoirs and was expanded in 2013. The total reservoir capacity is about 10,800,000 m³, making it the largest hydro-electric power plant in Europe.\n- Trinitarian church and cloister — This old church of the Trinitarians is an excellent example of Gothic architecture in the country. It was built as early as 1248, with the large choir originating in 1644. The main Rococo-style altar was created by Michel Weiler in 1758.\n\nPlaces you could eat and drink:\n- Cafe Du Pont — All the way down at the river, this place offers nice views over the water. It's run by a Dutch owner and as many of the guests are Dutch, so are some of the op\n- Buvette du Télésiège — This establishment high up the hill awaits you with beer, coffee and other drinks as you get out of the télésiège. Its terrace offers some stunning views. They \n\nToday is Tuesday 25 August 2026.\n\nThe weather where you are, today:\n- moderate drizzle\n- moderate rain over the day\n- 14°C now, feels like 14°C\n- high 16°C, low 11°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 834123,
+                "text": "I walked up Alzette, the river winding through the Meurthe-et-Moselle hills, and felt the damp chill of the mist clinging to the banks. The rain came down in steady sheets, soaking my coat and making the stones slippery underfoot, but I kept going — the river's current was steady, almost soothing, like a whisper through the trees.  \n\nI stopped at the National Museum of Military History in Diekirch, where the dioramas of soldiers stood in silence, weathered by time and damp. The air smelled of old wood and metal, and the photographs of battlefields felt like they were pressed into the wall, still breathing.  \n\nI climbed the German-Luxembourg Nature Park trail, the rain turning the path into a slick path of mud and moss, and the hills of Eifel turned silver under the overcast sky. The menhir cross stood half-buried in the damp grass, its arms bent low, the wind tugging at the iron.",
+                "duration_ms": 175736,
+                "tokens_per_sec": 9.906643307159625,
+                "prompt_tokens": 2203,
+                "prompt_ms": 155148.5,
+                "gen_tokens": 203,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 16,
+                    "words": 154,
+                    "leaked": [
+                        "Luxembourg"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q450722",
+                "category": "body of water",
+                "label": "Alzette",
+                "title": "Alzette",
+                "sitelinks": 41,
+                "km": 12.1,
+                "description": "The Alzette (French pronunciation: [alzɛt] ; Luxembourgish: Uelzecht [ˈu̯əltsəɕt] ; German: Alzig [ˈaltsɪç]) is a river with a length of 73 kilometres (45 mi) in France and Luxembourg. It is a right tributary of the Sauer (a tributary to the Moselle), and ultimately to the Rhine. It rises in Thil near the town Villerupt in the Meurthe-et-Moselle département, France. It crosses the border with Luxembourg after 2.7 km (1.7 mi). At Lameschmillen (near Bergem) it is joined by the Mess. It flows through the Luxembourgish towns Esch-sur-Alzette, Luxembourg City and Mersch, and empties into the Sauer near Ettelbruck. The rocky cliffs above the Alzette in Luxembourg City are called 'Bock'. This name was given to the Casemates du Bock; a honeycomb of tunnels which runs under the ruins of the Fortress of Luxembourg. The fortress protected the city of Luxembourg for centuries until it began to be dismantled in 1867."
+            },
+            {
+                "qid": "Q478061",
+                "category": "museum",
+                "label": "National Museum of Military History",
+                "title": "National Museum of Military History (Luxembourg)",
+                "sitelinks": 9,
+                "km": 8.1,
+                "description": "The National Museum of Military History (Luxembourgish: Nationale Militärgeschichtsmusée, French: Musée national d'histoire militaire, German: Nationales Museum für Militärgeschichte), abbreviated to MNHM, is a national museum in Diekirch, in north-eastern Luxembourg, that includes amongst its exhibits military vehicles and weaponry, a photographic archive, and lifesize dioramas displaying military servicemen and actions."
+            },
+            {
+                "qid": "Q1201800",
+                "category": "park / protected area",
+                "label": "German-Luxembourg Nature Park",
+                "title": "German-Luxembourg Nature Park",
+                "sitelinks": 8,
+                "km": 3.7,
+                "description": "The German-Luxembourg Nature Park (German: Deutsch-Luxemburgische Naturpark) is a cross-border nature park, which was established on 17 April 1964 by state treaty between the German state of Rhineland-Palatinate and the Grand Duchy of Luxembourg. It thus became the first cross-border nature park in Western Europe. On the German side Naturpark Südeifel is providing services for visitors. The park covers an area of 789 km2 along the northern German-Luxembourg border, of which 432 km2 are on the Rhine side and 357 km2 on the Grand Duchy side. In Germany, the area of the park is identical with the South Eifel Landscape Park (German: Naturpark Südeifel) established in 1958, while the greater part of the Luxembourg side coincides with the Our Landscape Park (German: Naturpark Our, French: Parc naturel de l'Our). The park covers the Our river valley separating the two countries and the low mountains of the Ardennes from the Eifel, in its southern part there is a region known as Little Luxembourg Switzerland (Luxembourgish: Kleng Lëtzebuerger Schwäiz, German: Luxemburger Schweiz, French: Petite Suisse luxembourgeoise). The attractions of the park include numerous monuments (e.g. Castle, former monastery in Echternach), villages and towns, river valleys with numerous waterfalls, mills and geological formations, forests, cultural heritage (the dancing procession in Echternach is inscribed on the UNESCO Intangible Heritage List). Within the park, 25 nature reserves and numerous other forms of nature protection have been established."
+            },
+            {
+                "qid": "Q3247189",
+                "category": "landform",
+                "label": "Herrenberg",
+                "title": "Herrenberg (Luxembourg)",
+                "sitelinks": 8,
+                "km": 6.6,
+                "description": "Herrenberg (Luxembourgish: Härebierg) is a hill in the commune of Diekirch, in north-eastern Luxembourg. It is 394 metres (1,293 ft) tall, and lies between the towns of Diekirch, Bastendorf, and Gilsdorf. It is the site of the headquarters of the Luxembourg military, Centre Militaire (Military Centre), located in the \"Caserne Grand-Duc Jean\" barracks."
+            },
+            {
+                "qid": "Q1451520",
+                "category": "archaeological site",
+                "label": "Fraubillen cross",
+                "title": "Fraubillen cross",
+                "sitelinks": 6,
+                "km": 12.8,
+                "description": "The Fraubillen cross (German: Fraubillenkreuz) is a menhir, which has been resculpted into a cross. It stands by a wayside on the Ferschweiler Plateau in the Eifel mountains in Germany, between Ferschweiler, Schankweiler, Nusbaum-Rohrbach and Bollendorf. According to tradition, the celebrated missionary in the Eifel region, Willibrord refashioned the roughly 5,000-year-old menhir by hand into the shape of a cross as a Christian monument. Two niches for figures have been chiselled into the rock, each surrounded by holes. Today, the cross is about 3.5 metres high. The origin of its name is unclear. It could be derived from Unserer lieben Frau Bild-Kreuz, \"Sculpted Cross of Our Dear Lady\". Another possibility is that the name is derived from Sibyl, which was given to prophetic women. Evidence of the latter is that the menhir was mentioned in 1617 as the Sybillen Creutz (\"Sybil Cross\"). The church historian Rainer Neu writes in his book „Willibrord“: The signification of that name lies on hand if interpreted from Dutch or from the dialect of the Rhineland. Here „Billen“ or „Bollen“ design buttocks, so „Fraubillenkreuz“ means exactly what is visible: a „Woman-buttocks-cross“. (page 134)"
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [
+        {
+            "kind": "COUNTRY",
+            "name": "Luxembourg",
+            "serves_clues": false,
+            "match_key": "lu"
+        },
+        {
+            "kind": "TOWN",
+            "name": "Vianden",
+            "serves_clues": true,
+            "match_key": null
+        }
+    ],
+    "country_area_km2": 2593.05,
+    "guesses": [
+        {
+            "text": "pin(11.3977,142.8753) FROZEN 12000km",
+            "submitted_iso": "2026-08-25T14:53:56Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're far off, buried in cold silence where no sun ever reaches.  ·  ~12000 km away"
+        },
+        {
+            "text": "pin(-19.7490,-13.9957) FROZEN 8000km",
+            "submitted_iso": "2026-08-25T14:54:15Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're too far off to be near.  ·  ~8000 km away"
+        },
+        {
+            "text": "pin(50.7907,7.2441) HOT 120km",
+            "submitted_iso": "2026-08-25T14:54:32Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 3,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "North Rhine-Westphalia, Germany",
+            "guess_country_code": "de",
+            "guess_region": "North Rhine-Westphalia",
+            "verdict": "🔥  You're close, but not quite there. The world hums just a little too far away.  ·  ~120 km away"
+        },
+        {
+            "text": "pin(49.5132,5.9685) FROZEN 50km",
+            "submitted_iso": "2026-08-25T14:55:09Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "failure_altitude": 1,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Luxembourg",
+            "guess_country_code": "lu",
+            "guess_region": null,
+            "verdict": "🧊  You're a step too far off, but still near enough to feel the cold of the wrong place.  ·  ~50 km away"
+        },
+        {
+            "text": "pin(54.4134,1.3043) FROZEN 600km",
+            "submitted_iso": "2026-08-25T14:55:28Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "failure_altitude": 0,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're too far off, like a shadow stretched thin across a frozen lake, where the wind doesn't speak and the silence holds too much distance.  ·  ~600 km away"
+        }
+    ],
+    "pin_refusals": [
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Grand Est, France",
+            "refused_iso": "2026-08-25T14:54:53Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Hauts-de-France, France",
+            "refused_iso": "2026-08-25T14:54:54Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Antwerp, Belgium",
+            "refused_iso": "2026-08-25T14:54:56Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "North Rhine-Westphalia, Germany",
+            "refused_iso": "2026-08-25T14:54:57Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Hesse, Germany",
+            "refused_iso": "2026-08-25T14:54:58Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Baden-Württemberg, Germany",
+            "refused_iso": "2026-08-25T14:54:59Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Grand Est, France",
+            "refused_iso": "2026-08-25T14:55:00Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Grand Est, France",
+            "refused_iso": "2026-08-25T14:55:02Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Liège, Belgium",
+            "refused_iso": "2026-08-25T14:55:03Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "North Rhine-Westphalia, Germany",
+            "refused_iso": "2026-08-25T14:55:05Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Rhineland-Palatinate, Germany",
+            "refused_iso": "2026-08-25T14:55:06Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Saarland, Germany",
+            "refused_iso": "2026-08-25T14:55:07Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "Jersey",
+            "refused_iso": "2026-08-25T14:55:26Z"
+        },
+        {
+            "rung": "COUNTRY",
+            "guess_label": "North Brabant, Netherlands",
+            "refused_iso": "2026-08-25T14:55:46Z"
+        }
+    ],
+    "clue_reveals": [
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:54:51Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:55:25Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:55:44Z",
+            "anchor_leak": false
+        }
+    ]
+}

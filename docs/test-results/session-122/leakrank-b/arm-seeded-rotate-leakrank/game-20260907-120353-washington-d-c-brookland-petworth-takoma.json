@@ -1,0 +1,375 @@
+{
+    "session_id": "game-20260907-120353-washington-d-c-brookland-petworth-takoma",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T12:03:53Z",
+    "ended_iso": "2026-09-07T12:04:29Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Washington, D.C./Brookland-Petworth-Takoma",
+    "jittered_coord": {
+        "lat": 38.9568,
+        "lng": -77.0239
+    },
+    "opener_cell": {
+        "anchor_label": "Washington, D.C./Brookland-Petworth-Takoma",
+        "jittered_coord": {
+            "lat": 38.9568,
+            "lng": -77.0239
+        },
+        "menu": [
+            {
+                "name": "Basilica of the National Shrine of the Immaculate Conception",
+                "type": "SEE",
+                "description": "This massive, stunning basilica is worth a pilgrimage not just for American Catholics; people of any faith will be in awe at its sheer size, the largest house of worship in North America, and its vast collection of contemporary sacred art. Built entirely by traditional methods, it seamlessly blends architectural styles from different periods over the last 2,000 years.",
+                "alt": null,
+                "address": "400 Michigan Ave NE",
+                "lat": 38.933398117439125,
+                "lng": -77.00056242530925,
+                "directions": "Metro: Brookland",
+                "hours": "Apr-Oct: 7AM-7PM daily, Nov-Mar: 7AM-6PM daily; tours: M-Sa 9AM-3PM, Su 1:30PM-3:30PM (tours start on the hour)",
+                "price": "Tours: free",
+                "wikidata": "Q82387"
+            },
+            {
+                "name": "Dance Place",
+                "type": "DO",
+                "description": "A DC institution that offers drop-in dance classes and occasional dance performances.",
+                "alt": null,
+                "address": "3225 8th Street NE",
+                "lat": 38.930272,
+                "lng": -76.994872,
+                "directions": "at Kearney St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Loyalty Bookstore",
+                "type": "BUY",
+                "description": "A well-decorated quirky bookstore with author presentations and sing-a-longs.",
+                "alt": null,
+                "address": "827 Upshur St NW",
+                "lat": 38.9421293,
+                "lng": -77.02444430000003,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "El Torogoz / Mary Bar",
+                "type": "EAT",
+                "description": "Good Central and South American food and drinks with karaoke nights.",
+                "alt": null,
+                "address": "4231 9th St NW",
+                "lat": 38.9425819,
+                "lng": -77.02481009999997,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Looking Glass Lounge",
+                "type": "DRINK",
+                "description": "A bar with nice stained-glass windows. Features open mic and trivia nights.",
+                "alt": null,
+                "address": "3634 Georgia Ave NW",
+                "lat": 38.9350188,
+                "lng": -77.0244305,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Rock Creek Cemetery",
+                "type": "SEE",
+                "description": "This is no Congressional Cemetery, no Arlington Cemetery. That is to say, no one has heard of the place or the people buried therein. But this is a beautifully-set nineteenth century cemetery, with a High Gothic statuary impressive in quantity and quality. The most famous statue/tomb here is known to Washingtonians as Grief, incorrectly, as the famous sculptor Saint-Gaudens gave it a less catchy title: The Mystery of the Hereafter and The Peace of God that Passeth Understanding. The grounds are huge, so it will pay off to get a map from the cemetery office if you plan to look for anything in particular. Grief is in Section E.",
+                "alt": null,
+                "address": "Rock Creek Church Rd & Webster St NW",
+                "lat": 38.947778,
+                "lng": -77.013056,
+                "directions": null,
+                "hours": "Dawn-dusk daily",
+                "price": null,
+                "wikidata": "Q7354368"
+            },
+            {
+                "name": "Saint John Paul II National Shrine",
+                "type": "SEE",
+                "description": "Elevated to a national shrine in 2014, this Knights of Columbus-operated center offers exhibits on the life, legacy, and teaching of Pope St. John Paul II and on the Catholic heritage of North America. There is a weekday veneration service for a first-class relic, a piece of the blood-stained cassock worn by the pontiff when he was shot on May 13, 1981.",
+                "alt": null,
+                "address": "3900 Harewood Rd NE",
+                "lat": 38.9377,
+                "lng": -77.0047,
+                "directions": "Metro: Brookland",
+                "hours": "M-Sa 10AM-5PM",
+                "price": "Suggested donation: $5",
+                "wikidata": "Q7229193"
+            },
+            {
+                "name": "President Lincoln's Cottage",
+                "type": "SEE",
+                "description": "President Lincoln and his family summered here from 1862&ndash;1864 to escape the awful climate (physical and political) by the White House. Here he penned the second draft of his Emancipation Proclamation. Recognizing that Lincoln's political acumen was rivaled by his taste in abodes, later presidents James Buchanan, Rutherford B. Hayes, and Chester A. Arthur all took up the cottage as a summer residence as well. In addition to simply looking lovely, the cottage today contains several exhibits, as well as a reproduction of the desk on which Lincoln wrote his Proclamation.",
+                "alt": null,
+                "address": "Enter at Rock Creek Church Rd & Upshur St NW",
+                "lat": 38.941667,
+                "lng": -77.011667,
+                "directions": "on the Armed Forces' Retirement Home grounds",
+                "hours": "Visitor Center: M-Sa 9:30AM-4:30PM, Su 11:30AM-5:30PM; tours: M-Sa 10AM-3PM, Su noon-4PM (tours start on the hour)",
+                "price": "$12, $5/child 6–12",
+                "wikidata": "Q1420909"
+            },
+            {
+                "name": "Mount St Sepulchre Franciscan Monastery of the Holy Land",
+                "type": "SEE",
+                "description": "The Franciscan Monastery is home to a magnificent Italianate church and flower gardens, ringed by a Rosary Portico of 15 chapels with the Angelic Greeting written in 200 languages. The lower gardens are more kitschy— the monastery's founders, in the late nineteenth century, set out to create a Holy Land in America, and commissioned the construction of replicas of overseas holy sites, including the Roman Catacombs, The Grotto of Massabielle in Lourdes, the Grotto of the Nativity, and other assorted reproductions. A fine place to stroll, read, and contemplate.",
+                "alt": null,
+                "address": "1400 Quincy St NE",
+                "lat": 38.9375,
+                "lng": -76.985306,
+                "directions": "Metro: Brookland",
+                "hours": "Grounds: 10AM-5PM daily (Catacombs visits require tour), tours: M-Sa 10AM, 11AM, 1PM-3PM, Su 1-3PM (tours start on the hour)",
+                "price": "Free, donations encouraged",
+                "wikidata": "Q4301480"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Basilica of the National Shrine of the Immaculate Conception",
+                "type": "SEE",
+                "description": "This massive, stunning basilica is worth a pilgrimage not just for American Catholics; people of any faith will be in awe at its sheer size, the largest house of worship in North America, and its vast collection of contemporary sacred art. Built entirely by traditional methods, it seamlessly blends architectural styles from different periods over the last 2,000 years.",
+                "alt": null,
+                "address": "400 Michigan Ave NE",
+                "lat": 38.933398117439125,
+                "lng": -77.00056242530925,
+                "directions": "Metro: Brookland",
+                "hours": "Apr-Oct: 7AM-7PM daily, Nov-Mar: 7AM-6PM daily; tours: M-Sa 9AM-3PM, Su 1:30PM-3:30PM (tours start on the hour)",
+                "price": "Tours: free",
+                "wikidata": "Q82387"
+            },
+            {
+                "name": "Dance Place",
+                "type": "DO",
+                "description": "A DC institution that offers drop-in dance classes and occasional dance performances.",
+                "alt": null,
+                "address": "3225 8th Street NE",
+                "lat": 38.930272,
+                "lng": -76.994872,
+                "directions": "at Kearney St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Loyalty Bookstore",
+                "type": "BUY",
+                "description": "A well-decorated quirky bookstore with author presentations and sing-a-longs.",
+                "alt": null,
+                "address": "827 Upshur St NW",
+                "lat": 38.9421293,
+                "lng": -77.02444430000003,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "El Torogoz / Mary Bar",
+                "type": "EAT",
+                "description": "Good Central and South American food and drinks with karaoke nights.",
+                "alt": null,
+                "address": "4231 9th St NW",
+                "lat": 38.9425819,
+                "lng": -77.02481009999997,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Looking Glass Lounge",
+                "type": "DRINK",
+                "description": "A bar with nice stained-glass windows. Features open mic and trivia nights.",
+                "alt": null,
+                "address": "3634 Georgia Ave NW",
+                "lat": 38.9350188,
+                "lng": -77.0244305,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Rock Creek Cemetery",
+                "type": "SEE",
+                "description": "This is no Congressional Cemetery, no Arlington Cemetery. That is to say, no one has heard of the place or the people buried therein. But this is a beautifully-set nineteenth century cemetery, with a High Gothic statuary impressive in quantity and quality. The most famous statue/tomb here is known to Washingtonians as Grief, incorrectly, as the famous sculptor Saint-Gaudens gave it a less catchy title: The Mystery of the Hereafter and The Peace of God that Passeth Understanding. The grounds are huge, so it will pay off to get a map from the cemetery office if you plan to look for anything in particular. Grief is in Section E.",
+                "alt": null,
+                "address": "Rock Creek Church Rd & Webster St NW",
+                "lat": 38.947778,
+                "lng": -77.013056,
+                "directions": null,
+                "hours": "Dawn-dusk daily",
+                "price": null,
+                "wikidata": "Q7354368"
+            },
+            {
+                "name": "Saint John Paul II National Shrine",
+                "type": "SEE",
+                "description": "Elevated to a national shrine in 2014, this Knights of Columbus-operated center offers exhibits on the life, legacy, and teaching of Pope St. John Paul II and on the Catholic heritage of North America. There is a weekday veneration service for a first-class relic, a piece of the blood-stained cassock worn by the pontiff when he was shot on May 13, 1981.",
+                "alt": null,
+                "address": "3900 Harewood Rd NE",
+                "lat": 38.9377,
+                "lng": -77.0047,
+                "directions": "Metro: Brookland",
+                "hours": "M-Sa 10AM-5PM",
+                "price": "Suggested donation: $5",
+                "wikidata": "Q7229193"
+            },
+            {
+                "name": "President Lincoln's Cottage",
+                "type": "SEE",
+                "description": "President Lincoln and his family summered here from 1862&ndash;1864 to escape the awful climate (physical and political) by the White House. Here he penned the second draft of his Emancipation Proclamation. Recognizing that Lincoln's political acumen was rivaled by his taste in abodes, later presidents James Buchanan, Rutherford B. Hayes, and Chester A. Arthur all took up the cottage as a summer residence as well. In addition to simply looking lovely, the cottage today contains several exhibits, as well as a reproduction of the desk on which Lincoln wrote his Proclamation.",
+                "alt": null,
+                "address": "Enter at Rock Creek Church Rd & Upshur St NW",
+                "lat": 38.941667,
+                "lng": -77.011667,
+                "directions": "on the Armed Forces' Retirement Home grounds",
+                "hours": "Visitor Center: M-Sa 9:30AM-4:30PM, Su 11:30AM-5:30PM; tours: M-Sa 10AM-3PM, Su noon-4PM (tours start on the hour)",
+                "price": "$12, $5/child 6–12",
+                "wikidata": "Q1420909"
+            },
+            {
+                "name": "Mount St Sepulchre Franciscan Monastery of the Holy Land",
+                "type": "SEE",
+                "description": "The Franciscan Monastery is home to a magnificent Italianate church and flower gardens, ringed by a Rosary Portico of 15 chapels with the Angelic Greeting written in 200 languages. The lower gardens are more kitschy— the monastery's founders, in the late nineteenth century, set out to create a Holy Land in America, and commissioned the construction of replicas of overseas holy sites, including the Roman Catacombs, The Grotto of Massabielle in Lourdes, the Grotto of the Nativity, and other assorted reproductions. A fine place to stroll, read, and contemplate.",
+                "alt": null,
+                "address": "1400 Quincy St NE",
+                "lat": 38.9375,
+                "lng": -76.985306,
+                "directions": "Metro: Brookland",
+                "hours": "Grounds: 10AM-5PM daily (Catacombs visits require tour), tours: M-Sa 10AM, 11AM, 1PM-3PM, Su 1-3PM (tours start on the hour)",
+                "price": "Free, donations encouraged",
+                "wikidata": "Q4301480"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- Smithsonian Institution — The Smithsonian Institution ( smith-SOH-nee-ən; or simply the Smithsonian) is a group of museums, education and research centers, created by the United States federal government \"for the increase and diffusion of knowledge\". Founded on August 10, 1846, it operates as a trust instrumentality and is not formally a part of any of the three branches of the federal government. The institution is named after its founding donor, British scientist James Smithson.\n- Vietnam Veterans Memorial — The Vietnam Veterans Memorial, commonly called the Vietnam Memorial, is a U.S. national memorial in , D.\n- USS Philadelphia — USS Philadelphia was a 3-gun gundalow of the Continental Navy. She was constructed from July–August 1776 for service during the American Revolutionary War. Manned by Continental Army soldiers, she was part of a fleet under the command of General Benedict Arnold that fought against the British Royal Navy in the Battle of Valcour Island on Lake Champlain.\n- Basilica of the National Shrine of the Immaculate Conception — This massive, stunning basilica is worth a pilgrimage not just for American Catholics; people of any faith will be in awe at its sheer size, the largest house of worship in North America, and its vast collection of contemporary sacred art. Built entirely by traditional methods, it seamlessly blends architectural styles from different periods over the last 2,000 years.\n- Dance Place — A DC institution that offers drop-in dance classes and occasional dance performances.\n- Loyalty Bookstore — A well-decorated quirky bookstore with author presentations and sing-a-longs.\n- Rock Creek Cemetery — This is no Congressional Cemetery, no Arlington Cemetery. That is to say, no one has heard of the place or the people buried therein. But this is a beautifully-set nineteenth century cemetery, with a High Gothic statuary impressive in quantity and quality.\n- Saint John Paul II National Shrine — Elevated to a national shrine in 2014, this Knights of Columbus-operated center offers exhibits on the life, legacy, and teaching of Pope St. John Paul II and on the Catholic heritage of North America. There is a weekday veneration service for a first-class relic, a piece of the blood-stained cassock worn by the pontiff when he was shot on May 13, 1981.\n- President Lincoln's Cottage — President Lincoln and his family summered here from 1862&ndash;1864 to escape the awful climate (physical and political) by the White House. Here he penned the second draft of his Emancipation Proclamation. Recognizing that Lincoln's political acumen was rivaled by his taste in abodes, later presidents James Buchanan, Rutherford B.\n- Mount St Sepulchre Franciscan Monastery of the Holy Land — The Franciscan Monastery is home to a magnificent Italianate church and flower gardens, ringed by a Rosary Portico of 15 chapels with the Angelic Greeting written in 200 languages.\n\nPlaces you could eat and drink:\n- El Torogoz / Mary Bar — Good Central and South American food and drinks with karaoke nights.\n- Looking Glass Lounge — A bar with nice stained-glass windows. Features open mic and trivia nights.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 16°C now, feels like 16°C\n- high 28°C, low 16°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 112829,
+                "text": "Monday, September 7, 2026.\n\nI ate at El Torogoz, a Central and South American restaurant with karaoke nights. The karaoke was terrible, but the food was good.\n\nI walked to the Vietnam Veterans Memorial. The memorial was beautiful, but I didn't feel anything.\n\nI visited the Basilica of the National Shrine of the Immaculate Conception. The basilica was stunning, but I didn't feel anything.",
+                "duration_ms": 2817,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 9,
+                    "words": 64,
+                    "leaked": [
+                        "American"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 112831,
+                "text": "I ate at El Torogoz, a place with a good selection of Central and South American food and drinks, including some karaoke nights. I sat at a table with a view of the bar and the people dancing and singing. I ordered a pisco sour, which was refreshing and flavorful.\n\nAfter dinner, I walked to the Smithsonian Institution, a large complex of museums and research centers. I spent the afternoon exploring the exhibits, learning about the history and culture of the United States and the world. I was particularly interested in the American Revolution and the Civil War, and I also learned about the contributions of women and minorities to the country's history.\n\nI ended my day at the Basilica of the National Shrine of the Immaculate Conception, a massive and stunning basilica. I was in awe of its sheer size and its vast collection of contemporary sacred art. I also learned about the history and significance of the shrine, and I felt a sense of peace and spiritual connection as I prayed and reflected.",
+                "duration_ms": 4364,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 9,
+                    "words": 175,
+                    "leaked": [
+                        "United States",
+                        "American"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q131626",
+                "category": "museum",
+                "label": "Smithsonian Institution",
+                "title": "Smithsonian Institution",
+                "sitelinks": 70,
+                "km": 7.6,
+                "description": "The Smithsonian Institution ( smith-SOH-nee-ən; or simply the Smithsonian) is a group of museums, education and research centers, created by the United States federal government \"for the increase and diffusion of knowledge\". Founded on August 10, 1846, it operates as a trust instrumentality and is not formally a part of any of the three branches of the federal government. The institution is named after its founding donor, British scientist James Smithson. It was originally organized as the United States National Museum, but that name ceased to exist administratively in 1967. The Smithsonian Institution has historical holdings of over 157 million items, 21 museums, 21 libraries, 14 education and research centers, a zoo, and historical and architectural landmarks, mostly located in , D.C. Additional facilities are located in Maryland, New York, and Virginia. More than 200 institutions and museums in 47 states, Puerto Rico, and Panama are Smithsonian Affiliates. Institution publications include Smithsonian and Air & Space magazines. Almost all of the institution's 30 million annual visitors are admitted without charge, the exception being visitors to Cooper Hewitt, Smithsonian Design Museum in New York City, which charges an admissions fee. The Smithsonian's annual budget is around $1.25 billion, with two-thirds coming from annual federal appropriations. Other funding comes from the institution's endowment, private and corporate contributions, membership dues, and earned retail, concession, and licensing revenue. As of 2024, the institution's endowment had a total value of about $2.6 billion."
+            },
+            {
+                "qid": "Q713628",
+                "category": "tourist attraction",
+                "label": "Vietnam Veterans Memorial",
+                "title": "Vietnam Veterans Memorial",
+                "sitelinks": 36,
+                "km": 7.6,
+                "description": "The Vietnam Veterans Memorial, commonly called the Vietnam Memorial, is a U.S. national memorial in , D.C., honoring service members of the United States Armed Forces who served in the Vietnam War. The two-acre (8,100 m2) site is dominated by two black granite walls engraved with the names of those service members who died or remain missing as a result of their service in Vietnam and South East Asia during the war. The Memorial Wall was designed by American architect Maya Lin and is an example of minimalist architecture. The Wall, completed in 1982, has since been supplemented with the statue Three Soldiers in 1984 and the Vietnam Women's Memorial in 1993. The memorial is in Constitution Gardens, adjacent to the National Mall and just northeast of the Lincoln Memorial. It is maintained by the National Park Service and receives around three million visitors each year. It was initially controversial for its lack of heroic ornamentation and iconography, but its reputation improved over time. In 2007, it was ranked tenth on the \"List of America's Favorite Architecture\" by the American Institute of Architects. As a national memorial, it is listed on the National Register of Historic Places."
+            },
+            {
+                "qid": "Q2288745",
+                "category": "archaeological site",
+                "label": "USS Philadelphia",
+                "title": "USS Philadelphia (1776)",
+                "sitelinks": 6,
+                "km": 7.3,
+                "description": "USS Philadelphia was a 3-gun gundalow of the Continental Navy. She was constructed from July–August 1776 for service during the American Revolutionary War. Manned by Continental Army soldiers, she was part of a fleet under the command of General Benedict Arnold that fought against the British Royal Navy in the Battle of Valcour Island on Lake Champlain. Philadelphia was sunk during the battle on 11 October 1776. In 1935, amateur military marine archaeologist Lorenzo Hagglund located her remains standing upright at the bottom of Lake Champlain. The wreck was raised to the surface and salvaged. In 1961 she was bequeathed to the Smithsonian Institution. Philadelphia and associated artifacts are part of the permanent collection of the National Museum of American History in , D.C., where curator Philip K. Lundeberg was responsible for arranging her initial display. The vessel is listed on the National Register of Historic Places and is a National Historic Landmark."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

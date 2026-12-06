@@ -1,0 +1,189 @@
+AFM 3 Core available — running 6 cell(s)
+
+==============================================================================
+Fez  [THIN — bleed test]   form=SNAPSHOTS  appetite=FORAGER
+picks: Fez el-Bali, The White Souk, Zellige Backsplash Atelier, Maison Fassi
+==============================================================================
+
+--- AFM ERROR: exceededContextWindowSize(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: "Content contains 4090 tokens, which exceeds the maximum allowed context size of 4096.", underlyingErrors: [Provided 4,090 tokens, but the maximum allowed is 4,096.], errorDescriptionOverride: nil)) ---
+
+--- E2B (Gemma 4 E2B, the baseline) ---
+
+I spent the morning navigating the labyrinth of Fez el-Bali. The narrow alleys pressed close, and I kept turning, looking for the place where the spice merchants laid out their saffron and turmeric in mounds the color of dried earth. I found a stall where someone was grinding mint for tea; the scent hit me immediately, sharp and green.
+
+Then I moved toward the White Souk. The stone under my feet was uneven, worn smooth in places by centuries of foot traffic. I watched a woman carefully arrange bolts of bleached linen near a fountain, the sound of her haggling mixing with the distant call to prayer echoing off the ancient walls.
+
+I spent time at the Zellige Backsplash Atelier. The workshop was loud with the rhythmic chipping of tile cutters. I watched the artisans work with the vibrant blues and greens, seeing the precision in how they fitted the small geometric pieces together. I picked up a piece of patterned ceramic, the glaze cool and smooth under my fingers.
+
+Later, I found a spot near the Jemaa el-Fnaa where food vendors were setting up their stalls. I stopped at a small kitchen where olives were being marinated in a thick oil, the smell rich and pungent. I ate a plate of tagine—sweet potatoes and preserved lemon—the texture of the meat yielding just right.
+
+I walked into Maison Fassi. The interior was cool, filled with intricate carvings and textiles draped over cedarwood shelves. I paused by a display of leather slippers, their patterns impossibly detailed. I picked up a pair of soft, supple leather, feeling the weight and the craftsmanship of the stitching.
+
+As the light began to slant, I sat at a low table near a doorway, watching a donkey laden with baskets pass by, the dust kicked up swirling around its hooves. I took a sip of strong, sweet mint tea, the heat warming my throat before I moved on.
+
+I left the souk just as the shadows lengthened, the sound of metalwork fading into the evening chatter. I kept the scent of cumin clinging to my clothes.
+
+==============================================================================
+Salvador  [THIN — bleed test]   form=REVERSE_CHRONO  appetite=FORAGER
+picks: Mercado Modelo, Igreja de São Francisco, Bistrô PortoSol, Largo do Pelourinho, Baía de Todos os Santos
+==============================================================================
+
+--- AFM ---
+
+The last thing I did today was climb up to the top of the Pelourinho. I had been walking around the old city for a while, and the climb was steep, but I liked the way it looked down on the busy streets below. I could see the church and the old buildings, and it was a nice view.
+
+Before I climbed up, I had been at the Bistrô PortoSol, which was a nice place to eat. I had ordered a dish that was made with fresh ingredients, and it was delicious. I had also ordered a drink that was made with local ingredients, and it was refreshing.
+
+Before I went to the Bistrô PortoSol, I had been at the Igreja de São Francisco. It was a beautiful church, and I had been inside for a while. I had been admiring the artwork and the architecture, and I had been feeling a sense of peace.
+
+Before I went to the Igreja de São Francisco, I had been at the Mercado Modelo. It was a busy market, and I had been browsing the stalls. I had been looking for fresh produce and other local goods, and I had been feeling a sense of excitement.
+
+Before I went to the Mercado Modelo, I had been at the Baía de Todos os Santos. It was a beautiful bay, and I had been walking along the shore. I had been feeling a sense of relaxation, and I had been enjoying the views.
+
+So, that was my day in Salvador. It was a busy day, but it was also a fun day. I had been exploring the city and trying new things, and I had been feeling a sense of excitement.
+
+--- E2B (Gemma 4 E2B, the baseline) ---
+
+The salt spray hit my face as I stood on the edge of the Baía de Todos os Santos, watching the terracotta roofs cluster toward the horizon.
+
+I’d just finished a plate of seafood, the lime juice cutting right through the richness of the grilled snapper.
+
+That was after I’d spent an hour wrestling with the spice stall at Mercado Modelo, the smell of dried peppers and cured fish heavy in the humid air. I remember the way the light hit the stacked crates of brightly coloured tropical fruits.
+
+Before that, I’d been navigating the narrow alleys of the Pelourinho, my feet shuffling over cobblestones slick with dampness. I stopped near a small artisan stall where someone was meticulously carving wood into intricate shapes.
+
+Then, I found myself drawn to the church, Igreja de São Francisco. The gold leaf on the altar felt cool beneath my fingertips when I ran my hand over the carved baroque ornamentation.
+
+I’d spent a good chunk of the afternoon settling into PortoSol. The noise of the street faded into a low hum inside the small restaurant as I watched the locals move through the space, the clinking of glasses the main soundtrack.
+
+That’s how it started—the scent of roasting coffee drifting over the busy square of Largo do Pelourinho.
+
+==============================================================================
+Kyoto   form=CHRONO  appetite=FORAGER
+picks: Gion district, Kodai-ji Temple, Fushimi Inari-taisha
+==============================================================================
+
+--- AFM ERROR: exceededContextWindowSize(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: "Content contains 4091 tokens, which exceeds the maximum allowed context size of 4096.", underlyingErrors: [Provided 4,091 tokens, but the maximum allowed is 4,096.], errorDescriptionOverride: nil)) ---
+
+--- E2B (Gemma 4 E2B, the baseline) ---
+
+The scent of pickled vegetables hit me first, sharp and sweet, just off the main thoroughfare in Gion. I stopped at a stall overflowing with dyed tofu, the colors bleeding into the damp pavement. I picked up a piece, the texture yielding instantly, and paid for it in small, crumpled bills.
+
+I moved toward Kodai-ji. The wooden slats of the temple entrance were dark, the air inside thick with the smell of old wood and incense clinging to the stone steps. I didn't sit long; the way the light hit the bamboo screening was too bright, and the quiet required movement. I focused on the way the moss grew in the crevices of the main hall, a deep, velvety green that hadn't been disturbed by foot traffic.
+
+The real focus was Fushimi Inari-taisha. I started at the base of the mountain path, the thousands of vermillion gates stretching up the incline. I didn't rush up the main spine immediately. I walked sideways, into the narrower paths where the shadow of the gates fell deep and cool. I found a small shop tucked behind a cluster of bamboo stalks, selling small, wrapped sweets—a sticky, sweet thing made with rice flour. I bought one and ate it while leaning against a rough stone wall, watching the light filter through the dense green foliage above.
+
+Later, near the Nishiki Market, I watched a vendor expertly slice sea bream and sprinkle it with something bright and acidic. The noise of the market was constant, a layered sound of shouting and clattering. I didn't buy much; I just tasted a small bowl of dashi broth, the savory depth hitting my tongue right. It was the taste of the day, the stuff that was put together.
+
+I ended up back near the temple grounds, the light fading, and I pulled out a small, wrapped package I’d bought earlier—a dark, dense confection made with beans. I unwrapped it and bit into it, the flavor grounding me. The last thing I noticed was the way the shadows lengthened across the packed earth near the torii gates.
+
+==============================================================================
+Lyon   form=NOTEBOOK  appetite=FORAGER
+picks: Musée de l'Imprimerie, Institut Lumière - Musée vivant du Cinéma, Théâtre Tête d'Or, Rue Auguste Comte, Antic Wine
+==============================================================================
+
+--- AFM ERROR: exceededContextWindowSize(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: "Content contains 4089 tokens, which exceeds the maximum allowed context size of 4096.", underlyingErrors: [Provided 4,089 tokens, but the maximum allowed is 4,096.], errorDescriptionOverride: nil)) ---
+
+--- E2B (Gemma 4 E2B, the baseline) ---
+
+The Imprimerie museum. I traced the lines on the old printing blocks, the smell of ink still clinging to the wood. Felt like I was handling something precise.
+
+Then the Lumière Institute. Watching the old film reels turn, the way the light hit the projection screen in that old theatre. Felt kinetic.
+
+Spent a while at the Théâtre Tête d'Or. The velvet seats, the way the audience shifted. The air was thick with old stories, not just noise.
+
+Walked down Rue Auguste Comte. Saw the little shops crammed together. One stall had spices piled high—saffron threads catching the light. Another sold leather goods, the smell of tanned hide sharp.
+
+Antic Wine. Sipped something dark, something robust. The glass was heavy. Focused on the way the tannins hit the back of my throat.
+
+Back towards the city centre, I found a small market near the Croix-Rousse area. The noise was different now, a constant hum of bartering. I watched a woman expertly slice a baguette, the steam rising off the crust. The way she handled the knife, the rhythm of it.
+
+Stopped at a small *boulangerie* down a side street. Bought some local cheese, a hard, grey thing that smelled sharp and earthy. The texture was dense.
+
+Later, near the Place Brotteaux, I found a little shop selling handmade ceramics. A bowl, uneven, painted in deep blues and ochres. Felt the weight of the clay in my hands.
+
+The sun dipped, painting the old stone buildings in deep reds. I stood by the edge of the Rhône, watching the boats move past, the silhouettes sharp against the darkening water.
+
+The last thing I did was walk past a stall selling candied violets. The sugar was brittle, the scent a fleeting, sweet sting.
+
+==============================================================================
+New Orleans   form=CHRONO  appetite=FORAGER
+picks: Bourbon Street, St. Louis Cathedral, Aombrados Encampment, Island of Salvation Botanica, New Orleans Pedal Barge, French Quarter Festival
+==============================================================================
+
+--- AFM ---
+
+Today I went out after something.
+
+Bourbon Street
+
+I started with Bourbon Street, the noise of the crowd, the music, the lights. It was alive and loud, and I was drawn to it. I stood there, looking around at the people, the buildings, the shops. I wanted to buy something, to taste something, to feel something. But I didn't. I just stood there, looking around, and I felt a sense of emptiness.
+
+St. Louis Cathedral
+
+I walked to St. Louis Cathedral, a beautiful place with tall spires and stained glass windows. I admired the architecture, the detail, the craftsmanship. I felt a sense of wonder and awe. I sat in the cathedral, listening to the organ, and I felt a sense of peace.
+
+Aombrados Encampment
+
+I walked to Aombrados Encampment, a place with flowers and plants and sculptures. I admired the beauty, the detail, the creativity. I felt a sense of inspiration and creativity. I sat in the encampment, looking at the flowers, and I felt a sense of joy.
+
+Island of Salvation Botanica
+
+I walked to Island of Salvation Botanica, a place with plants and flowers and sculptures. I admired the beauty, the detail, the creativity. I felt a sense of inspiration and creativity. I sat in the botanica, looking at the flowers, and I felt a sense of joy.
+
+New Orleans Pedal Barge
+
+I walked to New Orleans Pedal Barge, a place with bicycles and peddles. I admired the design, the functionality, the efficiency. I felt a sense of innovation and progress. I rode the barge, pedaling, and I felt a sense of freedom and adventure.
+
+French Quarter Festival
+
+I walked to French Quarter Festival, a place with music and food and art. I admired the creativity, the energy, the excitement. I felt a sense of community and celebration. I danced, I ate, I listened to music, and I felt a sense of joy.
+
+Today I went out after something.
+
+I was drawn to the things grown, made, and eaten here — the markets, the food, the things made by hand. That pull is what I noticed most — let it shape what I dwell on and what I pass over quickly.
+
+--- E2B (Gemma 4 E2B, the baseline) ---
+
+Bourbon Street was loud. I walked past the crowds, the smell of stale beer and something sweet and heavy hanging in the air. I didn't stop much, just moved down the street, watching the people, the way they moved. Then I found the edge of the French Quarter, where the noise shifted. I went toward St. Louis Cathedral. The stone was cool under my hand, rough, and old. I just stood there for a while, looking at the carvings around the entrance, the way the shadows fell across the stained glass.
+
+I needed something different. I found the Aombrados Encampment. It was a different kind of commerce, more raw. I watched people setting up stalls, the way they arranged the goods—jars of spices, dried herbs, things that looked like they’d been picked from the riverbank. I picked up a handful of dried hibiscus, the colour deep red, and tasted it. It was sharp, earthy.
+
+The next thing I did was head over to the Island of Salvation Botanica. It was humid there, thick with the scent of things growing close together. I moved through the rows of plants, touching the velvety leaves of some unknown vine, watching a woman carefully prune a large, broad-leafed specimen. I bought a small packet of something that smelled intensely green and pungent.
+
+Later, I found the New Orleans Pedal Barge. It was slow, the engine a steady thrum beneath me. We moved through the quieter parts of the Quarter, the architecture getting more intricate. I watched the locals, the way they pointed, the way they laughed at the slow pace.
+
+The French Quarter Festival was next. The noise was different now, less aggressive than Bourbon Street, more like a sustained hum of conversation and music. I stopped at a stand where someone was grilling something thick and dark over charcoal. The smoke smelled like rendered fat and something smoky, maybe peppers. I didn't order much, just leaned against the railing, watching the crowd gather around the food, watching how they shared it. I picked up a small piece of something fried, the texture cracking under my fingers, and chewed it slowly, letting the flavour settle. The heat of the day was finally starting to settle on my skin.
+
+I stayed near the edge of the festival grounds, watching the way the light hit the brass on the railings. I took a sip of something cold and sweet from a vendor’s glass, the ice clinking against the ceramic. I walked toward the end of the festival, where the shadows lengthened over the old wrought-iron balconies. I watched a street musician adjust his instrument, the sound cutting through the general buzz. I stopped by a small shop selling dried bougainvillea, the petals bright purple and brittle, and just looked at the colour until the light faded.
+
+==============================================================================
+Sydney   form=NOTEBOOK  appetite=FORAGER
+picks: Taronga Zoo, The Rocks, Sydney Old Government House, artisan coffee stalls, Sydney Harbour
+==============================================================================
+
+--- AFM ERROR: exceededContextWindowSize(FoundationModels.LanguageModelSession.GenerationError.Context(debugDescription: "Content contains 4089 tokens, which exceeds the maximum allowed context size of 4096.", underlyingErrors: [Provided 4,089 tokens, but the maximum allowed is 4,096.], errorDescriptionOverride: nil)) ---
+
+--- E2B (Gemma 4 E2B, the baseline) ---
+
+The smell of roasted beans hit me first, sharp and dark, right off the curb near Circular Quay. I stopped at a stall near the water, watching a woman expertly pour a shot of something with a thick, creamy foam onto a chipped ceramic mug.
+
+Then I went into The Rocks. Cobblestones underfoot, the damp smell of old wood and brine mixing with something sweet from a nearby bakery. I didn't stay long at the pubs; I moved past the heavy stone walls and into a tiny gap between two warehouses where a vendor was setting up a tray of small pastries dusted with cinnamon.
+
+I spent a solid hour just watching the harbour. It wasn't just water; it was the dark blue reflecting the steel of the ferry slips. I found a spot on the edge, near the ferry terminal, and just sat, listening to the low thrum of the ships and the distant clatter of something being loaded.
+
+At Taronga Zoo, I didn't try to see everything. I went straight to the edge of the enclosure where the large, grey kangaroos were grazing. I watched how they moved, the way the sunlight caught the dust on their fur. Later, I spent time in the botanical gardens section, just looking at the specific, intensely coloured succulents growing in the rockeries.
+
+I found a coffee spot tucked away on a side street in Surry Hills. The grinder whirred, and I ordered a flat white. The milk was rich, the coffee bitter. I took a few slow sips, focusing on the texture of the crema.
+
+Later, I walked past Sydney Old Government House. It was just a building, solid brick, quiet on the street. I didn't go inside; I just looked at the facade, noticing the way the light hit the weathered sandstone.
+
+The afternoon dragged a bit. I found myself back near the harbour, not walking, just lingering by the edge of the promenade, watching a street vendor sell something small, something made fresh—a handful of dried figs, sticky and dark. The taste of the dried fruit was intense, sweet, and chewy.
+
+I bought a small bag of those figs and headed back towards the main waterfront, the weight of the bag in my hand. The air was getting cooler now, carrying that specific, salty scent of the water meeting the city. I stopped by the fish market area near the pier, just to watch the men moving crates of fresh catch.
+
+==============================================================================
+READ FOR: (1) wrong-place landmark bleed — does AFM name picks/real-place
+only, not a famous-but-wrong icon (Fez->Jemaa el-Fnaa = Marrakech)?
+(2) gesture tic — does '[texture] under my [body-part]' vary?
+(3) INVERSION (#21) — does AFM name the CITY/COUNTRY outright (harder leak)?

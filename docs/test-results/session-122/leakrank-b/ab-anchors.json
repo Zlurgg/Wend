@@ -1,0 +1,242 @@
+[
+    {
+        "label": "St. George (Utah)",
+        "lat": 37.095278,
+        "lng": -113.578056,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "St. George (Utah)"
+    },
+    {
+        "label": "Westerkwartier",
+        "lat": 53.166667,
+        "lng": 6.383333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Westerkwartier"
+    },
+    {
+        "label": "Padang Bai",
+        "lat": -8.53244,
+        "lng": 115.5101,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Padang Bai"
+    },
+    {
+        "label": "Walt Disney World/Epcot",
+        "lat": 28.3768,
+        "lng": -81.5494,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Walt Disney World/Epcot"
+    },
+    {
+        "label": "San Sebastián",
+        "lat": 43.3207,
+        "lng": -1.9845,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Sebastián"
+    },
+    {
+        "label": "Tutuala",
+        "lat": -8.39353,
+        "lng": 127.25508,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tutuala"
+    },
+    {
+        "label": "Denpasar",
+        "lat": -8.65,
+        "lng": 115.2167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Denpasar"
+    },
+    {
+        "label": "Dumaguete",
+        "lat": 9.3081,
+        "lng": 123.3056,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dumaguete"
+    },
+    {
+        "label": "Hanover",
+        "lat": 52.3667,
+        "lng": 9.7167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hanover"
+    },
+    {
+        "label": "Sturt National Park",
+        "lat": -29.215,
+        "lng": 141.967778,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sturt National Park"
+    },
+    {
+        "label": "Ruzhou",
+        "lat": 34.17362,
+        "lng": 112.83903,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ruzhou"
+    },
+    {
+        "label": "St. Augustine",
+        "lat": 29.89461,
+        "lng": -81.31436,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "St. Augustine"
+    },
+    {
+        "label": "Angkor Archaeological Park",
+        "lat": 13.4333,
+        "lng": 103.8333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Angkor Archaeological Park"
+    },
+    {
+        "label": "Freetown",
+        "lat": 8.483333,
+        "lng": -13.233056,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Freetown"
+    },
+    {
+        "label": "Dudley (Massachusetts)",
+        "lat": 42.0431,
+        "lng": -71.9278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dudley (Massachusetts)"
+    },
+    {
+        "label": "Chicago/Southwest Side",
+        "lat": 41.793,
+        "lng": -87.727,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chicago/Southwest Side"
+    },
+    {
+        "label": "Dalian/Zhongshan",
+        "lat": 38.919,
+        "lng": 121.682,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dalian/Zhongshan"
+    },
+    {
+        "label": "Seville",
+        "lat": 37.377222,
+        "lng": -5.986944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Seville"
+    },
+    {
+        "label": "Putrajaya",
+        "lat": 2.9167,
+        "lng": 101.6667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Putrajaya"
+    },
+    {
+        "label": "Budapest/Zugló",
+        "lat": 47.5195,
+        "lng": 19.1202,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Budapest/Zugló"
+    },
+    {
+        "label": "Entebbe",
+        "lat": 0.05,
+        "lng": 32.46,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Entebbe"
+    },
+    {
+        "label": "Bangkok/Ratchadaphisek",
+        "lat": 13.77798,
+        "lng": 100.57374,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bangkok/Ratchadaphisek"
+    },
+    {
+        "label": "Valletta",
+        "lat": 35.897778,
+        "lng": 14.5125,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Valletta"
+    },
+    {
+        "label": "San Francisco",
+        "lat": 37.7857,
+        "lng": -122.4061,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Francisco"
+    },
+    {
+        "label": "Vienna",
+        "lat": 48.208,
+        "lng": 16.373,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Vienna"
+    },
+    {
+        "label": "Paris/2nd arrondissement",
+        "lat": 48.8678,
+        "lng": 2.3413,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Paris/2nd arrondissement"
+    },
+    {
+        "label": "Winter Park (Florida)",
+        "lat": 28.596111,
+        "lng": -81.346667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Winter Park (Florida)"
+    },
+    {
+        "label": "Ashland (Nebraska)",
+        "lat": 41.040556,
+        "lng": -96.3725,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ashland (Nebraska)"
+    },
+    {
+        "label": "Washington, D.C./Brookland-Petworth-Takoma",
+        "lat": 38.9568,
+        "lng": -77.0239,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Washington, D.C./Brookland-Petworth-Takoma"
+    },
+    {
+        "label": "Kununurra",
+        "lat": -15.7737,
+        "lng": 128.7387,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kununurra"
+    }
+]

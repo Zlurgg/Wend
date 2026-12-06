@@ -1,0 +1,260 @@
+{
+    "session_id": "game-20260907-161736-hartz-mountains-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T16:17:36Z",
+    "ended_iso": "2026-09-07T16:18:06Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": false,
+        "mask_answer_terms": false
+    },
+    "anchor_label": "Hartz Mountains National Park",
+    "jittered_coord": {
+        "lat": -43.2297,
+        "lng": 146.756
+    },
+    "opener_cell": {
+        "anchor_label": "Hartz Mountains National Park",
+        "jittered_coord": {
+            "lat": -43.2297,
+            "lng": 146.756
+        },
+        "menu": [
+            {
+                "name": "Hartz Peak",
+                "type": "SEE",
+                "description": "It's the roof of the park and is accessible via a somewhat difficult trail (see details under #Do).",
+                "alt": null,
+                "address": null,
+                "lat": -43.245486,
+                "lng": 146.768169,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lake Esperance",
+                "type": "SEE",
+                "description": "One of the easiest and accessible glacial lakes to get to in Tasmania, this lake was initially formed as ice, but snow later built up around the mountains surrounding the lake. If you're doing the Hartz Peak track, it's a very short diversion to get to this unique lake.",
+                "alt": null,
+                "address": null,
+                "lat": -43.228089,
+                "lng": 146.769517,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lake Osborne",
+                "type": "SEE",
+                "description": "Another very easily accessible glacial lake, this lake gives more an insight into the alpine and subalpine vegetation of the park surrounded by ancient King Billy pines. The vegetation seen at this lake is very uncommon to see in Australia, hence why this spot is somewhat popular.",
+                "alt": null,
+                "address": "Lake Osborne Track, Southwest",
+                "lat": -43.216294,
+                "lng": 146.759191,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Arve Falls",
+                "type": "SEE",
+                "description": "It takes about twenty minutes from Hartz Road, and about one kilometre, making it suitable for most people. But the drop of the waterfall is just one of things that make this place so unique and a UNESCO World Heritage Site.",
+                "alt": null,
+                "address": "Arve Falls Track, Southwest",
+                "lat": -43.21029,
+                "lng": 146.77333,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Waratah Lookout",
+                "type": "SEE",
+                "description": "A lookout overlooking the Huon Valley, a valley with dense thick forests that was present near the entrance of the park, which you'd have passed to get to this lookout. If you come to this lookout in either December or January, you may as well see the Tasmanian waratah bloom in bright red, taking over the already alluring scene.",
+                "alt": null,
+                "address": "Waratah Lookout Track, Southwest",
+                "lat": -43.195483,
+                "lng": 146.767419,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Hartz Peak",
+                "type": "SEE",
+                "description": "It's the roof of the park and is accessible via a somewhat difficult trail (see details under #Do).",
+                "alt": null,
+                "address": null,
+                "lat": -43.245486,
+                "lng": 146.768169,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lake Esperance",
+                "type": "SEE",
+                "description": "One of the easiest and accessible glacial lakes to get to in Tasmania, this lake was initially formed as ice, but snow later built up around the mountains surrounding the lake. If you're doing the Hartz Peak track, it's a very short diversion to get to this unique lake.",
+                "alt": null,
+                "address": null,
+                "lat": -43.228089,
+                "lng": 146.769517,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lake Osborne",
+                "type": "SEE",
+                "description": "Another very easily accessible glacial lake, this lake gives more an insight into the alpine and subalpine vegetation of the park surrounded by ancient King Billy pines. The vegetation seen at this lake is very uncommon to see in Australia, hence why this spot is somewhat popular.",
+                "alt": null,
+                "address": "Lake Osborne Track, Southwest",
+                "lat": -43.216294,
+                "lng": 146.759191,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Arve Falls",
+                "type": "SEE",
+                "description": "It takes about twenty minutes from Hartz Road, and about one kilometre, making it suitable for most people. But the drop of the waterfall is just one of things that make this place so unique and a UNESCO World Heritage Site.",
+                "alt": null,
+                "address": "Arve Falls Track, Southwest",
+                "lat": -43.21029,
+                "lng": 146.77333,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Waratah Lookout",
+                "type": "SEE",
+                "description": "A lookout overlooking the Huon Valley, a valley with dense thick forests that was present near the entrance of the park, which you'd have passed to get to this lookout. If you come to this lookout in either December or January, you may as well see the Tasmanian waratah bloom in bright red, taking over the already alluring scene.",
+                "alt": null,
+                "address": "Waratah Lookout Track, Southwest",
+                "lat": -43.195483,
+                "lng": 146.767419,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Arve River — The Arve River is a river in the southeast region of Tasmania, Australia. The river rises below Devils Backbone in the and flows generally north towards the Arve Plains. It reaches its confluence with the Huon River west of Huonville. The river descends 874 metres (2,867 ft) over its 23-kilometre (14 mi) course.\n- Adamsons Peak — Adamson's Peak is a mountain in the National Park in southern Tasmania, Australia. With an elevation of 1,225 metres (4,019 ft) above sea level, it is the 55th highest mountain in Tasmania. It is a prominent feature of the national park, appearing as an elegant double-peaked pyramid from the perspective of Esperance Bay, and is a popular venue with bushwalkers.\n- Hartz Peak — It's the roof of the park and is accessible via a somewhat difficult trail (see details under #Do).\n- Lake Esperance — One of the easiest and accessible glacial lakes to get to in Tasmania, this lake was initially formed as ice, but snow later built up around the mountains surrounding the lake. If you're doing the Hartz Peak track, it's a very short diversion to get to this unique lake.\n- Lake Osborne — Another very easily accessible glacial lake, this lake gives more an insight into the alpine and subalpine vegetation of the park surrounded by ancient King Billy pines. The vegetation seen at this lake is very uncommon to see in Australia, hence why this spot is somewhat popular.\n- Arve Falls — It takes about twenty minutes from Hartz Road, and about one kilometre, making it suitable for most people. But the drop of the waterfall is just one of things that make this place so unique and a UNESCO World Heritage Site.\n- Waratah Lookout — A lookout overlooking the Huon Valley, a valley with dense thick forests that was present near the entrance of the park, which you'd have passed to get to this lookout. If you come to this lookout in either December or January, you may as well see the Tasmanian waratah bloom in bright red, taking over the already alluring scene.\n\nToday is Tuesday 8 September 2026.\n\nThe weather where you are, today:\n- overcast\n- slight snow showers over the day\n- 3°C now, feels like -2°C\n- high 9°C, low 1°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting at the water's edge, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 227008,
+                "text": "Today, Tuesday, September 8, 2026, we arrived at the Arve River in the southeast region of Tasmania. The overcast sky and slight snow showers made the walk to the river's edge feel chilly, but the water was warm and inviting. We stopped to admire the river's beauty before heading to Adamsons Peak.\n\nAdamsons Peak is a mountain in the National Park in southern Tasmania, Australia. With an elevation of 1,225 metres (4,019 ft) above sea level, it is the 55th highest mountain in Tasmania. It is a prominent feature of the national park, appearing as an elegant double-peaked pyramid from the perspective of Esperance Bay, and is a popular venue with bushwalkers. We hiked up the mountain, enjoying the stunning views along the way.\n\nAfter a long hike, we reached the summit of Adamsons Peak. The weather was clear and sunny, and the views were breathtaking. We took in the beauty of the landscape before heading back down the mountain. We stopped for lunch at a nearby café, enjoying a delicious meal of local produce.\n\nWe then headed to Lake Osborne, another easily accessible glacial lake. We walked along the shoreline and admired the unique alpine and subalpine vegetation surrounding the lake. We stopped for a picnic and enjoyed the peaceful surroundings.\n\nWe then headed to Arve Falls, a UNESCO World Heritage Site. We took a short walk to the falls and were amazed by the sheer drop of the waterfall. We stopped for a photo opportunity before heading back to the car.\n\nWe then headed to the Waratah Lookout, a lookout overlooking the Huon Valley. We stopped to admire the dense thick forests that were present near the entrance of the park. We stopped for a photo opportunity before heading back to the car.\n\nWe then headed to the car and drove back to the hotel. We were exhausted from our day of exploration, but we were happy to have seen so many of Tasmania's natural wonders.\n\nThe weather where we were, today:\n- overcast\n- slight snow showers over the day\n- 3°C now, feels like -2°C\n- high 9°C, low 1°C\n\nWe arrived at the hotel and took a break from our exploration. We enjoyed a relaxing evening, watching movies and chatting with each other.\n\nToday was a great day of exploration and discovery. We had seen so many of Tasmania's natural wonders and had had a great time exploring the region. We were excited to see what the future held for our trip to Tasmania.",
+                "duration_ms": 9477,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 5,
+                    "words": 419,
+                    "leaked": [
+                        "Australia"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 227010,
+                "text": "I walked along the water's edge of Arve Falls at 1:15 pm. The weather was overcast and slightly snowy, with a temperature of 3°C. The water was cold, and I felt the snow on my skin.\n\nI arrived at Adamsons Peak at 4:00 pm. The weather was overcast and slightly snowy, with a temperature of 9°C. The mountain was steep and challenging, and I felt the cold wind on my face.\n\nI arrived at Waratah Lookout at 6:00 pm. The weather was overcast and slightly snowy, with a temperature of 9°C. I saw the Tasmanian waratah bloom in bright red, and I felt the beauty of the scene.",
+                "duration_ms": 3669,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 5,
+                    "words": 108,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q716995",
+                "category": "body of water",
+                "label": "Arve River",
+                "title": "Arve River (Tasmania)",
+                "sitelinks": 7,
+                "km": 11.3,
+                "description": "The Arve River is a river in the southeast region of Tasmania, Australia. The river rises below Devils Backbone in the and flows generally north towards the Arve Plains. It reaches its confluence with the Huon River west of Huonville. The river descends 874 metres (2,867 ft) over its 23-kilometre (14 mi) course."
+            },
+            {
+                "qid": "Q124928",
+                "category": "landform",
+                "label": "Adamsons Peak",
+                "title": "Adamsons Peak",
+                "sitelinks": 6,
+                "km": 14.5,
+                "description": "Adamson's Peak is a mountain in the National Park in southern Tasmania, Australia. With an elevation of 1,225 metres (4,019 ft) above sea level, it is the 55th highest mountain in Tasmania. It is a prominent feature of the national park, appearing as an elegant double-peaked pyramid from the perspective of Esperance Bay, and is a popular venue with bushwalkers."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WATER",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

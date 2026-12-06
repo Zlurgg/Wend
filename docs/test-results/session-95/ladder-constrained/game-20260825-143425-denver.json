@@ -1,0 +1,756 @@
+{
+    "session_id": "game-20260825-143425-denver",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-08-25T14:34:25Z",
+    "ended_iso": "2026-08-25T14:37:54Z",
+    "outcome": "OUT_OF_GUESSES",
+    "device": {
+        "model": "Google sdk_gphone16k_arm64",
+        "build": "emu64a16k",
+        "abi": "arm64-v8a",
+        "android_version": "17"
+    },
+    "model": {
+        "name": "Bonsai 4B Q1_0",
+        "file_path": "/data/user/0/uk.co.zlurgg/no_backup/bonsai/Bonsai-4B-Q1_0.gguf",
+        "backend": "CPU"
+    },
+    "git_commit": null,
+    "anchor_label": "Denver",
+    "jittered_coord": {
+        "lat": 39.74019,
+        "lng": -104.99222
+    },
+    "opener_cell": {
+        "anchor_label": "Denver",
+        "jittered_coord": {
+            "lat": 39.74019,
+            "lng": -104.99222
+        },
+        "menu": [
+            {
+                "name": "Museum of Contemporary Art Denver",
+                "type": "SEE",
+                "description": "Housed in an ultra-modern building downtown, this innovative museum seeks to engage the community with workshops, films, lectures, and a relaxing, open environment. Visit the rooftop deck for 360-degree views of Denver, grab a quick bite in the cafe, and check out the functional public performance space called The Lane.",
+                "alt": null,
+                "address": "1485 Delgany St",
+                "lat": 39.7523,
+                "lng": -105.0042,
+                "directions": null,
+                "hours": "Tu-Th noon-7PM, F noon-9PM, Sa Su 10AM-5PM",
+                "price": "$8 adults ($5 after 5PM), $5 students/seniors, children and teens under 18 free",
+                "wikidata": "Q16895577"
+            },
+            {
+                "name": "Colorado Ballet",
+                "type": "DO",
+                "description": "Founded in 1951, this internationally acclaimed company presents classical and contemporary ballets.",
+                "alt": null,
+                "address": "Ellie Caulkins Opera House",
+                "lat": 39.7454,
+                "lng": -104.9982,
+                "directions": "in the Denver Performing Arts Complex",
+                "hours": "September–April",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Larimer Square",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 39.7482,
+                "lng": -104.9999,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Snarf's Sandwiches",
+                "type": "EAT",
+                "description": "Celebrated local chain of off-beat sandwich shops offering a variety of store-made ingredients, including their signature hot pepper giardiniera, in both traditional deli-style and more adventurous combinations. Founded in Boulder and now a Colorado-wide mainstay, with a dozen locations around the Denver area alone. Ask about their \"Not-on-the-Menu Menu\".",
+                "alt": null,
+                "address": "multiple locations",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "My Brother's Bar",
+                "type": "DRINK",
+                "description": "Brother's is the oldest still-operating bar in Denver, steeped in the history of the Beat movement; Jack Kerouac was a regular here during his years in Denver. Massive selection of premium choices and a fantastic single-malt scotch selection. Classical music plays, but don't expect to hear it on a really busy night. Good food, making this a great casual lunch option, including the JCB: a cheeseburger featuring Jalapeno Cream Cheese. There's no sign on the bar so don't look for one, but it's right on the southeast corner of 15th and Platte streets. This is where the locals go and regulars abound.",
+                "alt": "Brother's",
+                "address": "2376 15th St",
+                "lat": 39.7562,
+                "lng": -105.0093,
+                "directions": null,
+                "hours": "11AM-2AM daily",
+                "price": "Food: $4-10",
+                "wikidata": null
+            },
+            {
+                "name": "Chamberlin Observatory",
+                "type": "SEE",
+                "description": "Built in 1890, this working observatory is a historic landmark and a pride of the University of Denver. Star Parties and other events are open to the public.",
+                "alt": null,
+                "address": "2930 E Warren Ave",
+                "lat": 39.67605,
+                "lng": -104.95297,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5069616"
+            },
+            {
+                "name": "hi-dive",
+                "type": "DO",
+                "description": "A small, scruffy bar with character to the hilt, hi-dive is mostly a place to go if you want to check out Denver's local music scene. But it's also made a name for itself as a place rising stars play just before they make it big, so come out to a show here and maybe you can say you \"saw them when....\"",
+                "alt": null,
+                "address": "7 S Broadway",
+                "lat": 39.71632,
+                "lng": -104.98774,
+                "directions": "cross streets: Ellsworth & Broadway",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Wizard's Chest",
+                "type": "BUY",
+                "description": "Magical toy and costume shop.",
+                "alt": null,
+                "address": "230 Fillmore St",
+                "lat": 39.72019,
+                "lng": -104.95317,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Forney Transportation Museum",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": "4303 Brighton Blvd",
+                "lat": 39.77779,
+                "lng": -104.97073,
+                "directions": null,
+                "hours": "Th-M 10AM-5PM (closed Tu W)",
+                "price": "$17 adults, $14 seniors, $9 children (3-12), free for children under 3",
+                "wikidata": "Q5470379"
+            },
+            {
+                "name": "Opera Colorado",
+                "type": "DO",
+                "description": "This young company performs classic operas in their downtown venue.",
+                "alt": null,
+                "address": "Ellie Caulkins Opera House",
+                "lat": 39.7452,
+                "lng": -104.9978,
+                "directions": "in the Denver Performing Arts Complex",
+                "hours": "November–May",
+                "price": "$30-160",
+                "wikidata": null
+            },
+            {
+                "name": "LoDo",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 39.7528,
+                "lng": -104.9975,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Museo de las Americas",
+                "type": "SEE",
+                "description": "Denver is home to a large and growing Latino population, and this museum focuses on their art and heritage.",
+                "alt": null,
+                "address": "861 Santa Fe Dr",
+                "lat": 39.73,
+                "lng": -104.999,
+                "directions": null,
+                "hours": "Tu-F 10AM-5PM, Sa Su noon-5PM",
+                "price": "$5",
+                "wikidata": "Q18154827"
+            },
+            {
+                "name": "Great Divide Brewing Company",
+                "type": "DO",
+                "description": "This celebrated local microbrewery is helping make Denver an international destination for beer-lovers. Learn firsthand how they do it. Tours happen Monday-Saturday.",
+                "alt": null,
+                "address": "2201 Arapahoe St",
+                "lat": 39.754,
+                "lng": -104.9885,
+                "directions": null,
+                "hours": null,
+                "price": "Free",
+                "wikidata": "Q5599065"
+            },
+            {
+                "name": "Angelo's CDs & More",
+                "type": "BUY",
+                "description": "Eclectic record store offering thousands of new and used vinyl records, CDs, and DVDs.",
+                "alt": null,
+                "address": "1959 S. Broadway",
+                "lat": 39.7401,
+                "lng": -104.9742,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cheesman Park",
+                "type": "SEE",
+                "description": "The Acropolis-inspired pavilion has a commanding view of the Denver skyline.",
+                "alt": null,
+                "address": "12th Ave at High St",
+                "lat": 39.733,
+                "lng": -104.9663,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2961964"
+            },
+            {
+                "name": "The Southwest Rink at Skyline Park",
+                "type": "DO",
+                "description": "Skating rink in downtown Denver open from late November to mid February.",
+                "alt": null,
+                "address": "511 16th St",
+                "lat": 39.74868,
+                "lng": -104.99505,
+                "directions": null,
+                "hours": null,
+                "price": "Skate rental $8 adults/$6 kids, or bring your own skates",
+                "wikidata": null
+            },
+            {
+                "name": "Capitol Hill Books",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 39.73986,
+                "lng": -104.98332,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Clyfford Still Museum",
+                "type": "SEE",
+                "description": "Clyfford Still was in the first generation of US abstract expressionist artist of the early-mid 20th century. He pioneered the path which Rothko, Pollock, and others followed. But Still was not concerned with fame or sales, which is why you have heard of the others but not Still. And so he kept most of his works, and his will called for a city to create a museum to exhibit the whole collection, intact, which was a very Still move. Denver rose to the challenge, and the result is this museum: fascinating architecture with fascinating contents. The curators are interested not just in Still's work but in the questions it raises, such as how to preserve forever drawings which fade with light and paintings which darken with time.",
+                "alt": null,
+                "address": "1250 Bannock Street",
+                "lat": 39.73645,
+                "lng": -104.98992,
+                "directions": null,
+                "hours": "Tu–Su 10AM-5PM, M closed",
+                "price": "$18, less if Colorado resident, senior, teacher, or student, under 18 years free",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Museum of Contemporary Art Denver",
+                "type": "SEE",
+                "description": "Housed in an ultra-modern building downtown, this innovative museum seeks to engage the community with workshops, films, lectures, and a relaxing, open environment. Visit the rooftop deck for 360-degree views of Denver, grab a quick bite in the cafe, and check out the functional public performance space called The Lane.",
+                "alt": null,
+                "address": "1485 Delgany St",
+                "lat": 39.7523,
+                "lng": -105.0042,
+                "directions": null,
+                "hours": "Tu-Th noon-7PM, F noon-9PM, Sa Su 10AM-5PM",
+                "price": "$8 adults ($5 after 5PM), $5 students/seniors, children and teens under 18 free",
+                "wikidata": "Q16895577"
+            },
+            {
+                "name": "Colorado Ballet",
+                "type": "DO",
+                "description": "Founded in 1951, this internationally acclaimed company presents classical and contemporary ballets.",
+                "alt": null,
+                "address": "Ellie Caulkins Opera House",
+                "lat": 39.7454,
+                "lng": -104.9982,
+                "directions": "in the Denver Performing Arts Complex",
+                "hours": "September–April",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Larimer Square",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 39.7482,
+                "lng": -104.9999,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Snarf's Sandwiches",
+                "type": "EAT",
+                "description": "Celebrated local chain of off-beat sandwich shops offering a variety of store-made ingredients, including their signature hot pepper giardiniera, in both traditional deli-style and more adventurous combinations. Founded in Boulder and now a Colorado-wide mainstay, with a dozen locations around the Denver area alone. Ask about their \"Not-on-the-Menu Menu\".",
+                "alt": null,
+                "address": "multiple locations",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "My Brother's Bar",
+                "type": "DRINK",
+                "description": "Brother's is the oldest still-operating bar in Denver, steeped in the history of the Beat movement; Jack Kerouac was a regular here during his years in Denver. Massive selection of premium choices and a fantastic single-malt scotch selection. Classical music plays, but don't expect to hear it on a really busy night. Good food, making this a great casual lunch option, including the JCB: a cheeseburger featuring Jalapeno Cream Cheese. There's no sign on the bar so don't look for one, but it's right on the southeast corner of 15th and Platte streets. This is where the locals go and regulars abound.",
+                "alt": "Brother's",
+                "address": "2376 15th St",
+                "lat": 39.7562,
+                "lng": -105.0093,
+                "directions": null,
+                "hours": "11AM-2AM daily",
+                "price": "Food: $4-10",
+                "wikidata": null
+            },
+            {
+                "name": "Chamberlin Observatory",
+                "type": "SEE",
+                "description": "Built in 1890, this working observatory is a historic landmark and a pride of the University of Denver. Star Parties and other events are open to the public.",
+                "alt": null,
+                "address": "2930 E Warren Ave",
+                "lat": 39.67605,
+                "lng": -104.95297,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5069616"
+            },
+            {
+                "name": "hi-dive",
+                "type": "DO",
+                "description": "A small, scruffy bar with character to the hilt, hi-dive is mostly a place to go if you want to check out Denver's local music scene. But it's also made a name for itself as a place rising stars play just before they make it big, so come out to a show here and maybe you can say you \"saw them when....\"",
+                "alt": null,
+                "address": "7 S Broadway",
+                "lat": 39.71632,
+                "lng": -104.98774,
+                "directions": "cross streets: Ellsworth & Broadway",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Wizard's Chest",
+                "type": "BUY",
+                "description": "Magical toy and costume shop.",
+                "alt": null,
+                "address": "230 Fillmore St",
+                "lat": 39.72019,
+                "lng": -104.95317,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Forney Transportation Museum",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": "4303 Brighton Blvd",
+                "lat": 39.77779,
+                "lng": -104.97073,
+                "directions": null,
+                "hours": "Th-M 10AM-5PM (closed Tu W)",
+                "price": "$17 adults, $14 seniors, $9 children (3-12), free for children under 3",
+                "wikidata": "Q5470379"
+            },
+            {
+                "name": "Opera Colorado",
+                "type": "DO",
+                "description": "This young company performs classic operas in their downtown venue.",
+                "alt": null,
+                "address": "Ellie Caulkins Opera House",
+                "lat": 39.7452,
+                "lng": -104.9978,
+                "directions": "in the Denver Performing Arts Complex",
+                "hours": "November–May",
+                "price": "$30-160",
+                "wikidata": null
+            },
+            {
+                "name": "LoDo",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 39.7528,
+                "lng": -104.9975,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Museo de las Americas",
+                "type": "SEE",
+                "description": "Denver is home to a large and growing Latino population, and this museum focuses on their art and heritage.",
+                "alt": null,
+                "address": "861 Santa Fe Dr",
+                "lat": 39.73,
+                "lng": -104.999,
+                "directions": null,
+                "hours": "Tu-F 10AM-5PM, Sa Su noon-5PM",
+                "price": "$5",
+                "wikidata": "Q18154827"
+            },
+            {
+                "name": "Great Divide Brewing Company",
+                "type": "DO",
+                "description": "This celebrated local microbrewery is helping make Denver an international destination for beer-lovers. Learn firsthand how they do it. Tours happen Monday-Saturday.",
+                "alt": null,
+                "address": "2201 Arapahoe St",
+                "lat": 39.754,
+                "lng": -104.9885,
+                "directions": null,
+                "hours": null,
+                "price": "Free",
+                "wikidata": "Q5599065"
+            },
+            {
+                "name": "Angelo's CDs & More",
+                "type": "BUY",
+                "description": "Eclectic record store offering thousands of new and used vinyl records, CDs, and DVDs.",
+                "alt": null,
+                "address": "1959 S. Broadway",
+                "lat": 39.7401,
+                "lng": -104.9742,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cheesman Park",
+                "type": "SEE",
+                "description": "The Acropolis-inspired pavilion has a commanding view of the Denver skyline.",
+                "alt": null,
+                "address": "12th Ave at High St",
+                "lat": 39.733,
+                "lng": -104.9663,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2961964"
+            },
+            {
+                "name": "The Southwest Rink at Skyline Park",
+                "type": "DO",
+                "description": "Skating rink in downtown Denver open from late November to mid February.",
+                "alt": null,
+                "address": "511 16th St",
+                "lat": 39.74868,
+                "lng": -104.99505,
+                "directions": null,
+                "hours": null,
+                "price": "Skate rental $8 adults/$6 kids, or bring your own skates",
+                "wikidata": null
+            },
+            {
+                "name": "Capitol Hill Books",
+                "type": "BUY",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 39.73986,
+                "lng": -104.98332,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Clyfford Still Museum",
+                "type": "SEE",
+                "description": "Clyfford Still was in the first generation of US abstract expressionist artist of the early-mid 20th century. He pioneered the path which Rothko, Pollock, and others followed. But Still was not concerned with fame or sales, which is why you have heard of the others but not Still. And so he kept most of his works, and his will called for a city to create a museum to exhibit the whole collection, intact, which was a very Still move. Denver rose to the challenge, and the result is this museum: fascinating architecture with fascinating contents. The curators are interested not just in Still's work but in the questions it raises, such as how to preserve forever drawings which fade with light and paintings which darken with time.",
+                "alt": null,
+                "address": "1250 Bannock Street",
+                "lat": 39.73645,
+                "lng": -104.98992,
+                "directions": null,
+                "hours": "Tu–Su 10AM-5PM, M closed",
+                "price": "$18, less if Colorado resident, senior, teacher, or student, under 18 years free",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- Cathedral Basilica of the Immaculate Conception — The Cathedral Basilica of the Immaculate Conception is the cathedral of the Archdiocese of of the Roman Catholic Church. It is located at the corner of Logan Street and Colfax Avenue in the North Capitol Hill neighborhood of central . It has a seating capacity of 895 persons.\n- Clear Creek — Clear Creek is a tributary of the South Platte River, approximately 66 miles (106 km) long, in north central Colorado in the United States. The creek flows through Clear Creek Canyon in the Rocky Mountains directly west of , descending through a long gorge to emerge at the town of Golden, finally ending in the Colorado Eastern Plains where it joins the South Platte.\n- Sloan Lake — Sloan Lake, also known as Sloan's Lake and Sloans Lake, is a body of water, park, and neighborhood in , Colorado. The neighborhood is located on the northwest side of , with the lake acting as a central feature of the neighborhood.\n- Two Ponds National Wildlife Refuge — Two Ponds National Wildlife Refuge is the smallest urban unit of the National Wildlife Refuge System. The refuge is located in the City of Arvada, Jefferson County, Colorado, United States. The refuge consists of 72.\n- Voorhies Memorial — The Voorhies Memorial is located in the Civic Center, in the U.S. state of Colorado. It was designed by Fisher & Fisher and completed in 1919. It has a triumphal arch and curved supporting wings with roofed columns, as well as murals by Allen Tupper True. It also has a pond with a sculpture of a sea lion (sometimes described as a seal) by Robert Garrison, prompting some to refer to the memorial as the \"Seal Pond\". The fountain is also called Sea Lion Fountain or Sea Lions Fountain.\n- Museum of Contemporary Art Denver — Housed in an ultra-modern building downtown, this innovative museum seeks to engage the community with workshops, films, lectures, and a relaxing, open environment. Visit the rooftop deck for 360-degree views of Denver, grab a quick bite in the cafe, and check out the functional public performance space called The Lane.\n- Colorado Ballet — Founded in 1951, this internationally acclaimed company presents classical and contemporary ballets.\n- Larimer Square\n- Chamberlin Observatory — Built in 1890, this working observatory is a historic landmark and a pride of the University of Denver. Star Parties and other events are open to the public.\n- hi-dive — A small, scruffy bar with character to the hilt, hi-dive is mostly a place to go if you want to check out Denver's local music scene. But it's also made a name for itself as a place rising stars play just before they make it big, so come out to a show here and maybe you can say you \"saw them when....\"\n- The Wizard's Chest — Magical toy and costume shop.\n- Forney Transportation Museum\n- Opera Colorado — This young company performs classic operas in their downtown venue.\n- LoDo\n- Museo de las Americas — Denver is home to a large and growing Latino population, and this museum focuses on their art and heritage.\n- Great Divide Brewing Company — This celebrated local microbrewery is helping make Denver an international destination for beer-lovers. Learn firsthand how they do it. Tours happen Monday-Saturday.\n- Angelo's CDs & More — Eclectic record store offering thousands of new and used vinyl records, CDs, and DVDs.\n- Cheesman Park — The Acropolis-inspired pavilion has a commanding view of the Denver skyline.\n- The Southwest Rink at Skyline Park — Skating rink in downtown Denver open from late November to mid February.\n- Capitol Hill Books\n- Clyfford Still Museum — Clyfford Still was in the first generation of US abstract expressionist artist of the early-mid 20th century. He pioneered the path which Rothko, Pollock, and others followed. But Still was not concerned with fame or sales, which is why you have heard of the others but not Still.\n\nPlaces you could eat and drink:\n- Snarf's Sandwiches — Celebrated local chain of off-beat sandwich shops offering a variety of store-made ingredients, including their signature hot pepper giardiniera, in both tradit\n- My Brother's Bar — Brother's is the oldest still-operating bar in Denver, steeped in the history of the Beat movement; Jack Kerouac was a regular here during his years in Denver. \n\nToday is Tuesday 25 August 2026.\n\nThe weather where you are, today:\n- partly cloudy\n- light drizzle over the day\n- 22°C now, feels like 21°C\n- high 32°C, low 16°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 132919,
+                "text": "I walked to the Cathedral Basilica of the Immaculate Conception, the stone steps slick with morning drizzle, the air thick with the scent of wet pavement and old wood. It was quiet, the kind of stillness that settles when the city hums just below the surface — I sat in a corner booth, the seat creaking under my weight, and watched the sun peek through the clouds, glinting off the stained glass like a broken promise.  \n\nI drove through Clear Creek Canyon, the road slick with moss and rain, the wind whistling through the pines like a forgotten song. The canyon stretched wide, the water below churning in dark, cold currents, and I stopped at a small overlook where the river curved into a deep, silver gorge — the kind of place that makes you think about how far things can go and how little time you really have.  \n\nI stopped at the Two Ponds National Wildlife Refuge, where the air smelled of pine and damp earth, and the water in the pond reflected the sky like a mirror cracked in two. A lone seagull circled, and I watched a family of deer step through the underbrush, their shadows long and still on the wet grass — the kind of moment where you realize the world isn’t moving, just breathing.",
+                "duration_ms": 99954,
+                "tokens_per_sec": 12.68962885220876,
+                "prompt_tokens": 1437,
+                "prompt_ms": 78870.9,
+                "gen_tokens": 266,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 18,
+                    "words": 220,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q2942873",
+                "category": "religious building",
+                "label": "Cathedral Basilica of the Immaculate Conception",
+                "title": "Cathedral Basilica of the Immaculate Conception (Denver)",
+                "sitelinks": 11,
+                "km": 0.9,
+                "description": "The Cathedral Basilica of the Immaculate Conception is the cathedral of the Archdiocese of of the Roman Catholic Church. It is located at the corner of Logan Street and Colfax Avenue in the North Capitol Hill neighborhood of central . It has a seating capacity of 895 persons. Construction started on Immaculate Conception in 1901, but it was not completed until 1911. The dedication was in 1912. It underwent a major renovation in 1974 and then a project in 2016 to repair significant defects and safety hazards in the exterior walls and carvings. The cathedral was subjected to vandalism incidents in 2020 and 2021. It was elevated to a minor basilica in 1979."
+            },
+            {
+                "qid": "Q5130667",
+                "category": "body of water",
+                "label": "Clear Creek",
+                "title": "Clear Creek (Colorado)",
+                "sitelinks": 6,
+                "km": 10.4,
+                "description": "Clear Creek is a tributary of the South Platte River, approximately 66 miles (106 km) long, in north central Colorado in the United States. The creek flows through Clear Creek Canyon in the Rocky Mountains directly west of , descending through a long gorge to emerge at the town of Golden, finally ending in the Colorado Eastern Plains where it joins the South Platte. Clear Creek is unusual in that it is a stream named \"creek\" fed by a stream named \"river\"; typically \"rivers\" are fed by \"creeks\", and are larger bodies of water, although the nomenclature is ambiguous and there is no clear system. Fall River empties into Clear Creek along I-70 west of Idaho Springs, Colorado."
+            },
+            {
+                "qid": "Q7352210",
+                "category": "landform",
+                "label": "Sloan Lake",
+                "title": "Sloan Lake (Colorado)",
+                "sitelinks": 3,
+                "km": 4.8,
+                "description": "Sloan Lake, also known as Sloan's Lake and Sloans Lake, is a body of water, park, and neighborhood in , Colorado. The neighborhood is located on the northwest side of , with the lake acting as a central feature of the neighborhood."
+            },
+            {
+                "qid": "Q14685133",
+                "category": "park / protected area",
+                "label": "Two Ponds National Wildlife Refuge",
+                "title": "Two Ponds National Wildlife Refuge",
+                "sitelinks": 3,
+                "km": 14.6,
+                "description": "Two Ponds National Wildlife Refuge is the smallest urban unit of the National Wildlife Refuge System. The refuge is located in the City of Arvada, Jefferson County, Colorado, United States. The refuge consists of 72.2 acres (29.2 ha) of land, including 63.2 acres (25.6 ha) of uplands, 9.0 acres (3.6 ha) of wetlands, and three small ponds. The site sits in the midst of a region of suburban expansion of the Metropolitan Area, and was saved from development in 1990 by a group of concerned people, now a Friend's group entitled the Two Ponds Preservation Foundation. The refuge was established in 1992 and continues to protect various animals as well as unique high prairie plants, and offers visitors many activities, including hiking, guided tours, and group educational opportunities."
+            },
+            {
+                "qid": "Q49575931",
+                "category": "monument",
+                "label": "Voorhies Memorial",
+                "title": "Voorhies Memorial",
+                "sitelinks": 3,
+                "km": 0.3,
+                "description": "The Voorhies Memorial is located in the Civic Center, in the U.S. state of Colorado. It was designed by Fisher & Fisher and completed in 1919. It has a triumphal arch and curved supporting wings with roofed columns, as well as murals by Allen Tupper True. It also has a pond with a sculpture of a sea lion (sometimes described as a seal) by Robert Garrison, prompting some to refer to the memorial as the \"Seal Pond\". The fountain is also called Sea Lion Fountain or Sea Lions Fountain."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [
+        {
+            "kind": "COUNTRY",
+            "name": "United States",
+            "serves_clues": false,
+            "match_key": "us"
+        },
+        {
+            "kind": "REGION",
+            "name": "Colorado",
+            "serves_clues": false,
+            "match_key": "colorado"
+        },
+        {
+            "kind": "TOWN",
+            "name": "Denver",
+            "serves_clues": true,
+            "match_key": null
+        }
+    ],
+    "country_area_km2": 9826675.0,
+    "guesses": [
+        {
+            "text": "pin(18.7031,29.7470) FROZEN 11999km",
+            "submitted_iso": "2026-08-25T14:36:32Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Northern State, Sudan",
+            "guess_country_code": "sd",
+            "guess_region": "Northern State",
+            "verdict": "🧊  You're too far off.  ·  ~11999 km away"
+        },
+        {
+            "text": "pin(-29.2662,-126.8782) FROZEN 8000km",
+            "submitted_iso": "2026-08-25T14:36:45Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're far off, buried deep in a frozen silence where no sun lingers and no path leads to the warmth you once imagined.  ·  ~8000 km away"
+        },
+        {
+            "text": "pin(40.5989,-104.1369) HOT 120km",
+            "submitted_iso": "2026-08-25T14:37:00Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 0,
+            "advanced_to_rung": 2,
+            "win_reached": true,
+            "guess_label": "Colorado, United States",
+            "guess_country_code": "us",
+            "guess_region": "Colorado",
+            "verdict": "🎉  You've got it — United States, Colorado! That's where I went.\nNow — can you pin down exactly where I was?"
+        },
+        {
+            "text": "pin(38.0581,-105.8107) WARM 199km",
+            "submitted_iso": "2026-08-25T14:37:01Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 2,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": true,
+            "guess_label": "Colorado, United States",
+            "guess_country_code": "us",
+            "guess_region": "Colorado",
+            "verdict": "☀️  You're close, just a little too far off the mark. The warmth holds that you're near, but not quite where it should be.  ·  ~199 km away"
+        },
+        {
+            "text": "pin(39.5934,-108.4922) WARM 300km",
+            "submitted_iso": "2026-08-25T14:37:23Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 2,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": true,
+            "guess_label": "Colorado, United States",
+            "guess_country_code": "us",
+            "guess_region": "Colorado",
+            "verdict": "☀️  You're in a comfortable zone, just a little too far from the true point. The warmth feels like a gentle pull, not quite enough to reach the spot you're looking for.  ·  ~300 km away"
+        },
+        {
+            "text": "pin(39.5602,-102.6678) WARM 199km",
+            "submitted_iso": "2026-08-25T14:37:41Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 2,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 3,
+            "advanced_to_rung": null,
+            "win_reached": true,
+            "guess_label": "Colorado, United States",
+            "guess_country_code": "us",
+            "guess_region": "Colorado",
+            "verdict": "☀️  You're close, but not quite where it should be — a gentle hum of familiarity, not a full bloom.  ·  ~199 km away"
+        }
+    ],
+    "pin_refusals": [
+        {
+            "rung": "REGION",
+            "guess_label": "Utah, United States",
+            "refused_iso": "2026-08-25T14:37:16Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "Wyoming, United States",
+            "refused_iso": "2026-08-25T14:37:17Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "South Dakota, United States",
+            "refused_iso": "2026-08-25T14:37:19Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "Kansas, United States",
+            "refused_iso": "2026-08-25T14:37:20Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "Texas, United States",
+            "refused_iso": "2026-08-25T14:37:21Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "New Mexico, United States",
+            "refused_iso": "2026-08-25T14:37:22Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "Wyoming, United States",
+            "refused_iso": "2026-08-25T14:37:38Z"
+        },
+        {
+            "rung": "REGION",
+            "guess_label": "Nebraska, United States",
+            "refused_iso": "2026-08-25T14:37:40Z"
+        }
+    ],
+    "clue_reveals": [
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:37:00Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:37:15Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:37:37Z",
+            "anchor_leak": false
+        }
+    ]
+}

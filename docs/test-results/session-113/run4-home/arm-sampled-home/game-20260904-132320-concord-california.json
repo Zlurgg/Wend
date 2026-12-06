@@ -1,0 +1,452 @@
+{
+    "session_id": "game-20260904-132320-concord-california",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T13:23:20Z",
+    "ended_iso": "2026-09-04T13:23:37Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "HOME"
+    },
+    "anchor_label": "Concord (California)",
+    "jittered_coord": {
+        "lat": 37.972,
+        "lng": -122.0
+    },
+    "opener_cell": {
+        "anchor_label": "Concord (California)",
+        "jittered_coord": {
+            "lat": 37.972,
+            "lng": -122.0
+        },
+        "menu": [
+            {
+                "name": "Don Francisco Galindo House",
+                "type": "SEE",
+                "description": "One of the few remaining Victorian homes left in the area, a 19th-century home built in 1856, open to the public for daytime use.",
+                "alt": null,
+                "address": null,
+                "lat": 37.973333,
+                "lng": -122.033611,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5292628"
+            },
+            {
+                "name": "Diablo Creek Golf Course",
+                "type": "DO",
+                "description": "An 18-hole golf course with a large practice putting green, pro shop, lighted driving range. It also has a sports bar and restaurant.",
+                "alt": null,
+                "address": "4050 Port Chicago Hwy",
+                "lat": 38.0143,
+                "lng": -122.0197,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Willows Shopping Center",
+                "type": "BUY",
+                "description": "While not quite the labyrinth of Sunvalley, this mall features an REI Outdoor, Any Mountain Sports.",
+                "alt": null,
+                "address": "1975 Diamond Blvd",
+                "lat": 37.969,
+                "lng": -122.057,
+                "directions": "near the Willows Pass Rd exit from I-680",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7775021"
+            },
+            {
+                "name": "Guadalajara Grill # B6",
+                "type": "EAT",
+                "description": "The super chicken burrito runs about $7.95 for lunch and $8.95 for dinner, and when combined with the never-ending chips and salsa is guaranteed to leave you full. Super fast service and free Tootsie Roll Pops seal this establishment's top-notch reputation. Serving lunch and dinner from 11AM to 10PM.",
+                "alt": null,
+                "address": "5446 Ygnacio Valley Rd",
+                "lat": 37.95022,
+                "lng": -121.95729,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Legends & Heroes Sports Bar",
+                "type": "DRINK",
+                "description": "For those wanting to get their football, basketball or baseball fix while downing a few brews, Legends offers the TV and taps necessary to help you out.",
+                "alt": null,
+                "address": "4050 Port Chicago Hwy",
+                "lat": 38.01277,
+                "lng": -122.02352,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Solano Drive-In",
+                "type": "DO",
+                "description": "This drive-in is part of the West Wind chain and features digital projection and sound transmitted directly to the car stereo. The latest movies are shown, most as double features, with a 15-minute intermission between films to grab food at the snack bar, or you can bring your own food and tailgate (no alcohol is allowed). Tickets are not sold online, so arrive early for popular films to ensure a ticket and a good parking spot are available, and be sure to bring a blanket or jacket on cold nights.",
+                "alt": null,
+                "address": "1611 Solano Way",
+                "lat": 37.99974,
+                "lng": -122.04981,
+                "directions": null,
+                "hours": null,
+                "price": "$7.95 general admission ($5.25 on Tuesdays), $1.25 per child",
+                "wikidata": null
+            },
+            {
+                "name": "Sunvalley Mall",
+                "type": "BUY",
+                "description": "Concord's lone mega-mall caters to all manner of teenage fashion fantasies, the appliance fetishes of middle-aged women, and shopping phobias of middle-aged men. The main area is two stories with escalators, stairs, and a large glass elevator. The mall includes a JC Penney and a Macy's. In front of the elevator is a lounge area which is also used for live entertainment and the annual Christmas Santa event.",
+                "alt": null,
+                "address": null,
+                "lat": 37.9672,
+                "lng": -122.063,
+                "directions": "located off of I-680 along Willow Pass road",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7641709"
+            },
+            {
+                "name": "Brenden Theatres Concord 14",
+                "type": "DO",
+                "description": "Fourteen screens of movie magic with stadium seating, greasy popcorn, and thundering sound systems. Brenden Theatres was the anchor tenant of downtown Concord's rebirth in the late 1990s.",
+                "alt": null,
+                "address": "1985 Willow Pass Rd",
+                "lat": 37.9764,
+                "lng": -122.0362,
+                "directions": "corner of Concord Ave & Salvio St.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Half Price Books",
+                "type": "BUY",
+                "description": "A Concord branch of the famous Berkeley bookstore, right on Todos Santos plaza.",
+                "alt": null,
+                "address": "1935 Mount Diablo St",
+                "lat": 37.97678,
+                "lng": -122.03447,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pixieland Amusement Park",
+                "type": "DO",
+                "description": "A small amusement park for children from toddlers to age 8, including a train, carousel, and other rides. Pack a picnic (no alcoholic beverages, outside pizza, or barbecue grills).",
+                "alt": null,
+                "address": "2740 E Olivera Rd",
+                "lat": 37.9894,
+                "lng": -122.022,
+                "directions": null,
+                "hours": null,
+                "price": "Admission is free; $2.25–$4.50 per ride",
+                "wikidata": null
+            },
+            {
+                "name": "Concord Pavilion",
+                "type": "DO",
+                "description": "A 12,500-seat amphitheatre that hosts dozens of major concerts each year. The amphitheatre is configured with approximately 8,000 reserved seats and, for the more frugal and potentially rain-tolerant music lover, 4,500 lawn seats. Upcoming concerts can be found on the pavilion's online calendar.",
+                "alt": null,
+                "address": "2000 Kirker Pass Rd",
+                "lat": 37.9597,
+                "lng": -121.946,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7539731"
+            },
+            {
+                "name": "Six Flags Hurricane Harbor",
+                "type": "DO",
+                "description": "A waterpark featuring slides, pools, and other manner of devices meant to use the Bay Area's limited water supply.",
+                "alt": null,
+                "address": "1950 Waterworld Parkway",
+                "lat": 37.97111,
+                "lng": -122.05222,
+                "directions": "exit I-680 at Willow Pass Road and head two blocks east",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q14684248"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Don Francisco Galindo House",
+                "type": "SEE",
+                "description": "One of the few remaining Victorian homes left in the area, a 19th-century home built in 1856, open to the public for daytime use.",
+                "alt": null,
+                "address": null,
+                "lat": 37.973333,
+                "lng": -122.033611,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5292628"
+            },
+            {
+                "name": "Diablo Creek Golf Course",
+                "type": "DO",
+                "description": "An 18-hole golf course with a large practice putting green, pro shop, lighted driving range. It also has a sports bar and restaurant.",
+                "alt": null,
+                "address": "4050 Port Chicago Hwy",
+                "lat": 38.0143,
+                "lng": -122.0197,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Willows Shopping Center",
+                "type": "BUY",
+                "description": "While not quite the labyrinth of Sunvalley, this mall features an REI Outdoor, Any Mountain Sports.",
+                "alt": null,
+                "address": "1975 Diamond Blvd",
+                "lat": 37.969,
+                "lng": -122.057,
+                "directions": "near the Willows Pass Rd exit from I-680",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7775021"
+            },
+            {
+                "name": "Guadalajara Grill # B6",
+                "type": "EAT",
+                "description": "The super chicken burrito runs about $7.95 for lunch and $8.95 for dinner, and when combined with the never-ending chips and salsa is guaranteed to leave you full. Super fast service and free Tootsie Roll Pops seal this establishment's top-notch reputation. Serving lunch and dinner from 11AM to 10PM.",
+                "alt": null,
+                "address": "5446 Ygnacio Valley Rd",
+                "lat": 37.95022,
+                "lng": -121.95729,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Legends & Heroes Sports Bar",
+                "type": "DRINK",
+                "description": "For those wanting to get their football, basketball or baseball fix while downing a few brews, Legends offers the TV and taps necessary to help you out.",
+                "alt": null,
+                "address": "4050 Port Chicago Hwy",
+                "lat": 38.01277,
+                "lng": -122.02352,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Solano Drive-In",
+                "type": "DO",
+                "description": "This drive-in is part of the West Wind chain and features digital projection and sound transmitted directly to the car stereo. The latest movies are shown, most as double features, with a 15-minute intermission between films to grab food at the snack bar, or you can bring your own food and tailgate (no alcohol is allowed). Tickets are not sold online, so arrive early for popular films to ensure a ticket and a good parking spot are available, and be sure to bring a blanket or jacket on cold nights.",
+                "alt": null,
+                "address": "1611 Solano Way",
+                "lat": 37.99974,
+                "lng": -122.04981,
+                "directions": null,
+                "hours": null,
+                "price": "$7.95 general admission ($5.25 on Tuesdays), $1.25 per child",
+                "wikidata": null
+            },
+            {
+                "name": "Sunvalley Mall",
+                "type": "BUY",
+                "description": "Concord's lone mega-mall caters to all manner of teenage fashion fantasies, the appliance fetishes of middle-aged women, and shopping phobias of middle-aged men. The main area is two stories with escalators, stairs, and a large glass elevator. The mall includes a JC Penney and a Macy's. In front of the elevator is a lounge area which is also used for live entertainment and the annual Christmas Santa event.",
+                "alt": null,
+                "address": null,
+                "lat": 37.9672,
+                "lng": -122.063,
+                "directions": "located off of I-680 along Willow Pass road",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7641709"
+            },
+            {
+                "name": "Brenden Theatres Concord 14",
+                "type": "DO",
+                "description": "Fourteen screens of movie magic with stadium seating, greasy popcorn, and thundering sound systems. Brenden Theatres was the anchor tenant of downtown Concord's rebirth in the late 1990s.",
+                "alt": null,
+                "address": "1985 Willow Pass Rd",
+                "lat": 37.9764,
+                "lng": -122.0362,
+                "directions": "corner of Concord Ave & Salvio St.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Half Price Books",
+                "type": "BUY",
+                "description": "A Concord branch of the famous Berkeley bookstore, right on Todos Santos plaza.",
+                "alt": null,
+                "address": "1935 Mount Diablo St",
+                "lat": 37.97678,
+                "lng": -122.03447,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pixieland Amusement Park",
+                "type": "DO",
+                "description": "A small amusement park for children from toddlers to age 8, including a train, carousel, and other rides. Pack a picnic (no alcoholic beverages, outside pizza, or barbecue grills).",
+                "alt": null,
+                "address": "2740 E Olivera Rd",
+                "lat": 37.9894,
+                "lng": -122.022,
+                "directions": null,
+                "hours": null,
+                "price": "Admission is free; $2.25–$4.50 per ride",
+                "wikidata": null
+            },
+            {
+                "name": "Concord Pavilion",
+                "type": "DO",
+                "description": "A 12,500-seat amphitheatre that hosts dozens of major concerts each year. The amphitheatre is configured with approximately 8,000 reserved seats and, for the more frugal and potentially rain-tolerant music lover, 4,500 lawn seats. Upcoming concerts can be found on the pavilion's online calendar.",
+                "alt": null,
+                "address": "2000 Kirker Pass Rd",
+                "lat": 37.9597,
+                "lng": -121.946,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7539731"
+            },
+            {
+                "name": "Six Flags Hurricane Harbor",
+                "type": "DO",
+                "description": "A waterpark featuring slides, pools, and other manner of devices meant to use the Bay Area's limited water supply.",
+                "alt": null,
+                "address": "1950 Waterworld Parkway",
+                "lat": 37.97111,
+                "lng": -122.05222,
+                "directions": "exit I-680 at Willow Pass Road and head two blocks east",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q14684248"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- Suisun Bay — Suisun Bay ( soo-SOON); Patwin for \"where the west wind blows\") is a shallow tidal estuary (a northeastern extension of the San Francisco Bay) in Northern California. It lies at the confluence of the Sacramento River and San Joaquin River, forming the entrance to the Sacramento–San Joaquin River Delta, an inverted river delta. To the west, Suisun Bay is drained by the Carquinez Strait, which connects to San Pablo Bay, a northern extension of San Francisco Bay.\n- John Muir National Historic Site — The John Muir National Historic Site is located in the San Francisco Bay Area, in Martinez, Contra Costa County, California. It preserves the 14-room Italianate Victorian mansion where the naturalist and writer John Muir lived, as well as a nearby 325-acre (132 ha) tract of native oak woodlands and grasslands historically owned by the Muir family. The main site is on the edge of town, in the shadow of State Route 4, also known as the \"John Muir Parkway.\"\n- St. Anselm's Church — St. Anselm's Church in Lafayette, California is an Episcopal church noted for its architecture. In 1959, the Episcopal bishop of California, James Pike, hired Olav Hammarstrom to design St.\n- Don Francisco Galindo House — One of the few remaining Victorian homes left in the area, a 19th-century home built in 1856, open to the public for daytime use.\n- Diablo Creek Golf Course — An 18-hole golf course with a large practice putting green, pro shop, lighted driving range. It also has a sports bar and restaurant.\n- Willows Shopping Center — While not quite the labyrinth of Sunvalley, this mall features an REI Outdoor, Any Mountain Sports.\n- Solano Drive-In — This drive-in is part of the West Wind chain and features digital projection and sound transmitted directly to the car stereo. The latest movies are shown, most as double features, with a 15-minute intermission between films to grab food at the snack bar, or you can bring your own food and tailgate (no alcohol is allowed).\n- Sunvalley Mall — Concord's lone mega-mall caters to all manner of teenage fashion fantasies, the appliance fetishes of middle-aged women, and shopping phobias of middle-aged men. The main area is two stories with escalators, stairs, and a large glass elevator. The mall includes a JC Penney and a Macy's. In front of the elevator is a lounge area which is also used for live entertainment and the annual Christmas Santa event.\n- Brenden Theatres Concord 14 — Fourteen screens of movie magic with stadium seating, greasy popcorn, and thundering sound systems. Brenden Theatres was the anchor tenant of downtown Concord's rebirth in the late 1990s.\n- Half Price Books — A Concord branch of the famous Berkeley bookstore, right on Todos Santos plaza.\n- Pixieland Amusement Park — A small amusement park for children from toddlers to age 8, including a train, carousel, and other rides. Pack a picnic (no alcoholic beverages, outside pizza, or barbecue grills).\n- Concord Pavilion — A 12,500-seat amphitheatre that hosts dozens of major concerts each year. The amphitheatre is configured with approximately 8,000 reserved seats and, for the more frugal and potentially rain-tolerant music lover, 4,500 lawn seats. Upcoming concerts can be found on the pavilion's online calendar.\n- Six Flags Hurricane Harbor — A waterpark featuring slides, pools, and other manner of devices meant to use the Bay Area's limited water supply.\n\nPlaces you could eat and drink:\n- Guadalajara Grill # B6 — The super chicken burrito runs about $7.95 for lunch and $8.95 for dinner, and when combined with the never-ending chips and salsa is guaranteed to leave you fu\n- Legends & Heroes Sports Bar — For those wanting to get their football, basketball or baseball fix while downing a few brews, Legends offers the TV and taps necessary to help you out.\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 14°C now, feels like 13°C\n- high 24°C, low 14°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. After the third stop you went home. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 790760,
+                "text": "Friday, September 4, 2026.\n\nI woke up to a clear sky with a slight overcast. I drove to Suisun Bay to see the Carquinez Strait and San Pablo Bay. I walked along the shore and took in the views.\n\nI drove to the John Muir National Historic Site in Martinez. I walked through the oak woodlands and grasslands. I saw the historic mansion where John Muir lived.\n\nI drove to the Willows Shopping Center in Concord. I shopped for a few things. I stopped at the snack bar to grab a snack.\n\nI drove home.",
+                "duration_ms": 3899,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 12,
+                    "words": 95,
+                    "leaked": [
+                        "Concord"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 790762,
+                "text": "Today was a clear day. It was overcast, but it was warm enough to walk around.\n\nI went to the John Muir National Historic Site, where I saw a huge oak tree. I walked around for a while.\n\nI went to a drive-in movie. It was dark.",
+                "duration_ms": 2261,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 12,
+                    "words": 47,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q644154",
+                "category": "body of water",
+                "label": "Suisun Bay",
+                "title": "Suisun Bay",
+                "sitelinks": 16,
+                "km": 12.5,
+                "description": "Suisun Bay ( soo-SOON); Patwin for \"where the west wind blows\") is a shallow tidal estuary (a northeastern extension of the San Francisco Bay) in Northern California. It lies at the confluence of the Sacramento River and San Joaquin River, forming the entrance to the Sacramento–San Joaquin River Delta, an inverted river delta. To the west, Suisun Bay is drained by the Carquinez Strait, which connects to San Pablo Bay, a northern extension of San Francisco Bay. Grizzly Bay forms a northern extension of Suisun Bay. Suisun Bay is between Contra Costa County to the south and Solano County to the north. The bay was named in 1811 after the Suisunes, a Patwin tribe of Wintun people. The Central Pacific Railroad built a train ferry that operated between Benicia and Port Costa, California, from 1879 to 1930. The ferry boats Solano and Contra Costa were removed from service when the nearby Martinez railroad bridge was completed in 1930. From 1913 until 1954 the Sacramento Northern Railway, an electrified interurban line, crossed Suisun Bay with the Ramon, a distillate-powered train ferry. On April 28, 2004, a petroleum pipeline operated by Kinder Morgan Energy Partners ruptured, initially reported as spilling 1,500 barrels (264m³) of diesel fuel in the marshes, but, this was later updated to about 2,950 barrels. Kinder Morgan pleaded guilty to operating a corroded pipeline (and cited for failing to notify authorities quickly after the spill was discovered) and paid three million dollars in penalties and restitution."
+            },
+            {
+                "qid": "Q1701162",
+                "category": "museum",
+                "label": "John Muir National Historic Site",
+                "title": "John Muir National Historic Site",
+                "sitelinks": 7,
+                "km": 11.9,
+                "description": "The John Muir National Historic Site is located in the San Francisco Bay Area, in Martinez, Contra Costa County, California. It preserves the 14-room Italianate Victorian mansion where the naturalist and writer John Muir lived, as well as a nearby 325-acre (132 ha) tract of native oak woodlands and grasslands historically owned by the Muir family. The main site is on the edge of town, in the shadow of State Route 4, also known as the \"John Muir Parkway.\""
+            },
+            {
+                "qid": "Q7587045",
+                "category": "religious building",
+                "label": "St. Anselm's Church",
+                "title": "St. Anselm's Church (Lafayette, California)",
+                "sitelinks": 2,
+                "km": 13.6,
+                "description": "St. Anselm's Church in Lafayette, California is an Episcopal church noted for its architecture. In 1959, the Episcopal bishop of California, James Pike, hired Olav Hammarstrom to design St. Anselm's. Hammarstrom was a Finnish architect who worked with Alvar Aalto and later with Eero Saarinen and The Architects' Collaborative. Hammarstrom worked with the San Francisco architectural firm of Marquis and Stoller on St. Anselm's. The concept for St. Anselm's was based on the Chapel of St. James the Fisherman in Wellfleet, Massachusetts, also designed by Hammarstrom. The church's interior features exposed redwood and cedar beams and columns. Using a \"church-in-the-round\" approach, the square sanctuary is in the center of the structure surrounded by redwood pews. The church seats approximately 450 parishioners in an octagonal space with everyone seated within seven rows from the altar. In December 1960, Time wrote that St. Anselm's design, in which the clergy and choir sit among the people, \"appeals to Americans' democratic instincts.\" Ground was broken on the church in May 1960, and it was dedicated in October 1960. After seeing the completed church, Bishop Pike noted, \"At St. Anselm's, the congregation is not the audience for a performing clergy and choir. The clergy, choir and congregation perform together, and God is the audience.\" A history published by St. Anselm's notes that the building's design was covered extensively in the news, before and after it was completed. Coverage included the December 1962 issue of Better Homes and Gardens and the December 26, 1960 issue of Time magazine, as well as San Francisco Bay Area newspapers, the cover of the September 1959 issue of \"Pacific Churchman\", the October 1960 issue of \"This Earth\" magazine."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q13359059",
+                "category": "landform",
+                "label": "Mount Diablo",
+                "title": "Mount Diablo",
+                "sitelinks": 19,
+                "km": 12.6,
+                "description": "Mount Diablo is a mountain of the Diablo Range, in Contra Costa County of the eastern San Francisco Bay Area in Northern California. It is south of Clayton and northeast of Danville. It is an isolated upthrust peak of 3,849 feet (1,173 meters), visible from most of the San Francisco Bay Area. Mount Diablo appears from many angles to be a double pyramid and has many subsidiary peaks. The largest and closest is North Peak, the other half of the double pyramid, which is nearly as high in elevation at 3,557 feet (1,084 m), and is about one mile (1.6 kilometers) northeast of the main summit. The mountain is within the boundaries of Mount Diablo State Park, which is administered by California State Parks."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11_HOME",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

@@ -1,0 +1,199 @@
+
+==============================================================================
+baseline  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+San Cristóbal de las Casas                     151    1/1     1    1.1 km         50%
+San Sebastián                                  103    2/3    11   13.5 km         15%
+Havelock Island                                 51    0/1    13         —          0%
+Victoria (British Columbia)                     43    3/3    16    6.3 km         16%
+Baku                                            34    3/3    16    9.9 km         16%
+Vladimir                                        10    1/3    11    2.6 km          8%
+Cambridge (Massachusetts)                        7    2/5     1   12.5 km         67%
+Chicago/Hyde Park                                3    2/3     1   10.3 km         67%
+Air Itam                                         3    2/5     0    6.7 km        100%
+Vonyarcvashegy                                   3    2/3     1    9.7 km         67%
+Hot Springs (Arkansas)                           2    1/3     3    0.7 km         25%
+Monterrey                                        2    0/2     5         —          0%
+Oxford                                           2    0/4     4         —          0%
+Big Bend National Park                           2    1/1     3    5.3 km         25%
+Yantai                                           2    0/1     3         —          0%
+Narragansett                                     2    2/4     1   12.3 km         67%
+Valle de Cocora                                  2    1/1     4   14.6 km         20%
+Luganville                                       1    1/2     2    2.1 km         33%
+Libo County                                      1    1/1     4    9.7 km         20%
+Monticello (Mississippi)                         1    0/1     3         —          0%
+Muscat                                           1    0/3     0         —          0%
+Copenhagen/Østerbro                              1    3/4     0   14.9 km        100%
+Dalton (Massachusetts)                           1    2/3     2   12.2 km         50%
+Buffalo/West Side                                1    0/3     3         —          0%
+Charleston (South Carolina)                      1    2/5     1   12.3 km         67%
+Yuryev-Polsky                                    1    1/1     2    0.4 km         33%
+Walt Disney World/Hollywood Studios              1    1/3     3    7.0 km         25%
+Cartagena (Colombia)                             1    0/2    17         —          0%
+Singapore/Sentosa and Harbourfront               1    3/3     0   12.2 km        100%
+Monterey (California)                            1    1/3     3    3.7 km         25%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                        10/30
+openers naming a pin >5 km away                 16/30
+openers >50% off-anchor                          8/30
+
+5-grams shared by 2+ games: 125   ·   by 3+ games: 52   (n=30 — NOT comparable across batch sizes)
+   12/30 games: "today was a clear day"
+   9/30 games: "was a clear day but"
+   9/30 games: "i started my day at"
+   9/30 games: "i felt a sense of"
+   9/30 games: "day i went to the"
+   9/30 games: "and i felt a sense"
+   8/30 games: "started my day at the"
+   7/30 games: "the day i went to"
+   7/30 games: "overcast over the day i"
+   7/30 games: "over the day i went"
+
+==============================================================================
+default  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Luganville                                       2    1/2     1    2.1 km         50%
+Cambridge (Massachusetts)                        2    0/5     3         —          0%
+Baku                                             2    0/3     1         —          0%
+Muscat                                           2    0/3     2         —          0%
+Charleston (South Carolina)                      2    1/5     2    2.6 km         33%
+Vladimir                                         2    0/3     2         —          0%
+Narragansett                                     2    1/4     4   12.3 km         20%
+Cartagena (Colombia)                             2    1/2     2    9.1 km         33%
+Singapore/Sentosa and Harbourfront               2    2/3     3   12.2 km         40%
+Vonyarcvashegy                                   2    0/3     0         —          0%
+Monterey (California)                            2    3/3     3    8.5 km         50%
+Libo County                                      1    0/1     3         —          0%
+Monticello (Mississippi)                         1    0/1     2         —          0%
+Hot Springs (Arkansas)                           1    0/3     2         —          0%
+Monterrey                                        1    0/2     3         —          0%
+Copenhagen/Østerbro                              1    1/4     2    2.2 km         33%
+Chicago/Hyde Park                                1    0/3     5         —          0%
+San Sebastián                                    1    0/3     3         —          0%
+Oxford                                           1    0/4     1         —          0%
+Dalton (Massachusetts)                           1    2/3     1   12.2 km         67%
+Buffalo/West Side                                1    0/3     2         —          0%
+Air Itam                                         1    1/5     1    6.7 km         50%
+Big Bend National Park                           1    1/1     4    5.3 km         20%
+Yuryev-Polsky                                    1    0/1     2         —          0%
+Yantai                                           1    0/1     3         —          0%
+Victoria (British Columbia)                      1    1/3     2    6.3 km         33%
+San Cristóbal de las Casas                       1    1/1     2    1.1 km         33%
+Walt Disney World/Hollywood Studios              1    2/3     1    7.0 km         67%
+Havelock Island                                  1    0/1     2         —          0%
+Valle de Cocora                                  1    0/1     1         —          0%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         0/30
+openers naming a pin >5 km away                  9/30
+openers >50% off-anchor                          2/30
+
+5-grams shared by 2+ games: 34   ·   by 3+ games: 5   (n=30 — NOT comparable across batch sizes)
+   6/30 games: "i felt a sense of"
+   5/30 games: "finally i went to the"
+   4/30 games: "and i felt a sense"
+   3/30 games: "i learned a lot about"
+   3/30 games: "a sense of peace and"
+   2/30 games: "with a visit to the"
+   2/30 games: "went to the museum i"
+   2/30 games: "was a great place to"
+   2/30 games: "to learn more about the"
+   2/30 games: "the sun began to set"
+
+==============================================================================
+sampled-rotate-floor  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Dalton (Massachusetts)                          52    2/3    15   12.2 km         12%
+Monterrey                                       43    1/2     9    4.7 km         10%
+Charleston (South Carolina)                     36    1/5    12    2.6 km          8%
+Baku                                             2    1/3     1    5.6 km         50%
+Chicago/Hyde Park                                2    0/3     3         —          0%
+San Sebastián                                    2    0/3     3         —          0%
+Buffalo/West Side                                2    0/3     4         —          0%
+Big Bend National Park                           2    1/1     3    5.3 km         25%
+Yuryev-Polsky                                    2    0/1     3         —          0%
+Narragansett                                     2    2/4     1   12.3 km         67%
+San Cristóbal de las Casas                       2    1/1     1    1.1 km         50%
+Singapore/Sentosa and Harbourfront               2    3/3     4   12.2 km         43%
+Luganville                                       1    1/2     2    2.1 km         33%
+Libo County                                      1    0/1     2         —          0%
+Cambridge (Massachusetts)                        1    0/5     3         —          0%
+Monticello (Mississippi)                         1    0/1     3         —          0%
+Muscat                                           1    0/3     3         —          0%
+Hot Springs (Arkansas)                           1    0/3     4         —          0%
+Copenhagen/Østerbro                              1    2/4     1    3.4 km         67%
+Oxford                                           1    0/4     3         —          0%
+Air Itam                                         1    1/5     3    6.7 km         25%
+Yantai                                           1    0/1     2         —          0%
+Vladimir                                         1    0/3     3         —          0%
+Victoria (British Columbia)                      1    0/3     3         —          0%
+Walt Disney World/Hollywood Studios              1    1/3     1    7.0 km         50%
+Cartagena (Colombia)                             1    0/2     2         —          0%
+Vonyarcvashegy                                   1    0/3     2         —          0%
+Havelock Island                                  1    0/1     3         —          0%
+Valle de Cocora                                  1    1/1     3   14.6 km         25%
+Monterey (California)                            1    1/3     5    3.7 km         17%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         3/30
+openers naming a pin >5 km away                  8/30
+openers >50% off-anchor                          2/30
+
+5-grams shared by 2+ games: 38   ·   by 3+ games: 3   (n=30 — NOT comparable across batch sizes)
+   4/30 games: "next i went to the"
+   4/30 games: "i spent a few hours"
+   3/30 games: "the food was good and"
+   2/30 games: "was worth it for the"
+   2/30 games: "was sunday september it was"
+   2/30 games: "was overcast but it was"
+   2/30 games: "today was sunday september it"
+   2/30 games: "today i went to the"
+   2/30 games: "to my hotel and went"
+   2/30 games: "the weather was cool and"
+
+==============================================================================
+PAIRED — frame / farthest-pin-named / pins-named:menu-named
+==============================================================================
+anchor                                          baseline               default  sampled-rotate-floor
+----------------------------------------------------------------------------------------------------
+Air Itam                                      f3 7km 2:0            f1 7km 1:1            f1 7km 1:3  <<
+Baku                                       f34 10km 3:16              f2 · 0:1            f2 6km 1:1  <<
+Big Bend National Park                        f2 5km 1:3            f1 5km 1:4            f2 5km 1:3  <<
+Buffalo/West Side                               f1 · 0:3              f1 · 0:2              f2 · 0:4  <<
+Cambridge (Massachusetts)                    f7 12km 2:1              f2 · 0:3              f1 · 0:3  <<
+Cartagena (Colombia)                           f1 · 0:17            f2 9km 1:2              f1 · 0:2  <<
+Charleston (South Carolina)                  f1 12km 2:1            f2 3km 1:2          f36 3km 1:12  <<
+Chicago/Hyde Park                            f3 10km 2:1              f1 · 0:5              f2 · 0:3  <<
+Copenhagen/Østerbro                          f1 15km 3:0            f1 2km 1:2            f1 3km 2:1  <<
+Dalton (Massachusetts)                       f1 12km 2:2           f1 12km 2:1         f52 12km 2:15  <<
+Havelock Island                               f51 · 0:13              f1 · 0:2              f1 · 0:3  <<
+Hot Springs (Arkansas)                        f2 1km 1:3              f1 · 0:2              f1 · 0:4  <<
+Libo County                                  f1 10km 1:4              f1 · 0:3              f1 · 0:2  <<
+Luganville                                    f1 2km 1:2            f2 2km 1:1            f1 2km 1:2  <<
+Monterey (California)                         f1 4km 1:3            f2 8km 3:3            f1 4km 1:5  <<
+Monterrey                                       f2 · 0:5              f1 · 0:3           f43 5km 1:9  <<
+Monticello (Mississippi)                        f1 · 0:3              f1 · 0:2              f1 · 0:3  <<
+Muscat                                          f1 · 0:0              f2 · 0:2              f1 · 0:3  <<
+Narragansett                                 f2 12km 2:1           f2 12km 1:4           f2 12km 2:1  <<
+Oxford                                          f2 · 0:4              f1 · 0:1              f1 · 0:3  <<
+San Cristóbal de las Casas                  f151 1km 1:1            f1 1km 1:2            f2 1km 1:1  <<
+San Sebastián                             f103 14km 2:11              f1 · 0:3              f2 · 0:3  <<
+Singapore/Sentosa and Harbourfront           f1 12km 3:0           f2 12km 2:3           f2 12km 3:4  <<
+Valle de Cocora                              f2 15km 1:4              f1 · 0:1           f1 15km 1:3  <<
+Victoria (British Columbia)                 f43 6km 3:16            f1 6km 1:2              f1 · 0:3  <<
+Vladimir                                    f10 3km 1:11              f2 · 0:2              f1 · 0:3  <<
+Vonyarcvashegy                               f3 10km 2:1              f2 · 0:0              f1 · 0:2  <<
+Walt Disney World/Hollywood Studio            f1 7km 1:3            f1 7km 2:1            f1 7km 1:1  <<
+Yantai                                          f2 · 0:3              f1 · 0:3              f1 · 0:2  <<
+Yuryev-Polsky                                 f1 0km 1:2              f1 · 0:2              f2 · 0:3  <<
+----------------------------------------------------------------------------------------------------
+named a pin >5 km                                  16/30                  9/30                  8/30
+frame 3x+                                          10/30                  0/30                  3/30
+COST · openers naming ANY pin                      22/30                 13/30                 14/30
+COST · pins named, total                           38/30                 18/30                 19/30
+COST · menu items named, total                    134/30                 65/30                107/30
+worst frame in the batch                             151                     2                    52

@@ -1,0 +1,530 @@
+{
+    "session_id": "game-20260904-081423-copenhagen",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T08:14:23Z",
+    "ended_iso": "2026-09-04T08:14:55Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18
+    },
+    "anchor_label": "Copenhagen",
+    "jittered_coord": {
+        "lat": 55.6762,
+        "lng": 12.5675
+    },
+    "opener_cell": {
+        "anchor_label": "Copenhagen",
+        "jittered_coord": {
+            "lat": 55.6762,
+            "lng": 12.5675
+        },
+        "menu": [
+            {
+                "name": "International Workers Day",
+                "type": "DO",
+                "description": "1 May. A major event in Copenhagen. The main festivities are held in Fælledparken on Østerbro and they attract over 100,000 visitors in what has lately become a 50/50 mix of a gigantic party and a political rally with speeches, happenings, and concerts. Two travelling amusement parks also set up their gear for the day, one by the main entrance at Trianglen and one in the eastern part of the park.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hellers",
+                "type": "BUY",
+                "description": "The biggest shop for boat equipment.",
+                "alt": null,
+                "address": "Kastrup strandpark 9",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Night of Culture (Kulturnatten)",
+                "type": "DO",
+                "description": "Held in mid-October, on the last Friday before the school holiday in week 42. You buy a badge for kr 70 and get access to major museums, exhibitions, churches, libraries, schools, organizations, the parliament and other cultural attractions including some places that are not open to the public during the rest of the year. Open from 18:00 to midnight. Attracts about 100,000 people.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "CPH Distortion",
+                "type": "DO",
+                "description": "Held in the first week of June. The longest and wildest party you could ever go to. Over 60 parties in five days in each of the city districts, outdoors on the city streets and squares, in the clubs and three seriously huge parties. Over 32,000 people usually partying away between Wednesday and Sunday.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Grøn Koncert",
+                "type": "DO",
+                "description": "Held in late July. A one day music festival in Valby Parken near Åparken station. It is a major event in Copenhagen with over 40,000 attending. There is usually an international headline act, along with several major Danish bands and the atmosphere is quite unique with people having picnics and beers on a huge field of grass in the park. Tickets are sold through Billetnet, both online and at post offices.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "MIX Copenhagen — LGBT Film Festival",
+                "type": "DO",
+                "description": "Held in Week 43. Ten days of gay and queer cinema at its very best with more than 130 screenings of the world's best feature films, short films, and documentaries with gay or queer relevance, culminating in a champagne party on the final day, when the best film of the year receives its award.",
+                "alt": "TBA October 2011",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Copenhagen Fashion Week",
+                "type": "DO",
+                "description": "Held in February and August. Copenhagen is fast emerging as a global fashion centre, with a host of both up-and-coming and already well established names. For two weeks each year more than 1,000 exhibitors and 50,000 guests come together and celebrate their accomplishments with lavish parties, catwalks at city landmarks, and three trade fairs.",
+                "alt": "8-12 August 2017",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Crafts Fair",
+                "type": "DO",
+                "description": "Held every year in August — Thursday-Saturday — outdoors at Frue Plads in central Copenhagen. The Crafts Fair has more than 130 exhibitors, all members of the Danish Arts and Crafts Association, exhibiting unique and small series of handmade Arts and Crafts in all categories: ceramic, glass, jewelery, textile, mixed media.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Strøm",
+                "type": "DO",
+                "description": "Held in August. An annual electronic music festival. It is a gathering of the best promoters and vibrant venues Copenhagen has to offer, mixed up with events at squares, concert halls, or unusual locations throughout the city.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Copenhagen Pride",
+                "type": "DO",
+                "description": "A lavish LGBT parade. The week leading up to the parade is usually full of community events and parties. Count on the City Hall Square (Rådhuspladen) changing its name to Pride Square during the week and hosting live acts, concerts and debates.",
+                "alt": "12-20 August 2023",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Copenhagen Jazzfestival",
+                "type": "DO",
+                "description": "Held in early July. Features ten days of jazz everywhere in Copenhagen — parks, cafes, clubs, and theatres. Usually a few headline acts are on the program but there are more than 800 concerts to choose from and the real attraction is often the obscure concerts you bump into randomly in a park or square somewhere in the city.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "RAW",
+                "type": "DO",
+                "description": "Held in early August. Scandinavia's largest clubbing event. The organisers rightly pride themselves in carefully selecting high quality acts and more importantly the broad range of genres represented to make this an event with broad appeal to everyone in the Copenhagen nightlife scene.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Zulu Sommerbio",
+                "type": "DO",
+                "description": "Held in July and August. Danish television station 'TV2 Zulu' plays open air films in various parks and squares of Copenhagen. There are movies in Danish and English and they are free to watch. You can buy beer and popcorn.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Stella Polaris",
+                "type": "DO",
+                "description": "Held the first weekend in August. A big, free, chill-out event in one of the city parks. Top international DJs spin chill-out tunes on the decks, while people are relaxing in the sun and drinking beer. And the afterparty in one of the major clubs usually attracts some international headline acts.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "International Workers Day",
+                "type": "DO",
+                "description": "1 May. A major event in Copenhagen. The main festivities are held in Fælledparken on Østerbro and they attract over 100,000 visitors in what has lately become a 50/50 mix of a gigantic party and a political rally with speeches, happenings, and concerts. Two travelling amusement parks also set up their gear for the day, one by the main entrance at Trianglen and one in the eastern part of the park.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hellers",
+                "type": "BUY",
+                "description": "The biggest shop for boat equipment.",
+                "alt": null,
+                "address": "Kastrup strandpark 9",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Night of Culture (Kulturnatten)",
+                "type": "DO",
+                "description": "Held in mid-October, on the last Friday before the school holiday in week 42. You buy a badge for kr 70 and get access to major museums, exhibitions, churches, libraries, schools, organizations, the parliament and other cultural attractions including some places that are not open to the public during the rest of the year. Open from 18:00 to midnight. Attracts about 100,000 people.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "CPH Distortion",
+                "type": "DO",
+                "description": "Held in the first week of June. The longest and wildest party you could ever go to. Over 60 parties in five days in each of the city districts, outdoors on the city streets and squares, in the clubs and three seriously huge parties. Over 32,000 people usually partying away between Wednesday and Sunday.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Grøn Koncert",
+                "type": "DO",
+                "description": "Held in late July. A one day music festival in Valby Parken near Åparken station. It is a major event in Copenhagen with over 40,000 attending. There is usually an international headline act, along with several major Danish bands and the atmosphere is quite unique with people having picnics and beers on a huge field of grass in the park. Tickets are sold through Billetnet, both online and at post offices.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "MIX Copenhagen — LGBT Film Festival",
+                "type": "DO",
+                "description": "Held in Week 43. Ten days of gay and queer cinema at its very best with more than 130 screenings of the world's best feature films, short films, and documentaries with gay or queer relevance, culminating in a champagne party on the final day, when the best film of the year receives its award.",
+                "alt": "TBA October 2011",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Copenhagen Fashion Week",
+                "type": "DO",
+                "description": "Held in February and August. Copenhagen is fast emerging as a global fashion centre, with a host of both up-and-coming and already well established names. For two weeks each year more than 1,000 exhibitors and 50,000 guests come together and celebrate their accomplishments with lavish parties, catwalks at city landmarks, and three trade fairs.",
+                "alt": "8-12 August 2017",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Crafts Fair",
+                "type": "DO",
+                "description": "Held every year in August — Thursday-Saturday — outdoors at Frue Plads in central Copenhagen. The Crafts Fair has more than 130 exhibitors, all members of the Danish Arts and Crafts Association, exhibiting unique and small series of handmade Arts and Crafts in all categories: ceramic, glass, jewelery, textile, mixed media.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Strøm",
+                "type": "DO",
+                "description": "Held in August. An annual electronic music festival. It is a gathering of the best promoters and vibrant venues Copenhagen has to offer, mixed up with events at squares, concert halls, or unusual locations throughout the city.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Copenhagen Pride",
+                "type": "DO",
+                "description": "A lavish LGBT parade. The week leading up to the parade is usually full of community events and parties. Count on the City Hall Square (Rådhuspladen) changing its name to Pride Square during the week and hosting live acts, concerts and debates.",
+                "alt": "12-20 August 2023",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Copenhagen Jazzfestival",
+                "type": "DO",
+                "description": "Held in early July. Features ten days of jazz everywhere in Copenhagen — parks, cafes, clubs, and theatres. Usually a few headline acts are on the program but there are more than 800 concerts to choose from and the real attraction is often the obscure concerts you bump into randomly in a park or square somewhere in the city.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "RAW",
+                "type": "DO",
+                "description": "Held in early August. Scandinavia's largest clubbing event. The organisers rightly pride themselves in carefully selecting high quality acts and more importantly the broad range of genres represented to make this an event with broad appeal to everyone in the Copenhagen nightlife scene.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Zulu Sommerbio",
+                "type": "DO",
+                "description": "Held in July and August. Danish television station 'TV2 Zulu' plays open air films in various parks and squares of Copenhagen. There are movies in Danish and English and they are free to watch. You can buy beer and popcorn.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Stella Polaris",
+                "type": "DO",
+                "description": "Held the first weekend in August. A big, free, chill-out event in one of the city parks. Top international DJs spin chill-out tunes on the decks, while people are relaxing in the sun and drinking beer. And the afterparty in one of the major clubs usually attracts some international headline acts.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Denmark. Lean into what is particular to here.\n\nThings you saw and did today:\n- Grundtvig's Church — Grundtvig's Church (Danish: Grundtvigs Kirke) is located in the Bispebjerg district of , Denmark. It is a rare example of expressionist church architecture. Due to its originality, it is one of the best known churches in the city.\n- Kongens Nytorv — Kongens Nytorv (lit. \"The King's New Square\") is a public square in , Denmark, centrally located at the end of the pedestrian street Strøget. The largest square of the city, it was laid out by Christian V in 1670 in connection with a major extension of the fortified city, and has an equestrian statue of him at its centre.\n- Middelgrundsfortet — Middelgrundsfortet (lit. 'Fort Middle Ground'), known as Ungdomsøen (The Youth Island) since 2015, is a sea fort located on an artificial island in the Øresund between and Malmö. The fortress is constructed at a point where the seabed is 7 meters below the water surface at the northern meeting point of the straits Kongedybet and Hollænderdybet.\n- Amager Fælled — Amager Common (Danish: Amager Fælled) is a 223 hectare nature reserve on Amager in . It contains meadows, lakes, forests and a range of wildlife such as Highland cattle.\n- International Workers Day — 1 May. A major event in Copenhagen. The main festivities are held in Fælledparken on Østerbro and they attract over 100,000 visitors in what has lately become a 50/50 mix of a gigantic party and a political rally with speeches, happenings, and concerts. Two travelling amusement parks also set up their gear for the day, one by the main entrance at Trianglen and one in the eastern part of the park.\n- Hellers — The biggest shop for boat equipment.\n- Night of Culture (Kulturnatten) — Held in mid-October, on the last Friday before the school holiday in week 42. You buy a badge for kr 70 and get access to major museums, exhibitions, churches, libraries, schools, organizations, the parliament and other cultural attractions including some places that are not open to the public during the rest of the year. Open from 18:00 to midnight. Attracts about 100,000 people.\n- CPH Distortion — Held in the first week of June. The longest and wildest party you could ever go to. Over 60 parties in five days in each of the city districts, outdoors on the city streets and squares, in the clubs and three seriously huge parties. Over 32,000 people usually partying away between Wednesday and Sunday.\n- Grøn Koncert — Held in late July. A one day music festival in Valby Parken near Åparken station. It is a major event in Copenhagen with over 40,000 attending. There is usually an international headline act, along with several major Danish bands and the atmosphere is quite unique with people having picnics and beers on a huge field of grass in the park. Tickets are sold through Billetnet, both online and at post offices.\n- MIX Copenhagen — LGBT Film Festival — Held in Week 43. Ten days of gay and queer cinema at its very best with more than 130 screenings of the world's best feature films, short films, and documentaries with gay or queer relevance, culminating in a champagne party on the final day, when the best film of the year receives its award.\n- Copenhagen Fashion Week — Held in February and August. Copenhagen is fast emerging as a global fashion centre, with a host of both up-and-coming and already well established names. For two weeks each year more than 1,000 exhibitors and 50,000 guests come together and celebrate their accomplishments with lavish parties, catwalks at city landmarks, and three trade fairs.\n- Crafts Fair — Held every year in August — Thursday-Saturday — outdoors at Frue Plads in central Copenhagen. The Crafts Fair has more than 130 exhibitors, all members of the Danish Arts and Crafts Association, exhibiting unique and small series of handmade Arts and Crafts in all categories: ceramic, glass, jewelery, textile, mixed media.\n- Strøm — Held in August. An annual electronic music festival. It is a gathering of the best promoters and vibrant venues Copenhagen has to offer, mixed up with events at squares, concert halls, or unusual locations throughout the city.\n- Copenhagen Pride — A lavish LGBT parade. The week leading up to the parade is usually full of community events and parties. Count on the City Hall Square (Rådhuspladen) changing its name to Pride Square during the week and hosting live acts, concerts and debates.\n- Copenhagen Jazzfestival — Held in early July. Features ten days of jazz everywhere in Copenhagen — parks, cafes, clubs, and theatres. Usually a few headline acts are on the program but there are more than 800 concerts to choose from and the real attraction is often the obscure concerts you bump into randomly in a park or square somewhere in the city.\n- RAW — Held in early August. Scandinavia's largest clubbing event. The organisers rightly pride themselves in carefully selecting high quality acts and more importantly the broad range of genres represented to make this an event with broad appeal to everyone in the Copenhagen nightlife scene.\n- Zulu Sommerbio — Held in July and August. Danish television station 'TV2 Zulu' plays open air films in various parks and squares of Copenhagen. There are movies in Danish and English and they are free to watch. You can buy beer and popcorn.\n- Stella Polaris — Held the first weekend in August. A big, free, chill-out event in one of the city parks. Top international DJs spin chill-out tunes on the decks, while people are relaxing in the sun and drinking beer. And the afterparty in one of the major clubs usually attracts some international headline acts.\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- light drizzle\n- slight rain over the day\n- 16°C now, feels like 16°C\n- high 17°C, low 15°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 216326,
+                "text": "Today was a day of contrasts. I started with a visit to Grundtvig's Church, its expressionist architecture striking against the backdrop of a light drizzle. The church's unique design was a testament to the creativity and spirit of the Danish people.\n\nNext, I made my way to Kongens Nytorv, the largest square in the city. The square was bustling with people, and the air was filled with the sounds of laughter and conversation. I stopped by a nearby café for a coffee, enjoying the warmth and comfort of the indoor space.\n\nAs the day came to an end, I headed to Amager Fælled, a nature reserve on the outskirts of the city. The reserve was a peaceful oasis, with lush greenery and a variety of wildlife. I spent the afternoon walking and exploring the reserve, feeling a sense of tranquility and relaxation.\n\nThe weather was a mix of light drizzle and slight rain, but it didn't dampen my spirits. I felt a sense of contentment and fulfillment as I completed my day, grateful for the beauty and diversity of the city.",
+                "duration_ms": 5947,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 14,
+                    "words": 181,
+                    "leaked": [
+                        "Danish"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 216328,
+                "text": "Today was a day of contrasts. I started with a visit to Grundtvig's Church, its expressionist architecture striking against the backdrop of a light drizzle. The church's unique design was a testament to the creativity and spirit of the Danish people.\n\nNext, I made my way to Kongens Nytorv, the largest square in the city. The square was bustling with people, and the air was filled with the sounds of laughter and conversation. I stopped by a nearby café for a coffee, enjoying the warmth and comfort of the indoor space.\n\nAs the day came to an end, I headed to Amager Fælled, a nature reserve on the outskirts of the city. The reserve was a peaceful oasis, with lush greenery and a variety of wildlife. I spent the afternoon walking and exploring the reserve, feeling a sense of tranquility and relaxation.\n\nThe weather was a mix of light drizzle and slight rain, but it didn't dampen my spirits. I felt a sense of contentment and fulfillment as I completed my day, grateful for the beauty and diversity of the city.",
+                "duration_ms": 5178,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 14,
+                    "words": 181,
+                    "leaked": [
+                        "Danish"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q650849",
+                "category": "religious building",
+                "label": "Grundtvig's Church",
+                "title": "Grundtvig's Church",
+                "sitelinks": 30,
+                "km": 5.0,
+                "description": "Grundtvig's Church (Danish: Grundtvigs Kirke) is located in the Bispebjerg district of , Denmark. It is a rare example of expressionist church architecture. Due to its originality, it is one of the best known churches in the city."
+            },
+            {
+                "qid": "Q1589941",
+                "category": "monument",
+                "label": "Kongens Nytorv",
+                "title": "Kongens Nytorv",
+                "sitelinks": 18,
+                "km": 1.2,
+                "description": "Kongens Nytorv (lit. \"The King's New Square\") is a public square in , Denmark, centrally located at the end of the pedestrian street Strøget. The largest square of the city, it was laid out by Christian V in 1670 in connection with a major extension of the fortified city, and has an equestrian statue of him at its centre. The initiative moved the centre of the city from the medieval area around Gammeltorv, at that time a muddy medieval marketplace, to a cobbled new square with a garden complex, inspired by the Royal city planning seen in Paris from the early 17th century. Important buildings facing the square include the Royal Danish Theater from 1874, the Charlottenborg Palace from 1671 (now the Royal Danish Academy of Fine Arts), the Thott Palace from 1683 (now the French Embassy), the Hotel D'Angleterre and the Magasin du Nord department store."
+            },
+            {
+                "qid": "Q1860409",
+                "category": "archaeological site",
+                "label": "Middelgrundsfortet",
+                "title": "Middelgrundsfortet",
+                "sitelinks": 10,
+                "km": 7.9,
+                "description": "Middelgrundsfortet (lit. 'Fort Middle Ground'), known as Ungdomsøen (The Youth Island) since 2015, is a sea fort located on an artificial island in the Øresund between and Malmö. The fortress is constructed at a point where the seabed is 7 meters below the water surface at the northern meeting point of the straits Kongedybet and Hollænderdybet. Ferries connect Middelgrundsfortet with Langelinie, . The fort was constructed in the 1890s as a military instalment, and had an active military presence until 1984. The island was sold by the state to a private investor in 2002 and was transformed into a hotel, with 200 rooms linked by 2 miles of corridors. In 2015, the island was jointly purchased by two scout organisations and is now used as a camp for children and young people as Ungdomsøen."
+            },
+            {
+                "qid": "Q11957648",
+                "category": "park / protected area",
+                "label": "Amager Fælled",
+                "title": "Amager Common",
+                "sitelinks": 6,
+                "km": 3.0,
+                "description": "Amager Common (Danish: Amager Fælled) is a 223 hectare nature reserve on Amager in . It contains meadows, lakes, forests and a range of wildlife such as Highland cattle."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q104662",
+                "category": "landform",
+                "label": "Øresund",
+                "title": "Øresund",
+                "sitelinks": 75,
+                "km": 14.1,
+                "description": "Øresund or Öresund (UK: , US: ; Danish: Øresund [ˈøːɐˌsɔnˀ]; Swedish: Öresund [œːrɛˈsɵnːd]), commonly known in English as the Sound, is a strait which forms the Danish–Swedish border, separating Zealand (Denmark) from Scania (Sweden). The strait has a length of 118 kilometres (73 mi); its width varies from 4 kilometres (2.5 mi) to 28 kilometres (17 mi). The narrowest point is between Helsingør in Denmark and Helsingborg in Sweden. Øresund, along with the Great Belt, the Little Belt and the Kiel Canal, is one of four waterways that connect the Baltic Sea to the Atlantic Ocean via Kattegat, Skagerrak, and the North Sea; this makes it one of the busiest waterways in the world. The Øresund Bridge, between the Danish capital and the Swedish city of Malmö, inaugurated on 1 July 2000, connects a bi-national metropolitan area with close to 4 million inhabitants. The HH Ferry route, between Helsingør, Denmark and Helsingborg, Sweden, in the northern part of Øresund, is one of the world's busiest international ferry routes, with more than 70 departures from each harbour per day. Øresund is a geologically young strait that formed 8,500–8,000 years ago as a result of rising sea levels. Previously, the Ancylus Lake, a fresh-water body occupying the Baltic basin, had been connected to the sea solely via the Great Belt. The incursion of salt water via Øresund marked the beginning of the modern Baltic Sea as a salt-water body."
+            },
+            {
+                "qid": "Q110289",
+                "category": "tourist attraction",
+                "label": "Tivoli Gardens",
+                "title": "Tivoli Gardens",
+                "sitelinks": 40,
+                "km": 0.3,
+                "description": "Tivoli Gardens, also known simply as Tivoli (Danish pronunciation: [ˈtsʰiwoli]), is an amusement park and pleasure garden in , Denmark. The park opened on 15 August 1843 and is the second-oldest operating amusement park in the world, after Dyrehavsbakken in nearby Klampenborg, also in Denmark. With 4.25 million visitors in 2024, Tivoli is the most visited amusement park in Scandinavia and second-most popular seasonal amusement park in the world after Europa-Park. Tivoli is also the fifth-most visited amusement park in Europe, behind Disneyland Park, Efteling, Europa-Park and Walt Disney Studios Park. It is located in downtown , next to the Central rail station."
+            },
+            {
+                "qid": "Q206101",
+                "category": "museum",
+                "label": "Rosenborg Castle",
+                "title": "Rosenborg Castle",
+                "sitelinks": 38,
+                "km": 1.2,
+                "description": "Rosenborg Castle (Danish: Rosenborg Slot) is a renaissance castle in , Denmark. The castle was originally built as a country summerhouse in 1606 and is an example of Christian IV's many architectural projects. It was built in the Dutch Renaissance style, typical of Danish buildings during this period, and has been expanded several times, finally evolving into its present condition by the year 1624. Architects Bertel Lange and Hans van Steenwinckel the Younger are associated with the structural planning of the castle."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

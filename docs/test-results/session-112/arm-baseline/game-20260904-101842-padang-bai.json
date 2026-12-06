@@ -1,0 +1,366 @@
+{
+    "session_id": "game-20260904-101842-padang-bai",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T10:18:42Z",
+    "ended_iso": "2026-09-04T10:18:52Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18
+    },
+    "anchor_label": "Padang Bai",
+    "jittered_coord": {
+        "lat": -8.53244,
+        "lng": 115.5101
+    },
+    "opener_cell": {
+        "anchor_label": "Padang Bai",
+        "jittered_coord": {
+            "lat": -8.53244,
+            "lng": 115.5101
+        },
+        "menu": [
+            {
+                "name": "Bias Tugal Beach",
+                "type": "SEE",
+                "description": "A beautiful white sandy beach and the best beach in Padang Bai. It's wider than Blue Lagoon Beach and good for swimming, though the currents can be strong. There are about five warungs, serving simple Indonesian dishes, juices and beer. From the path to the beach, you should be able to see the largest mountain on Bali, Mount Agung &mdash; a powerful sight.",
+                "alt": "White Sand Beach",
+                "address": null,
+                "lat": -8.5364,
+                "lng": 115.5091,
+                "directions": "From the police station, walk 100 m up the hill. Directly after Bamboo Paradise turn left (there's a sign that says Bias Tegul) and climb the steep hill along a construction road for about 5 minutes and then descend.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Water Worxx Dive Center Bali",
+                "type": "DO",
+                "description": "SSI dive center. German and English speaking instructors.",
+                "alt": null,
+                "address": "Jl Pantai Silayulkti",
+                "lat": -8.5303063,
+                "lng": 115.5110575,
+                "directions": "North end of the bay.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Martini's Warung",
+                "type": "EAT",
+                "description": "Set in the corner of the main square (where buses drop off), Martini's Warung is a great little local treat. With budget prices Martini's offers authentic local food, often cooked by Martini herself. Tourists come to chat to Martini and each-other over beers and home cooked meals. Mie Goreng is highly recommended.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "in the main square",
+                "hours": "6AM-11PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Babylon Reggae Bar",
+                "type": "DRINK",
+                "description": "A tiny reggae bar with very friendly staff. They will make you feel this is your place, and you can enjoy live music with everyone in the bar.",
+                "alt": null,
+                "address": "Jl Silayukti",
+                "lat": -8.5300005,
+                "lng": 115.5087429,
+                "directions": "Next to Kinky Reggae Bar",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Blue Lagoon Beach",
+                "type": "SEE",
+                "description": "A great beach for snorkeling, despite the narrow one hundred meters length. The beach is unique in color; the sandy beach is not always white, but sometimes changes to rather black. If the current comes from the west, the beach will be white, but if the current comes from the east, it will be black and white. The coral reef goes right up to the shore and is very pretty with clown fishes and small sepia. Enter on the far left side, where there is a coral-less canal leading to the snorkeling site. There are two restaurants with reasonable food (fried rice, fried noodle, omelette, sandwiches and spirits), showers (only for restaurant guests), chairs, sunbeds, and snorkeling gear.",
+                "alt": null,
+                "address": null,
+                "lat": -8.53016,
+                "lng": 115.51349,
+                "directions": "Facing to the sea (south) turn to the left until end of Silayukti street, head east on foot over the prominent headland at the eastern end of the main bay. Follow the signs that say Blue Lagoon Beach (not resort).",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Absolute Scuba",
+                "type": "DO",
+                "description": "Teaches both PADI and SSI up to and including instructor course, in English, German, Italian, Russian and Indonesian. 3-m deep training pool, classroom, 22 air conditioned rooms, 1 speedboat, 1 small boat.",
+                "alt": null,
+                "address": "Jl Pantai Silayukti",
+                "lat": -8.5302661,
+                "lng": 115.5107073,
+                "directions": "North end of the bay.",
+                "hours": "7AM-9PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pura Silayukti",
+                "type": "SEE",
+                "description": "Once the home of the great Hindu sage Empu Kuturan and dating back to the 11th century, making it one of the oldest extant temples on the island.",
+                "alt": null,
+                "address": null,
+                "lat": -8.532287,
+                "lng": 115.5128909,
+                "directions": "Walk along the beach road to the end and up around the headland.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Paradise Diving Bali",
+                "type": "DO",
+                "description": "German dive center offering daily dive safaris and PADI courses.",
+                "alt": "Deutsche Tauchschule",
+                "address": "Jl Silayukti 9B",
+                "lat": null,
+                "lng": null,
+                "directions": "Central Padang Bai",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Spiral Spa @ Bloo",
+                "type": "DO",
+                "description": "Padang Bai's only spa facility. A wide range of massages, also facial & body care, hair treatments and organic spa products. Shuttle service within Padang Bai to pick up guests.",
+                "alt": null,
+                "address": "Jl Pantai Silayukti",
+                "lat": -8.5285066,
+                "lng": 115.5132047,
+                "directions": "located in the Bloo Lagoon Village",
+                "hours": "10AM-8PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Geko Dive Bali",
+                "type": "DO",
+                "description": "Five star PADI dive resort and TecRec dive center. Offers a wide range of courses and fun dives. Active in the community and with environmental projects. Maximum of four divers to each divemaster. This ratio is reduced if requested or needed. Dive groups are welcome. Courses taught in English, French, German, Spanish and Indonesian. 2 speedboats, 1 large outrigger boat and a variety of smaller boats. Safe diving is emphasized.",
+                "alt": null,
+                "address": "Jl Pantai Silayulkti",
+                "lat": -8.5302796,
+                "lng": 115.5109984,
+                "directions": "North end of the bay.",
+                "hours": null,
+                "price": "US$100 for 2 dives",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Bias Tugal Beach",
+                "type": "SEE",
+                "description": "A beautiful white sandy beach and the best beach in Padang Bai. It's wider than Blue Lagoon Beach and good for swimming, though the currents can be strong. There are about five warungs, serving simple Indonesian dishes, juices and beer. From the path to the beach, you should be able to see the largest mountain on Bali, Mount Agung &mdash; a powerful sight.",
+                "alt": "White Sand Beach",
+                "address": null,
+                "lat": -8.5364,
+                "lng": 115.5091,
+                "directions": "From the police station, walk 100 m up the hill. Directly after Bamboo Paradise turn left (there's a sign that says Bias Tegul) and climb the steep hill along a construction road for about 5 minutes and then descend.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Water Worxx Dive Center Bali",
+                "type": "DO",
+                "description": "SSI dive center. German and English speaking instructors.",
+                "alt": null,
+                "address": "Jl Pantai Silayulkti",
+                "lat": -8.5303063,
+                "lng": 115.5110575,
+                "directions": "North end of the bay.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Martini's Warung",
+                "type": "EAT",
+                "description": "Set in the corner of the main square (where buses drop off), Martini's Warung is a great little local treat. With budget prices Martini's offers authentic local food, often cooked by Martini herself. Tourists come to chat to Martini and each-other over beers and home cooked meals. Mie Goreng is highly recommended.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "in the main square",
+                "hours": "6AM-11PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Babylon Reggae Bar",
+                "type": "DRINK",
+                "description": "A tiny reggae bar with very friendly staff. They will make you feel this is your place, and you can enjoy live music with everyone in the bar.",
+                "alt": null,
+                "address": "Jl Silayukti",
+                "lat": -8.5300005,
+                "lng": 115.5087429,
+                "directions": "Next to Kinky Reggae Bar",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Blue Lagoon Beach",
+                "type": "SEE",
+                "description": "A great beach for snorkeling, despite the narrow one hundred meters length. The beach is unique in color; the sandy beach is not always white, but sometimes changes to rather black. If the current comes from the west, the beach will be white, but if the current comes from the east, it will be black and white. The coral reef goes right up to the shore and is very pretty with clown fishes and small sepia. Enter on the far left side, where there is a coral-less canal leading to the snorkeling site. There are two restaurants with reasonable food (fried rice, fried noodle, omelette, sandwiches and spirits), showers (only for restaurant guests), chairs, sunbeds, and snorkeling gear.",
+                "alt": null,
+                "address": null,
+                "lat": -8.53016,
+                "lng": 115.51349,
+                "directions": "Facing to the sea (south) turn to the left until end of Silayukti street, head east on foot over the prominent headland at the eastern end of the main bay. Follow the signs that say Blue Lagoon Beach (not resort).",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Absolute Scuba",
+                "type": "DO",
+                "description": "Teaches both PADI and SSI up to and including instructor course, in English, German, Italian, Russian and Indonesian. 3-m deep training pool, classroom, 22 air conditioned rooms, 1 speedboat, 1 small boat.",
+                "alt": null,
+                "address": "Jl Pantai Silayukti",
+                "lat": -8.5302661,
+                "lng": 115.5107073,
+                "directions": "North end of the bay.",
+                "hours": "7AM-9PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pura Silayukti",
+                "type": "SEE",
+                "description": "Once the home of the great Hindu sage Empu Kuturan and dating back to the 11th century, making it one of the oldest extant temples on the island.",
+                "alt": null,
+                "address": null,
+                "lat": -8.532287,
+                "lng": 115.5128909,
+                "directions": "Walk along the beach road to the end and up around the headland.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Paradise Diving Bali",
+                "type": "DO",
+                "description": "German dive center offering daily dive safaris and PADI courses.",
+                "alt": "Deutsche Tauchschule",
+                "address": "Jl Silayukti 9B",
+                "lat": null,
+                "lng": null,
+                "directions": "Central Padang Bai",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Spiral Spa @ Bloo",
+                "type": "DO",
+                "description": "Padang Bai's only spa facility. A wide range of massages, also facial & body care, hair treatments and organic spa products. Shuttle service within Padang Bai to pick up guests.",
+                "alt": null,
+                "address": "Jl Pantai Silayukti",
+                "lat": -8.5285066,
+                "lng": 115.5132047,
+                "directions": "located in the Bloo Lagoon Village",
+                "hours": "10AM-8PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Geko Dive Bali",
+                "type": "DO",
+                "description": "Five star PADI dive resort and TecRec dive center. Offers a wide range of courses and fun dives. Active in the community and with environmental projects. Maximum of four divers to each divemaster. This ratio is reduced if requested or needed. Dive groups are welcome. Courses taught in English, French, German, Spanish and Indonesian. 2 speedboats, 1 large outrigger boat and a variety of smaller boats. Safe diving is emphasized.",
+                "alt": null,
+                "address": "Jl Pantai Silayulkti",
+                "lat": -8.5302796,
+                "lng": 115.5109984,
+                "directions": "North end of the bay.",
+                "hours": null,
+                "price": "US$100 for 2 dives",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Indonesia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Pura Goa Lawah — Pura Goa Lawah (Balinese \"Bat Cave Temple\") is a Balinese Hindu temple or a pura located in Klungkung, Bali, Indonesia. Pura Goa Lawah is often included among the Sad Kahyangan Jagad, or the \"six sanctuaries of the world\", the six holiest places of worship on Bali. Pura Goa Lawah is noted for being built around the opening of a cave which is inhabited by bats, hence its name, the Goa Lawah or \"bat cave\".\n- Telaga Waja River — The Telaga Waja is a river which is situated in eastern Bali, Indonesia. It rises on the slope of Mount Abang and passes through towns and wilderness slopes along the region of Rendang Village, reaching the sea in Klungkung Regency.\n- Semarajaya Museum — The Semarajaya Museum (Indonesian: Museum Semarajaya; Balinese: ᬫᬸᬲᬾᬳᬸᬫ᭄ᬲᭂᬫᬭᬚᬬ; Dutch: Semaradjaja Museum) is a museum located in the town of Semarapura in Klungkung Regency on Bali, Indonesia. The inauguration of the Semarajaya Museum was held on April 28, 1992 by Rudini as the Minister of Home Affairs of the Republic of Indonesia. The Semarajaya Museum building implements a combination of Dutch and Balinese architecture styles.\n- Bias Tugal Beach — A beautiful white sandy beach and the best beach in Padang Bai. It's wider than Blue Lagoon Beach and good for swimming, though the currents can be strong. There are about five warungs, serving simple Indonesian dishes, juices and beer. From the path to the beach, you should be able to see the largest mountain on Bali, Mount Agung &mdash; a powerful sight.\n- Water Worxx Dive Center Bali — SSI dive center. German and English speaking instructors.\n- Blue Lagoon Beach — A great beach for snorkeling, despite the narrow one hundred meters length. The beach is unique in color; the sandy beach is not always white, but sometimes changes to rather black. If the current comes from the west, the beach will be white, but if the current comes from the east, it will be black and white.\n- Absolute Scuba — Teaches both PADI and SSI up to and including instructor course, in English, German, Italian, Russian and Indonesian. 3-m deep training pool, classroom, 22 air conditioned rooms, 1 speedboat, 1 small boat.\n- Pura Silayukti — Once the home of the great Hindu sage Empu Kuturan and dating back to the 11th century, making it one of the oldest extant temples on the island.\n- Paradise Diving Bali — German dive center offering daily dive safaris and PADI courses.\n- Spiral Spa @ Bloo — Padang Bai's only spa facility. A wide range of massages, also facial & body care, hair treatments and organic spa products. Shuttle service within Padang Bai to pick up guests.\n- Geko Dive Bali — Five star PADI dive resort and TecRec dive center. Offers a wide range of courses and fun dives. Active in the community and with environmental projects. Maximum of four divers to each divemaster. This ratio is reduced if requested or needed. Dive groups are welcome. Courses taught in English, French, German, Spanish and Indonesian. 2 speedboats, 1 large outrigger boat and a variety of smaller boats. Safe diving is emphasized.\n\nPlaces you could eat and drink:\n- Martini's Warung — Set in the corner of the main square (where buses drop off), Martini's Warung is a great little local treat. With budget prices Martini's offers authentic local\n- Babylon Reggae Bar — A tiny reggae bar with very friendly staff. They will make you feel this is your place, and you can enjoy live music with everyone in the bar.\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- mainly clear\n- moderate drizzle over the day\n- 25°C now, feels like 28°C\n- high 29°C, low 22°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 739052,
+                "text": "Today was a clear day with moderate drizzle. I started my day at Pura Goa Lawah, the Bat Cave Temple. It was a cool, humid cave, and I felt a sense of awe at the ancient temple.\n\nAfter that, I walked along the Telaga Waja River. The river was beautiful, with clear water and lush greenery. I felt a sense of peace and tranquility as I walked along the riverbank.\n\nI ended my day at Bias Tugal Beach. The beach was beautiful, with white sand and clear water. I felt a sense of excitement as I walked along the beach, and I couldn't wait to dive into the water.",
+                "duration_ms": 3722,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 10,
+                    "words": 109,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q4845403",
+                "category": "religious building",
+                "label": "Pura Goa Lawah",
+                "title": "Pura Goa Lawah",
+                "sitelinks": 15,
+                "km": 5.0,
+                "description": "Pura Goa Lawah (Balinese \"Bat Cave Temple\") is a Balinese Hindu temple or a pura located in Klungkung, Bali, Indonesia. Pura Goa Lawah is often included among the Sad Kahyangan Jagad, or the \"six sanctuaries of the world\", the six holiest places of worship on Bali. Pura Goa Lawah is noted for being built around the opening of a cave which is inhabited by bats, hence its name, the Goa Lawah or \"bat cave\"."
+            },
+            {
+                "qid": "Q25052105",
+                "category": "body of water",
+                "label": "Telaga Waja River",
+                "title": "Telaga Waja River",
+                "sitelinks": 7,
+                "km": 10.8,
+                "description": "The Telaga Waja is a river which is situated in eastern Bali, Indonesia. It rises on the slope of Mount Abang and passes through towns and wilderness slopes along the region of Rendang Village, reaching the sea in Klungkung Regency."
+            },
+            {
+                "qid": "Q14475767",
+                "category": "museum",
+                "label": "Semarajaya Museum",
+                "title": "Semarajaya Museum",
+                "sitelinks": 6,
+                "km": 11.8,
+                "description": "The Semarajaya Museum (Indonesian: Museum Semarajaya; Balinese: ᬫᬸᬲᬾᬳᬸᬫ᭄ᬲᭂᬫᬭᬚᬬ; Dutch: Semaradjaja Museum) is a museum located in the town of Semarapura in Klungkung Regency on Bali, Indonesia. The inauguration of the Semarajaya Museum was held on April 28, 1992 by Rudini as the Minister of Home Affairs of the Republic of Indonesia. The Semarajaya Museum building implements a combination of Dutch and Balinese architecture styles. The Semarajaya Museum collection consists of historical relics of the Klungkung Kingdom and prehistoric relics. The owner of the Semarajaya Museum is the Klungkung Regency Government, while the manager is the Department of Culture, Youth and Sports of Klungkung Regency. The Semarajaya Museum is only open from Tuesday to Sunday and is closed on holidays and national holidays. The Klungkung Regency Government has held an activity called Bersamamu. In Bersamamu, students or community groups are guided around the Semarajaya Museum by museum guides. After that, visitors are guided to learn together with resource persons or instructors who are experts in the fields of history, art, fine arts, or folk games."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

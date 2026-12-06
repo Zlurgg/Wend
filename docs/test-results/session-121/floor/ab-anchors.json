@@ -1,0 +1,242 @@
+[
+    {
+        "label": "Luganville",
+        "lat": -15.5333,
+        "lng": 167.1667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Luganville"
+    },
+    {
+        "label": "Libo County",
+        "lat": 25.46108,
+        "lng": 107.88005,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Libo County"
+    },
+    {
+        "label": "Cambridge (Massachusetts)",
+        "lat": 42.377,
+        "lng": -71.111,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cambridge (Massachusetts)"
+    },
+    {
+        "label": "Baku",
+        "lat": 40.3952778,
+        "lng": 49.8822222,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Baku"
+    },
+    {
+        "label": "Monticello (Mississippi)",
+        "lat": 31.5542,
+        "lng": -90.11,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Monticello (Mississippi)"
+    },
+    {
+        "label": "Muscat",
+        "lat": 23.55706,
+        "lng": 58.47027,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Muscat"
+    },
+    {
+        "label": "Hot Springs (Arkansas)",
+        "lat": 34.50361,
+        "lng": -93.05528,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hot Springs (Arkansas)"
+    },
+    {
+        "label": "Monterrey",
+        "lat": 25.6667,
+        "lng": -100.3,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Monterrey"
+    },
+    {
+        "label": "Copenhagen/Østerbro",
+        "lat": 55.6993,
+        "lng": 12.5775,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Østerbro"
+    },
+    {
+        "label": "Chicago/Hyde Park",
+        "lat": 41.7885,
+        "lng": -87.5918,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chicago/Hyde Park"
+    },
+    {
+        "label": "San Sebastián",
+        "lat": 43.3207,
+        "lng": -1.9845,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Sebastián"
+    },
+    {
+        "label": "Oxford",
+        "lat": 51.7518,
+        "lng": -1.2553,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Oxford"
+    },
+    {
+        "label": "Dalton (Massachusetts)",
+        "lat": 42.47,
+        "lng": -73.16,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dalton (Massachusetts)"
+    },
+    {
+        "label": "Buffalo/West Side",
+        "lat": 42.915291,
+        "lng": -78.890425,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Buffalo/West Side"
+    },
+    {
+        "label": "Charleston (South Carolina)",
+        "lat": 32.78121,
+        "lng": -79.93154,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Charleston (South Carolina)"
+    },
+    {
+        "label": "Air Itam",
+        "lat": 5.41607,
+        "lng": 100.27539,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Air Itam"
+    },
+    {
+        "label": "Big Bend National Park",
+        "lat": 29.25,
+        "lng": -103.25,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Big Bend National Park"
+    },
+    {
+        "label": "Yuryev-Polsky",
+        "lat": 56.5,
+        "lng": 39.683333333333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yuryev-Polsky"
+    },
+    {
+        "label": "Yantai",
+        "lat": 37.533333,
+        "lng": 121.4,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yantai"
+    },
+    {
+        "label": "Vladimir",
+        "lat": 56.15,
+        "lng": 40.416667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Vladimir"
+    },
+    {
+        "label": "Victoria (British Columbia)",
+        "lat": 48.4286,
+        "lng": -123.3655,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Victoria (British Columbia)"
+    },
+    {
+        "label": "Narragansett",
+        "lat": 41.45,
+        "lng": -71.44944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Narragansett"
+    },
+    {
+        "label": "San Cristóbal de las Casas",
+        "lat": 16.736667,
+        "lng": -92.638333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Cristóbal de las Casas"
+    },
+    {
+        "label": "Walt Disney World/Hollywood Studios",
+        "lat": 28.357,
+        "lng": -81.5602,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Walt Disney World/Hollywood Studios"
+    },
+    {
+        "label": "Cartagena (Colombia)",
+        "lat": 10.4,
+        "lng": -75.5,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cartagena (Colombia)"
+    },
+    {
+        "label": "Singapore/Sentosa and Harbourfront",
+        "lat": 1.2541,
+        "lng": 103.8269,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Singapore/Sentosa and Harbourfront"
+    },
+    {
+        "label": "Vonyarcvashegy",
+        "lat": 46.7621,
+        "lng": 17.3155,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Vonyarcvashegy"
+    },
+    {
+        "label": "Havelock Island",
+        "lat": 11.9667,
+        "lng": 93.0,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Havelock Island"
+    },
+    {
+        "label": "Valle de Cocora",
+        "lat": 4.6291,
+        "lng": -75.4596,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Valle de Cocora"
+    },
+    {
+        "label": "Monterey (California)",
+        "lat": 36.599,
+        "lng": -121.887,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Monterey (California)"
+    }
+]

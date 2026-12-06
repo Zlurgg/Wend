@@ -1,0 +1,423 @@
+{
+    "session_id": "game-20260907-160612-wengen",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T16:06:12Z",
+    "ended_iso": "2026-09-07T16:06:25Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": false,
+        "mask_answer_terms": false
+    },
+    "anchor_label": "Wengen",
+    "jittered_coord": {
+        "lat": 46.606111111111,
+        "lng": 7.9225
+    },
+    "opener_cell": {
+        "anchor_label": "Wengen",
+        "jittered_coord": {
+            "lat": 46.606111111111,
+            "lng": 7.9225
+        },
+        "menu": [
+            {
+                "name": "Jungfrau",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 46.5368,
+                "lng": 7.9626,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Altitude Ski School",
+                "type": "DO",
+                "description": "The largest independent ski school in the area, the sky blue coats of their instructors are ubiquitous on the slopes. Excellent, personalized service at a premium price. Partnered with the SkiSet gear rental shop in Wengen.",
+                "alt": null,
+                "address": "Dorfstrasse",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Swiss Made",
+                "type": "BUY",
+                "description": "Gift shop selling the usual Swiss Army knives and cuckoo clocks: the twist is that everything sold here is actually made in Switzerland.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Daily 08:30-18:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Da Sina",
+                "type": "EAT",
+                "description": "A local institution, this cavernous wooden barn stacked full of Swiss-Italian kitsch serves up pizza, pasta, steaks and has branched out into an attempt at an Irish pub as well. The pizza dough and oven are on point, but the toppings have room for improvement. Packed on weekends, so reserve a table in advance or take away.",
+                "alt": null,
+                "address": "Dorfstrasse 1349",
+                "lat": 46.6076,
+                "lng": 7.9209,
+                "directions": null,
+                "hours": "Daily 17:30-21:30, plus lunch Sa Su only",
+                "price": "Mains Fr. 20-40",
+                "wikidata": null
+            },
+            {
+                "name": "Tanne Bar",
+                "type": "DRINK",
+                "description": "On Wengen's main drag, Tanne Bar has friendly service, eccentric decor, and a good selection of drinks with a particular emphasis on gin and whiskies. Get in early, because in season it fills up fast.",
+                "alt": null,
+                "address": "Dorfstrasse",
+                "lat": 46.60643,
+                "lng": 7.92097,
+                "directions": "below Männlichen cable car station",
+                "hours": "Daily 16:00-02:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kino Wengen",
+                "type": "SEE",
+                "description": "Wengen's sole movie theater features standard Hollywood fare. Open most nights with a single viewing at 8:30pm.",
+                "alt": null,
+                "address": null,
+                "lat": 46.60783,
+                "lng": 7.92096,
+                "directions": "next to Da Sina",
+                "hours": null,
+                "price": "Adults/children CFH 15/10",
+                "wikidata": null
+            },
+            {
+                "name": "Ski School Wengen",
+                "type": "DO",
+                "description": "This is in town centre, next to the \"magic carpet\" lift for beginner practice. Group lessons run Sunday to Friday, individual lessons anytime.",
+                "alt": null,
+                "address": "Silberhorn Hotel",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Coop",
+                "type": "BUY",
+                "description": "Small but well-stocked branch of the ubiquitous Swiss chain, this is Wengen's only real supermarket.",
+                "alt": null,
+                "address": null,
+                "lat": 46.60502,
+                "lng": 7.92212,
+                "directions": null,
+                "hours": "Daily 08:00-18:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Eiger",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 46.5775,
+                "lng": 8.0053,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lutheran Church",
+                "type": "SEE",
+                "description": "Perched on an outcrop at the north end of town, the austere interior of the church is not much to look at, but the pointy white clock tower is a local landmark and on a clear day the valley views from the gardens outside are breathtaking.",
+                "alt": "Evangelisch reformierte Kirche Wengen",
+                "address": null,
+                "lat": 46.60731,
+                "lng": 7.91933,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mönch",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 46.5583,
+                "lng": 7.9972,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Jungfrau",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 46.5368,
+                "lng": 7.9626,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Altitude Ski School",
+                "type": "DO",
+                "description": "The largest independent ski school in the area, the sky blue coats of their instructors are ubiquitous on the slopes. Excellent, personalized service at a premium price. Partnered with the SkiSet gear rental shop in Wengen.",
+                "alt": null,
+                "address": "Dorfstrasse",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Swiss Made",
+                "type": "BUY",
+                "description": "Gift shop selling the usual Swiss Army knives and cuckoo clocks: the twist is that everything sold here is actually made in Switzerland.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Daily 08:30-18:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Da Sina",
+                "type": "EAT",
+                "description": "A local institution, this cavernous wooden barn stacked full of Swiss-Italian kitsch serves up pizza, pasta, steaks and has branched out into an attempt at an Irish pub as well. The pizza dough and oven are on point, but the toppings have room for improvement. Packed on weekends, so reserve a table in advance or take away.",
+                "alt": null,
+                "address": "Dorfstrasse 1349",
+                "lat": 46.6076,
+                "lng": 7.9209,
+                "directions": null,
+                "hours": "Daily 17:30-21:30, plus lunch Sa Su only",
+                "price": "Mains Fr. 20-40",
+                "wikidata": null
+            },
+            {
+                "name": "Tanne Bar",
+                "type": "DRINK",
+                "description": "On Wengen's main drag, Tanne Bar has friendly service, eccentric decor, and a good selection of drinks with a particular emphasis on gin and whiskies. Get in early, because in season it fills up fast.",
+                "alt": null,
+                "address": "Dorfstrasse",
+                "lat": 46.60643,
+                "lng": 7.92097,
+                "directions": "below Männlichen cable car station",
+                "hours": "Daily 16:00-02:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kino Wengen",
+                "type": "SEE",
+                "description": "Wengen's sole movie theater features standard Hollywood fare. Open most nights with a single viewing at 8:30pm.",
+                "alt": null,
+                "address": null,
+                "lat": 46.60783,
+                "lng": 7.92096,
+                "directions": "next to Da Sina",
+                "hours": null,
+                "price": "Adults/children CFH 15/10",
+                "wikidata": null
+            },
+            {
+                "name": "Ski School Wengen",
+                "type": "DO",
+                "description": "This is in town centre, next to the \"magic carpet\" lift for beginner practice. Group lessons run Sunday to Friday, individual lessons anytime.",
+                "alt": null,
+                "address": "Silberhorn Hotel",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Coop",
+                "type": "BUY",
+                "description": "Small but well-stocked branch of the ubiquitous Swiss chain, this is Wengen's only real supermarket.",
+                "alt": null,
+                "address": null,
+                "lat": 46.60502,
+                "lng": 7.92212,
+                "directions": null,
+                "hours": "Daily 08:00-18:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Eiger",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 46.5775,
+                "lng": 8.0053,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lutheran Church",
+                "type": "SEE",
+                "description": "Perched on an outcrop at the north end of town, the austere interior of the church is not much to look at, but the pointy white clock tower is a local landmark and on a clear day the valley views from the gardens outside are breathtaking.",
+                "alt": "Evangelisch reformierte Kirche Wengen",
+                "address": null,
+                "lat": 46.60731,
+                "lng": 7.91933,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mönch",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 46.5583,
+                "lng": 7.9972,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Switzerland. Lean into what is particular to here.\n\nThings you saw and did today:\n- Former Monastery Buildings — Interlaken Monastery (German: Kloster Interlaken or German: Augustinerchorherrenstift) was a convent of the Augustinian Canons Regular (German: Augustinerchorherren) from about 1133 until 1528 at Interlaken in the canton of Bern in Switzerland. It is a Swiss heritage site of national significance.\n- Unspunnen Castle — Unspunnen Castle is a castle, now in ruins, located in the municipality of Wilderswil in the Bernese Highlands of Switzerland. The castle, likely constructed in the early 12th century, overlooks the city of Interlaken. Today, Unspunnen is home to Unspunnenfest, a festival of traditional Swiss competitions held in the fields below the ruins.\n- Heimwehfluhbahn — The Heimwehfluhbahn (DIH) is a funicular at Interlaken in the Swiss Canton of Bern. It runs to the top of the nearby Heimwehfluh hill at an altitude of 680 metres (2,230 ft) above sea level. The funicular provides access to the hilltop restaurant, an observation tower, an O scale model railway, a children's playground and a bobsleigh run (a second one existed but has since become overgrown and unused).\n- Jungfrau\n- Altitude Ski School — The largest independent ski school in the area, the sky blue coats of their instructors are ubiquitous on the slopes. Excellent, personalized service at a premium price. Partnered with the SkiSet gear rental shop in Wengen.\n- Swiss Made — Gift shop selling the usual Swiss Army knives and cuckoo clocks: the twist is that everything sold here is actually made in Switzerland.\n- Kino Wengen — Wengen's sole movie theater features standard Hollywood fare. Open most nights with a single viewing at 8:30pm.\n- Ski School Wengen — This is in town centre, next to the \"magic carpet\" lift for beginner practice. Group lessons run Sunday to Friday, individual lessons anytime.\n- Coop — Small but well-stocked branch of the ubiquitous Swiss chain, this is Wengen's only real supermarket.\n- Eiger\n- Lutheran Church — Perched on an outcrop at the north end of town, the austere interior of the church is not much to look at, but the pointy white clock tower is a local landmark and on a clear day the valley views from the gardens outside are breathtaking.\n- Mönch\n\nPlaces you could eat and drink:\n- Da Sina — A local institution, this cavernous wooden barn stacked full of Swiss-Italian kitsch serves up pizza, pasta, steaks and has branched out into an attempt at an I\n- Tanne Bar — On Wengen's main drag, Tanne Bar has friendly service, eccentric decor, and a good selection of drinks with a particular emphasis on gin and whiskies. Get in ea\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- mainly clear\n- slight rain over the day\n- 22°C now, feels like 22°C\n- high 24°C, low 15°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with something you took part in, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 794037,
+                "text": "I took the Heimwehfluhbahn to the top of Heimwehfluh hill. The view was stunning. I saw the Jungfrau and the Eiger. I was so happy.\n\nI went to the Lutheran Church. The austere interior of the church was not much to look at, but the pointy white clock tower was a local landmark and on a clear day the valley views from the gardens outside were breathtaking.\n\nI went to the Ski School Wengen. The largest independent ski school in the area, the sky blue coats of their instructors were ubiquitous on the slopes. I had an excellent, personalized service at a premium price.",
+                "duration_ms": 3297,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 11,
+                    "words": 104,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1775392",
+                "category": "religious building",
+                "label": "Former Monastery Buildings",
+                "title": "Interlaken Monastery",
+                "sitelinks": 6,
+                "km": 10.1,
+                "description": "Interlaken Monastery (German: Kloster Interlaken or German: Augustinerchorherrenstift) was a convent of the Augustinian Canons Regular (German: Augustinerchorherren) from about 1133 until 1528 at Interlaken in the canton of Bern in Switzerland. It is a Swiss heritage site of national significance."
+            },
+            {
+                "qid": "Q1014334",
+                "category": "archaeological site",
+                "label": "Unspunnen Castle",
+                "title": "Unspunnen Castle",
+                "sitelinks": 5,
+                "km": 8.6,
+                "description": "Unspunnen Castle is a castle, now in ruins, located in the municipality of Wilderswil in the Bernese Highlands of Switzerland. The castle, likely constructed in the early 12th century, overlooks the city of Interlaken. Today, Unspunnen is home to Unspunnenfest, a festival of traditional Swiss competitions held in the fields below the ruins."
+            },
+            {
+                "qid": "Q1255420",
+                "category": "museum",
+                "label": "Heimwehfluhbahn",
+                "title": "Heimwehfluhbahn",
+                "sitelinks": 4,
+                "km": 9.6,
+                "description": "The Heimwehfluhbahn (DIH) is a funicular at Interlaken in the Swiss Canton of Bern. It runs to the top of the nearby Heimwehfluh hill at an altitude of 680 metres (2,230 ft) above sea level. The funicular provides access to the hilltop restaurant, an observation tower, an O scale model railway, a children's playground and a bobsleigh run (a second one existed but has since become overgrown and unused)."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q14442",
+                "category": "body of water",
+                "label": "Lake Brienz",
+                "title": "Lake Brienz",
+                "sitelinks": 43,
+                "km": 12.5,
+                "description": "Lake Brienz (German: Brienzersee, Swiss Standard German pronunciation: [ˈbriːntsərˌzeː]) is a lake just north of the Alps, in the canton of Bern in Switzerland. It has a length of about 14 kilometres (8.7 mi), a width of 2.8 kilometres (1.7 mi) and a maximum depth of 260 metres (850 ft). Its area is 29.8 square kilometres (11.5 sq mi); the surface is 564 metres (1,850 ft) above the sea-level. It is fed, among others, by the upper reaches of the Aare at its eastern end, the Giessbach at its southern shore from steep, forested and rocky hills of the high Faulhorn and Schwarzhoren more than 2,000 metres (6,600 ft) above the lake, as well as by both headwaters of the Lütschine, the Schwarze Lütschine (Black Lütschine) flowing from Grindelwald, and the Weisse Lütschine (White Lütschine) from the Lauterbrunnen Valley, at its southwestern corner. Not far north from Lütschine's inflow, the lake drains into a further stretch of the Aare at its western end. The culminating point of the lake's drainage basin is the Finsteraarhorn at 4,274 metres above sea level. The village of Brienz, from which the lake takes its name, lies on the northern shore to its eastern end. In the west, the lake is terminated by the Bödeli, a tongue of land that separates it from neighbouring Lake Thun. The village of Bönigen occupies the lake frontage of the Bödeli, whilst the larger resort town of Interlaken lies on the reach of the Aare between the two lakes. The village of Iseltwald lies on the south shore, whilst the villages of Ringgenberg, Niederried and Oberried are on the north shore. The lake is poor in nutrients, and thus fishing is not very important. Nevertheless, in 2001 10,000 kg of fish were caught. There have been passenger ships on the lake since 1839, and currently there are five passenger ships on the lake. The ships are operated by BLS AG, the local railway company, and link Interlaken Ost railway station, which they access using a 1.3-kilometre (0.81 mi) long navigable stretch of the Aare, with Brienz and other lakeside settlements. The ships also connect to the Giessbachbahn, a funicular which climbs up to the Giessbach Falls. The Brünig railway line follows the northern shore of the lake, along with a local road, whilst the A8 motorway adopts an alternative and mostly tunnelled route above the southern shore."
+            },
+            {
+                "qid": "Q181016",
+                "category": "tourist attraction",
+                "label": "Jungfrau Park",
+                "title": "Jungfrau Park",
+                "sitelinks": 11,
+                "km": 8.9,
+                "description": "Jungfrau Park was an amusement park located near Interlaken, Switzerland. It opened as the Mystery Park in 2003, and closed in November 2006 due to financial difficulties and low turnout. The park was designed by Erich von Däniken, and consisted of seven pavilions, each of which featured one of several great \"mysteries\" of the world. Von Däniken opened the theme park to present his interpretations of archaeological sites around the world, claiming that they involve visits from extraterrestrial life. Since 2009 it has regularly re-opened for the summer seasons as the Jungfrau Park."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "DID",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

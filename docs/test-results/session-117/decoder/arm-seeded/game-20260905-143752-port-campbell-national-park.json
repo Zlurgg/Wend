@@ -1,0 +1,293 @@
+{
+    "session_id": "game-20260905-143752-port-campbell-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-05T14:37:52Z",
+    "ended_iso": "2026-09-05T14:38:04Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "CALLER",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K"
+    },
+    "anchor_label": "Port Campbell National Park",
+    "jittered_coord": {
+        "lat": -38.650278,
+        "lng": 143.0625
+    },
+    "opener_cell": {
+        "anchor_label": "Port Campbell National Park",
+        "jittered_coord": {
+            "lat": -38.650278,
+            "lng": 143.0625
+        },
+        "menu": [
+            {
+                "name": "The Twelve Apostles",
+                "type": "SEE",
+                "description": "Perhaps the most important natural attraction in the entire state of Victoria, the collection of limestone stacks were formed by erosion by the harsh and extreme weather conditions from the Southern Ocean which gradually eroded the soft limestone to form caves in the cliffs, which then became arches that eventually collapsed, leaving rock stacks up and what we see today. Although the name says \"12 Apostles\", there were never 12 to begin with, but rather eight when the name was chosen. However, today, there only remains seven after one collapsed in 2005.",
+                "alt": "12 Apostles",
+                "address": null,
+                "lat": -38.640556,
+                "lng": 143.049444,
+                "directions": "parking clearly marked.",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q475623"
+            },
+            {
+                "name": "Gibson Steps",
+                "type": "DO",
+                "description": "It's the staircase leading down to the stretch of beach bordering the cliffs of the park and is the first sightseeing stopoff in Port Campbell National Park for travellers heading West along the Great Ocean Road. The cliffs are about 2 minutes drive from The Twelve Apostles, or about 0.16 hours by walking.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2411585"
+            },
+            {
+                "name": "Twelve Apostles Kiosk",
+                "type": "EAT",
+                "description": "It's the only kiosk of any kind in the park although the options are very very limited. There's better options in Port Campbell inside the town.",
+                "alt": "Twelve Apostles Carpark and Kiosk",
+                "address": "Boringa Rd, Port Campbell",
+                "lat": -38.66097,
+                "lng": 143.106123,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Arch",
+                "type": "SEE",
+                "description": "A natural rock shape which is in the middle stage of an island transitioning from tunnel just east of the London Arch (formerly London Bridge).",
+                "alt": null,
+                "address": null,
+                "lat": -38.623794,
+                "lng": 142.943053,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tom and Eva Lookout",
+                "type": "SEE",
+                "description": "The main lookout facing west towards the Loch Ard Gorge. The lookout is named after the two unconnected rock pillars, which were named after the two survivors of the Loch Ard shipwreck.",
+                "alt": null,
+                "address": null,
+                "lat": -38.647887,
+                "lng": 143.072684,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Loch Ard Gorge",
+                "type": "SEE",
+                "description": "Just three minutes' drive from The Twelve Apostles, this gorge is the site of the shipwreck of the clipper ship Loch Ard that ran aground on nearby Muttonbird Island in 1878 approaching the end of a three-month journey from England to Melbourne. Of the fifty-four passengers and crew, only two survived. The arch of the nearby Island Archway collapsed in June 2009 and the feature now appears as two unconnected rock pillars. They have since been named \"Tom\" and \"Eva\" after the two survivors of the Loch Ard shipwreck.",
+                "alt": null,
+                "address": null,
+                "lat": -38.6474,
+                "lng": 143.0696,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1728368"
+            },
+            {
+                "name": "London Arch",
+                "type": "SEE",
+                "description": "An offshore natural arch which was formed by a gradual process of erosion, and until 1990 formed a complete double-span natural bridge. In 1990, the span closer to the shoreline collapsed which left two tourists stranded. Before the collapse, the arch was known as London Bridge because as it formed a bridge.",
+                "alt": "London Bridge",
+                "address": null,
+                "lat": -38.621944,
+                "lng": 142.9325,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1121336"
+            },
+            {
+                "name": "The Twelve Apostles Lookout",
+                "type": "SEE",
+                "description": "Although it may look as it were quite far away from the Twelve Apostles, it's one great lookout where the views of the lookout explain the beauty of this park.",
+                "alt": null,
+                "address": null,
+                "lat": -38.6647,
+                "lng": 143.10434,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "The Twelve Apostles",
+                "type": "SEE",
+                "description": "Perhaps the most important natural attraction in the entire state of Victoria, the collection of limestone stacks were formed by erosion by the harsh and extreme weather conditions from the Southern Ocean which gradually eroded the soft limestone to form caves in the cliffs, which then became arches that eventually collapsed, leaving rock stacks up and what we see today. Although the name says \"12 Apostles\", there were never 12 to begin with, but rather eight when the name was chosen. However, today, there only remains seven after one collapsed in 2005.",
+                "alt": "12 Apostles",
+                "address": null,
+                "lat": -38.640556,
+                "lng": 143.049444,
+                "directions": "parking clearly marked.",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q475623"
+            },
+            {
+                "name": "Gibson Steps",
+                "type": "DO",
+                "description": "It's the staircase leading down to the stretch of beach bordering the cliffs of the park and is the first sightseeing stopoff in Port Campbell National Park for travellers heading West along the Great Ocean Road. The cliffs are about 2 minutes drive from The Twelve Apostles, or about 0.16 hours by walking.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2411585"
+            },
+            {
+                "name": "Twelve Apostles Kiosk",
+                "type": "EAT",
+                "description": "It's the only kiosk of any kind in the park although the options are very very limited. There's better options in Port Campbell inside the town.",
+                "alt": "Twelve Apostles Carpark and Kiosk",
+                "address": "Boringa Rd, Port Campbell",
+                "lat": -38.66097,
+                "lng": 143.106123,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Arch",
+                "type": "SEE",
+                "description": "A natural rock shape which is in the middle stage of an island transitioning from tunnel just east of the London Arch (formerly London Bridge).",
+                "alt": null,
+                "address": null,
+                "lat": -38.623794,
+                "lng": 142.943053,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tom and Eva Lookout",
+                "type": "SEE",
+                "description": "The main lookout facing west towards the Loch Ard Gorge. The lookout is named after the two unconnected rock pillars, which were named after the two survivors of the Loch Ard shipwreck.",
+                "alt": null,
+                "address": null,
+                "lat": -38.647887,
+                "lng": 143.072684,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Loch Ard Gorge",
+                "type": "SEE",
+                "description": "Just three minutes' drive from The Twelve Apostles, this gorge is the site of the shipwreck of the clipper ship Loch Ard that ran aground on nearby Muttonbird Island in 1878 approaching the end of a three-month journey from England to Melbourne. Of the fifty-four passengers and crew, only two survived. The arch of the nearby Island Archway collapsed in June 2009 and the feature now appears as two unconnected rock pillars. They have since been named \"Tom\" and \"Eva\" after the two survivors of the Loch Ard shipwreck.",
+                "alt": null,
+                "address": null,
+                "lat": -38.6474,
+                "lng": 143.0696,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1728368"
+            },
+            {
+                "name": "London Arch",
+                "type": "SEE",
+                "description": "An offshore natural arch which was formed by a gradual process of erosion, and until 1990 formed a complete double-span natural bridge. In 1990, the span closer to the shoreline collapsed which left two tourists stranded. Before the collapse, the arch was known as London Bridge because as it formed a bridge.",
+                "alt": "London Bridge",
+                "address": null,
+                "lat": -38.621944,
+                "lng": 142.9325,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1121336"
+            },
+            {
+                "name": "The Twelve Apostles Lookout",
+                "type": "SEE",
+                "description": "Although it may look as it were quite far away from the Twelve Apostles, it's one great lookout where the views of the lookout explain the beauty of this park.",
+                "alt": null,
+                "address": null,
+                "lat": -38.6647,
+                "lng": 143.10434,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- The Twelve Apostles — Perhaps the most important natural attraction in the entire state of Victoria, the collection of limestone stacks were formed by erosion by the harsh and extreme weather conditions from the Southern Ocean which gradually eroded the soft limestone to form caves in the cliffs, which then became arches that eventually collapsed, leaving rock stacks up and what we see today. Although the name says \"12 Apostles\", there were never 12 to begin with, but rather eight when the name was chosen.\n- Gibson Steps — It's the staircase leading down to the stretch of beach bordering the cliffs of the park and is the first sightseeing stopoff in Port Campbell National Park for travellers heading West along the Great Ocean Road. The cliffs are about 2 minutes drive from The Twelve Apostles, or about 0.16 hours by walking.\n- The Arch — A natural rock shape which is in the middle stage of an island transitioning from tunnel just east of the London Arch (formerly London Bridge).\n- Tom and Eva Lookout — The main lookout facing west towards the Loch Ard Gorge. The lookout is named after the two unconnected rock pillars, which were named after the two survivors of the Loch Ard shipwreck.\n- Loch Ard Gorge — Just three minutes' drive from The Twelve Apostles, this gorge is the site of the shipwreck of the clipper ship Loch Ard that ran aground on nearby Muttonbird Island in 1878 approaching the end of a three-month journey from England to Melbourne. Of the fifty-four passengers and crew, only two survived. The arch of the nearby Island Archway collapsed in June 2009 and the feature now appears as two unconnected rock pillars.\n- London Arch — An offshore natural arch which was formed by a gradual process of erosion, and until 1990 formed a complete double-span natural bridge. In 1990, the span closer to the shoreline collapsed which left two tourists stranded. Before the collapse, the arch was known as London Bridge because as it formed a bridge.\n- The Twelve Apostles Lookout — Although it may look as it were quite far away from the Twelve Apostles, it's one great lookout where the views of the lookout explain the beauty of this park.\n\nPlaces you could eat and drink:\n- Twelve Apostles Kiosk — It's the only kiosk of any kind in the park although the options are very very limited. There's better options in Port Campbell inside the town.\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 12°C now, feels like 7°C\n- high 14°C, low 12°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 532056,
+                "text": "Today was a cold, overcast day. I walked to the Twelve Apostles, the most important natural attraction in Victoria. I saw the rock stacks, the remnants of limestone caves eroded by the Southern Ocean.\n\nI walked down the Gibson Steps, the staircase leading to the beach, and then drove to the Arch, a natural rock shape. I drove to the Tom and Eva Lookout, the main lookout facing west towards the Loch Ard Gorge. I drove to the Loch Ard Gorge, the site of the shipwreck of the clipper ship Loch Ard that ran aground on nearby Muttonbird Island in 1878 approaching the end of a three-month journey from England to Melbourne. Of the fifty-four passengers and crew, only two survived. I drove to the London Arch, an offshore natural arch which was formed by a gradual process of erosion, and until 1990 formed a complete double-span natural bridge. In 1990, the span closer to the shoreline collapsed which left two tourists stranded. Before the collapse, the arch was known as London Bridge because as it formed a bridge.\n\nI drove to the Twelve Apostles Lookout, although it may look as it were quite far away from the Twelve Apostles, it's one great lookout where the views of the lookout explain the beauty of this park.",
+                "duration_ms": 4912,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 7,
+                    "menu_size": 8,
+                    "words": 216,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

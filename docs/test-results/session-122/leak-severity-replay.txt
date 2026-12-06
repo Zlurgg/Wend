@@ -1,0 +1,104 @@
+
+==============================================================================
+THE WHOLE RECORDED CORPUS   (SAMPLED ARMS ONLY)
+==============================================================================
+games where attempt 0 LEAKED and a retry ran           258
+  excluded — no frozen context for the pass             97   ← not zero, so this is a SUBSET
+  of those, sampled arms                               258/258
+  of those, INERT (retry byte-identical)                 0/258
+
+--- THE LENGTH VIEW, which is how the defect was first counted ---
+attempt 0 leaked AND the retry leaked too              147
+  retry leaked FEWER terms                              41
+    …of those, SHIPPED ATTEMPT 0 ANYWAY                 40/41
+  retry leaked the same count                           78
+  retry leaked more                                     28
+
+--- THE SEVERITY VIEW, which is what the gate should rank on ---
+retry is STRICTLY BETTER on the order                  165/258
+  …of those, the gate shipped attempt 0                 63/165   ← what the arm changes
+THE TRAP — shorter list, NOT better severity             2   ← ranking on size ships the WORSE opener here
+      Kingston (Ontario)               shipped ['Ontario', 'Canada']  discarded ['Kingston']
+      Puerto Escondido                 shipped ['Mexican', 'Spanish']  discarded ['Puerto Escondido']
+
+--- THE PRIMARY ROW: severity of the SHIPPED leak ---
+  as the gate ships it today                  town=95  region=6  country=30  demonym=26  none=101
+  under the severity gate                     town=64  region=7  country=32  demonym=44  none=111
+  games the arm SWITCHES                                63/258
+  TOWN leaks it removes                                 31
+  by session   (games / switched / switched-to-a-runaway)
+      session-113              57        13         2
+      session-117              10         1         0
+      session-118              41        14         2
+      session-119              82        19         3
+      session-120              18         4         1
+      session-121              50        12         0
+
+--- THE COST ROW: does the arm ship a WORSE opener to avoid a leak? ---
+  switched to an attempt over 600 words                  8/63
+  switched to an attempt that does NOT end clean         6/63
+  switched to an attempt 2x+ the shipped length         10/63
+  every switch, worst first:
+      Cheshire (Massachusetts)       ['Cheshire', 'Massachusetts']      -> ['American']             words 108->1722  ends True  ← RUNAWAY
+      Yaoundé                        ['Cameroonian']                    -> []                       words 170->1632  ends False  ← RUNAWAY
+      Hamilton (Ontario)             ['Hamilton']                       -> ['Canada', 'Canadian']   words 156->1593  ends False  ← RUNAWAY
+      Hiroshima                      ['Hiroshima', 'Japanese']          -> ['Hiroshima']            words 1632->1434  ends False  ← RUNAWAY
+      Alexandria                     ['Alexandria', 'Egypt']            -> ['Egypt']                words 1177->1356  ends False  ← RUNAWAY
+      Halifax                        ['Halifax', 'Canada']              -> ['Halifax']              words 37->1289  ends False  ← RUNAWAY
+      Winchester (England)           ['England', 'British']             -> ['British']              words 81->1216  ends False  ← RUNAWAY
+      Bangkok/Pratunam               ['Bangkok', 'Thailand', 'Thai']    -> ['Thailand']             words 257->761  ends True  ← RUNAWAY
+      Virgin Gorda                   ['Virgin Gorda']                   -> ['Cornish']              words 1502->395  ends True
+      Chipping Norton                ['Chipping Norton', 'United Kingdo -> ['United Kingdom']       words 732->340  ends True
+      Trabzon                        ['Trabzon', 'Turkey', 'Turkish']   -> ['Trabzon', 'Turkish']   words 229->301  ends True
+      Cheshire (Massachusetts)       ['Cheshire']                       -> ['Massachusetts', 'Ameri words 112->234  ends True
+      Fall River (Massachusetts)     ['Fall River', 'Massachusetts', 'A -> ['Fall River']           words 194->223  ends True
+      Virgin Gorda                   ['Virgin Gorda', 'Cornish']        -> []                       words 110->209  ends True
+      Singapore/Sentosa and Harbourf ['Singapore']                      -> ['Singaporean']          words 248->202  ends True
+      Zacatecas                      ['Mexico']                         -> ['Mexican']              words 131->201  ends True
+      Luganville                     ['Luganville']                     -> ['Vanuatu']              words 48->167  ends True
+      Ho Chi Minh City               ['Vietnam', 'Vietnamese']          -> ['Vietnamese']           words 1238->163  ends True
+      Copenhagen/Østerbro            ['Copenhagen']                     -> []                       words 135->162  ends True
+      Copenhagen/Østerbro            ['Copenhagen']                     -> []                       words 135->162  ends True
+      Ölgii                          ['Ölgii']                          -> ['Mongolia']             words 250->162  ends True
+      Charleston (South Carolina)    ['Charleston', 'South Carolina', ' -> ['United States']        words 1522->161  ends True
+      Érd                            ['Érd', 'Hungary']                 -> ['Érd']                  words 102->158  ends True
+      Churchill                      ['Churchill', 'Canadian']          -> ['Churchill']            words 160->151  ends True
+      Churchill                      ['Churchill', 'Canadian']          -> ['Churchill']            words 160->151  ends True
+      Colonia                        ['Colonia', 'Uruguay']             -> ['Colonia']              words 126->147  ends True
+      Évora                          ['Évora', 'Portugal']              -> ['Évora']                words 147->146  ends True
+      Helsinki/Central               ['Helsinki', 'Finland']            -> ['Helsinki']             words 53->138  ends True
+      Dublin                         ['Dublin', 'Irish']                -> ['Ireland', 'Irish']     words 142->131  ends True
+      Vientiane                      ['Laos']                           -> ['Lao']                  words 203->131  ends True
+      Praia                          ['Cape Verde']                     -> ['Cape Verdean']         words 53->130  ends True
+      Pyin U Lwin                    ['Pyin U Lwin', 'Burmese']         -> ['Burmese']              words 120->130  ends True
+      Ho Chi Minh City               ['Vietnam', 'Vietnamese']          -> ['Vietnam']              words 309->129  ends True
+      Kraainem                       ['Belgium']                        -> []                       words 225->123  ends True
+      Mexico City/Coyoacán           ['Coyoacán', 'Mexican']            -> ['Mexican']              words 136->122  ends True
+      Colonia                        ['Colonia', 'Uruguay']             -> ['Colonia']              words 177->122  ends True
+      Petra                          ['Petra', 'Jordan']                -> ['Petra']                words 234->119  ends True
+      Mexico City/Coyoacán           ['Mexico', 'Mexican']              -> ['Mexican']              words 149->119  ends True
+      Brownsville (Texas)            ['Brownsville', 'Texas']           -> ['Brownsville']          words 152->116  ends True
+      Bandung/North                  ['Bandung', 'Indonesia']           -> ['Indonesia']            words 250->114  ends True
+      Canberra/Civic                 ['Australia']                      -> ['Australian']           words 395->113  ends True
+      Cheshire (Massachusetts)       ['Cheshire', 'Massachusetts']      -> ['Massachusetts']        words 565->113  ends True
+      San Miguel de Allende          ['Mexican', 'Spanish']             -> ['Mexican']              words 133->113  ends True
+      Pyin U Lwin                    ['Pyin U Lwin', 'Burmese']         -> ['Burmese']              words 112->110  ends True
+      Siem Reap                      ['Siem Reap', 'Cambodia']          -> ['Cambodia']             words 147->106  ends True
+      Washington, D.C./Anacostia     ['D.C.', 'Anacostia', 'American']  -> ['Anacostia', 'United St words 697->105  ends True
+      Chicago/Bronzeville            ['Chicago', 'American', 'Americans -> ['Americans']            words 124->105  ends True
+      Vientiane                      ['Vientiane', 'Laos', 'Lao']       -> ['Laos']                 words 1362->103  ends True
+      Adelaide/City and North Adelai ['Adelaide']                       -> ['Australians']          words 182->102  ends True
+      Tarrytown                      ['Tarrytown']                      -> []                       words 92->102  ends True
+      Lynchburg                      ['Lynchburg']                      -> ['American']             words 126->98  ends True
+      Salem (Massachusetts)          ['Salem', 'American']              -> ['Salem']                words 129->95  ends True
+      Melilla                        ['Melilla']                        -> []                       words 170->87  ends True
+      Bandung/North                  ['Indonesia', 'Indonesian']        -> ['Indonesia']            words 261->82  ends True
+      Yaoundé                        ['Yaoundé', 'Cameroon', 'Camerooni -> ['Cameroonian']          words 230->81  ends True
+      Puerto Vallarta                ['Mexico']                         -> ['Mexican']              words 125->68  ends True
+      Suwon                          ['Suwon', 'Korean']                -> ['Suwon']                words 189->61  ends True
+      Budapest                       ['Budapest', 'Hungary', 'Hungarian -> []                       words 265->60  ends True
+      Chicago/Hyde Park              ['Chicago', 'Hyde Park', 'United S -> ['Chicago']              words 156->57  ends True
+      Tokyo/Asakusa                  ['Japan', 'Japanese']              -> []                       words 165->49  ends True
+      Concord (California)           ['Concord']                        -> []                       words 95->47  ends True
+      Walnut Creek                   ['Walnut Creek', 'American']       -> ['Walnut Creek']         words 108->44  ends True
+      Pyin U Lwin                    ['Pyin U Lwin']                    -> ['Burmese']              words 109->35  ends True

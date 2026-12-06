@@ -1,0 +1,357 @@
+{
+    "session_id": "game-20260907-160910-ko-lipe",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T16:09:10Z",
+    "ended_iso": "2026-09-07T16:12:41Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": false,
+        "mask_answer_terms": false
+    },
+    "anchor_label": "Ko Lipe",
+    "jittered_coord": {
+        "lat": 6.49,
+        "lng": 99.3
+    },
+    "opener_cell": {
+        "anchor_label": "Ko Lipe",
+        "jittered_coord": {
+            "lat": 6.49,
+            "lng": 99.3
+        },
+        "menu": [
+            {
+                "name": "Ocean Pro Diving",
+                "type": "DO",
+                "description": "PADI dive centre and Ko Lipe's First PADI TecRec Center, Poseidon ECCR Rebreather rentals. Canadian owner. The first authorized Padi TecRec Dive Center at Koh Lipe 20m boat, the M.V. Chalalai. Snorkeling offered.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Pattaya Beach",
+                "hours": "open all year",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Benny’s On The Beach",
+                "type": "EAT",
+                "description": "Koh Lipe's only plant-based restaurant. Free WiFi. Occasional theme parties and discounted drinks.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "at Adang Sea Divers",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sealavie Beach Bar",
+                "type": "DRINK",
+                "description": "A bar on the beach where customers sit on large bean bags.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ko Lipe Diving",
+                "type": "DO",
+                "description": "Ko Lipe Diving is a SSI Diamond Dive Center and Instructor Training Facility. They offer daily fun dive day trips for certified divers, a full range of SSI courses from beginner to pro, introductory dives (you can try Scuba Diving) and a wide range of SSI specialties. PADI courses available as well. Non-divers are welcome to join daily trips for snorkeling or a cruise around the islands. Biggest dive boat on the island, 25 meters long, 3 decks, 2 toilets. They can also arrange private trips for couples, friends and families combining diving, snorkeling and island exploration. You can expect professional diving instruction and services in a relaxed and friendly atmosphere. Well organised. Experienced, multilingual instructors speak English, French, Spanish, Italian, Swedish, German, Dutch, Malay and Chinese (Mandarin and Cantonese).",
+                "alt": null,
+                "address": null,
+                "lat": 6.48731,
+                "lng": 99.30582,
+                "directions": "Walking St, 200 m from Pattaya Beach",
+                "hours": "08:00-22:00",
+                "price": "Dives from ฿1,700",
+                "wikidata": null
+            },
+            {
+                "name": "Castaway Divers",
+                "type": "DO",
+                "description": "Multilingual, experienced instructors. Offers night diving, PADI, SDI and freediving courses. Snorkeling trips are run separately from the dive boats daily. Specialises in small intimate groups. Also offers free-diving, where you spend time in the underwater world while holding your breath.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": "Beach dive: ฿1,200; 1 dive: ฿1,600; 2 dives: ฿3,000; 3 dives: ฿4,000",
+                "wikidata": null
+            },
+            {
+                "name": "Davy Jones Locker",
+                "type": "DO",
+                "description": "Experienced instructors teaching all PADI courses from beginner to divemaster level. Daily trips for certified divers to all the best dive sites around Ko Lipe. Free accommodation for divers and students available when you book online.",
+                "alt": null,
+                "address": "323 Moo 7, Koh Lipe",
+                "lat": 6.487424906560684,
+                "lng": 99.30009841918945,
+                "directions": "Pattaya Beach",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Forra Diving",
+                "type": "DO",
+                "description": "Multilingual, experienced instructors. Offers night diving, PADI courses, and liveaboard diving trips. Snorkellers are welcome to tag along on day trips for only 500 baht (including lunch & equipment).",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": "Dives from ฿1,500",
+                "wikidata": null
+            },
+            {
+                "name": "Adang Sea Divers",
+                "type": "DO",
+                "description": "Professional, multilingual, and experienced instructors and dive masters. 1 to 3 dives a day from speedboat. The only dive centre on Ko Lipe offering speedboat dives. SSI and Nitrox courses. Small intimate groups. Specialised in underwater photography.",
+                "alt": "info@adangseadivers.com",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Satun Dive Resort",
+                "type": "DO",
+                "description": "Excellent diving and snorkelling guides. All PADI courses available.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach Blvd",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Ocean Pro Diving",
+                "type": "DO",
+                "description": "PADI dive centre and Ko Lipe's First PADI TecRec Center, Poseidon ECCR Rebreather rentals. Canadian owner. The first authorized Padi TecRec Dive Center at Koh Lipe 20m boat, the M.V. Chalalai. Snorkeling offered.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Pattaya Beach",
+                "hours": "open all year",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Benny’s On The Beach",
+                "type": "EAT",
+                "description": "Koh Lipe's only plant-based restaurant. Free WiFi. Occasional theme parties and discounted drinks.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "at Adang Sea Divers",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sealavie Beach Bar",
+                "type": "DRINK",
+                "description": "A bar on the beach where customers sit on large bean bags.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ko Lipe Diving",
+                "type": "DO",
+                "description": "Ko Lipe Diving is a SSI Diamond Dive Center and Instructor Training Facility. They offer daily fun dive day trips for certified divers, a full range of SSI courses from beginner to pro, introductory dives (you can try Scuba Diving) and a wide range of SSI specialties. PADI courses available as well. Non-divers are welcome to join daily trips for snorkeling or a cruise around the islands. Biggest dive boat on the island, 25 meters long, 3 decks, 2 toilets. They can also arrange private trips for couples, friends and families combining diving, snorkeling and island exploration. You can expect professional diving instruction and services in a relaxed and friendly atmosphere. Well organised. Experienced, multilingual instructors speak English, French, Spanish, Italian, Swedish, German, Dutch, Malay and Chinese (Mandarin and Cantonese).",
+                "alt": null,
+                "address": null,
+                "lat": 6.48731,
+                "lng": 99.30582,
+                "directions": "Walking St, 200 m from Pattaya Beach",
+                "hours": "08:00-22:00",
+                "price": "Dives from ฿1,700",
+                "wikidata": null
+            },
+            {
+                "name": "Castaway Divers",
+                "type": "DO",
+                "description": "Multilingual, experienced instructors. Offers night diving, PADI, SDI and freediving courses. Snorkeling trips are run separately from the dive boats daily. Specialises in small intimate groups. Also offers free-diving, where you spend time in the underwater world while holding your breath.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": "Beach dive: ฿1,200; 1 dive: ฿1,600; 2 dives: ฿3,000; 3 dives: ฿4,000",
+                "wikidata": null
+            },
+            {
+                "name": "Davy Jones Locker",
+                "type": "DO",
+                "description": "Experienced instructors teaching all PADI courses from beginner to divemaster level. Daily trips for certified divers to all the best dive sites around Ko Lipe. Free accommodation for divers and students available when you book online.",
+                "alt": null,
+                "address": "323 Moo 7, Koh Lipe",
+                "lat": 6.487424906560684,
+                "lng": 99.30009841918945,
+                "directions": "Pattaya Beach",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Forra Diving",
+                "type": "DO",
+                "description": "Multilingual, experienced instructors. Offers night diving, PADI courses, and liveaboard diving trips. Snorkellers are welcome to tag along on day trips for only 500 baht (including lunch & equipment).",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": "Dives from ฿1,500",
+                "wikidata": null
+            },
+            {
+                "name": "Adang Sea Divers",
+                "type": "DO",
+                "description": "Professional, multilingual, and experienced instructors and dive masters. 1 to 3 dives a day from speedboat. The only dive centre on Ko Lipe offering speedboat dives. SSI and Nitrox courses. Small intimate groups. Specialised in underwater photography.",
+                "alt": "info@adangseadivers.com",
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Satun Dive Resort",
+                "type": "DO",
+                "description": "Excellent diving and snorkelling guides. All PADI courses available.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "Sunrise Beach Blvd",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Thailand. Lean into what is particular to here.\n\nThings you saw and did today:\n- Ko Adang — Ko Adang (Thai: เกาะอาดัง, pronounced [kɔ̀ʔ ʔāːdāŋ]) is the second biggest island within Tarutao National Marine Park, in Thailand, very close to the much more developed island of Ko . The island is 6 km long and 5 km wide. The highest point on the island is 690 m.\n- Ocean Pro Diving — PADI dive centre and Ko Lipe's First PADI TecRec Center, Poseidon ECCR Rebreather rentals. Canadian owner. The first authorized Padi TecRec Dive Center at Koh Lipe 20m boat, the M.V. Chalalai. Snorkeling offered.\n- Ko Lipe Diving — Ko Lipe Diving is a SSI Diamond Dive Center and Instructor Training Facility. They offer daily fun dive day trips for certified divers, a full range of SSI courses from beginner to pro, introductory dives (you can try Scuba Diving) and a wide range of SSI specialties. PADI courses available as well.\n- Castaway Divers — Multilingual, experienced instructors. Offers night diving, PADI, SDI and freediving courses. Snorkeling trips are run separately from the dive boats daily. Specialises in small intimate groups. Also offers free-diving, where you spend time in the underwater world while holding your breath.\n- Davy Jones Locker — Experienced instructors teaching all PADI courses from beginner to divemaster level. Daily trips for certified divers to all the best dive sites around Ko Lipe. Free accommodation for divers and students available when you book online.\n- Forra Diving — Multilingual, experienced instructors. Offers night diving, PADI courses, and liveaboard diving trips. Snorkellers are welcome to tag along on day trips for only 500 baht (including lunch & equipment).\n- Adang Sea Divers — Professional, multilingual, and experienced instructors and dive masters. 1 to 3 dives a day from speedboat. The only dive centre on Ko Lipe offering speedboat dives. SSI and Nitrox courses. Small intimate groups. Specialised in underwater photography.\n- Satun Dive Resort — Excellent diving and snorkelling guides. All PADI courses available.\n\nPlaces you could eat and drink:\n- Benny’s On The Beach — Koh Lipe's only plant-based restaurant. Free WiFi. Occasional theme parties and discounted drinks.\n- Sealavie Beach Bar — A bar on the beach where customers sit on large bean bags.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- light drizzle\n- slight rain showers over the day\n- 28°C now, feels like 33°C\n- high 31°C, low 27°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with something you took part in, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 485389,
+                "text": "Today, I went to Ko Lipe, where the weather was light drizzle. I went to Ocean Pro Diving, where the instructors were friendly. I went to Benny’s On The Beach, where the food was good and the drinks were cheap.",
+                "duration_ms": 2014,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 9,
+                    "words": 40,
+                    "leaked": [
+                        "Ko Lipe"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 485391,
+                "text": "The sky was overcast with light drizzle, and I was at Ko Lipe. I was at the Castaway Divers. They had a small group of us, and we were all about to go on a night dive. We took a boat to a small island and got into the water. I held my breath for a moment, and I saw a school of fish. They were all swimming around me. I was amazed. Then I held my breath again, and I saw a starfish. It was big and red. I was even more amazed. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again. Then I held my breath again, and I saw a starfish. It was big and red. I was amazed again. Then I held my breath again, and I saw a turtle. It was slow and gentle. I was so happy. Then I held my breath again, and I saw a shark. It was big and scary. I was scared. Then I held my breath again, and I saw a fish. It was small and cute. I was happy again.",
+                "duration_ms": 38862,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 9,
+                    "words": 2207,
+                    "leaked": [
+                        "Ko Lipe"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q6424111",
+                "category": "landform",
+                "label": "Ko Adang",
+                "title": "Ko Adang",
+                "sitelinks": 7,
+                "km": 6.7,
+                "description": "Ko Adang (Thai: เกาะอาดัง, pronounced [kɔ̀ʔ ʔāːdāŋ]) is the second biggest island within Tarutao National Marine Park, in Thailand, very close to the much more developed island of Ko . The island is 6 km long and 5 km wide. The highest point on the island is 690 m."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "DID",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

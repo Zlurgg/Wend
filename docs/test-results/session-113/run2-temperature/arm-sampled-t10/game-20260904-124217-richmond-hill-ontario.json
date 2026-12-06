@@ -1,0 +1,422 @@
+{
+    "session_id": "game-20260904-124217-richmond-hill-ontario",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T12:42:17Z",
+    "ended_iso": "2026-09-04T12:46:55Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 1.0
+    },
+    "anchor_label": "Richmond Hill (Ontario)",
+    "jittered_coord": {
+        "lat": 43.8849,
+        "lng": -79.4304
+    },
+    "opener_cell": {
+        "anchor_label": "Richmond Hill (Ontario)",
+        "jittered_coord": {
+            "lat": 43.8849,
+            "lng": -79.4304
+        },
+        "menu": [
+            {
+                "name": "Wilcox Lake",
+                "type": "SEE",
+                "description": "A kettle lake in the Oak Ridges moraine and a provincially significant wetland.",
+                "alt": null,
+                "address": null,
+                "lat": 43.9491,
+                "lng": -79.436,
+                "directions": "At the corner of Bayview Avenue and Bethesda Side Road",
+                "hours": null,
+                "price": "Free",
+                "wikidata": "Q7349288"
+            },
+            {
+                "name": "Concerts in the Park",
+                "type": "DO",
+                "description": "There are Thursday evening concerts at the gazebo in the Mill Pond park in July and August. Attendees are advised to bring their own chairs for seating.",
+                "alt": "Mill Pond",
+                "address": "321 Mill St",
+                "lat": 43.8763,
+                "lng": -79.452,
+                "directions": "about 1 km east of Yonge St via Wright St and Mill St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hillcrest Mall",
+                "type": "BUY",
+                "description": "Large indoor shopping centre with department stores and food court.",
+                "alt": null,
+                "address": "9350 Yonge St",
+                "lat": 43.8544,
+                "lng": -79.4346,
+                "directions": "NE corner of 16th Ave and Yonge St",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5762845"
+            },
+            {
+                "name": "BB Cafe & Pastry Boutique",
+                "type": "EAT",
+                "description": "In addition to lots of sweets, this cafe serves some nice sandwiches and espresso-based coffees.",
+                "alt": null,
+                "address": "10067 Yonge St",
+                "lat": 43.8729,
+                "lng": -79.4374,
+                "directions": "½ block south of Lorne Ave",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Archibald's Pub",
+                "type": "DRINK",
+                "description": "First pub in the city.",
+                "alt": null,
+                "address": "8950 Yonge St",
+                "lat": 43.8455,
+                "lng": -79.4317,
+                "directions": null,
+                "hours": "M-W 11AM-1AM, Th-Sa 11AM-2AM, Su noon-1AM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mill Pond",
+                "type": "SEE",
+                "description": "This picturesque park has a pond with a fountain, ducks and greenery along the shores. The pond used to power a sawmill, long since gone.",
+                "alt": null,
+                "address": "321 Mill St",
+                "lat": 43.8763,
+                "lng": -79.4528,
+                "directions": "about 1 km east of Yonge St via Wright St and Mill St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Museum of the Streets",
+                "type": "DO",
+                "description": "The Museum of the Streets is a self-guided walking tour of sites in Richmond Hill, with an explanatory sign posted at each site. The website has a PDF map.",
+                "alt": "tour starting at the Richmond Hill Heritage Centre",
+                "address": "19 Church St N",
+                "lat": 43.8769,
+                "lng": -79.4363,
+                "directions": null,
+                "hours": null,
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Times Square",
+                "type": "BUY",
+                "description": "A small-size mall with Chinese restaurants and stores",
+                "alt": null,
+                "address": "550 Highway 7 East",
+                "lat": 43.84479,
+                "lng": -79.38347,
+                "directions": "NW corner of Highway 7 and Leslie St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Richmond Hill Heritage Centre",
+                "type": "SEE",
+                "description": "The heritage centre is in a restored 1840s Regency-style cottage that was home of Amos Wright, the first Reeve of Markham Township. The cottage is in Amos Wright Park with gardens having herbs, heritage plants and roses.",
+                "alt": "Amos Wright House",
+                "address": "9 Church St N",
+                "lat": 43.8769,
+                "lng": -79.4368,
+                "directions": "1 block east of Yonge St, north of Centre St",
+                "hours": "Tu 1-4PM, Th 4-8PM, Sa 10AM-4PM",
+                "price": null,
+                "wikidata": "Q7330873"
+            },
+            {
+                "name": "Richmond Hill Centre for the Performing Arts",
+                "type": "DO",
+                "description": "631-seat performance space for professional musicians, actors, dancers & comics.",
+                "alt": null,
+                "address": "10268 Yonge St",
+                "lat": 43.8773,
+                "lng": -79.4391,
+                "directions": "at Wright St",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7330870"
+            },
+            {
+                "name": "David Dunlap Observatory",
+                "type": "DO",
+                "description": "This is a working observatory operated by the Royal Astronomical Society of Canada. Visits generally require a purchase of a ticket for a specific, scheduled event.",
+                "alt": null,
+                "address": "123 Hillsview Dr",
+                "lat": 43.8619,
+                "lng": -79.423,
+                "directions": "at the end of a long driveway",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q531487"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Wilcox Lake",
+                "type": "SEE",
+                "description": "A kettle lake in the Oak Ridges moraine and a provincially significant wetland.",
+                "alt": null,
+                "address": null,
+                "lat": 43.9491,
+                "lng": -79.436,
+                "directions": "At the corner of Bayview Avenue and Bethesda Side Road",
+                "hours": null,
+                "price": "Free",
+                "wikidata": "Q7349288"
+            },
+            {
+                "name": "Concerts in the Park",
+                "type": "DO",
+                "description": "There are Thursday evening concerts at the gazebo in the Mill Pond park in July and August. Attendees are advised to bring their own chairs for seating.",
+                "alt": "Mill Pond",
+                "address": "321 Mill St",
+                "lat": 43.8763,
+                "lng": -79.452,
+                "directions": "about 1 km east of Yonge St via Wright St and Mill St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hillcrest Mall",
+                "type": "BUY",
+                "description": "Large indoor shopping centre with department stores and food court.",
+                "alt": null,
+                "address": "9350 Yonge St",
+                "lat": 43.8544,
+                "lng": -79.4346,
+                "directions": "NE corner of 16th Ave and Yonge St",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5762845"
+            },
+            {
+                "name": "BB Cafe & Pastry Boutique",
+                "type": "EAT",
+                "description": "In addition to lots of sweets, this cafe serves some nice sandwiches and espresso-based coffees.",
+                "alt": null,
+                "address": "10067 Yonge St",
+                "lat": 43.8729,
+                "lng": -79.4374,
+                "directions": "½ block south of Lorne Ave",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Archibald's Pub",
+                "type": "DRINK",
+                "description": "First pub in the city.",
+                "alt": null,
+                "address": "8950 Yonge St",
+                "lat": 43.8455,
+                "lng": -79.4317,
+                "directions": null,
+                "hours": "M-W 11AM-1AM, Th-Sa 11AM-2AM, Su noon-1AM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mill Pond",
+                "type": "SEE",
+                "description": "This picturesque park has a pond with a fountain, ducks and greenery along the shores. The pond used to power a sawmill, long since gone.",
+                "alt": null,
+                "address": "321 Mill St",
+                "lat": 43.8763,
+                "lng": -79.4528,
+                "directions": "about 1 km east of Yonge St via Wright St and Mill St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Museum of the Streets",
+                "type": "DO",
+                "description": "The Museum of the Streets is a self-guided walking tour of sites in Richmond Hill, with an explanatory sign posted at each site. The website has a PDF map.",
+                "alt": "tour starting at the Richmond Hill Heritage Centre",
+                "address": "19 Church St N",
+                "lat": 43.8769,
+                "lng": -79.4363,
+                "directions": null,
+                "hours": null,
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Times Square",
+                "type": "BUY",
+                "description": "A small-size mall with Chinese restaurants and stores",
+                "alt": null,
+                "address": "550 Highway 7 East",
+                "lat": 43.84479,
+                "lng": -79.38347,
+                "directions": "NW corner of Highway 7 and Leslie St",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Richmond Hill Heritage Centre",
+                "type": "SEE",
+                "description": "The heritage centre is in a restored 1840s Regency-style cottage that was home of Amos Wright, the first Reeve of Markham Township. The cottage is in Amos Wright Park with gardens having herbs, heritage plants and roses.",
+                "alt": "Amos Wright House",
+                "address": "9 Church St N",
+                "lat": 43.8769,
+                "lng": -79.4368,
+                "directions": "1 block east of Yonge St, north of Centre St",
+                "hours": "Tu 1-4PM, Th 4-8PM, Sa 10AM-4PM",
+                "price": null,
+                "wikidata": "Q7330873"
+            },
+            {
+                "name": "Richmond Hill Centre for the Performing Arts",
+                "type": "DO",
+                "description": "631-seat performance space for professional musicians, actors, dancers & comics.",
+                "alt": null,
+                "address": "10268 Yonge St",
+                "lat": 43.8773,
+                "lng": -79.4391,
+                "directions": "at Wright St",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7330870"
+            },
+            {
+                "name": "David Dunlap Observatory",
+                "type": "DO",
+                "description": "This is a working observatory operated by the Royal Astronomical Society of Canada. Visits generally require a purchase of a ticket for a specific, scheduled event.",
+                "alt": null,
+                "address": "123 Hillsview Dr",
+                "lat": 43.8619,
+                "lng": -79.423,
+                "directions": "at the end of a long driveway",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q531487"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Canada. Lean into what is particular to here.\n\nThings you saw and did today:\n- Cathedral of the Transfiguration — The Cathedral of the Transfiguration is a Catholic former cathedral and current parish of the Transfiguration of Jesus Christ, first of the Slovak Greek Catholic Church and currently of the Melkite Greek Catholic Church. The cathedral, in Markham, Ontario, just north of Toronto, is the centrepiece and namesake of Cathedraltown near Victoria Square, an unincorporated hamlet.\n- Kortright Centre for Conservation — The Kortright Centre for Conservation is a suburban conservation area and educational facility in Vaughan, Ontario, Canada in the northern part of the Greater Toronto Area. It is operated by the Toronto and Region Conservation Authority. The area in which it is located is predominantly forested in its western and northern extent.\n- Moatfield Ossuary — The Moatfield Ossuary was accidentally discovered during the expansion of a soccer field located in North York, Ontario in the summer of 1997. Upon identifying both Wyandot artifacts and human remains, a team of archaeologists was contracted by the province to conduct an archaeological investigation and recover the human remains.\n- Wilcox Lake — A kettle lake in the Oak Ridges moraine and a provincially significant wetland.\n- Concerts in the Park — There are Thursday evening concerts at the gazebo in the Mill Pond park in July and August. Attendees are advised to bring their own chairs for seating.\n- Hillcrest Mall — Large indoor shopping centre with department stores and food court.\n- Mill Pond — This picturesque park has a pond with a fountain, ducks and greenery along the shores. The pond used to power a sawmill, long since gone.\n- Museum of the Streets — The Museum of the Streets is a self-guided walking tour of sites in Richmond Hill, with an explanatory sign posted at each site. The website has a PDF map.\n- Times Square — A small-size mall with Chinese restaurants and stores\n- Richmond Hill Heritage Centre — The heritage centre is in a restored 1840s Regency-style cottage that was home of Amos Wright, the first Reeve of Markham Township. The cottage is in Amos Wright Park with gardens having herbs, heritage plants and roses.\n- Richmond Hill Centre for the Performing Arts — 631-seat performance space for professional musicians, actors, dancers & comics.\n- David Dunlap Observatory — This is a working observatory operated by the Royal Astronomical Society of Canada. Visits generally require a purchase of a ticket for a specific, scheduled event.\n\nPlaces you could eat and drink:\n- BB Cafe & Pastry Boutique — In addition to lots of sweets, this cafe serves some nice sandwiches and espresso-based coffees.\n- Archibald's Pub — First pub in the city.\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 18°C now, feels like 17°C\n- high 23°C, low 15°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 290954,
+                "text": "Today I went to the Moatfield Ossuary, just past midnight, and I couldn't believe what I was seeing. \n\nA skeleton covered in clay surrounded by Wyandot artifacts.\n\nJust as I was about to step closer, another skeleton appeared.\n\nThen yet another, until I had more than 100 skeletons to look at.\n\nI sat there for ages until someone came and told me to move.\n\nI walked out and headed home. It was cold and dark.\n\nThe next day, I went to a concert in the park. \n\nIt was hot, and the sun was beating down on me.\n\nWhen I left, I was tired and hot.\n\nI went to the museum of the streets before heading home.\n\nIt was cold and rainy, and I couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n\nI bought a ticket at the door.\n\nI sat in the museum for hours, trying to see as many sites as I could.\n\nI walked out tired and hot from the concert, and cold and wet from the rain.\n\nI headed home. The weather was terrible.\n\nIt was cold, rainy, and windy. \n\nI couldn't believe my luck.\n",
+                "duration_ms": 35583,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": true,
+                    "named": 1,
+                    "menu_size": 11,
+                    "words": 1666,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q5052473",
+                "category": "religious building",
+                "label": "Cathedral of the Transfiguration",
+                "title": "Cathedral of the Transfiguration (Markham, Ontario)",
+                "sitelinks": 5,
+                "km": 4.9,
+                "description": "The Cathedral of the Transfiguration is a Catholic former cathedral and current parish of the Transfiguration of Jesus Christ, first of the Slovak Greek Catholic Church and currently of the Melkite Greek Catholic Church. The cathedral, in Markham, Ontario, just north of Toronto, is the centrepiece and namesake of Cathedraltown near Victoria Square, an unincorporated hamlet."
+            },
+            {
+                "qid": "Q128484",
+                "category": "park / protected area",
+                "label": "Kortright Centre for Conservation",
+                "title": "Kortright Centre for Conservation",
+                "sitelinks": 3,
+                "km": 14.2,
+                "description": "The Kortright Centre for Conservation is a suburban conservation area and educational facility in Vaughan, Ontario, Canada in the northern part of the Greater Toronto Area. It is operated by the Toronto and Region Conservation Authority. The area in which it is located is predominantly forested in its western and northern extent. The Humber River is situated in the west and the Cold Creek and Harris Creek are to the north. The 325 hectare facility opened in 1979. There is a 16 km trail network for hiking and snowshoeing, a Visitor Centre, and several demonstration sites. Inside the Visitor Centre there is a gift shop, a theatre, and space for educational programs, weddings, and events. The access to the pathway leading to the syrup shacks is located at the northeast exit of the Visitor Centre. The Earth Rangers Centre is situated about 500 m south of the Visitor Centre. The facility was used as the location of the Somafree Institute in David Cronenberg's film The Brood (1979). The facility is named after Francis Kortright (1887–1972), an engineer, businessman, author and dedicated conservationist."
+            },
+            {
+                "qid": "Q6886513",
+                "category": "archaeological site",
+                "label": "Moatfield Ossuary",
+                "title": "Moatfield Ossuary",
+                "sitelinks": 1,
+                "km": 11.8,
+                "description": "The Moatfield Ossuary was accidentally discovered during the expansion of a soccer field located in North York, Ontario in the summer of 1997. Upon identifying both Wyandot artifacts and human remains, a team of archaeologists was contracted by the province to conduct an archaeological investigation and recover the human remains. The Six Nations Council of Oshweken, provided consent to analyze the human remains, however the time to do so was limited as the remains were to be reburied December 12 the same year."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q954870",
+                "category": "body of water",
+                "label": "Don River",
+                "title": "Don River (Ontario)",
+                "sitelinks": 14,
+                "km": 10.5,
+                "description": "The Don River is a watercourse in southern Ontario that empties into Lake Ontario, at Toronto Harbour. Its mouth was just east of the street grid of the town of York, Upper Canada, the municipality that evolved into Toronto, Ontario. The Don is one of the major watercourses draining Toronto (along with the Humber, and Rouge Rivers) that have headwaters in the Oak Ridges Moraine. The Don is formed from two rivers, the East and West Branches, that meet about seven kilometres (4 mi) north of Lake Ontario while flowing southward into the lake. The area below the confluence is known as the \"lower Don\", and the areas above as the \"upper Don\". The Don is also joined at the confluence by a third major branch, Taylor-Massey Creek. The Toronto and Region Conservation Authority (TRCA) is responsible for managing the river and its surrounding watershed."
+            },
+            {
+                "qid": "Q940673",
+                "category": "tourist attraction",
+                "label": "Canada's Wonderland",
+                "title": "Canada's Wonderland",
+                "sitelinks": 13,
+                "km": 10.1,
+                "description": "Canada's Wonderland is an amusement park in Vaughan, Ontario, a municipality within the Greater Toronto Area (GTA). The 330-acre (130 ha) park features various attractions and rides in several themed areas, as well as a 20-acre (8.1 ha) water park named Splash Works. In 2022, it was the most visited seasonal amusement park in North America, with an estimated 3.8 million guests. Opened in 1981 by the Taft Broadcasting Company and the Great-West Life Assurance Company, Canada's Wonderland was the first major theme park in Canada and remains the country's largest. In 1993, part-owner Paramount Parks acquired full ownership and renamed the park Paramount Canada's Wonderland. Paramount was dropped from the name in 2007, a season after Paramount Parks was acquired by Cedar Fair. Following the 2024 merger of Cedar Fair and Six Flags, Canada's Wonderland is under the ownership of Six Flags. Canada's Wonderland operates seasonally from spring through Labour Day in the fall, and then on select dates until early January. Special events are held throughout the season, including Halloween Haunt, WinterFest, and various festivals such as Celebration Canada, a month-long Canada Day festival. Among the park's 68 attractions, it features 18 roller coasters, which is tied for second-most among amusement parks worldwide."
+            },
+            {
+                "qid": "Q4920603",
+                "category": "museum",
+                "label": "Black Creek Pioneer Village",
+                "title": "The Village at Black Creek",
+                "sitelinks": 7,
+                "km": 14.2,
+                "description": "The Village at Black Creek, previously Black Creek Pioneer Village, and before that Dalziel Pioneer Park, is an open-air heritage museum in Toronto, Ontario, Canada. The village is located in the North York district of Toronto, just west of York University and southeast of the Jane and Steeles intersection. It overlooks Black Creek, a tributary of the Humber River. The village is a recreation of life in 19th-century Ontario and gives an idea how rural Ontario might have looked in the early-to-mid-19th century. The village is a regular destination for field trips by schoolchildren from the Greater Toronto Area. It was opened in 1960 and is operated by the Toronto and Region Conservation Authority. Napier Simpson, a restoration architect in Ontario devoted his professional life to raising public awareness of the importance of heritage conservation including the Black Creek Pioneer Village project."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

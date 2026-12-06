@@ -1,0 +1,16 @@
+[
+    {
+        "anchor_label": "Salalah",
+        "error": "No usable itinerary for Salalah",
+        "error_type": "OpenerFailure",
+        "prompt_chars": 5876,
+        "arm_rails": {
+            "opener_rail": "V11",
+            "retries": true,
+            "max_menu_lines": 18,
+            "sampled": true,
+            "temperature": 0.5,
+            "angle_policy": "HOME"
+        }
+    }
+]

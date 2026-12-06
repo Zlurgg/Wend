@@ -1,0 +1,62 @@
+2 arms · 30 anchors · baseline = 'seeded-rotate-leakrank'
+
+row                                seeded-rotate-le seeded-rotate-no
+────────────────────────────────────────────────────────────────────
+games that RUN                                30/30            30/30
+openers leaking                               10/30            10/30
+ends_clean                                    29/30            29/30
+words, median                                 102.0             95.0
+words, max                                      952              952
+openers over 600 words                            2                1
+worst sentence repeat                             6                4
+openers repeating a line 3x+                      3                2
+RUNAWAY (>600w AND rep 3x+)                       2                1
+menu items fed, median                         18.0             18.0
+fed items named, median                         2.0              2.0
+generations (retries incl.)                      49               49
+seconds, ALL attempts                           274              276
+feed identical                                    —            30/30
+  feed−menu identical                             —            30/30
+  menu identical                                  —            30/30
+system identical                                  —            30/30
+task identical                                    —            30/30
+angles used                                       6                6
+identical to baseline                             —            26/30
+
+anchor                         seeded-rotate-le seeded-rotate-no
+────────────────────────────────────────────────────────────────
+Arequipa                                71w n2           71w n2 
+Baltimore/Midtown                       87w n2           87w n2 
+Bangkok/Phahonyothin              781w n16 LEAK      35w n1 LEAK
+Berneray                               100w n6          100w n6 
+Budaörs                                389w n5          389w n5 
+Buenos Aires                            90w n2           90w n2 
+Buffalo                             92w n3 LEAK      92w n3 LEAK
+Canberra/South Canberra                 38w n3           38w n3 
+Cheongsong County                 952w n16 LEAK    952w n16 LEAK
+Columbia (South Carolina)           55w n1 LEAK      55w n1 LEAK
+Dhilba Guuranda–Innes Nationa          189w n6          189w n6 
+Fordingbridge                           52w n2           52w n2 
+Franklin (Pennsylvania)            156w n3 LEAK     176w n2 LEAK
+Hilo                                   141w n4          141w n4 
+Hévíz                                   68w n2           68w n2 
+Kraków                              97w n2 LEAK      97w n2 LEAK
+Mexico City/Chapultepec            157w n2 LEAK      92w n2 LEAK
+Monterrey/Western suburbs          160w n3 LEAK     160w n3 LEAK
+Mount Buller                            93w n3           93w n3 
+Mungo National Park                     68w n2           68w n2 
+Nagoya                                 183w n2          183w n2 
+Nashville                               91w n4           91w n4 
+Oulu                               104w n2 LEAK     227w n3 LEAK
+Paris/1st arrondissement               208w n1          208w n1 
+Quito                                   30w n2           30w n2 
+Rochester (New York)               153w n3 LEAK     153w n3 LEAK
+Sturgeon Bay                           133w n2          133w n2 
+Tampere                                104w n2          104w n2 
+Tombstone Territorial Park             149w n2          149w n2 
+Trabzon                                 72w n3           72w n3 
+
+seeded-rotate-leakrank: Rochester (New York) → Rochester · Buffalo → Buffalo · Oulu → Oulu · Bangkok/Phahonyothin → Thai · Columbia (South Carolina) → Columbia · Kraków → Kraków · Mexico City/Chapultepec → Mexico · Franklin (Pennsylvania) → American · Cheongsong County → Korean · Monterrey/Western suburbs → Mexico
+seeded-rotate-no-short-note: Rochester (New York) → Rochester · Buffalo → Buffalo · Oulu → Oulu, Finland · Bangkok/Phahonyothin → Thailand · Columbia (South Carolina) → Columbia · Kraków → Kraków · Mexico City/Chapultepec → Mexico, Mexican · Franklin (Pennsylvania) → Pennsylvania, American · Cheongsong County → Korean · Monterrey/Western suburbs → Mexico
+
+[exited with code 0]

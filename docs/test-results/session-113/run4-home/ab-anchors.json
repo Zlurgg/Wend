@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Winchester (England)",
+        "lat": 51.0632,
+        "lng": -1.308,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Winchester (England)"
+    },
+    {
+        "label": "Salalah",
+        "lat": 17.0197,
+        "lng": 54.0897,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Salalah"
+    },
+    {
+        "label": "Longyearbyen",
+        "lat": 78.2186,
+        "lng": 15.6488,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Longyearbyen"
+    },
+    {
+        "label": "Nantucket",
+        "lat": 41.28333,
+        "lng": -70.09944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nantucket"
+    },
+    {
+        "label": "Seaspray",
+        "lat": -38.383333,
+        "lng": 147.166667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Seaspray"
+    },
+    {
+        "label": "Kurjenrahka National Park",
+        "lat": 60.7247,
+        "lng": 22.3944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kurjenrahka National Park"
+    },
+    {
+        "label": "Guadalupe Island",
+        "lat": 29.015,
+        "lng": -118.279,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Guadalupe Island"
+    },
+    {
+        "label": "Chipping Norton",
+        "lat": 51.941,
+        "lng": -1.545,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chipping Norton"
+    },
+    {
+        "label": "Concord (California)",
+        "lat": 37.972,
+        "lng": -122.0,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Concord (California)"
+    },
+    {
+        "label": "Gaborone",
+        "lat": -24.658056,
+        "lng": 25.912222,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Gaborone"
+    },
+    {
+        "label": "Lanesborough",
+        "lat": 42.517222,
+        "lng": -73.228611,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Lanesborough"
+    },
+    {
+        "label": "Cape Town",
+        "lat": -33.933,
+        "lng": 18.467,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Cape Town"
+    }
+]

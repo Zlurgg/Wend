@@ -1,0 +1,60 @@
+2 arms · 30 anchors · baseline = 'seeded-rotate-mask'
+
+row                                seeded-rotate-ma seeded-rotate-no
+────────────────────────────────────────────────────────────────────
+games that RUN                                30/30            30/30
+openers leaking                                8/30             8/30
+ends_clean                                    29/30            29/30
+words, median                                 115.5            115.5
+words, max                                     1766             1766
+openers over 600 words                            1                1
+worst sentence repeat                            35               35
+openers repeating a line 3x+                      2                2
+RUNAWAY (>600w AND rep 3x+)                       1                1
+menu items fed, median                         18.0             18.0
+fed items named, median                         3.0              3.0
+generations (retries incl.)                      46               46
+seconds, ALL attempts                          2039              248
+feed identical                                    —            30/30
+  feed−menu identical                             —            30/30
+  menu identical                                  —            30/30
+system identical                                  —            30/30
+task identical                                    —            30/30
+angles used                                       6                6
+identical to baseline                             —            30/30
+
+anchor                         seeded-rotate-ma seeded-rotate-no
+────────────────────────────────────────────────────────────────
+Amed                                   127w n3          127w n3 
+Baltimore/West Baltimore                37w n2           37w n2 
+Barentsburg                            125w n3          125w n3 
+Boston/Fenway-Kenmore                   50w n1           50w n1 
+Corpus Christi                         140w n3          140w n3 
+Gimcheon                            66w n2 LEAK      66w n2 LEAK
+Glen Innes                             179w n3          179w n3 
+Hartz Mountains National Park          108w n2          108w n2 
+Jimbaran                           122w n4 LEAK     122w n4 LEAK
+Kingston (Jamaica)                1766w n15 cut    1766w n15 cut
+Ko Lipe                             40w n3 LEAK      40w n3 LEAK
+Munga-Thirri–Simpson Desert N           50w n3           50w n3 
+Nagykanizsa                            115w n3          115w n3 
+Pacsa                                  158w n2          158w n2 
+Paris/3rd arrondissement               149w n3          149w n3 
+Poros                                   28w n3           28w n3 
+Porvoo                                 155w n9          155w n9 
+Saas-Fee                                51w n2           51w n2 
+Sillamäe                               159w n2          159w n2 
+St. Augustine                      115w n4 LEAK     115w n4 LEAK
+Subang Jaya                        148w n1 LEAK     148w n1 LEAK
+Sydney/Darling Harbour             139w n2 LEAK     139w n2 LEAK
+Sárospatak                              45w n1           45w n1 
+Toucheng                               170w n5          170w n5 
+Vlieland                                58w n2           58w n2 
+Washington, D.C.                       116w n1          116w n1 
+Wengen                                 104w n4          104w n4 
+Winnipeg                            94w n3 LEAK      94w n3 LEAK
+Yamagata                               153w n4          153w n4 
+Zalakaros                           55w n2 LEAK      55w n2 LEAK
+
+seeded-rotate-mask: Subang Jaya → Malaysia, Malaysian · Sydney/Darling Harbour → Sydney, Darling Harbour, Australia · St. Augustine → American, Američan · Jimbaran → Jimbaran, Indonesian · Ko Lipe → Ko Lipe · Gimcheon → Korean · Zalakaros → Zalakaros · Winnipeg → Winnipeg
+seeded-rotate-no-short-note: Subang Jaya → Malaysia, Malaysian · Sydney/Darling Harbour → Sydney, Darling Harbour, Australia · St. Augustine → American, Američan · Jimbaran → Jimbaran, Indonesian · Ko Lipe → Ko Lipe · Gimcheon → Korean · Zalakaros → Zalakaros · Winnipeg → Winnipeg

@@ -1,0 +1,264 @@
+{
+    "session_id": "game-20260907-111133-dhilba-guuranda-innes-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T11:11:33Z",
+    "ended_iso": "2026-09-07T11:11:47Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Dhilba Guuranda–Innes National Park",
+    "jittered_coord": {
+        "lat": -35.2409,
+        "lng": 136.8866
+    },
+    "opener_cell": {
+        "anchor_label": "Dhilba Guuranda–Innes National Park",
+        "jittered_coord": {
+            "lat": -35.2409,
+            "lng": 136.8866
+        },
+        "menu": [
+            {
+                "name": "Ethel Wreck",
+                "type": "SEE",
+                "description": "As implied by the name, Ethel Beach is home to Ethel Wreck, named after the ship Ethel which wrecked on the beach. The Ethel became an unfortunate victim of the storm in 1904 while it was en route to Port Adelaide from South Africa, causing it to end up on this beach. The 711-tonne iron ship has since remained on this beach for over a hundred years since.",
+                "alt": null,
+                "address": "Ethel Beach Rd",
+                "lat": -35.2717,
+                "lng": 136.8464,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cape Spencer Lighthouse",
+                "type": "SEE",
+                "description": "While the cape is known for its lighthouse, the primary reason for the cape's popularity is its well-positioned lighthouse which provides picturesque photo opportunities (such as that seen in the banner). Like most other lighthouses, Cape Spencer Lighthouse was built for navigation aid purposes and was fully automated in 1975.",
+                "alt": null,
+                "address": "Cape Spencer Rd",
+                "lat": -35.298944,
+                "lng": 136.882528,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q17514343"
+            },
+            {
+                "name": "Cape Spencer Lookout",
+                "type": "SEE",
+                "description": "A roadside lookout along Pondalowie Bay Road, that gives views of Cape Spencer and the road ahead, similar to that pictured to the right.",
+                "alt": null,
+                "address": "Pondalowie Bay Road",
+                "lat": -35.28259,
+                "lng": 136.92922,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Royston Head",
+                "type": "SEE",
+                "description": "A more northerly lookout but one that's more secluded. Access to the lookout is via a 2.4-kilometre hike (one-way) from Browns Beach Road. There is parking near the start of the trail, but it is limited.",
+                "alt": null,
+                "address": "Browns Beach Road",
+                "lat": -35.19589,
+                "lng": 136.84388,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Stenhouse Bay Jetty",
+                "type": "SEE",
+                "description": "A jetty where the water beneath you is both turquoise and dark blue – it's a good place if you want to take a photo for the 'gram (or even if you want to take a photo of the landscape from the bay).",
+                "alt": null,
+                "address": null,
+                "lat": -35.2794,
+                "lng": 136.9426,
+                "directions": "250 metres south of lookout carpark",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "West Cape Lighthouse",
+                "type": "SEE",
+                "description": "The park's other lighthouse which may not be impressive, both in the sense of looks and significance, but what the lighthouse does have is a nearby 360° lookout of the ocean and classic Yorke Peninsula coastal scenery.",
+                "alt": null,
+                "address": "West Cape Rd",
+                "lat": -35.2468,
+                "lng": 136.8279,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Ethel Wreck",
+                "type": "SEE",
+                "description": "As implied by the name, Ethel Beach is home to Ethel Wreck, named after the ship Ethel which wrecked on the beach. The Ethel became an unfortunate victim of the storm in 1904 while it was en route to Port Adelaide from South Africa, causing it to end up on this beach. The 711-tonne iron ship has since remained on this beach for over a hundred years since.",
+                "alt": null,
+                "address": "Ethel Beach Rd",
+                "lat": -35.2717,
+                "lng": 136.8464,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cape Spencer Lighthouse",
+                "type": "SEE",
+                "description": "While the cape is known for its lighthouse, the primary reason for the cape's popularity is its well-positioned lighthouse which provides picturesque photo opportunities (such as that seen in the banner). Like most other lighthouses, Cape Spencer Lighthouse was built for navigation aid purposes and was fully automated in 1975.",
+                "alt": null,
+                "address": "Cape Spencer Rd",
+                "lat": -35.298944,
+                "lng": 136.882528,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q17514343"
+            },
+            {
+                "name": "Cape Spencer Lookout",
+                "type": "SEE",
+                "description": "A roadside lookout along Pondalowie Bay Road, that gives views of Cape Spencer and the road ahead, similar to that pictured to the right.",
+                "alt": null,
+                "address": "Pondalowie Bay Road",
+                "lat": -35.28259,
+                "lng": 136.92922,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Royston Head",
+                "type": "SEE",
+                "description": "A more northerly lookout but one that's more secluded. Access to the lookout is via a 2.4-kilometre hike (one-way) from Browns Beach Road. There is parking near the start of the trail, but it is limited.",
+                "alt": null,
+                "address": "Browns Beach Road",
+                "lat": -35.19589,
+                "lng": 136.84388,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Stenhouse Bay Jetty",
+                "type": "SEE",
+                "description": "A jetty where the water beneath you is both turquoise and dark blue – it's a good place if you want to take a photo for the 'gram (or even if you want to take a photo of the landscape from the bay).",
+                "alt": null,
+                "address": null,
+                "lat": -35.2794,
+                "lng": 136.9426,
+                "directions": "250 metres south of lookout carpark",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "West Cape Lighthouse",
+                "type": "SEE",
+                "description": "The park's other lighthouse which may not be impressive, both in the sense of looks and significance, but what the lighthouse does have is a nearby 360° lookout of the ocean and classic Yorke Peninsula coastal scenery.",
+                "alt": null,
+                "address": "West Cape Rd",
+                "lat": -35.2468,
+                "lng": 136.8279,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Chinamans Hat Island — Chinamans Hat Island is an islet located off the south coast of Yorke Peninsula in Investigator Strait in South Australia about 2.4 kilometres (1.5 miles) south-west of Stenhouse Bay and within 350 metres (1,150 feet) of the shore. As of 2014, it is located within the National Park.\n- Pondalowie Bay — Pondalowie Bay is a bay in the Australian state of South Australia located on the west coast of the south-west tip of Yorke Peninsula in Spencer Gulf about 12 kilometres (7.5 miles) west of Marion Bay. The coastline of Pondalowie Bay is both within the gazetted locality of Inneston and the National Park.\n- Ethel Wreck — As implied by the name, Ethel Beach is home to Ethel Wreck, named after the ship Ethel which wrecked on the beach. The Ethel became an unfortunate victim of the storm in 1904 while it was en route to Port Adelaide from South Africa, causing it to end up on this beach. The 711-tonne iron ship has since remained on this beach for over a hundred years since.\n- Cape Spencer Lighthouse — While the cape is known for its lighthouse, the primary reason for the cape's popularity is its well-positioned lighthouse which provides picturesque photo opportunities (such as that seen in the banner). Like most other lighthouses, Cape Spencer Lighthouse was built for navigation aid purposes and was fully automated in 1975.\n- Cape Spencer Lookout — A roadside lookout along Pondalowie Bay Road, that gives views of Cape Spencer and the road ahead, similar to that pictured to the right.\n- Royston Head — A more northerly lookout but one that's more secluded. Access to the lookout is via a 2.4-kilometre hike (one-way) from Browns Beach Road. There is parking near the start of the trail, but it is limited.\n- Stenhouse Bay Jetty — A jetty where the water beneath you is both turquoise and dark blue – it's a good place if you want to take a photo for the 'gram (or even if you want to take a photo of the landscape from the bay).\n- West Cape Lighthouse — The park's other lighthouse which may not be impressive, both in the sense of looks and significance, but what the lighthouse does have is a nearby 360° lookout of the ocean and classic Yorke Peninsula coastal scenery.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- light drizzle over the day\n- 13°C now, feels like 9°C\n- high 17°C, low 12°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting at the water's edge, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 142066,
+                "text": "Today was a great day. The weather was clear, with a light drizzle over the day.\n\nI started my day at the Stenhouse Bay Jetty, where the water beneath me was both turquoise and dark blue. It was a good place to take a photo for the \"gram.\"\n\nI then walked to the Cape Spencer Lighthouse, which provided picturesque photo opportunities. Like most other lighthouses, it was fully automated in 1975.\n\nI stopped for lunch at the Ethel Wreck, where I enjoyed a delicious meal.\n\nI then walked to the Cape Spencer Lookout, which gave me views of Cape Spencer and the road ahead.\n\nI then walked to Royston Head, a more northerly lookout that was more secluded. Access to the lookout was via a 2.4-kilometre hike (one-way) from Browns Beach Road. There was parking near the start of the trail, but it was limited.\n\nI then walked to the West Cape Lighthouse, which was the park's other lighthouse. It may not have been impressive in the sense of looks and significance, but it did have a nearby 360° lookout of the ocean and classic Yorke Peninsula coastal scenery.",
+                "duration_ms": 4705,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 6,
+                    "menu_size": 6,
+                    "words": 189,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q17986442",
+                "category": "landform",
+                "label": "Chinamans Hat Island",
+                "title": "Chinamans Hat Island",
+                "sitelinks": 4,
+                "km": 6.0,
+                "description": "Chinamans Hat Island is an islet located off the south coast of Yorke Peninsula in Investigator Strait in South Australia about 2.4 kilometres (1.5 miles) south-west of Stenhouse Bay and within 350 metres (1,150 feet) of the shore. As of 2014, it is located within the National Park."
+            },
+            {
+                "qid": "Q19877155",
+                "category": "body of water",
+                "label": "Pondalowie Bay",
+                "title": "Pondalowie Bay",
+                "sitelinks": 3,
+                "km": 4.5,
+                "description": "Pondalowie Bay is a bay in the Australian state of South Australia located on the west coast of the south-west tip of Yorke Peninsula in Spencer Gulf about 12 kilometres (7.5 miles) west of Marion Bay. The coastline of Pondalowie Bay is both within the gazetted locality of Inneston and the National Park."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WATER",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

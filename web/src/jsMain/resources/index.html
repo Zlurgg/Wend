@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Where Pip Went</title>
+  <!-- MapLibre GL JS, pinned (plan web-generator-kmp §3d). v6 ships ESM only; an import cannot carry an
+       integrity hash, so the preload does, and the module map hands the import the verified response. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.css"
+        integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous">
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.16.0/dist/maplibre-gl.mjs"
+        integrity="sha384-uLwQnFL74rrONqIWx/ubL4wcAtA2h08tbMDZd9U4KbQ7GhaA7S1XKepHU89UkU7C" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="map" aria-label="Map: tap to drop your pin"></div>
+
+  <section id="intro" class="intro">
+    <div class="card">
+      <h1>Where Pip Went</h1>
+      <p>Pip went somewhere today and wrote about the trip. Read what Pip saw, then drop a pin on the map where you
+        think Pip went. Stuck? Ask Pip for a clue.</p>
+      <label class="consent"><input id="record" type="checkbox">
+        Keep my anonymous results for a write-up about this experiment.</label>
+      <button id="start" class="primary">Start</button>
+    </div>
+  </section>
+
+  <section id="sheet" class="sheet" aria-live="polite">
+    <button id="handle" class="handle" aria-label="Expand or collapse"></button>
+    <header class="bar">
+      <div class="bar-top">
+        <span id="day" class="day"></span>
+        <span id="question" class="question"></span>
+        <span id="tries" class="tries"></span>
+      </div>
+      <ol id="track" class="track"></ol>
+    </header>
+    <div id="thread" class="thread"></div>
+    <div id="reveal" class="reveal" hidden></div>
+    <footer id="actions" class="actions">
+      <button id="clue" class="secondary">Ask Pip for a clue</button>
+      <button id="guess" class="primary" disabled>Drop a pin</button>
+    </footer>
+    <div id="ends" class="ends">
+      <button id="skip" class="link"></button>
+      <button id="giveup" class="link">Show me where you went</button>
+    </div>
+  </section>
+
+  <script src="web.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>

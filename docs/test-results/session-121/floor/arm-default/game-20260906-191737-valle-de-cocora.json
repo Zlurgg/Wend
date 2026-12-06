@@ -1,0 +1,201 @@
+{
+    "session_id": "game-20260906-191737-valle-de-cocora",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T19:17:37Z",
+    "ended_iso": "2026-09-06T19:17:44Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": false,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Valle de Cocora",
+    "jittered_coord": {
+        "lat": 4.6291,
+        "lng": -75.4596
+    },
+    "opener_cell": {
+        "anchor_label": "Valle de Cocora",
+        "jittered_coord": {
+            "lat": 4.6291,
+            "lng": -75.4596
+        },
+        "menu": [
+            {
+                "name": "Acaime",
+                "type": "SEE",
+                "description": "Acaime is a hummingbird sanctuary and a strategically placed coffeeshop. It costs COP$5,000 for entry and a hot beverage plus fresh cheese, which is very worthwhile, if only for some hot chocolate, tea, or coffee and some chit chat with other travellers, all happy to sit down after trekking around the jungle. There are hummingbird feeders right by the sitting area, so you can watch various varieties of hummingbirds flit about while you sip.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "COP$5,000",
+                "wikidata": null
+            },
+            {
+                "name": "wooden entrance gate",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 4.637916,
+                "lng": -75.486837,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Estrella de Agua",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 4.623095,
+                "lng": -75.430892,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Finca la Montaña",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 4.633361,
+                "lng": -75.460975,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Acaime",
+                "type": "SEE",
+                "description": "Acaime is a hummingbird sanctuary and a strategically placed coffeeshop. It costs COP$5,000 for entry and a hot beverage plus fresh cheese, which is very worthwhile, if only for some hot chocolate, tea, or coffee and some chit chat with other travellers, all happy to sit down after trekking around the jungle. There are hummingbird feeders right by the sitting area, so you can watch various varieties of hummingbirds flit about while you sip.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "COP$5,000",
+                "wikidata": null
+            },
+            {
+                "name": "wooden entrance gate",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 4.637916,
+                "lng": -75.486837,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Estrella de Agua",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 4.623095,
+                "lng": -75.430892,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Finca la Montaña",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 4.633361,
+                "lng": -75.460975,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Colombia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Nevado del Tolima — The Nevado del Tolima is a Late Pleistocene to recently active andesitic stratovolcano located in the Tolima department, Colombia. The volcano lies south of Nevado del Ruiz volcano and is situated within the Los Nevados National Natural Park. The volcano, whose most recent activity dates to 1943 and last major eruption around 3600 years ago, overlies the Eocene El Bosque Batholith, dated at 49.1 ± 1.7 Ma.\n- Acaime — Acaime is a hummingbird sanctuary and a strategically placed coffeeshop. It costs COP$5,000 for entry and a hot beverage plus fresh cheese, which is very worthwhile, if only for some hot chocolate, tea, or coffee and some chit chat with other travellers, all happy to sit down after trekking around the jungle. There are hummingbird feeders right by the sitting area, so you can watch various varieties of hummingbirds flit about while you sip.\n- wooden entrance gate\n- Estrella de Agua\n- Finca la Montaña\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 19°C now, feels like 18°C\n- high 19°C, low 9°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 852301,
+                "text": "Today was a fine day for a walk, with a light drizzle and a temperature of 19 degrees Celsius. I walked to the entrance of the Los Nevados National Natural Park. I bought a coffee and some cheese from the quaint little café in Acaime.\n\nI watched the hummingbirds at the hummingbird sanctuary. I took a photo of the wooden gate. I walked to the waterfall.\n\nI walked to the café in Acaime. I ordered a hot beverage and sat down for a while. I talked to the owner about the coffee. I talked to the other customers about the weather.",
+                "duration_ms": 2750,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 4,
+                    "words": 101,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q144327",
+                "category": "landform",
+                "label": "Nevado del Tolima",
+                "title": "Nevado del Tolima",
+                "sitelinks": 30,
+                "km": 14.6,
+                "description": "The Nevado del Tolima is a Late Pleistocene to recently active andesitic stratovolcano located in the Tolima department, Colombia. The volcano lies south of Nevado del Ruiz volcano and is situated within the Los Nevados National Natural Park. The volcano, whose most recent activity dates to 1943 and last major eruption around 3600 years ago, overlies the Eocene El Bosque Batholith, dated at 49.1 ± 1.7 Ma."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "PLAIN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

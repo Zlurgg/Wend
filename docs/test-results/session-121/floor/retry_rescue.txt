@@ -1,0 +1,73 @@
+
+==========================================================================
+arm-baseline  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 19/30
+  of those, INERT (byte-identical)              19/19   100%  ← greedy's signature, pure cost
+  of those, first attempt LEAKED                19/19
+    → leak RESCUED                               0/19
+    → leak PERSISTED                            19/19
+    → rescued BUT broke it (cut/runaway)          n/a — no rescue to judge
+   Cambridge (Massachusetts)          INERT   picked 0  words 249/249        leaked American → American
+   Baku                               INERT   picked 0  words 1314/1314      leaked Baku,Azerbaijan,Azerbaijani,azeri → Baku,Azerbaijan,Azerbaijani,azeri
+   Muscat                             INERT   picked 0  words 103/103/103    leaked Oman → Oman → Oman
+   Hot Springs (Arkansas)             INERT   picked 0  words 196/196        leaked Hot Springs,Arkansas → Hot Springs,Arkansas
+   Monterrey                          INERT   picked 0  words 158/158        leaked Monterrey → Monterrey
+   Copenhagen/Østerbro                INERT   picked 0  words 87/87          leaked Denmark → Denmark
+   San Sebastián                      INERT   picked 0  words 2155/2155      leaked Spanish → Spanish
+   Dalton (Massachusetts)             INERT   picked 0  words 155/155        leaked Massachusetts,United States → Massachusetts,United States
+   Buffalo/West Side                  INERT   picked 0  words 140/140        leaked American → American
+   Charleston (South Carolina)        INERT   picked 0  words 108/108        leaked South Carolina,United States → South Carolina,United States
+   Air Itam                           INERT   picked 0  words 75/75          leaked Malaysia → Malaysia
+   Yuryev-Polsky                      INERT   picked 0  words 91/91          leaked Russian → Russian
+   Yantai                             INERT   picked 0  words 102/102        leaked china → china
+   Victoria (British Columbia)        INERT   picked 0  words 1497/1497      leaked British Columbia → British Columbia
+   Narragansett                       INERT   picked 0  words 120/120        leaked Narragansett → Narragansett
+   Walt Disney World/Hollywood Studio INERT   picked 0  words 93/93          leaked Walt Disney World → Walt Disney World
+   Cartagena (Colombia)               INERT   picked 0  words 249/249        leaked Cartagena,Spanish → Cartagena,Spanish
+   Valle de Cocora                    INERT   picked 0  words 210/210        leaked Colombia → Colombia
+   Monterey (California)              INERT   picked 0  words 81/81          leaked California → California
+
+==========================================================================
+arm-default  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 12/30
+  of those, INERT (byte-identical)               0/12   0%
+  of those, first attempt LEAKED                10/12
+    → leak RESCUED                               3/10
+    → leak PERSISTED                             7/10
+    → rescued BUT broke it (cut/runaway)         0/3
+   Luganville                         varied  picked 0  words 48/167         leaked Luganville → Vanuatu
+   Baku                               varied  picked 0  words 49/202         leaked · → Azerbaijan,Azerbaijani
+   Muscat                             varied  picked 0  words 240/93         leaked Oman → Oman
+   Hot Springs (Arkansas)             varied  picked 1  words 195/50         leaked Hot Springs → ·
+   Copenhagen/Østerbro                varied  picked 1  words 130/101        leaked Copenhagen → ·
+   Chicago/Hyde Park                  varied  picked 0  words 185/117        leaked Chicago → Chicago
+   San Sebastián                      varied  picked 0  words 97/153         leaked San Sebastián → San Sebastián
+   Oxford                             varied  picked 0  words 67/383         leaked Oxford → Oxford
+   Charleston (South Carolina)        varied  picked 0  words 184/88         leaked United States → Charleston
+   Singapore/Sentosa and Harbourfront varied  picked 1  words 212/126        leaked Singapore → ·
+   Vonyarcvashegy                     varied  picked 0  words 77/2022        leaked · → ·
+   Monterey (California)              varied  picked 0  words 99/203         leaked California → Monterey,California
+
+==========================================================================
+arm-sampled-rotate-floor  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 12/30
+  of those, INERT (byte-identical)               0/12   0%
+  of those, first attempt LEAKED                11/12
+    → leak RESCUED                               4/11
+    → leak PERSISTED                             7/11
+    → rescued BUT broke it (cut/runaway)         0/4
+   Baku                               varied  picked 0  words 51/313         leaked Azerbaijan → Baku
+   Hot Springs (Arkansas)             varied  picked 0  words 123/106        leaked Hot Springs → Hot Springs
+   Monterrey                          varied  picked 0  words 1910/26        leaked Mexican → Mexico
+   Chicago/Hyde Park                  varied  picked 0  words 156/57         leaked Chicago,Hyde Park,United States → Chicago
+   Dalton (Massachusetts)             varied  picked 0  words 1466/96        leaked Dalton → Dalton
+   Charleston (South Carolina)        varied  picked 0  words 1522/161       leaked Charleston,South Carolina,United States,American → United States
+   Yuryev-Polsky                      varied  picked 1  words 105/106        leaked Russian → ·
+   Victoria (British Columbia)        varied  picked 1  words 98/134         leaked British Columbia → ·
+   San Cristóbal de las Casas         varied  picked 1  words 156/64         leaked Mexican → ·
+   Singapore/Sentosa and Harbourfront varied  picked 0  words 248/202        leaked Singapore → Singaporean
+   Vonyarcvashegy                     varied  picked 1  words 73/79          leaked Hungarian → ·
+   Havelock Island                    varied  picked 1  words 63/120         leaked · → ·

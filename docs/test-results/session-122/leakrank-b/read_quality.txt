@@ -1,0 +1,144 @@
+
+==============================================================================
+seeded-rotate-leakrank  ·  29 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Kununurra                                       36    0/0    12         —          0%
+Angkor Archaeological Park                      22    3/3    18   14.3 km         14%
+St. Augustine                                    3    0/3     4         —          0%
+Ashland (Nebraska)                               3    2/2    10   10.2 km         17%
+Westerkwartier                                   2    1/3     2   13.5 km         33%
+Padang Bai                                       2    2/3     1   11.8 km         67%
+Walt Disney World/Epcot                          2    1/3     4    5.0 km         20%
+San Sebastián                                    2    0/3     4         —          0%
+Freetown                                         2    0/2     2         —          0%
+San Francisco                                    2    2/3     1   13.1 km         67%
+Vienna                                           2    0/3     3         —          0%
+Winter Park (Florida)                            2    0/3     3         —          0%
+Washington, D.C./Brookland-Petworth-Takoma       2    1/3     1    7.6 km         50%
+St. George (Utah)                                1    0/3     3         —          0%
+Tutuala                                          1    1/3     1   14.8 km         50%
+Denpasar                                         1    1/3     2    6.7 km         33%
+Dumaguete                                        1    0/1     4         —          0%
+Hanover                                          1    1/3     2    2.4 km         33%
+Sturt National Park                              1    0/0     4         —          0%
+Ruzhou                                           1    1/1     2    7.7 km         33%
+Dudley (Massachusetts)                           1    0/3     3         —          0%
+Chicago/Southwest Side                           1    0/3     2         —          0%
+Dalian/Zhongshan                                 1    0/0     7         —          0%
+Seville                                          1    1/3     2    2.1 km         33%
+Budapest/Zugló                                   1    1/2     3    7.6 km         25%
+Entebbe                                          1    1/3     2    2.2 km         33%
+Bangkok/Ratchadaphisek                           1    2/3     2    9.4 km         50%
+Valletta                                         1    0/3     6         —          0%
+Paris/2nd arrondissement                         1    0/3     4         —          0%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         4/29
+openers naming a pin >5 km away                 11/29
+openers >50% off-anchor                          2/29
+
+5-grams shared by 2+ games: 46   ·   by 3+ games: 10   (n=29 — NOT comparable across batch sizes)
+   6/29 games: "i felt a sense of"
+   4/29 games: "learned about the history of"
+   4/29 games: "felt a sense of peace"
+   4/29 games: "about the history of the"
+   3/29 games: "started my day at the"
+   3/29 games: "i started my day at"
+   3/29 games: "i learned about the history"
+   3/29 games: "finally i went to the"
+   3/29 games: "came to an end i"
+   3/29 games: "and i felt a sense"
+
+==============================================================================
+seeded-rotate-no-short-note  ·  29 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Kununurra                                       36    0/0    12         —          0%
+Angkor Archaeological Park                      22    3/3    18   14.3 km         14%
+Westerkwartier                                   2    1/3     2   13.5 km         33%
+Padang Bai                                       2    2/3     1   11.8 km         67%
+Walt Disney World/Epcot                          2    1/3     4    5.0 km         20%
+San Sebastián                                    2    0/3     4         —          0%
+Freetown                                         2    0/2     2         —          0%
+San Francisco                                    2    2/3     1   13.1 km         67%
+Vienna                                           2    0/3     3         —          0%
+Winter Park (Florida)                            2    0/3     3         —          0%
+Ashland (Nebraska)                               2    2/2     5   10.2 km         29%
+Washington, D.C./Brookland-Petworth-Takoma       2    1/3     1    7.6 km         50%
+St. George (Utah)                                1    0/3     3         —          0%
+Tutuala                                          1    1/3     1   14.8 km         50%
+Denpasar                                         1    1/3     2    6.7 km         33%
+Dumaguete                                        1    0/1     4         —          0%
+Hanover                                          1    1/3     2    2.4 km         33%
+Sturt National Park                              1    0/0     4         —          0%
+Ruzhou                                           1    1/1     2    7.7 km         33%
+St. Augustine                                    1    0/3     6         —          0%
+Dudley (Massachusetts)                           1    0/3     3         —          0%
+Chicago/Southwest Side                           1    0/3     2         —          0%
+Dalian/Zhongshan                                 1    0/0     7         —          0%
+Seville                                          1    1/3     2    2.1 km         33%
+Budapest/Zugló                                   1    1/2     3    7.6 km         25%
+Entebbe                                          1    0/3     2         —          0%
+Bangkok/Ratchadaphisek                           1    2/3     2    9.4 km         50%
+Valletta                                         1    0/3     6         —          0%
+Paris/2nd arrondissement                         1    0/3     3         —          0%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         2/29
+openers naming a pin >5 km away                 11/29
+openers >50% off-anchor                          2/29
+
+5-grams shared by 2+ games: 64   ·   by 3+ games: 15   (n=29 — NOT comparable across batch sizes)
+   6/29 games: "i felt a sense of"
+   5/29 games: "learned about the history of"
+   4/29 games: "i learned about the history"
+   4/29 games: "about the history of the"
+   3/29 games: "the sun began to set"
+   3/29 games: "sun began to set i"
+   3/29 games: "started my day at the"
+   3/29 games: "made my way to the"
+   3/29 games: "i started my day at"
+   3/29 games: "i made my way to"
+
+==============================================================================
+PAIRED — frame / farthest-pin-named / pins-named:menu-named
+==============================================================================
+anchor                              seeded-rotate-leakra  seeded-rotate-no-sho
+------------------------------------------------------------------------------
+Angkor Archaeological Park                 f22 14km 3:18         f22 14km 3:18
+Ashland (Nebraska)                          f3 10km 2:10           f2 10km 2:5  <<
+Bangkok/Ratchadaphisek                        f1 9km 2:2            f1 9km 2:2
+Budapest/Zugló                                f1 8km 1:3            f1 8km 1:3
+Chicago/Southwest Side                          f1 · 0:2              f1 · 0:2
+Dalian/Zhongshan                                f1 · 0:7              f1 · 0:7
+Denpasar                                      f1 7km 1:2            f1 7km 1:2
+Dudley (Massachusetts)                          f1 · 0:3              f1 · 0:3
+Dumaguete                                       f1 · 0:4              f1 · 0:4
+Entebbe                                       f1 2km 1:2              f1 · 0:2  <<
+Freetown                                        f2 · 0:2              f2 · 0:2
+Hanover                                       f1 2km 1:2            f1 2km 1:2
+Kununurra                                     f36 · 0:12            f36 · 0:12
+Padang Bai                                   f2 12km 2:1           f2 12km 2:1
+Paris/2nd arrondissement                        f1 · 0:4              f1 · 0:3  <<
+Ruzhou                                        f1 8km 1:2            f1 8km 1:2
+San Francisco                                f2 13km 2:1           f2 13km 2:1
+San Sebastián                                   f2 · 0:4              f2 · 0:4
+Seville                                       f1 2km 1:2            f1 2km 1:2
+St. Augustine                                   f3 · 0:4              f1 · 0:6  <<
+St. George (Utah)                               f1 · 0:3              f1 · 0:3
+Sturt National Park                             f1 · 0:4              f1 · 0:4
+Tutuala                                      f1 15km 1:1           f1 15km 1:1
+Valletta                                        f1 · 0:6              f1 · 0:6
+Vienna                                          f2 · 0:3              f2 · 0:3
+Walt Disney World/Epcot                       f2 5km 1:4            f2 5km 1:4
+Washington, D.C./Brookland-Petwort            f2 8km 1:1            f2 8km 1:1
+Westerkwartier                               f2 14km 1:2           f2 14km 1:2
+Winter Park (Florida)                           f2 · 0:3              f2 · 0:3
+------------------------------------------------------------------------------
+named a pin >5 km                                  11/29                 11/29
+frame 3x+                                           4/29                  2/29
+COST · openers naming ANY pin                      15/29                 14/29
+COST · pins named, total                           21/29                 20/29
+COST · menu items named, total                    114/29                110/29
+worst frame in the batch                              36                    36

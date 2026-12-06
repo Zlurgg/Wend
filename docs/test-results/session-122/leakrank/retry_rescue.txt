@@ -1,0 +1,27 @@
+
+==========================================================================
+arm-seeded-rotate-leakrank  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 17/30
+  of those, INERT (byte-identical)               0/17   0%
+  of those, first attempt LEAKED                15/17
+    → leak RESCUED                               5/15
+    → leak PERSISTED                            10/15
+    → rescued BUT broke it (cut/runaway)         0/5
+   Rochester (New York)               varied  picked 0  words 153/57         leaked Rochester → Rochester
+   Buffalo                            varied  picked 0  words 92/135         leaked Buffalo → Buffalo
+   Oulu                               varied  picked 1  words 227/104        leaked Oulu,Finland → Oulu
+   Bangkok/Phahonyothin               varied  picked 1  words 35/781         leaked Thailand → Thai
+   Nashville                          varied  picked 1  words 123/91         leaked Nashville → ·
+   Budaörs                            varied  picked 2  words 80/120/389     leaked · → Hungary → ·
+   Columbia (South Carolina)          varied  picked 0  words 55/263         leaked Columbia → Columbia
+   Kraków                             varied  picked 0  words 97/137         leaked Kraków → Kraków,Poland
+   Sturgeon Bay                       varied  picked 1  words 150/133        leaked Sturgeon Bay → ·
+   Canberra/South Canberra            varied  picked 1  words 184/38         leaked Australia,Australian → ·
+   Mexico City/Chapultepec            varied  picked 1  words 92/157         leaked Mexico,Mexican → Mexico
+   Tampere                            varied  picked 1  words 71/104         leaked Tampere,Finland → ·
+   Franklin (Pennsylvania)            varied  picked 1  words 176/156        leaked Pennsylvania,American → American
+   Quito                              varied  picked 2  words 66/71/30       leaked Ecuadorian → Quito,Ecuadorian → ·
+   Cheongsong County                  varied  picked 0  words 952/192        leaked Korean → South Korea
+   Nagoya                             varied  picked 1  words 1335/183       leaked · → ·
+   Monterrey/Western suburbs          varied  picked 0  words 160/1359       leaked Mexico → Mexico

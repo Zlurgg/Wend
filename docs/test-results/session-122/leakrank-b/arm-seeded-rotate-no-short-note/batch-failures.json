@@ -1,0 +1,23 @@
+[
+    {
+        "anchor_label": "Putrajaya",
+        "error": "No usable itinerary for Putrajaya — write: REFUSED — unsupported language or locale",
+        "error_type": "OpenerFailure",
+        "prompt_chars": 4638,
+        "arm_rails": {
+            "opener_rail": "V11_NO_SHORT_NOTE",
+            "retries": true,
+            "max_menu_lines": 18,
+            "sampled": true,
+            "temperature": 0.5,
+            "angle_policy": "ROTATE",
+            "loop_aware_pick": false,
+            "deterministic_seed": true,
+            "menu_filter": false,
+            "sampling_mode": "TOP_K",
+            "pin_framing": "STOPS",
+            "display_word_cap": null,
+            "leak_severity_gate": false
+        }
+    }
+]

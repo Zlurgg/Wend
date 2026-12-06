@@ -1,0 +1,324 @@
+{
+    "session_id": "game-20260906-115719-kurjenrahka-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T11:57:19Z",
+    "ended_iso": "2026-09-06T11:57:31Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Kurjenrahka National Park",
+    "jittered_coord": {
+        "lat": 60.7247,
+        "lng": 22.3944
+    },
+    "opener_cell": {
+        "anchor_label": "Kurjenrahka National Park",
+        "jittered_coord": {
+            "lat": 60.7247,
+            "lng": 22.3944
+        },
+        "menu": [
+            {
+                "name": "Takaniitunvuori",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7345,
+                "lng": 22.3391,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kuhankuonon puoti",
+                "type": "BUY",
+                "description": "Organic coffee; juice and other drinks from wild herbs and berries; pine flavoured ice cream; other products related to the nature, well-being and handicraft (assortment varies). Hens in the yard. Courses and excursions on similar themes.",
+                "alt": null,
+                "address": "Koivukuja 10, 21930 Uusikartano",
+                "lat": null,
+                "lng": null,
+                "directions": "by the road to Kurjenpesä",
+                "hours": "12:00–16:00 daily in season",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Koivusaari tower",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7251,
+                "lng": 22.4283,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tortinmäki kiosk",
+                "type": "BUY",
+                "description": "Kiosk/grill. Ordinary fare.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "in Tortinmäki, 6 km from the park",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pukkipalo",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7401,
+                "lng": 22.3431,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q11889013"
+            },
+            {
+                "name": "Rantapiha kiosk",
+                "type": "BUY",
+                "description": "Coffee, ice cream, snacks etc. Probably also postcards and other souvenirs (assortment varies).",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "11:00–16:00 in season",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kuhankuono",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7373,
+                "lng": 22.415,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q11873147"
+            },
+            {
+                "name": "Vajosuo tower",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.689,
+                "lng": 22.3567,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Takaniitunvuori",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7345,
+                "lng": 22.3391,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kuhankuonon puoti",
+                "type": "BUY",
+                "description": "Organic coffee; juice and other drinks from wild herbs and berries; pine flavoured ice cream; other products related to the nature, well-being and handicraft (assortment varies). Hens in the yard. Courses and excursions on similar themes.",
+                "alt": null,
+                "address": "Koivukuja 10, 21930 Uusikartano",
+                "lat": null,
+                "lng": null,
+                "directions": "by the road to Kurjenpesä",
+                "hours": "12:00–16:00 daily in season",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Koivusaari tower",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7251,
+                "lng": 22.4283,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tortinmäki kiosk",
+                "type": "BUY",
+                "description": "Kiosk/grill. Ordinary fare.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "in Tortinmäki, 6 km from the park",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pukkipalo",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7401,
+                "lng": 22.3431,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q11889013"
+            },
+            {
+                "name": "Rantapiha kiosk",
+                "type": "BUY",
+                "description": "Coffee, ice cream, snacks etc. Probably also postcards and other souvenirs (assortment varies).",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "11:00–16:00 in season",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kuhankuono",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.7373,
+                "lng": 22.415,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q11873147"
+            },
+            {
+                "name": "Vajosuo tower",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": 60.689,
+                "lng": 22.3567,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Finland. Lean into what is particular to here.\n\nThings you saw and did today:\n- Mynäjärvi — Mynäjärvi is a lake. It is located in the area of Pöytyä and Mynämäki municipalities in the National Park in Finland. Mynäjärvi is a source of the Mynäjoki (Mynä River).\n- Takaniitunvuori\n- Kuhankuonon puoti — Organic coffee; juice and other drinks from wild herbs and berries; pine flavoured ice cream; other products related to the nature, well-being and handicraft (assortment varies). Hens in the yard. Courses and excursions on similar themes.\n- Koivusaari tower\n- Tortinmäki kiosk — Kiosk/grill. Ordinary fare.\n- Pukkipalo\n- Rantapiha kiosk — Coffee, ice cream, snacks etc. Probably also postcards and other souvenirs (assortment varies).\n- Kuhankuono\n- Vajosuo tower\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- light drizzle over the day\n- 16°C now, feels like 12°C\n- high 16°C, low 5°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you bought something, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 496891,
+                "text": "Sunday, September 6, 2026. \n\nI wandered from the forest to the lake for a while, then to the tower, with the sky clear and the air cool. The trees whispered their secrets, and the lake mirrored the clouds. \n\nNext I went to the kiosk for coffee and ice cream. I sat on a bench and watched the ducks waddle by. \n\nI walked to the tower and sat on the balcony. It was quiet and peaceful.",
+                "duration_ms": 2921,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 8,
+                    "words": 75,
+                    "leaked": []
+                },
+                "error": null
+            },
+            {
+                "seed": 496892,
+                "text": "Sunday, 6 September 2026.\n\nI had a good day. I went to the Kuhankuonon puoti, an organic coffee shop with a good selection of drinks, and bought some pine-flavoured ice cream. It was nice to see the hens in the yard.\n\nNext, I went to the Kuhankuono tower, which was really tall. I got a good view of the area from the top.\n\nAfter that, I went to the Vajosuo tower. It was even taller than the Kuhankuono tower, and I got a great view of the whole area from the top.",
+                "duration_ms": 2541,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 8,
+                    "words": 92,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q18327238",
+                "category": "landform",
+                "label": "Mynäjärvi",
+                "title": "Mynäjärvi",
+                "sitelinks": 7,
+                "km": 4.4,
+                "description": "Mynäjärvi is a lake. It is located in the area of Pöytyä and Mynämäki municipalities in the National Park in Finland. Mynäjärvi is a source of the Mynäjoki (Mynä River)."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "BOUGHT",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

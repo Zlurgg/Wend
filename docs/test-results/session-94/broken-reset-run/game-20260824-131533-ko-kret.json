@@ -1,0 +1,415 @@
+{
+    "session_id": "game-20260824-131533-ko-kret",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-08-24T13:15:33Z",
+    "ended_iso": "2026-08-24T13:17:52Z",
+    "outcome": "GUESSED_CORRECTLY",
+    "device": {
+        "model": "Google sdk_gphone16k_arm64",
+        "build": "emu64a16k",
+        "abi": "arm64-v8a",
+        "android_version": "17"
+    },
+    "model": {
+        "name": "Bonsai 4B Q1_0",
+        "file_path": "/data/user/0/uk.co.zlurgg/no_backup/bonsai/Bonsai-4B-Q1_0.gguf",
+        "backend": "CPU"
+    },
+    "git_commit": null,
+    "anchor_label": "Ko Kret",
+    "jittered_coord": {
+        "lat": 13.90928,
+        "lng": 100.4795
+    },
+    "opener_cell": {
+        "anchor_label": "Ko Kret",
+        "jittered_coord": {
+            "lat": 13.90928,
+            "lng": 100.4795
+        },
+        "menu": [
+            {
+                "name": "Wat Poramai Yikawat",
+                "type": "SEE",
+                "description": "The main temple on the island, this old monastery is constructed in Mon (Burmese) style and is a focal point of Thailand's small Mon community: both the scriptures and the daily prayers here are in Mon. The ubosot is decorated in Italian marble brought in by King Rama V, and a wooden pagoda near the pier houses the remains of one of the abbots. The white, Burmese-style stupa, modelled on Phra Tat Chedi Mutao in Hongsawadi, Myanmar, is said to contain the Buddha's relics.",
+                "alt": "วัดปรมัยยิกาวาส",
+                "address": null,
+                "lat": 13.912653,
+                "lng": 100.489692,
+                "directions": "At the NE corner right next to the ferry landing",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2552310"
+            },
+            {
+                "name": "Pottery Village #6",
+                "type": "BUY",
+                "description": "",
+                "alt": "Mu Hok",
+                "address": null,
+                "lat": 13.9131,
+                "lng": 100.4886,
+                "directions": "on the north coast to the west of the wat",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Dessert Canal",
+                "type": "EAT",
+                "description": "The local people living in the compound of the dessert canal as well as other canals around Ko Kret earn their living by selling several traditional Thai home-made desserts and sweets. Tourists can also enjoy the show on how to make Thai desserts and shopping all the sweetmeats as souvenirs from Khlong Khanom Wan.",
+                "alt": "Khlong khanom waan",
+                "address": null,
+                "lat": 13.91137,
+                "lng": 100.49095,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chit Beer",
+                "type": "DRINK",
+                "description": "Craft beer and live music by the riverside. Get up on stage and sing a song, and you'll get a free beer. Open weekends only.",
+                "alt": null,
+                "address": null,
+                "lat": 13.9093,
+                "lng": 100.4908,
+                "directions": null,
+                "hours": "Sa-Su 12:00-21:00",
+                "price": "Beers from 150 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Wat Phai Lom",
+                "type": "SEE",
+                "description": "This monastery built in the late Ayutthaya period and called by Mon people \"Pia To\" has a charming chapel.",
+                "alt": "วัดไผ่ล้อม",
+                "address": null,
+                "lat": 13.9127,
+                "lng": 100.4858,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pottery Village #1",
+                "type": "BUY",
+                "description": "",
+                "alt": "Mu Neung",
+                "address": null,
+                "lat": 13.9099,
+                "lng": 100.49,
+                "directions": "on the east coast south of Wat Poramai Yikawat.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "King Rama V Museum",
+                "type": "SEE",
+                "description": "Next to the temple, this small museum displays various interesting items such as votive tablets, crystal ware, porcelains including \"hem\", a masterpiece made by Colonel Chatwat Ngamniyom. Some say that Hem must have been created by a Mon who had an inspiration from the coffin of the Lord Buddha. Dried remains will be put in the normal hem coffin but the hem of monks is different with a tiny window where the body can be seen from outside.",
+                "alt": "Wat Poramaiyikawat Museum",
+                "address": null,
+                "lat": 13.913,
+                "lng": 100.49018,
+                "directions": null,
+                "hours": "Open M-F, 09:00-16:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Wat Chimpli Suttahawat",
+                "type": "SEE",
+                "description": "Is on the east bank, about 1&nbsp;km south of the ferry landing and a good point to turn around if you're not planning to make the full circuit. The temple has a beautiful small chapel in a very good condition.",
+                "alt": "วัดฉิมพลีสุทธาวาส",
+                "address": null,
+                "lat": 13.9063,
+                "lng": 100.4899,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kwan Aman Pottery Museum",
+                "type": "SEE",
+                "description": "This pottery museum is notable for its large collection of the distinctive ancient Mon design ceramics (see Buy below). Mon people have always been skilled in pottery since their settlement in the delta of Irawadi River. Later, at the time of Mon's installation to Thailand during the Thonburi era, pottery has become since then Nonthaburi's oldest handicraft and symbol with the notably beautiful characteristic Mon design.",
+                "alt": null,
+                "address": null,
+                "lat": 13.9125,
+                "lng": 100.488,
+                "directions": null,
+                "hours": "Daily, 09:00-17:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Wat Sao Tong Thong",
+                "type": "SEE",
+                "description": "This long-dated temple used to be called ‘Wat Suan Mak’ is the site of Amphoe Pak Kret's first primary school. Behind the chapel, the tallest pagoda of Pak Kret was constructed in the Ayutthaya style. Inside the chapel, the gorgeous ceiling paintings finely decorate the edifice. Another name of the temple in Mon is \"Pia Arlart\".",
+                "alt": "วัดเสาธงทอง",
+                "address": null,
+                "lat": 13.9138,
+                "lng": 100.483,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Phra Wiharn",
+                "type": "SEE",
+                "description": "This is the venue where the 9.5 m long reclining Buddha of the late Ayutthaya period is enshrined. The edifice’s outside is decorated with King Rama V’s emblem. Nonthaburi’s Buddha image named \"Phra Nonthamunin\" enshrined here behind Phra Wiharn was formed in the late Ayutthaya period. Besides, a charming marble Buddha image offered to King Rama V by a Burmese named Sang Sew Sun is placed in front of the Viharn.",
+                "alt": null,
+                "address": null,
+                "lat": 13.91262,
+                "lng": 100.49003,
+                "directions": "part of the Wat Poramai Yikawat temple",
+                "hours": "Daily, 09:00-16:00",
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Wat Poramai Yikawat",
+                "type": "SEE",
+                "description": "The main temple on the island, this old monastery is constructed in Mon (Burmese) style and is a focal point of Thailand's small Mon community: both the scriptures and the daily prayers here are in Mon. The ubosot is decorated in Italian marble brought in by King Rama V, and a wooden pagoda near the pier houses the remains of one of the abbots. The white, Burmese-style stupa, modelled on Phra Tat Chedi Mutao in Hongsawadi, Myanmar, is said to contain the Buddha's relics.",
+                "alt": "วัดปรมัยยิกาวาส",
+                "address": null,
+                "lat": 13.912653,
+                "lng": 100.489692,
+                "directions": "At the NE corner right next to the ferry landing",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2552310"
+            },
+            {
+                "name": "Pottery Village #6",
+                "type": "BUY",
+                "description": "",
+                "alt": "Mu Hok",
+                "address": null,
+                "lat": 13.9131,
+                "lng": 100.4886,
+                "directions": "on the north coast to the west of the wat",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Dessert Canal",
+                "type": "EAT",
+                "description": "The local people living in the compound of the dessert canal as well as other canals around Ko Kret earn their living by selling several traditional Thai home-made desserts and sweets. Tourists can also enjoy the show on how to make Thai desserts and shopping all the sweetmeats as souvenirs from Khlong Khanom Wan.",
+                "alt": "Khlong khanom waan",
+                "address": null,
+                "lat": 13.91137,
+                "lng": 100.49095,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chit Beer",
+                "type": "DRINK",
+                "description": "Craft beer and live music by the riverside. Get up on stage and sing a song, and you'll get a free beer. Open weekends only.",
+                "alt": null,
+                "address": null,
+                "lat": 13.9093,
+                "lng": 100.4908,
+                "directions": null,
+                "hours": "Sa-Su 12:00-21:00",
+                "price": "Beers from 150 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Wat Phai Lom",
+                "type": "SEE",
+                "description": "This monastery built in the late Ayutthaya period and called by Mon people \"Pia To\" has a charming chapel.",
+                "alt": "วัดไผ่ล้อม",
+                "address": null,
+                "lat": 13.9127,
+                "lng": 100.4858,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pottery Village #1",
+                "type": "BUY",
+                "description": "",
+                "alt": "Mu Neung",
+                "address": null,
+                "lat": 13.9099,
+                "lng": 100.49,
+                "directions": "on the east coast south of Wat Poramai Yikawat.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "King Rama V Museum",
+                "type": "SEE",
+                "description": "Next to the temple, this small museum displays various interesting items such as votive tablets, crystal ware, porcelains including \"hem\", a masterpiece made by Colonel Chatwat Ngamniyom. Some say that Hem must have been created by a Mon who had an inspiration from the coffin of the Lord Buddha. Dried remains will be put in the normal hem coffin but the hem of monks is different with a tiny window where the body can be seen from outside.",
+                "alt": "Wat Poramaiyikawat Museum",
+                "address": null,
+                "lat": 13.913,
+                "lng": 100.49018,
+                "directions": null,
+                "hours": "Open M-F, 09:00-16:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Wat Chimpli Suttahawat",
+                "type": "SEE",
+                "description": "Is on the east bank, about 1&nbsp;km south of the ferry landing and a good point to turn around if you're not planning to make the full circuit. The temple has a beautiful small chapel in a very good condition.",
+                "alt": "วัดฉิมพลีสุทธาวาส",
+                "address": null,
+                "lat": 13.9063,
+                "lng": 100.4899,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kwan Aman Pottery Museum",
+                "type": "SEE",
+                "description": "This pottery museum is notable for its large collection of the distinctive ancient Mon design ceramics (see Buy below). Mon people have always been skilled in pottery since their settlement in the delta of Irawadi River. Later, at the time of Mon's installation to Thailand during the Thonburi era, pottery has become since then Nonthaburi's oldest handicraft and symbol with the notably beautiful characteristic Mon design.",
+                "alt": null,
+                "address": null,
+                "lat": 13.9125,
+                "lng": 100.488,
+                "directions": null,
+                "hours": "Daily, 09:00-17:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Wat Sao Tong Thong",
+                "type": "SEE",
+                "description": "This long-dated temple used to be called ‘Wat Suan Mak’ is the site of Amphoe Pak Kret's first primary school. Behind the chapel, the tallest pagoda of Pak Kret was constructed in the Ayutthaya style. Inside the chapel, the gorgeous ceiling paintings finely decorate the edifice. Another name of the temple in Mon is \"Pia Arlart\".",
+                "alt": "วัดเสาธงทอง",
+                "address": null,
+                "lat": 13.9138,
+                "lng": 100.483,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Phra Wiharn",
+                "type": "SEE",
+                "description": "This is the venue where the 9.5 m long reclining Buddha of the late Ayutthaya period is enshrined. The edifice’s outside is decorated with King Rama V’s emblem. Nonthaburi’s Buddha image named \"Phra Nonthamunin\" enshrined here behind Phra Wiharn was formed in the late Ayutthaya period. Besides, a charming marble Buddha image offered to King Rama V by a Burmese named Sang Sew Sun is placed in front of the Viharn.",
+                "alt": null,
+                "address": null,
+                "lat": 13.91262,
+                "lng": 100.49003,
+                "directions": "part of the Wat Poramai Yikawat temple",
+                "hours": "Daily, 09:00-16:00",
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Thailand. Lean into what is particular to here.\n\nThings you saw and did today:\n- Bangkok Aquarium — The Bangkok Aquarium (Thai: สถานแสดงพันธุ์สัตว์น้ำจืดกรุงเทพมหานคร or สถานแสดงพันธุ์สัตว์น้ำกรุงเทพฯ), founded in 1940, is the oldest aquarium in Thailand. Located at the Kasetsart University main campus in Bangkok, the aquarium is home to about 560 species of freshwater fish native to Thailand as well as about 100 species of aquarium plants. The showcase species include Chao Phraya giant catfish, Siamese giant carp, and Siamese tigerfish.\n- Museum of Contemporary Art — The Museum of Contemporary Art (MOCA) is an art museum in Bangkok, Thailand. It is privately owned by business executive Boonchai Bencharongkul and was opened in 2012. The museum, one of the largest contemporary art venues in Asia, features an extensive collection of works by Thai artists, including Thawan Duchanee, Hem Vejakorn, Chalermchai Kositpipat, and Prateep Kochabua.\n- Wat Phra Si Mahathat — Wat Phra Si Mahathat Wora Maha Viharn (Thai: วัดพระศรีมหาธาตุวรมหาวิหาร) is a Buddhist temple in the Bang Khen District of Bangkok. Construction began in 20 March 1941 in commemoration of the government victory over the Boworadet rebellion in 1933. Wat Phra Si Mahathat was designated a first-class royal monastery in 1942, making it one of the most significant temples in Thailand.\n- Khlong Bangkok Yai — Khlong Bangkok Yai (Thai: คลองบางกอกใหญ่, pronounced [kʰlɔ̄ːŋ bāːŋ.kɔ̀ːk jàj], lit. 'Big Bangkok Canal') is a historic khlong (lit. 'canal') of Bangkok. The canal has a total length of 6 km (about 3 mi) and connects with various waterways before terminating at its confluence with Khlong Mon, where it meets Khlong Chak Phra and Khlong Bang Chueak Nang. Along its course, the canal passes through three districts: Bangkok Yai, Thon Buri, and Phasi Charoen.\n- Constitution Defense Monument — The Constitution Defense Monument, built as the Rebellion Suppression Monument and later also known as the Lak Si Monument, was a public monument in Bangkok, Thailand. It was erected in 1936 to commemorate the government's victory over the 1933 Boworadet Rebellion, and stood until its unexplained removal in 2018. The monument was built by the People's Party government, which came to power with the abolition of absolute monarchy in 1932.\n- Wat Poramai Yikawat — The main temple on the island, this old monastery is constructed in Mon (Burmese) style and is a focal point of Thailand's small Mon community: both the scriptures and the daily prayers here are in Mon. The ubosot is decorated in Italian marble brought in by King Rama V, and a wooden pagoda near the pier houses the remains of one of the abbots. The white, Burmese-style stupa, modelled on Phra Tat Chedi Mutao in Hongsawadi, Myanmar, is said to contain the Buddha's relics.\n- Pottery Village #6\n- Wat Phai Lom — This monastery built in the late Ayutthaya period and called by Mon people \"Pia To\" has a charming chapel.\n- Pottery Village #1\n- King Rama V Museum — Next to the temple, this small museum displays various interesting items such as votive tablets, crystal ware, porcelains including \"hem\", a masterpiece made by Colonel Chatwat Ngamniyom. Some say that Hem must have been created by a Mon who had an inspiration from the coffin of the Lord Buddha. Dried remains will be put in the normal hem coffin but the hem of monks is different with a tiny window where the body can be seen from outside.\n- Wat Chimpli Suttahawat — Is on the east bank, about 1&nbsp;km south of the ferry landing and a good point to turn around if you're not planning to make the full circuit. The temple has a beautiful small chapel in a very good condition.\n- Kwan Aman Pottery Museum — This pottery museum is notable for its large collection of the distinctive ancient Mon design ceramics (see Buy below). Mon people have always been skilled in pottery since their settlement in the delta of Irawadi River. Later, at the time of Mon's installation to Thailand during the Thonburi era, pottery has become since then Nonthaburi's oldest handicraft and symbol with the notably beautiful characteristic Mon design.\n- Wat Sao Tong Thong — This long-dated temple used to be called ‘Wat Suan Mak’ is the site of Amphoe Pak Kret's first primary school. Behind the chapel, the tallest pagoda of Pak Kret was constructed in the Ayutthaya style. Inside the chapel, the gorgeous ceiling paintings finely decorate the edifice. Another name of the temple in Mon is \"Pia Arlart\".\n- Phra Wiharn — This is the venue where the 9.5 m long reclining Buddha of the late Ayutthaya period is enshrined. The edifice’s outside is decorated with King Rama V’s emblem. Nonthaburi’s Buddha image named \"Phra Nonthamunin\" enshrined here behind Phra Wiharn was formed in the late Ayutthaya period. Besides, a charming marble Buddha image offered to King Rama V by a Burmese named Sang Sew Sun is placed in front of the Viharn.\n\nPlaces you could eat and drink:\n- Dessert Canal — The local people living in the compound of the dessert canal as well as other canals around Ko Kret earn their living by selling several traditional Thai home-m\n- Chit Beer — Craft beer and live music by the riverside. Get up on stage and sing a song, and you'll get a free beer. Open weekends only.\n\nToday is Monday 24 August 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 29°C now, feels like 32°C\n- high 33°C, low 26°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 723078,
+                "text": "I walked past the Bangkok Aquarium at dawn, the air thick with the smell of fish and wet clay. The Chao Phraya giant catfish glowed under the soft light, their scales catching the mist like silver. Outside, the canal water was cool and wet, the fog clinging to the edges like old breath.\n\nI wandered through the Museum of Contemporary Art, the silence between the paintings heavy with unspoken stories. Thawan Duchanee’s brushwork still felt like a whisper, the way Hem Vejakorn’s shadows seemed to move even when still. The room smelled of turpentine and old paper, and the ceiling light buzzed a little too loud.\n\nI sat on a bench near Wat Phra Si Mahathat, watching the monks walk with slow, steady steps through the morning drizzle. The wind through the temple’s spires made the leaves tremble, and for a moment, the light felt too sharp, too clean — like it had just been cut by a blade. I didn’t drink, but I stared at the white stupa behind Phra Wiharn, its surface smooth as a river stone, and it felt like the world was breathing through it.",
+                "duration_ms": 126422,
+                "tokens_per_sec": 11.681115208618925,
+                "prompt_tokens": 1819,
+                "prompt_ms": 105612.9,
+                "gen_tokens": 242,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 11,
+                    "words": 189,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q546844",
+                "category": "tourist attraction",
+                "label": "Bangkok Aquarium",
+                "title": "Bangkok Aquarium",
+                "sitelinks": 7,
+                "km": 12.8,
+                "description": "The Bangkok Aquarium (Thai: สถานแสดงพันธุ์สัตว์น้ำจืดกรุงเทพมหานคร or สถานแสดงพันธุ์สัตว์น้ำกรุงเทพฯ), founded in 1940, is the oldest aquarium in Thailand. Located at the Kasetsart University main campus in Bangkok, the aquarium is home to about 560 species of freshwater fish native to Thailand as well as about 100 species of aquarium plants. The showcase species include Chao Phraya giant catfish, Siamese giant carp, and Siamese tigerfish. The aquarium is owned and operated by the Thailand Department of Fisheries."
+            },
+            {
+                "qid": "Q65100079",
+                "category": "museum",
+                "label": "Museum of Contemporary Art",
+                "title": "Museum of Contemporary Art (Bangkok)",
+                "sitelinks": 6,
+                "km": 11.0,
+                "description": "The Museum of Contemporary Art (MOCA) is an art museum in Bangkok, Thailand. It is privately owned by business executive Boonchai Bencharongkul and was opened in 2012. The museum, one of the largest contemporary art venues in Asia, features an extensive collection of works by Thai artists, including Thawan Duchanee, Hem Vejakorn, Chalermchai Kositpipat, and Prateep Kochabua."
+            },
+            {
+                "qid": "Q2552358",
+                "category": "religious building",
+                "label": "Wat Phra Si Mahathat",
+                "title": "Wat Phra Si Mahathat",
+                "sitelinks": 6,
+                "km": 12.9,
+                "description": "Wat Phra Si Mahathat Wora Maha Viharn (Thai: วัดพระศรีมหาธาตุวรมหาวิหาร) is a Buddhist temple in the Bang Khen District of Bangkok. Construction began in 20 March 1941 in commemoration of the government victory over the Boworadet rebellion in 1933. Wat Phra Si Mahathat was designated a first-class royal monastery in 1942, making it one of the most significant temples in Thailand. The temple is served by Wat Phra Sri Mahathat station an interchange station with paid area integration on Sukhumvit Line and Pink Line."
+            },
+            {
+                "qid": "Q964457",
+                "category": "body of water",
+                "label": "Khlong Bangkok Yai",
+                "title": "Khlong Bangkok Yai",
+                "sitelinks": 5,
+                "km": 14.6,
+                "description": "Khlong Bangkok Yai (Thai: คลองบางกอกใหญ่, pronounced [kʰlɔ̄ːŋ bāːŋ.kɔ̀ːk jàj], lit. 'Big Bangkok Canal') is a historic khlong (lit. 'canal') of Bangkok. The canal has a total length of 6 km (about 3 mi) and connects with various waterways before terminating at its confluence with Khlong Mon, where it meets Khlong Chak Phra and Khlong Bang Chueak Nang. Along its course, the canal passes through three districts: Bangkok Yai, Thon Buri, and Phasi Charoen."
+            },
+            {
+                "qid": "Q1800823",
+                "category": "monument",
+                "label": "Constitution Defense Monument",
+                "title": "Constitution Defense Monument",
+                "sitelinks": 4,
+                "km": 13.2,
+                "description": "The Constitution Defense Monument, built as the Rebellion Suppression Monument and later also known as the Lak Si Monument, was a public monument in Bangkok, Thailand. It was erected in 1936 to commemorate the government's victory over the 1933 Boworadet Rebellion, and stood until its unexplained removal in 2018. The monument was built by the People's Party government, which came to power with the abolition of absolute monarchy in 1932. After they defeated the rebellion—a royalist coup attempt led by Prince Boworadet—the government built a highway, now Phahonyothin Road, to strengthen its control of Bangkok's northern fringe, where much of the fighting took place. A monument was built there, in a plaza next to the road, to mark the event and honor the men who died fighting for the government. Over the following decade, the monument was used as a patriotic symbol for the new constitutional state under Prime Minister Plaek Phibunsongkhram, but this narrative was challenged after a 1947 coup d'état brought a resurgence of the royalist faction. The monument subsequently lost most of its political significance, until pro-democracy protest movements revived it as a focal point during the 2010s. In December 2018, the monument was secretly removed overnight without explanation, an act believed to be part of an ongoing effort to erase the architectural legacy of the People's Party government. The site of the monument is now a traffic circle in Bang Khen district, known as Lak Si or Bang Khen Circle/Roundabout. It forms the meeting point of Chaeng Watthana and Ram Inthra roads with Phahonyothin; its central island is now occupied by the elevated Wat Phra Sri Mahathat station, an interchange station of the Sukhumvit BTS and Pink MRT lines."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "guesses": [
+        {
+            "text": "pin(13.9093,100.4795) BULLSEYE 0km",
+            "submitted_iso": "2026-08-24T13:17:52Z",
+            "matched": true,
+            "rung": "TOWN",
+            "rung_index": 2,
+            "guesses_at_rung": 4,
+            "advanced_to_rung": null,
+            "win_reached": true,
+            "guess_label": "Thailand",
+            "guess_country_code": "th",
+            "guess_region": null,
+            "verdict": "🎯  Spot on — that's exactly where I went. You found me!"
+        }
+    ],
+    "clue_reveals": []
+}

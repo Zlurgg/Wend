@@ -1,0 +1,191 @@
+{
+    "session_id": "game-20260905-194513-tarra-bulga-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-05T19:45:13Z",
+    "ended_iso": "2026-09-05T19:45:23Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "CALLER",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "PASSED"
+    },
+    "anchor_label": "Tarra-Bulga National Park",
+    "jittered_coord": {
+        "lat": -38.4409,
+        "lng": 146.5505
+    },
+    "opener_cell": {
+        "anchor_label": "Tarra-Bulga National Park",
+        "jittered_coord": {
+            "lat": -38.4409,
+            "lng": 146.5505
+        },
+        "menu": [
+            {
+                "name": "Cyathea Falls",
+                "type": "SEE",
+                "description": "The Tarra Valley Rainforest Walk (coloured &nbsp;on map) is an easy 1.4-km 40-minute return walk, passing through ancient myrtle beech forest from over 20 million years ago. Unfortunately, much of the area today has been slowly taken over by eucalypt trees, but it remains strong in the area it survives in.",
+                "alt": null,
+                "address": "Tarra Valley Rd (C484), Tarra Valley",
+                "lat": -38.4449,
+                "lng": 146.5417,
+                "directions": "at the end of Tarra Valley Rainforest Walk",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q111449064"
+            },
+            {
+                "name": "Inline Cafe",
+                "type": "EAT",
+                "description": "The only eatery in the area with relatively reasonable prices. Dine-in includes al fresco dining. The layout of the cafe makes it so you have great views of the forest surrounding you while you enjoy your coffee or pie.",
+                "alt": null,
+                "address": "1885 Grand Ridge Rd, Balook",
+                "lat": -38.4292,
+                "lng": 146.5646,
+                "directions": null,
+                "hours": "W–Su 10AM–4PM (closed M Tu)",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tarra Falls",
+                "type": "SEE",
+                "description": "Although the falls itself may not be very impressive, it's very easily accessible as you can just park and find the waterfall at the instant (no walking required).",
+                "alt": null,
+                "address": "2079 Tarra Valley Rd (C484), Tarra Valley",
+                "lat": -38.4544,
+                "lng": 146.5414,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Corrigan Suspension Bridge",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.4256,
+                "lng": 146.5724,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Cyathea Falls",
+                "type": "SEE",
+                "description": "The Tarra Valley Rainforest Walk (coloured &nbsp;on map) is an easy 1.4-km 40-minute return walk, passing through ancient myrtle beech forest from over 20 million years ago. Unfortunately, much of the area today has been slowly taken over by eucalypt trees, but it remains strong in the area it survives in.",
+                "alt": null,
+                "address": "Tarra Valley Rd (C484), Tarra Valley",
+                "lat": -38.4449,
+                "lng": 146.5417,
+                "directions": "at the end of Tarra Valley Rainforest Walk",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q111449064"
+            },
+            {
+                "name": "Inline Cafe",
+                "type": "EAT",
+                "description": "The only eatery in the area with relatively reasonable prices. Dine-in includes al fresco dining. The layout of the cafe makes it so you have great views of the forest surrounding you while you enjoy your coffee or pie.",
+                "alt": null,
+                "address": "1885 Grand Ridge Rd, Balook",
+                "lat": -38.4292,
+                "lng": 146.5646,
+                "directions": null,
+                "hours": "W–Su 10AM–4PM (closed M Tu)",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tarra Falls",
+                "type": "SEE",
+                "description": "Although the falls itself may not be very impressive, it's very easily accessible as you can just park and find the waterfall at the instant (no walking required).",
+                "alt": null,
+                "address": "2079 Tarra Valley Rd (C484), Tarra Valley",
+                "lat": -38.4544,
+                "lng": 146.5414,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Corrigan Suspension Bridge",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.4256,
+                "lng": 146.5724,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Cyathea Falls — The Tarra Valley Rainforest Walk (coloured &nbsp;on map) is an easy 1.4-km 40-minute return walk, passing through ancient myrtle beech forest from over 20 million years ago. Unfortunately, much of the area today has been slowly taken over by eucalypt trees, but it remains strong in the area it survives in.\n- Tarra Falls — Although the falls itself may not be very impressive, it's very easily accessible as you can just park and find the waterfall at the instant (no walking required).\n- Corrigan Suspension Bridge\n\nPlaces you could eat and drink:\n- Inline Cafe — The only eatery in the area with relatively reasonable prices. Dine-in includes al fresco dining. The layout of the cafe makes it so you have great views of the\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- overcast\n- dense drizzle over the day\n- 8°C now, feels like 4°C\n- high 13°C, low 7°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 500977,
+                "text": "Today was a cloudy, rainy Sunday, and the weather seemed to have a mind of its own. I started my day at the Corrigan Suspension Bridge, where I watched as the clouds rolled in and the rain began to fall. The bridge was a stunning sight, with its ancient stone structure and towering cables, and I felt a sense of awe at its beauty.\n\nAfter visiting the bridge, I headed to the Tarra Valley Rainforest Walk. The walk was an easy 1.4-km 40-minute return walk, and I was able to see ancient myrtle beech forest from over 20 million years ago. Unfortunately, much of the area today has been slowly taken over by eucalypt trees, but it remains strong in the area it survives in.\n\nI ended my day at the Inline Cafe, where I enjoyed a delicious meal. The cafe was the only eatery in the area with relatively reasonable prices, and it was a great place to relax and enjoy the views of the rainforest. I felt a sense of contentment as I sat there, sipping my coffee and watching the clouds roll in.",
+                "duration_ms": 4023,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 4,
+                    "words": 186,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "PASSED",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

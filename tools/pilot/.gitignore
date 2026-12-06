@@ -1,0 +1,20 @@
+# Local Python env for the controllability pilot (mlx-lm + deps, ~240 MB) — never commit.
+.venv/
+# Generated baseline / A-B outputs.
+runs/
+# Model adapters / checkpoints if trained locally.
+adapters*/
+*.safetensors
+
+# Derived LoRA training split (regenerate via format_training.py from the committed teacher-raw.jsonl)
+mlx-data/
+
+# Gate-2 (S23): merged fp16 model, converted .litertlm bundles, runtime caches.
+# All regenerable: fuse -> export_hf. Large binaries, never commit.
+merged-*/
+litertlm-out*/
+*.litertlm
+*.xnnpack_cache_*
+
+# Python bytecode
+__pycache__/

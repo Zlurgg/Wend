@@ -1,0 +1,245 @@
+{
+    "session_id": "game-20260906-122603-boggabilla",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T12:26:03Z",
+    "ended_iso": "2026-09-06T12:26:14Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Boggabilla",
+    "jittered_coord": {
+        "lat": -28.60766,
+        "lng": 150.3597
+    },
+    "opener_cell": {
+        "anchor_label": "Boggabilla",
+        "jittered_coord": {
+            "lat": -28.60766,
+            "lng": 150.3597
+        },
+        "menu": [
+            {
+                "name": "Boomi Artesian Spa Pools",
+                "type": "SEE",
+                "description": "25 m cold pool, wading pool, hot artesian spa pool. There is also a caravan park (+61 2 6753 5150) and a general store serving fast-food on-site, and the Pioneer Hotel (+61 2 6753 5204) is nearby, but there is no petrol station in Boomi.",
+                "alt": null,
+                "address": "34 Boomi Street, Boomi",
+                "lat": -28.72478,
+                "lng": 149.57794,
+                "directions": "90 km west of Boggabilla via Newell Highway/A39 northbound, before Goondiwindi turn left onto Gunsynd Way, turn left onto Mungindi-Goondwindi Bridge Road, continue ahead to Boomi",
+                "hours": "See website for hours",
+                "price": "Adults $5, Children over (aged 3+) $4, Concession $4",
+                "wikidata": null
+            },
+            {
+                "name": "Boggabilla Town and Country Club",
+                "type": "EAT",
+                "description": "bistro fare.",
+                "alt": null,
+                "address": "94 Yeoman Street",
+                "lat": -28.60528,
+                "lng": 150.35896,
+                "directions": "corner of North Street and Yeoman Street - entrance in Yeoman Street",
+                "hours": "Phone for hours",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Wobbly Boot Hotel",
+                "type": "DRINK",
+                "description": "",
+                "alt": null,
+                "address": "92 Merriwa Street",
+                "lat": -28.60534,
+                "lng": 150.36042,
+                "directions": "corner of Merriwa Street and North Street",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Dthinna Dthinnawan National Park",
+                "type": "SEE",
+                "description": "Toilets. Picnic Tables. Horse riding trails. Aboriginal sites. Four-wheel-drive required for most tracks.",
+                "alt": null,
+                "address": "Fishers Road",
+                "lat": -28.903643,
+                "lng": 150.855824,
+                "directions": "71 km south-east of Boggabilla via the Bruxner Highway, eastbound, pass the Warialda Road/B95 turn-off on the right and continue through Yetman and cross the Macintyre River bridge, turn left onto Fishers Road",
+                "hours": null,
+                "price": "Free entry",
+                "wikidata": null
+            },
+            {
+                "name": "Euraba Artists and Papermakers Gallery",
+                "type": "SEE",
+                "description": "Local indigenous artists showcasing handmade paper art made from cotton off-cuts from the local clothing industry. Bookings essential",
+                "alt": null,
+                "address": "138 Merriwa Street",
+                "lat": -28.60148,
+                "lng": 150.35986,
+                "directions": "next to Moree Plains Shire - Boggabilla Office",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Boomi Artesian Spa Pools",
+                "type": "SEE",
+                "description": "25 m cold pool, wading pool, hot artesian spa pool. There is also a caravan park (+61 2 6753 5150) and a general store serving fast-food on-site, and the Pioneer Hotel (+61 2 6753 5204) is nearby, but there is no petrol station in Boomi.",
+                "alt": null,
+                "address": "34 Boomi Street, Boomi",
+                "lat": -28.72478,
+                "lng": 149.57794,
+                "directions": "90 km west of Boggabilla via Newell Highway/A39 northbound, before Goondiwindi turn left onto Gunsynd Way, turn left onto Mungindi-Goondwindi Bridge Road, continue ahead to Boomi",
+                "hours": "See website for hours",
+                "price": "Adults $5, Children over (aged 3+) $4, Concession $4",
+                "wikidata": null
+            },
+            {
+                "name": "Boggabilla Town and Country Club",
+                "type": "EAT",
+                "description": "bistro fare.",
+                "alt": null,
+                "address": "94 Yeoman Street",
+                "lat": -28.60528,
+                "lng": 150.35896,
+                "directions": "corner of North Street and Yeoman Street - entrance in Yeoman Street",
+                "hours": "Phone for hours",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Wobbly Boot Hotel",
+                "type": "DRINK",
+                "description": "",
+                "alt": null,
+                "address": "92 Merriwa Street",
+                "lat": -28.60534,
+                "lng": 150.36042,
+                "directions": "corner of Merriwa Street and North Street",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Dthinna Dthinnawan National Park",
+                "type": "SEE",
+                "description": "Toilets. Picnic Tables. Horse riding trails. Aboriginal sites. Four-wheel-drive required for most tracks.",
+                "alt": null,
+                "address": "Fishers Road",
+                "lat": -28.903643,
+                "lng": 150.855824,
+                "directions": "71 km south-east of Boggabilla via the Bruxner Highway, eastbound, pass the Warialda Road/B95 turn-off on the right and continue through Yetman and cross the Macintyre River bridge, turn left onto Fishers Road",
+                "hours": null,
+                "price": "Free entry",
+                "wikidata": null
+            },
+            {
+                "name": "Euraba Artists and Papermakers Gallery",
+                "type": "SEE",
+                "description": "Local indigenous artists showcasing handmade paper art made from cotton off-cuts from the local clothing industry. Bookings essential",
+                "alt": null,
+                "address": "138 Merriwa Street",
+                "lat": -28.60148,
+                "lng": 150.35986,
+                "directions": "next to Moree Plains Shire - Boggabilla Office",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Dumaresq River — The Dumaresq River (Indigenous Bigambal: Karaula) is a perennial stream of the Macintyre catchment within the Murray–Darling basin, is located in the Northern Tablelands and North West Slopes regions of New South Wales and the Darling Downs region of Queensland, Australia. Part of the course of the river marks the boundary between Queensland and New South Wales.\n- Customs House Museum — Customs House Museum is a heritage-listed former detached house and now museum at 1 McLean Street, Goondiwindi, Goondiwindi Region, Queensland, Australia. It was built from 1860s circa to 1900s circa. It was added to the Queensland Heritage Register on 21 October 1992.\n- Goondiwindi War Memorial — Goondiwindi War Memorial is a heritage-listed war memorial at Marshall Street, Goondiwindi, Goondiwindi Region, Queensland, Australia. The memorial includes a life-sized statue of a Digger (WWI, built in 1922) and memorial gates (WWII, built in 1949). It is also known as Memorial Gates and The Soldiers' Memorial (Digger Statue). It was added to the Queensland Heritage Register on 21 October 1992.\n- Boomi Artesian Spa Pools — 25 m cold pool, wading pool, hot artesian spa pool. There is also a caravan park (+61 2 6753 5150) and a general store serving fast-food on-site, and the Pioneer Hotel (+61 2 6753 5204) is nearby, but there is no petrol station in Boomi.\n- Dthinna Dthinnawan National Park — Toilets. Picnic Tables. Horse riding trails. Aboriginal sites. Four-wheel-drive required for most tracks.\n- Euraba Artists and Papermakers Gallery — Local indigenous artists showcasing handmade paper art made from cotton off-cuts from the local clothing industry. Bookings essential\n\nPlaces you could eat and drink:\n- Boggabilla Town and Country Club — bistro fare.\n- Wobbly Boot Hotel\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- light drizzle over the day\n- 15°C now, feels like 13°C\n- high 25°C, low 14°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 128177,
+                "text": "I ate at the Wobbly Boot Hotel, where the food was hearty and filling. I sat by the window, watching the rain fall softly outside. \n\nLater, I visited the Customs House Museum, where I learned about the history of the area. I felt a sense of pride and connection to the past. \n\nFinally, I went to Boomi Artesian Spa Pools, where I relaxed and enjoyed the natural beauty of the area. I felt a sense of peace and tranquility.",
+                "duration_ms": 2825,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 5,
+                    "words": 79,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q582054",
+                "category": "body of water",
+                "label": "Dumaresq River",
+                "title": "Dumaresq River",
+                "sitelinks": 9,
+                "km": 12.3,
+                "description": "The Dumaresq River (Indigenous Bigambal: Karaula) is a perennial stream of the Macintyre catchment within the Murray–Darling basin, is located in the Northern Tablelands and North West Slopes regions of New South Wales and the Darling Downs region of Queensland, Australia. Part of the course of the river marks the boundary between Queensland and New South Wales."
+            },
+            {
+                "qid": "Q28184285",
+                "category": "museum",
+                "label": "Customs House Museum",
+                "title": "Customs House Museum",
+                "sitelinks": 2,
+                "km": 8.3,
+                "description": "Customs House Museum is a heritage-listed former detached house and now museum at 1 McLean Street, Goondiwindi, Goondiwindi Region, Queensland, Australia. It was built from 1860s circa to 1900s circa. It was added to the Queensland Heritage Register on 21 October 1992."
+            },
+            {
+                "qid": "Q14934813",
+                "category": "monument",
+                "label": "Goondiwindi War Memorial",
+                "title": "Goondiwindi War Memorial",
+                "sitelinks": 2,
+                "km": 8.8,
+                "description": "Goondiwindi War Memorial is a heritage-listed war memorial at Marshall Street, Goondiwindi, Goondiwindi Region, Queensland, Australia. The memorial includes a life-sized statue of a Digger (WWI, built in 1922) and memorial gates (WWII, built in 1949). It is also known as Memorial Gates and The Soldiers' Memorial (Digger Statue). It was added to the Queensland Heritage Register on 21 October 1992."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

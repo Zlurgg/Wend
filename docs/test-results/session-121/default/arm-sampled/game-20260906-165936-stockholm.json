@@ -1,0 +1,377 @@
+{
+    "session_id": "game-20260906-165936-stockholm",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T16:59:36Z",
+    "ended_iso": "2026-09-06T17:00:03Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "CALLER",
+        "loop_aware_pick": false,
+        "deterministic_seed": false,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Stockholm",
+    "jittered_coord": {
+        "lat": 59.33333,
+        "lng": 18.06666
+    },
+    "opener_cell": {
+        "anchor_label": "Stockholm",
+        "jittered_coord": {
+            "lat": 59.33333,
+            "lng": 18.06666
+        },
+        "menu": [
+            {
+                "name": "Hop On - Hop Off Boat",
+                "type": "DO",
+                "description": "Audio track in 11 languages. Two of the most frequented stops are at the Palace, and at the Gamla Stan, right across the canal from T Slussen. The recordings on this loop service are reasonably informative.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "daily 10:00-16:00",
+                "price": "24-hr ticket from 180&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Vasagatan",
+                "type": "DRINK",
+                "description": "",
+                "alt": "T T-Centralen",
+                "address": "Vasagatan 25",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Stockholm Panorama",
+                "type": "DO",
+                "description": "A tour of some major sights that departs from Gustaf Adolf Torg (T T-Centralen). 1 hour 30 min, 300&nbsp;kr.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Folkungagatan",
+                "type": "DRINK",
+                "description": "",
+                "alt": "T Medborgarplatsen",
+                "address": "Folkungagatan 56",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Royal Canal Tour",
+                "type": "DO",
+                "description": "Departs from Strömkajen and takes you around the eastern parts of the city, passing through the lush Djurgården canal. 50 min.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 200&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Historical Canal Tour",
+                "type": "DO",
+                "description": "Departs from Stadshusbron next to the City Hall (T T-Centralen), and passes Kungsholmen and other western islands of the city. 50 min.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 275&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Stockholm Grand Tour",
+                "type": "DO",
+                "description": "Combines a boat and a bus tour. 3 hours 30 min, 450&nbsp;kr.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 432&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Talk of the town",
+                "type": "DO",
+                "description": "Memory card for your mobile phone can be rented at several bike rentals in Stockholm. Load your mobile phone with audioguides at 56 of the best sights in Stockholm. Rent by hour, 30&nbsp;kr or day 125&nbsp;kr.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Under the bridges of Stockholm",
+                "type": "DO",
+                "description": "Departing from Strömkajen by Grand Hôtel and opposite the Royal Castle (T Kungsträdgården), this tour on both the sea and on lake Mälaren passes under 15 bridges and through two locks. Several departures every day, depending on the time of year. 1 hour 50 min.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 260&nbsp;kr",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Hop On - Hop Off Boat",
+                "type": "DO",
+                "description": "Audio track in 11 languages. Two of the most frequented stops are at the Palace, and at the Gamla Stan, right across the canal from T Slussen. The recordings on this loop service are reasonably informative.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "daily 10:00-16:00",
+                "price": "24-hr ticket from 180&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Vasagatan",
+                "type": "DRINK",
+                "description": "",
+                "alt": "T T-Centralen",
+                "address": "Vasagatan 25",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Stockholm Panorama",
+                "type": "DO",
+                "description": "A tour of some major sights that departs from Gustaf Adolf Torg (T T-Centralen). 1 hour 30 min, 300&nbsp;kr.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Folkungagatan",
+                "type": "DRINK",
+                "description": "",
+                "alt": "T Medborgarplatsen",
+                "address": "Folkungagatan 56",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Royal Canal Tour",
+                "type": "DO",
+                "description": "Departs from Strömkajen and takes you around the eastern parts of the city, passing through the lush Djurgården canal. 50 min.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 200&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Historical Canal Tour",
+                "type": "DO",
+                "description": "Departs from Stadshusbron next to the City Hall (T T-Centralen), and passes Kungsholmen and other western islands of the city. 50 min.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 275&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Stockholm Grand Tour",
+                "type": "DO",
+                "description": "Combines a boat and a bus tour. 3 hours 30 min, 450&nbsp;kr.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 432&nbsp;kr",
+                "wikidata": null
+            },
+            {
+                "name": "Talk of the town",
+                "type": "DO",
+                "description": "Memory card for your mobile phone can be rented at several bike rentals in Stockholm. Load your mobile phone with audioguides at 56 of the best sights in Stockholm. Rent by hour, 30&nbsp;kr or day 125&nbsp;kr.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Under the bridges of Stockholm",
+                "type": "DO",
+                "description": "Departing from Strömkajen by Grand Hôtel and opposite the Royal Castle (T Kungsträdgården), this tour on both the sea and on lake Mälaren passes under 15 bridges and through two locks. Several departures every day, depending on the time of year. 1 hour 50 min.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "From 260&nbsp;kr",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Sweden. Lean into what is particular to here.\n\nThings you saw and did today:\n- Royal National City Park — The Royal National City Park (Swedish: Kungliga nationalstadsparken) is a national urban park, established by the Swedish Parliament in 1994, and located in the municipalities of , Solna and Lidingö in Sweden. 1/ km²2/ Population per km²\n- Uppland Runic Inscription 871 — U 871 is a 12th-century runestone in the Rundata catalog, originally from Ölsta, a village in the county of Uppland in Sweden. It is now on display at Skansen, near .\n- Kaknäs — Kaknäs is a former village in medieval times located in , Sweden, as part of the Ladugårdsgärdet area. It is the site of several archeological finds and has given its name to Kaknästornet. During the 1912 Summer Olympics, it hosted several shooting events. The shooting part of the modern pentathlon competition also took place here.\n- Hop On - Hop Off Boat — Audio track in 11 languages. Two of the most frequented stops are at the Palace, and at the Gamla Stan, right across the canal from T Slussen. The recordings on this loop service are reasonably informative.\n- Stockholm Panorama — A tour of some major sights that departs from Gustaf Adolf Torg (T T-Centralen). 1 hour 30 min, 300&nbsp;kr.\n- Royal Canal Tour — Departs from Strömkajen and takes you around the eastern parts of the city, passing through the lush Djurgården canal. 50 min.\n- Historical Canal Tour — Departs from Stadshusbron next to the City Hall (T T-Centralen), and passes Kungsholmen and other western islands of the city. 50 min.\n- Stockholm Grand Tour — Combines a boat and a bus tour. 3 hours 30 min, 450&nbsp;kr.\n- Talk of the town — Memory card for your mobile phone can be rented at several bike rentals in Stockholm. Load your mobile phone with audioguides at 56 of the best sights in Stockholm. Rent by hour, 30&nbsp;kr or day 125&nbsp;kr.\n- Under the bridges of Stockholm — Departing from Strömkajen by Grand Hôtel and opposite the Royal Castle (T Kungsträdgården), this tour on both the sea and on lake Mälaren passes under 15 bridges and through two locks. Several departures every day, depending on the time of year. 1 hour 50 min.\n\nPlaces you could eat and drink:\n- Vasagatan\n- Folkungagatan\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 20°C now, feels like 18°C\n- high 21°C, low 11°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 281143,
+                "text": "Today was a nice day. I walked around the Royal National City Park. I saw a lot of green. \n\nI went to the Royal Canal Tour. It was nice to look at the bridges. \n\nI went to the Royal Canal Tour again. I saw the palace.",
+                "duration_ms": 2389,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 9,
+                    "words": 46,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1796166",
+                "category": "park / protected area",
+                "label": "Royal National City Park",
+                "title": "Royal National City Park",
+                "sitelinks": 11,
+                "km": 3.2,
+                "description": "The Royal National City Park (Swedish: Kungliga nationalstadsparken) is a national urban park, established by the Swedish Parliament in 1994, and located in the municipalities of , Solna and Lidingö in Sweden. 1/ km²2/ Population per km²"
+            },
+            {
+                "qid": "Q2405904",
+                "category": "monument",
+                "label": "Uppland Runic Inscription 871",
+                "title": "Uppland Runic Inscription 871",
+                "sitelinks": 6,
+                "km": 2.2,
+                "description": "U 871 is a 12th-century runestone in the Rundata catalog, originally from Ölsta, a village in the county of Uppland in Sweden. It is now on display at Skansen, near ."
+            },
+            {
+                "qid": "Q6349553",
+                "category": "archaeological site",
+                "label": "Kaknäs",
+                "title": "Kaknäs",
+                "sitelinks": 4,
+                "km": 4.3,
+                "description": "Kaknäs is a former village in medieval times located in , Sweden, as part of the Ladugårdsgärdet area. It is the site of several archeological finds and has given its name to Kaknästornet. During the 1912 Summer Olympics, it hosted several shooting events. The shooting part of the modern pentathlon competition also took place here."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q208559",
+                "category": "museum",
+                "label": "Drottningholm Palace",
+                "title": "Drottningholm Palace",
+                "sitelinks": 59,
+                "km": 10.3,
+                "description": "Drottningholm Palace (Swedish: Drottningholms slott) is a royal palace in Drottningholm, on the island of Lovön in Ekerö Municipality, County, Sweden. Built beginning in 1662, it served as a regular summer residence of the Swedish royal court during much of the 18th century and is today the residence of the Swedish royal family. The palace is part of the Royal Domain of Drottningholm, which was inscribed on the UNESCO World Heritage List in 1991 under criterion (iv). The designated property also encompasses the Drottningholm Palace Theatre, the Chinese Pavilion, the palace gardens, and other parts of the surrounding royal domain. Drottningholm Palace is open to the public and is a major tourist attraction."
+            },
+            {
+                "qid": "Q725108",
+                "category": "tourist attraction",
+                "label": "Skansen",
+                "title": "Skansen",
+                "sitelinks": 39,
+                "km": 2.2,
+                "description": "Skansen (Swedish: [ˈskǎnːsɛn]; \"the Sconce\") is the oldest open-air museum and zoo in Sweden located on the island Djurgården in , Sweden. It was opened on 11 October 1891 by Artur Hazelius (1833–1901) to show the way of life in the different parts of Sweden before the industrial era. The term \"skansen\" has become a generic term referring to other open-air museums and collections of historic structures, particularly in Central and Eastern Europe, but also in the United States, e.g. Old World Wisconsin and Fairplay, Colorado."
+            },
+            {
+                "qid": "Q1133075",
+                "category": "religious building",
+                "label": "Storkyrkan",
+                "title": "Storkyrkan",
+                "sitelinks": 35,
+                "km": 0.9,
+                "description": "Storkyrkan (Swedish: [ˈstûːrˌɕʏrkan], lit. 'The Great Church'), also called Stockholms domkyrka ( Cathedral) and Sankt Nikolai kyrka (Church of Saint Nicholas), is the oldest church in . Storkyrkan lies in the centre of in Gamla stan, between Palace and Stortorget, the old main square of . It was dedicated to Saint Nicholas in 1306 but construction of the church probably started in the 13th century. Inside, Storkyrkan still maintains much of its late medieval appearance in the form of a hall church with a vaulted ceiling supported by brick pillars. The exterior of the church is however uniformly Baroque in appearance, the result of extensive changes made in the 18th century. The church played an important role during the Reformation in Sweden as the place where Mass was celebrated in Swedish for the first time. It currently serves as the seat of the Bishop of within the Church of Sweden since the creation of the Diocese of in 1942. Storkyrkan was for a long time the only parish church of , and from an early date it was connected with the Swedish royal family. It has been the scene of historical events on numerous occasions, and was used as a coronation church for centuries. More recently, the wedding between Crown Princess Victoria and Daniel Westling took place in the church in 2010. Military victories as well as national tragedies have been commemorated in Storkyrkan, and it is still used for funerals of public figures such as the writers Astrid Lindgren and Sara Danius. The church contains several important works of art as well as elaborate furnishings, among these a late medieval sculpture of Saint George and the Dragon and Vädersolstavlan, a painting which shows one of the earliest images of ."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

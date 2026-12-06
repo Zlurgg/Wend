@@ -1,0 +1,29 @@
+
+==============================================================================
+A/B  ·  control=arm-seeded-rotate-no-short-note  arm=arm-seeded-rotate-leakrank
+==============================================================================
+anchors in BOTH arms                                    30   (control 30, arm 30)
+  arm_rails differing between the arms              ['leak_severity_gate']   ← MUST be exactly leak_severity_gate
+
+--- ROW 3 · THE CONTROL: what the gate does not touch must be identical ---
+games the leak gate NEVER RAN on                        14
+  …byte-identical across the arms                       14/14   ← PASS
+games the leak gate RAN on                              16
+  …byte-identical anyway (gate agreed)                  12/16
+  …the arm SWITCHED                                      4
+  switches landing on the LEAK RETRY                     4/4
+
+--- ROW 1 · PRIMARY: severity of the SHIPPED leak ---
+  control   town=5  region=1  country=3  demonym=1  none=20
+  arm       town=5  region=0  country=2  demonym=3  none=20
+  leaked at all — control                               10/30
+  leaked at all — arm                                   10/30
+
+--- ROW 2 · COST: does the arm ship a WORSE opener to avoid a leak? ---
+  control  runaways(>600w)   1/30   not ends_clean   1/30   median words    97   longest   952
+  arm      runaways(>600w)   2/30   not ends_clean   1/30   median words   104   longest   952
+  every switch:
+      Oulu                           ['Oulu', 'Finland']           (town) -> ['Oulu']                (town)  words 227->104  ends True  named 2
+      Bangkok/Phahonyothin           ['Thailand']                  (country) -> ['Thai']                (demonym)  words 35->781  ends True  named 16
+      Mexico City/Chapultepec        ['Mexico', 'Mexican']         (country) -> ['Mexico']              (country)  words 92->157  ends True  named 2
+      Franklin (Pennsylvania)        ['Pennsylvania', 'American']  (region) -> ['American']            (demonym)  words 176->156  ends True  named 3

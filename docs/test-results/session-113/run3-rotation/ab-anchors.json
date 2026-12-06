@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Wexford",
+        "lat": 52.3323,
+        "lng": -6.4764,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Wexford"
+    },
+    {
+        "label": "Puerto Vallarta",
+        "lat": 20.61667,
+        "lng": -105.25,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Puerto Vallarta"
+    },
+    {
+        "label": "Hiroshima",
+        "lat": 34.385278,
+        "lng": 132.455278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hiroshima"
+    },
+    {
+        "label": "Ljubljana",
+        "lat": 46.05,
+        "lng": 14.5,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ljubljana"
+    },
+    {
+        "label": "São Paulo/Downtown",
+        "lat": -23.5485,
+        "lng": -46.6429,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "São Paulo/Downtown"
+    },
+    {
+        "label": "Dudley (Massachusetts)",
+        "lat": 42.0431,
+        "lng": -71.9278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dudley (Massachusetts)"
+    },
+    {
+        "label": "Rétság",
+        "lat": 47.93,
+        "lng": 19.1375,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Rétság"
+    },
+    {
+        "label": "Elsinore",
+        "lat": 56.03,
+        "lng": 12.617,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Elsinore"
+    },
+    {
+        "label": "Bangkok",
+        "lat": 13.752222,
+        "lng": 100.493889,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bangkok"
+    },
+    {
+        "label": "Jeffreys Bay",
+        "lat": -34.0833,
+        "lng": 24.9167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Jeffreys Bay"
+    },
+    {
+        "label": "Nara",
+        "lat": 34.6833,
+        "lng": 135.8,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nara"
+    },
+    {
+        "label": "Chatham Islands",
+        "lat": -44.0,
+        "lng": -176.4,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chatham Islands"
+    }
+]

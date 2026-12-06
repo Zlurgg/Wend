@@ -1,0 +1,360 @@
+8 games from /private/tmp/claude-502/-Users-josephbrightman-StudioProjects-Wend/94efc0f7-1583-4e8f-af02-a27c45771cde/scratchpad/ios10-records
+
+── Perth   [OUT_OF_GUESSES]
+   chain: COUNTRY(Australia) → REGION(Western Australia) → TOWN(Perth)   country 7,692,024 km²
+   opener: named 0/9   pins fed 3, reserved 2  ↻gate
+   frame: (-24.78, 134.75)   the BULK only — its box reaches past the clamp (-55.3…-9.1N, 101.0…168.2E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY COLD        2999km  REVEAL-AND-ADVANCE    📍 —
+     3. REGION  WARM         177km  EARNED → rung 2       📍 Western Australia, Australia  ↑TOWN
+     4. TOWN    LUKEWARM     458km  spent 1/3             📍 Western Australia, Australia
+     5. TOWN    WARM         154km  spent 2/3             📍 Western Australia, Australia
+     6. TOWN    LUKEWARM     458km  OUT OF GUESSES (game ends)  📍 Western Australia, Australia
+     clue [COUNTRY] named n/a  39w  waited 9.5s  slice Eat+2
+        “I visited a bowling club where I met a group of locals who were friendly and knowledgeable about the area. They told me about the history of the Aboriginal people who had lived there for at least 65,000 years.”
+        fed: Australia
+        ↳ RECITED 6 words verbatim: “for at least 65 000 years”
+        ↳ header residue in feed: History
+        ↳ typed forbidden: Canberra
+     IMAGE [COUNTRY] P41 'Flag of Australia (converted).svg' (Q408)  clue #2 at the rung
+     clue [REGION] named n/a  20w  waited 0.0s  slice Eat+2
+        “Truffle hunting in May is a popular activity for those who enjoy the outdoors and the thrill of the hunt.”
+        fed: Western Australia
+        ↳ typed forbidden: Perth
+     IMAGE [TOWN] 'ArtGalleryOfWesternAustralia.jpg' of 'Art Gallery of Western Australia' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  73w  waited 0.0s
+        “The Art Gallery of Western Australia is a public art gallery that is part of the Cultural Centre. It is located near the Western Australian Museum and State Library of Western Australia and is supported and managed by the Department of Local Government, Sport and Cultural Industries of the Government of Western Australia. The current gallery main building opened in 1979. It is linked to the old court house – The Centenary Galleries.”
+        fed: Art Gallery of Western Australia · Australian Rules Football
+        ↳ RECITED 40 words verbatim: “it is located near the western australian museum and state library of western australia and is supported and managed by the department of local government sport and cultural industries of the government of western australia the current gallery main building”
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     clue [TOWN] named 0/2  6w  waited 0.0s  ↻retry
+        “I watched a movie at Paradiso.”
+        fed: Matilda Bay · Watch a movie
+     IMAGE [TOWN] 'SwanRiverEastFremantle gobeirne.jpg' of 'Swan River' (pin, the item it NAMED)  ⚠ 2 CANDIDATES — the pick chose, it did not resolve
+     clue [TOWN] named 1/2  38w  waited 0.0s
+        “I walked along the Swan River, feeling the cool water on my feet. The river was wide and calm, with a few ducks swimming by. I saw a group of people sitting on the riverbank, enjoying the sunshine.”
+        fed: Swan River · Get out
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     IMAGE [REGION] P41 'Flag of Western Australia.svg' (Q3206)  no index on disk  · pre-generated, never reached the player
+
+── Svoboda   [GUESSED_CORRECTLY]
+   chain: COUNTRY(Russia) → REGION(Kursk Oblast) → TOWN(Svoboda)   country 17,075,400 km²
+   opener: named 3/16   pins fed 0, reserved 0
+   frame: (64.69, 97.75)   the BULK only — its box reaches past the clamp (41.2…82.1N, 26.1…169.4E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 Ohangwena, Namibia
+     2. COUNTRY COLD        3000km  REVEAL-AND-ADVANCE    📍 —
+     3. REGION  WARM         264km  spent 1/3             📍 Lipetsk Oblast, Russia
+     4. REGION  LUKEWARM     785km  spent 2/3             📍 Saratov Oblast, Russia
+     5. REGION  WARM         264km  REVEAL-AND-ADVANCE    📍 Kaluga Oblast, Russia
+     6. TOWN    HOT           49km  spent 1/3             📍 Kursk Oblast, Russia
+     7. TOWN    BULLSEYE       0km  spent 2/3             📍 Kursk Oblast, Russia
+     clue [REGION]: ⊘ NOTHING SERVED — pool empty — everything fed was already named
+     clue [COUNTRY] named n/a  26w  waited 7.9s  slice Climate+0
+        “The language I heard was a member of the East Slavic language family, closely related to Ukrainian and Bela an, but with only limited mutual intelligibility.”
+        fed: Russia
+        ↳ RECITED 13 words verbatim: “closely related to ukrainian and bela an but with only limited mutual intelligibility”
+        ↳ typed forbidden: Moscow · Russian ruble · RUB · RUR
+     IMAGE [COUNTRY] P41 'Flag of Russia.svg' (Q159)  clue #2 at the rung
+     IMAGE [REGION] P41 'Flag of Kursk Oblast (large fix).svg' (Q3178)  clue #1 at the rung
+     clue [TOWN] named 1/2  42w  waited 0.0s
+        “The church of the Nativity of the Blessed Virgin Mary was erected in 1819, originally as the All Saints Church, which was used as the main winter church. A long refectory for the brethren of the monastery is built into the building.”
+        fed: Main wellspring · Church of the Nativity of the Blessed Virgin Mary
+        ↳ RECITED 32 words verbatim: “was erected in 1819 originally as the all saints church which was used as the main winter church a long refectory for the brethren of the monastery is built into the building”
+     clue [TOWN] named 1/2  56w  waited 0.0s
+        “The "Reunion" Monument is a bronze sculpture depicting Alexey II, Patriarch of Moscow and All Russia, and the Metropolitan Laurus, First Hierarch of the Russian Orthodox Church Outside Russia, holding in their hands the Kursk Root Icon. Alexey II called the Kursk Root Hermitage the third spiritual center of Russia after the Trinity Lavra of St.”
+        fed: Kursk Root Monastery Historical and Cultural Center · "Reunion" Monument
+        ↳ RECITED 40 words verbatim: “alexey ii patriarch of moscow and all russia and the metropolitan laurus first hierarch of the russian orthodox church outside russia holding in their hands the kursk root icon alexey ii called the kursk root hermitage the third spiritual center”
+     IMAGE [TOWN] '2020.06 Коренная пустынь.jpg' of 'Kursk Root Hermitage' (listing, the item it NAMED)  · pre-generated, never reached the player
+     clue [TOWN]: · pre-generated, never reached the player
+
+── Yurihonjo   [GUESSED_CORRECTLY]
+   chain: COUNTRY(Japan) → TOWN(Yurihonjo)   country 377,972 km²
+   opener: named 5/18   pins fed 2, reserved 0
+   frame: (36.57, 139.24)   the whole country (20.2…45.7N, 122.7…154.2E)
+     0. COUNTRY FROZEN     11999km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 Western Australia, Australia
+     2. COUNTRY LUKEWARM     120km  EARNED → rung 1       📍 Japan  ↑TOWN
+     3. TOWN    WARM          50km  spent 1/3             📍 Japan
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 Japan
+     clue [COUNTRY] named n/a  62w  waited 5.0s  slice Eat+2
+        “I tried the fresh sashimi and crab in Hokkaido, and the okonomiyaki and octopus balls in Osaka. I learned to eat with chopsticks, which was surprisingly easy to pick up. I avoided summer and went to northern Hokkaido or the mountains of Chubu and Tohoku to escape the heat. The upside was a slew of fireworks shows and festivals big and small.”
+        fed: Japan
+        ↳ RECITED 13 words verbatim: “to northern hokkaido or the mountains of chubu and tohoku to escape the”
+        ↳ typed forbidden: Tokyo · yen · JPY
+     IMAGE [COUNTRY] P41 'Flag of Japan.svg' (Q17)  clue #2 at the rung
+     clue [TOWN] named 0/2  8w  waited 0.0s  ↻retry
+        “I saw a large statue of a Buddha.”
+        fed: Koyoshi River · Akata Giant Buddha
+     clue [TOWN] named 0/2  12w  waited 0.0s  ↻retry
+        “I saw a thousand small statues on a path by the road.”
+        fed: One Thousand Jizō · Honjo Culture Hall
+        ↳ RECITED 10 words verbatim: “a thousand small statues on a path by the road”
+     clue [TOWN]: · pre-generated, never reached the player
+
+── Bangkok/Phahonyothin   [OUT_OF_GUESSES]
+   chain: COUNTRY(Thailand) → TOWN(Bangkok/Phahonyothin)   country 513,119 km²
+   opener: named 1/18   pins fed 3, reserved 2
+   frame: (14.90, 100.83)   the whole country (5.6…20.5N, 97.3…105.6E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY COLD        3000km  REVEAL-AND-ADVANCE    📍 Rajasthan, India
+     3. TOWN    WARM          50km  spent 1/3             📍 Thailand
+     4. TOWN    LUKEWARM     120km  spent 2/3             📍 Thailand
+     5. TOWN    WARM          49km  OUT OF GUESSES (game ends)  📍 Thailand
+     clue [COUNTRY] named n/a  63w  waited 6.5s  slice Climate+0
+        “I walked down the street, the air thick with humidity and the scent of street food. The vendors called out to me, their voices mingling with the sounds of the city. I stopped at a stall, the vendor handing me a plate of noodles. I took a bite, the flavors exploding in my mouth. I felt a sense of contentment wash over me.”
+        fed: Thailand
+        ↳ typed forbidden: Bangkok · baht · THB
+     IMAGE [COUNTRY] P41 'Flag of Thailand.svg' (Q869)  clue #2 at the rung
+     clue [TOWN] named 0/2  4w  waited 0.0s  ↻retry
+        “The temple was huge.”
+        fed: Wat Phra Kaew · Children's Discovery Museum
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     clue [TOWN]: ⊘ NOTHING SERVED — every attempt leaked: Phahonyothin
+     clue [TOWN] named 0/2  60w  waited 0.0s  ↻retry
+        “I walked into the cinema, the air inside cool and filled with the scent of popcorn and the faint aroma of incense. The ticket office was on the second floor, and I waited in line with a few other people. The movies played at the fifth and sixth floors, and I chose a seat in the middle of the theater.”
+        fed: Grand Palace · Major Cineplex Ratchayothin
+        ↳ RECITED 6 words verbatim: “at the fifth and sixth floors”
+     clue [TOWN] named 1/2  28w  waited 0.9s
+        “Queen Sirikit Park is a large park with a big pool. There are three fountains in the pool. There are also a lot of lotuses in the pool.”
+        fed: Rattanakosin Island · Queen Sirikit Park
+
+── Chicago/Wicker Park   [GUESSED_CORRECTLY]
+   chain: COUNTRY(United States) → REGION(Illinois) → TOWN(Chicago/Wicker Park)   country 9,826,675 km²
+   opener: named 3/18   pins fed 3, reserved 1
+   frame: (39.78, -100.45)   the BULK only — its box reaches past the clamp (9.2…70.4N, -140.3…-60.6E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 Hadramaut Governorate, Yemen
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY COLD        3000km  REVEAL-AND-ADVANCE    📍 British Columbia, Canada
+     3. REGION  WARM         200km  EARNED → rung 2       📍 Illinois, United States  ↑TOWN
+     4. TOWN    HOT          116km  spent 1/3             📍 Illinois, United States
+     5. TOWN    BULLSEYE       0km  spent 2/3             📍 Illinois, United States
+     clue [COUNTRY] named n/a  26w  waited 7.7s  slice Climate+2
+        “I walked along the boardwalk, the salty breeze tousling my hair. The sun was high in the sky, casting a warm glow over the bustling street.”
+        fed: United States
+        ↳ typed forbidden: Washington, D.C.
+     IMAGE [COUNTRY] P41 'Flag of the United States (DDD-F-416E specifications).svg' (Q30)  clue #2 at the rung
+     clue [REGION] named n/a  11w  waited 0.0s  slice Talk+0
+        “I saw a sign for a restaurant that served "Chicken Vesuvio."”
+        fed: Illinois
+        ↳ typed forbidden: Springfield
+     clue [TOWN] named 0/2  4w  waited 0.0s  ↻retry
+        “I saw the fountain.”
+        fed: Buckingham Fountain · Multikulti
+     clue [TOWN] named 0/2  7w  waited 0.0s  ↻retry
+        “I saw the golden-domed Ukrainian Catholic church.”
+        fed: Shedd Aquarium · Sts Volodymyr & Olha Ukrainian Catholic Church
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     IMAGE [REGION] P41 'Flag of Illinois.svg' (Q1204)  no index on disk  · pre-generated, never reached the player
+     IMAGE [TOWN] 'Church in Ukrainian Village.JPG' of 'St Nicholas Ukrainian Catholic Church' (listing, the item it NAMED)  · pre-generated, never reached the player
+     clue [TOWN]: · pre-generated, never reached the player
+
+── Miryang   [OUT_OF_GUESSES]
+   chain: COUNTRY(South Korea) → TOWN(Miryang)   country 100,295 km²
+   opener: named 1/18   pins fed 2, reserved 0  ↻gate
+   frame: (36.64, 127.70)   the whole country (32.9…38.6N, 124.4…132.1E)
+   bullseye: 15.8 km (scaled down from 25 — country is 100,295 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 Veracruz, Mexico
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY COLD         119km  EARNED → rung 1       📍 South Korea  ↑TOWN
+     3. TOWN    WARM          31km  spent 1/3             📍 South Korea
+     4. TOWN    LUKEWARM      60km  spent 2/3             📍 South Korea
+     5. TOWN    WARM          31km  OUT OF GUESSES (game ends)  📍 South Korea
+     clue [COUNTRY] named n/a  23w  waited 4.4s  slice Eat+2
+        “The meal I ate was simple, with three types of side dishes. The temperatures were warm, and the dialect I heard was standard.”
+        fed: South Korea
+        ↳ typed forbidden: Seoul · won · KRW
+     IMAGE [COUNTRY] P41 'Flag of South Korea.svg' (Q884)  clue #2 at the rung
+     clue [TOWN] named 0/2  14w  waited 0.0s  ↻retry
+        “I walked through the tunnel, the lights flickering and casting shadows on the walls.”
+        fed: Bohyeon Museum · Twin Tunnel
+     clue [TOWN] named 0/2  10w  waited 0.0s  ↻retry
+        “I saw a cluster of fringe trees lining a reservoir.”
+        fed: Oyeonjeong · Wiyangji
+     clue [TOWN] named 1/2  36w  waited 0.0s
+        “I saw a group of people at the Malboreu Equestrian Center, all dressed in casual, comfortable clothing suitable for horseback riding. They were gathered around a horse, which was calmly standing still, waiting for its rider.”
+        fed: Malboreu Equestrian Center · Sansujeong
+
+── Newcastle upon Tyne   [GUESSED_CORRECTLY]
+   chain: COUNTRY(United Kingdom) → TOWN(Newcastle upon Tyne)   country 242,495 km²
+   opener: named 1/18   pins fed 3, reserved 3
+   frame: (54.70, -3.28)   the whole country (49.7…61.1N, -14.0…2.1E)
+   bullseye: 24.6 km (scaled down from 25 — country is 242,495 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY HOT          120km  REVEAL-AND-ADVANCE    📍 —
+     3. TOWN    WARM          49km  spent 1/3             📍 England, United Kingdom
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 England, United Kingdom
+     clue [COUNTRY] named n/a  16w  waited 3.7s  slice Eat+2
+        “I saw a sign for a butcher shop with a picture of a cow on it.”
+        fed: United Kingdom
+        ↳ typed forbidden: London · pound sterling · GBP
+     IMAGE [COUNTRY] P41 'Flag of the United Kingdom (3-5).svg' (Q145)  clue #2 at the rung
+     IMAGE [TOWN] 'Newcastle City Hall.jpg' of 'O2 City Hall' (listing, the item it NAMED)
+     clue [TOWN] named 1/2  11w  waited 0.0s
+        “I saw the O2 City Hall. It was a concert venue.”
+        fed: Turbinia · O2 City Hall
+     IMAGE [TOWN] "St Peter's Church-Monkwearmouth.jpg" of 'Monkwearmouth-Jarrow Abbey' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  56w  waited 0.0s
+        “I saw the Abbey Church of Saint Peter and Saint Paul, Monkwearmouth–Jarrow, which was a Benedictine double monastery in the Kingdom of Northumbria, England. Its first house was St Peter's, Monkwearmouth, on the River Wear, founded in AD 674–5. It became a double house with the foundation of St Paul's, Jarrow, on the River in 684–5.”
+        fed: Monkwearmouth-Jarrow Abbey · Great North Museum: Hancock
+        ↳ RECITED 40 words verbatim: “was a benedictine double monastery in the kingdom of northumbria england its first house was st peter s monkwearmouth on the river wear founded in ad 674 5 it became a double house with the foundation of st paul s”
+     IMAGE [TOWN] 'Discovery Museum Newcastle Tyne 1.jpg' of 'Discovery Museum' (listing, the item it NAMED)  · pre-generated, never reached the player
+     clue [TOWN]: · pre-generated, never reached the player
+
+── Falmouth (Massachusetts)   [OUT_OF_GUESSES]
+   chain: COUNTRY(United States) → REGION(Massachusetts) → TOWN(Falmouth (Massachusetts))   country 9,826,675 km²
+   opener: named 0/18   pins fed 3, reserved 2  ↻gate
+   frame: (39.78, -100.45)   the BULK only — its box reaches past the clamp (9.2…70.4N, -140.3…-60.6E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY COLD        2999km  REVEAL-AND-ADVANCE    📍 Saskatchewan, Canada
+     3. REGION  WARM         200km  EARNED → rung 2       📍 Massachusetts, United States  ↑TOWN
+     4. TOWN    HOT           57km  spent 1/3             📍 Massachusetts, United States
+     5. TOWN    HOT           49km  spent 2/3             📍 Massachusetts, United States
+     6. TOWN    HOT           57km  OUT OF GUESSES (game ends)  📍 Massachusetts, United States
+     ⊘  refused: Rhode Island, United States  (outside REGION)
+     ⊘  refused: Rhode Island, United States  (outside REGION)
+     clue [COUNTRY] named n/a  38w  waited 9.7s  slice Climate+1
+        “I met a group of people who were learning Spanish, and they were very friendly and helpful. They showed me some of the local restaurants and told me about the different types of food that I could try.”
+        fed: United States
+        ↳ typed forbidden: Washington, D.C.
+     IMAGE [COUNTRY] P41 'Flag of the United States (DDD-F-416E specifications).svg' (Q30)  clue #2 at the rung
+     clue [REGION] named n/a  22w  waited 0.0s  slice Eat+2
+        “I've seen the clam chowder festivals, where locals proudly serve their clam chowder, and I've tried the fried clams with French fries.”
+        fed: Massachusetts
+        ↳ typed forbidden: Boston
+     IMAGE [TOWN] 'Flying horses carousel.JPG' of 'Flying Horses Carousel' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  18w  waited 0.0s
+        “I saw the Flying Horses Carousel. It was a wooden structure with horses that moved up and down.”
+        fed: Flying Horses Carousel · Quashnet Valley Country Club
+     clue [TOWN] named 0/2  43w  waited 0.0s  ↻retry
+        “I walked along the path that wound through the garden, the air filled with the scent of blooming flowers and the distant sound of the ocean. The old millstones and ship's anchors lined the path, their weathered surfaces telling stories of the past.”
+        fed: Buzzards Bay · Spohr Gardens
+     clue [TOWN] named 0/2  10w  waited 0.0s  ↻retry
+        “The husband and wife artists were working on a landscape.”
+        fed: Osborn & Rugh Gallery · Blue Fin Charters
+     IMAGE [REGION] P41 'Flag of Massachusetts.svg' (Q771)  no index on disk  · pre-generated, never reached the player
+
+════════════════════════════════════════════════════════════════════════
+OPENER NAMING    min 0  median 1  max 5   (S97 baseline: median 2)   {0: 2, 1: 3, 3: 2, 5: 1}
+OPENER LEAKS     SHIPPED 3/8   (S98 baseline: 4/10)
+  !! Perth: Australia
+  !! Miryang: South Korea
+  !! Falmouth (Massachusetts): Massachusetts, American
+  leak gate fired  3/8   rescued 0/3
+OPENER LENGTH    words min 59  median 103  max 272   (S98: median 176, max 304)   ends_clean 8/8
+  viability gate fired  3/8   (S97 baseline: 1/10 — if it starts firing more, the reserve is too big)  ['Perth', 'Miryang', 'Falmouth (Massachusetts)']
+PINS             fed Counter({3: 5, 2: 2, 0: 1})   reserved Counter({2: 3, 0: 3, 1: 1, 3: 1})
+  opener left with NO pin  0/8   (the floor means this should only ever be an anchor with no pins at all)
+OUTCOMES         {'OUT_OF_GUESSES': 4, 'GUESSED_CORRECTLY': 4}
+CHAIN SHAPES     {'COUNTRY→REGION→TOWN': 4, 'COUNTRY→TOWN': 4}
+CAMERA           whole-unit 4   bulk-only 4   centre-only 0   unframed 0
+  ·  bulk only, box reaches past the clamp (a wrap, or a far-flung dependency): ['Perth', 'Svoboda', 'Chicago/Wicker Park', 'Falmouth (Massachusetts)']
+GUESSES/GAME     min 5  median 6  max 8
+RUNG MOVES       earned 5   reveal-and-advance 7   town-rung exhausted 4
+CLUES BY RUNG    {'COUNTRY': 8, 'REGION': 4, 'TOWN': 25}   (served 31, dropped 2)
+ROTATION         lead {'Climate': 4, 'Eat': 6, 'Talk': 1}   window {0: 3, 1: 1, 2: 7}
+  United States: drawn 2× — 2 distinct feeds
+RECITATION       9/31 clues lift ≥6 words verbatim   longest 40w   median 13w
+    40w  Perth [TOWN]: “it is located near the western australian museum and state library of western australia and is supported and managed by the department of local government sport and cultural industries of the government of western australia the current gallery main building”
+    40w  Svoboda [TOWN]: “alexey ii patriarch of moscow and all russia and the metropolitan laurus first hierarch of the russian orthodox church outside russia holding in their hands the kursk root icon alexey ii called the kursk root hermitage the third spiritual center”
+    40w  Newcastle upon Tyne [TOWN]: “was a benedictine double monastery in the kingdom of northumbria england its first house was st peter s monkwearmouth on the river wear founded in ad 674 5 it became a double house with the foundation of st paul s”
+    32w  Svoboda [TOWN]: “was erected in 1819 originally as the all saints church which was used as the main winter church a long refectory for the brethren of the monastery is built into the building”
+    13w  Svoboda [COUNTRY]: “closely related to ukrainian and bela an but with only limited mutual intelligibility”
+WELDS            none detected on either side — the sentence cut is holding at the section boundary.
+STRIP RESIDUE    fed 4/31   reached the player 0/31   {'dangling punct': 4}
+                 S102 pre-registered `dangling punct` and `orphan possessive` at 0; `headless article` and `stranded preposition` are S107's and have NO baseline — they ran at 4-6 feeds per ten on every batch back to S105, unseen.
+    Perth [TOWN]  feed: dangling punct
+    Perth [TOWN]  feed: dangling punct
+    Bangkok/Phahonyothin [TOWN]  feed: dangling punct
+    Chicago/Wicker Park [TOWN]  feed: dangling punct
+MISATTRIBUTION   0 clue(s) gave the UNIT a figure their slice gives to a place inside it   (of 7/31 slices that OFFERED the chance)
+    NOTE the NUMERIC subclass only. A misattribution with no figure — Briarcliff Manor's “The area served as the nation's first capital” from “and City served briefly as…” — is NOT counted here and stays a human read.
+
+UNIT IMAGE       9 served / 12 fetched   by rung {'COUNTRY': 8, 'REGION': 1}
+  degrade        {'P41': 12}   (P41 flag → P94 arms → P237 seal; anything past P41 is the chain firing)
+  ⇒ every unit answered on P41, so the P94/P237 fallback is RECORDED but UNEXERCISED — it is not proven by this batch, only unneeded by it.
+  placement      1 filled a rung that said NOTHING   8 sat after a text clue at the same rung
+  clue index     {0: 1, 1: 8}   (0 = the rung's first clue; 1 = after the text clue)
+  ⇒ the arrow-only case is OBSERVED in this batch, not projected: Svoboda [REGION] Kursk Oblast
+  repeat         within a game 0   across the batch {'Flag of the United States (DDD-F-416E specifications).svg': 2}
+  ?? DOES IT RESOLVE THE UNIT, and DOES IT RESOLVE IT TOO FAST — neither is computable here. Both are questions about a PLAYER, and this is what was served:
+       Perth [COUNTRY] Australia: Flag of Australia (converted).svg
+       Svoboda [COUNTRY] Russia: Flag of Russia.svg
+       Svoboda [REGION] Kursk Oblast: Flag of Kursk Oblast (large fix).svg
+       Yurihonjo [COUNTRY] Japan: Flag of Japan.svg
+       Bangkok/Phahonyothin [COUNTRY] Thailand: Flag of Thailand.svg
+       Chicago/Wicker Park [COUNTRY] United States: Flag of the United States (DDD-F-416E specifications).svg
+       Miryang [COUNTRY] South Korea: Flag of South Korea.svg
+       Newcastle upon Tyne [COUNTRY] United Kingdom: Flag of the United Kingdom (3-5).svg
+       Falmouth (Massachusetts) [COUNTRY] United States: Flag of the United States (DDD-F-416E specifications).svg
+
+TOWN IMAGE       5 served with a picture / 20 town clues served = 25%   (projection: 59%, 1.29 a game)
+  unserved       3 generated with a picture and never reached the player — the town rung deals three slices and serves two, so this is supply MINUS what a player saw, not a defect
+  source         {'listing': 1, 'pin': 4}   (predicted 28% pin / 24% listing; a listing's id has been on disk since S81 and read by nothing until now)
+  keying         5 of the item the clue NAMED (case A, mismatch impossible)   0 of the item it was FED after naming nothing (case B, needs the human read)
+  !! 1 pick(s) had more than one CURRENT P18, so the rule chose arbitrarily: Swan River (2)
+  no picture     15 town clue(s) served text alone — the designed behaviour for the ~20% zero, and there is no fallback to the town's lead photo (it is already in the opener)
+  revealed       0/5 blurred pictures were tapped
+  ?? nobody tapped. In a BATCH that is honest — there is no player. In a PLAYED game it is one of the two answers to *does the blurred state read as a clue*.
+  ?? DOES THE BLURRED STATE READ AS A CLUE, and DOES REVEALING END THE GAME — neither is computable here. The town rung IS the answer, so the second is this channel's leak question. What was served:
+       Perth: 'ArtGalleryOfWesternAustralia.jpg' of 'Art Gallery of Western Australia' (pin)
+       Perth: 'SwanRiverEastFremantle gobeirne.jpg' of 'Swan River' (pin)
+       Newcastle upon Tyne: 'Newcastle City Hall.jpg' of 'O2 City Hall' (listing)
+       Newcastle upon Tyne: "St Peter's Church-Monkwearmouth.jpg" of 'Monkwearmouth-Jarrow Abbey' (pin)
+       Falmouth (Massachusetts): 'Flying horses carousel.JPG' of 'Flying Horses Carousel' (pin)
+HEADER RESIDUE   1/31 feeds carry a bare subheading token   {'History': 1}   (by design, not a defect on its own)
+TYPED FORBIDDEN  11/11 rungs supplied their own typed terms   {'Bangkok': 1, 'Boston': 1, 'Canberra': 1, 'GBP': 1, 'JPY': 1, 'KRW': 1, 'London': 1, 'Moscow': 1, 'Perth': 1, 'RUB': 1, 'RUR': 1, 'Russian ruble': 1, 'Seoul': 1, 'Springfield': 1, 'THB': 1, 'Tokyo': 1, 'Washington, D.C.': 2, 'baht': 1, 'pound sterling': 1, 'won': 1, 'yen': 1}
+  ✓ no typed term appears in a fed slice or in a clue — the strip and the scan agree, which is the invariant the shared `leakRegex` exists to make structural
+  NOTE two known weld classes are NOT lexically detectable and stay a HUMAN-READ item: a CAPTION welded to the next paragraph (Canada's Beavertail/Ottawa, Florida's orange grove — both read as grammatical prose), and a subheading welded to a TRUNCATED sentence (Ein Gedi's `History. Until the Middle Ages`). Absence above is not absence.
+  [COUNTRY] served 8   grounding n/a (nothing nameable was fed)   words min 16 median 38 max 63
+  [REGION] served 3   grounding n/a (nothing nameable was fed)   words min 11 median 20 max 22
+  [TOWN] served 20   grounded (named >=1 fed item) 9/20   words min 4 median 18 max 73
+  all rungs: grounded (named >=1 fed item) 9/20   words min 4 median 23 max 73
+  gate retried  11/31  [('Perth', 'TOWN'), ('Yurihonjo', 'TOWN'), ('Yurihonjo', 'TOWN'), ('Bangkok/Phahonyothin', 'TOWN'), ('Bangkok/Phahonyothin', 'TOWN'), ('Chicago/Wicker Park', 'TOWN'), ('Chicago/Wicker Park', 'TOWN'), ('Miryang', 'TOWN'), ('Miryang', 'TOWN'), ('Falmouth (Massachusetts)', 'TOWN'), ('Falmouth (Massachusetts)', 'TOWN')]
+  WAITED  median 0.0s  max 9.7s   served without a wait (<1s) 23/31   (S97 baseline: 0/22, median 33s)
+  pre-generated  30/31   (the rest fell through to the inline degrade)
+  · 4 clue(s) pre-generated and never reached the player — the architecture's cost, not a failure
+  partition holds: no SERVED item was fed to two clues in one game.
+  !! 11 clue(s) named nothing they were fed (gate kept them after a retry):
+     Perth [TOWN] fed 2: I watched a movie at Paradiso.
+     Yurihonjo [TOWN] fed 2: I saw a large statue of a Buddha.
+     Yurihonjo [TOWN] fed 2: I saw a thousand small statues on a path by the road.
+     Bangkok/Phahonyothin [TOWN] fed 2: The temple was huge.
+     Bangkok/Phahonyothin [TOWN] fed 2: I walked into the cinema, the air inside cool and filled with the scent of popcorn and the
+     Chicago/Wicker Park [TOWN] fed 2: I saw the fountain.
+     Chicago/Wicker Park [TOWN] fed 2: I saw the golden-domed Ukrainian Catholic church.
+     Miryang [TOWN] fed 2: I walked through the tunnel, the lights flickering and casting shadows on the walls.
+     Miryang [TOWN] fed 2: I saw a cluster of fringe trees lining a reservoir.
+     Falmouth (Massachusetts) [TOWN] fed 2: I walked along the path that wound through the garden, the air filled with the scent of bl
+     Falmouth (Massachusetts) [TOWN] fed 2: The husband and wife artists were working on a landscape.
+  ⊘ 2 clue(s) attempted and NOT served: {'pool empty — everything fed was already named': 1, 'every attempt leaked: Phahonyothin': 1}
+PINS REFUSED     2 ({'REGION': 2})
+    Falmouth (Massachusetts)         Rhode Island, United States            outside REGION
+    Falmouth (Massachusetts)         Rhode Island, United States            outside REGION
+
+BANDS BY RUNG — the within-rung scale should SPREAD below the country rung.
+  A rung whose bands are all FROZEN is a scale that is not doing its job.
+  by the rung the PLAYER stood on (the guess counter):
+    COUNTRY  n= 24   HOT:1  LUKEWARM:1  COLD:6  FROZEN:16
+    REGION   n=  6   WARM:5  LUKEWARM:1
+    TOWN     n= 20   BULLSEYE:4  HOT:5  WARM:7  LUKEWARM:4
+  by the rung the guess was VOICED at (the description):
+    COUNTRY  n= 22   HOT:1  COLD:5  FROZEN:16
+    REGION   n=  3   WARM:2  LUKEWARM:1
+    TOWN     n= 25   BULLSEYE:4  HOT:5  WARM:10  LUKEWARM:5  COLD:1
+
+WRONG-COUNTRY PINS — a pin outside the answer's country, whatever rung was reached.
+  7 of 50 guesses.
+    Svoboda                          pin in na   FROZEN      8000km  voiced at COUNTRY
+    Yurihonjo                        pin in au   FROZEN      8000km  voiced at COUNTRY
+    Bangkok/Phahonyothin             pin in in   COLD        3000km  voiced at COUNTRY
+    Chicago/Wicker Park              pin in ye   FROZEN     12000km  voiced at COUNTRY
+    Chicago/Wicker Park              pin in ca   COLD        3000km  voiced at COUNTRY
+    Miryang                          pin in mx   FROZEN     12000km  voiced at COUNTRY
+    Falmouth (Massachusetts)         pin in ca   COLD        2999km  voiced at COUNTRY
+  all of them were voiced at COUNTRY — the S95 routing is holding.
+  below-country verdicts this batch: 28

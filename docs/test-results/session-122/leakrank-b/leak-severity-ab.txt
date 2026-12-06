@@ -1,0 +1,29 @@
+
+==============================================================================
+A/B  ·  control=arm-seeded-rotate-no-short-note  arm=arm-seeded-rotate-leakrank
+==============================================================================
+anchors in BOTH arms                                    29   (control 29, arm 29)
+  arm_rails differing between the arms              ['leak_severity_gate']   ← MUST be exactly leak_severity_gate
+
+--- ROW 3 · THE CONTROL: what the gate does not touch must be identical ---
+games whose attempt 0 did NOT leak                      14
+  …byte-identical across the arms                       13/14   ← FAIL, the change is reaching further
+games whose attempt 0 DID leak                          15
+  …byte-identical anyway (gate agreed)                  12/15
+  …the arm SWITCHED                                      4
+      !! Paris/2nd arrondissement: switched on a game that never leaked — investigate
+
+--- ROW 1 · PRIMARY: severity of the SHIPPED leak ---
+  control   town=6  region=1  country=3  demonym=3  none=16
+  arm       town=4  region=0  country=5  demonym=4  none=16
+  leaked at all — control                               13/29
+  leaked at all — arm                                   13/29
+
+--- ROW 2 · COST: does the arm ship a WORSE opener to avoid a leak? ---
+  control  runaways(>600w)   1/29   not ends_clean   1/29   median words   132   longest  2001
+  arm      runaways(>600w)   1/29   not ends_clean   1/29   median words   124   longest  2001
+  every switch:
+      St. Augustine                  ['United States', 'American'] (country) -> ['United States']       (country)  words 203->130  ends True  named 4
+      Entebbe                        ['Entebbe']                   (town) -> ['Uganda']              (country)  words 132->53  ends True  named 2
+      Paris/2nd arrondissement       ['Paris']                     (town) -> ['France']              (country)  words 179->52  ends True  named 5
+      Ashland (Nebraska)             ['Nebraska']                  (region) -> ['American']            (demonym)  words 242->354  ends True  named 11

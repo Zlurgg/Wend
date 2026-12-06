@@ -1,0 +1,385 @@
+{
+    "session_id": "game-20260906-172354-walt-disney-world",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T17:23:54Z",
+    "ended_iso": "2026-09-06T17:24:05Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": false,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Walt Disney World",
+    "jittered_coord": {
+        "lat": 28.38,
+        "lng": -81.56
+    },
+    "opener_cell": {
+        "anchor_label": "Walt Disney World",
+        "jittered_coord": {
+            "lat": 28.38,
+            "lng": -81.56
+        },
+        "menu": [
+            {
+                "name": "Magic Kingdom",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1324340"
+            },
+            {
+                "name": "Disney Springs",
+                "type": "DO",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2125296"
+            },
+            {
+                "name": "Walt Disney World Mail Order",
+                "type": "BUY",
+                "description": "Shop Walt Disney World from home! Simply call, fax, or e-mail with a detailed description of an item known to be sold anywhere at Walt Disney World, and they'll look it up and ship it to you for the normal retail price plus shipping.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "M-F 9AM-8PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Disney's Animal Kingdom",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q764186"
+            },
+            {
+                "name": "Flamingo Crossings",
+                "type": "DO",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q123153074"
+            },
+            {
+                "name": "Blizzard Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q884556"
+            },
+            {
+                "name": "Disney's BoardWalk",
+                "type": "DO",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q3030299"
+            },
+            {
+                "name": "Disney’s Hollywood Studios",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1345090"
+            },
+            {
+                "name": "Typhoon Lagoon",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2915574"
+            },
+            {
+                "name": "Epcot",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1052042"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Magic Kingdom",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1324340"
+            },
+            {
+                "name": "Disney Springs",
+                "type": "DO",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2125296"
+            },
+            {
+                "name": "Walt Disney World Mail Order",
+                "type": "BUY",
+                "description": "Shop Walt Disney World from home! Simply call, fax, or e-mail with a detailed description of an item known to be sold anywhere at Walt Disney World, and they'll look it up and ship it to you for the normal retail price plus shipping.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "M-F 9AM-8PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Disney's Animal Kingdom",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q764186"
+            },
+            {
+                "name": "Flamingo Crossings",
+                "type": "DO",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q123153074"
+            },
+            {
+                "name": "Blizzard Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q884556"
+            },
+            {
+                "name": "Disney's BoardWalk",
+                "type": "DO",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q3030299"
+            },
+            {
+                "name": "Disney’s Hollywood Studios",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1345090"
+            },
+            {
+                "name": "Typhoon Lagoon",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2915574"
+            },
+            {
+                "name": "Epcot",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1052042"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- Earffel Tower — The Earffel Tower is a faux water tower located at Adventure at Disneyland Paris in Seine-et-Marne, and formerly at 's Hollywood Studios at the Resort in Bay Lake, Florida, near Orlando. Adorned with a set of Mickey Mouse ears, it is inspired by the real water tower located at the Studios in Burbank, California.\n- Orlando Florida Temple — The Orlando Florida Temple is the 48th constructed and 46th operating temple of the Church of Jesus Christ of Latter-day Saints (LDS Church), and was the first to be built in Florida. Located near Windermere, Florida, it was built with a modern single-spire design. It is the second largest LDS temple in the Eastern United States, after the Washington D.C. Temple. The intent to build the temple was announced on February 17, 1990.\n- Seven Seas Lagoon — Seven Seas Lagoon is an artificial lake at Resort in Bay Lake, Florida, near Orlando. Located south of Magic Kingdom theme park, Seven Seas Lagoon serves as a natural buffer between Magic Kingdom and its parking lot and connects with the adjacent Bay Lake. The lake reaches a depth of 14 feet (4.3 m). The lagoon is used mainly for recreational boating, as well as by the resort's three Transport ferryboats that transport guests between Magic Kingdom and the Transportation and Ticket Center.\n- Magic Kingdom\n- Disney Springs\n- Walt Disney World Mail Order — Shop Walt Disney World from home! Simply call, fax, or e-mail with a detailed description of an item known to be sold anywhere at Walt Disney World, and they'll look it up and ship it to you for the normal retail price plus shipping.\n- Disney's Animal Kingdom\n- Flamingo Crossings\n- Blizzard Beach\n- Disney's BoardWalk\n- Disney’s Hollywood Studios\n- Typhoon Lagoon\n- Epcot\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- mainly clear\n- overcast over the day\n- 33°C now, feels like 38°C\n- high 35°C, low 23°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you bought something, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 182472,
+                "text": "I called Walt Disney World Mail Order and ordered a Mickey Mouse ears sweatshirt. The woman on the phone was very friendly. I hung up and went to the Disney Springs mall.\n\nI walked around the mall for a while. I saw a lot of shops, but I didn't buy anything else. I went to the Disney Springs food court and bought a churro.\n\nI went to Seven Seas Lagoon. I saw a lot of boats on the lake. I took a ferryboat to Magic Kingdom.",
+                "duration_ms": 2933,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 10,
+                    "words": 86,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q2541566",
+                "category": "monument",
+                "label": "Earffel Tower",
+                "title": "Earffel Tower",
+                "sitelinks": 6,
+                "km": 2.6,
+                "description": "The Earffel Tower is a faux water tower located at Adventure at Disneyland Paris in Seine-et-Marne, and formerly at 's Hollywood Studios at the Resort in Bay Lake, Florida, near Orlando. Adorned with a set of Mickey Mouse ears, it is inspired by the real water tower located at the Studios in Burbank, California. A pun on the Eiffel Tower, it is based on water towers commonly found on Hollywood studio backlots of the first half of the 1900s, which were originally a safety measure to douse fires on highly flammable wooden film sets. However, the Earffel Tower has never contained water. The first, 130-foot tower was located in the Studio Backlot Tour area of 's Hollywood Studios, known as -MGM Studios when the park opened in 1989. It was the park's original icon, with The Great Movie Ride—a life-size replica of Grauman's Chinese Theatre—serving as the visual centerpiece. Both were displaced from icon status by the Sorcerer's Hat, which stood in the park's central hub from 2001 until its removal in 2015. The Earffel Tower was removed itself on April 29, 2016, to facilitate the construction of Toy Story Land. Since then, the Hollywood Tower Hotel has been the representative icon in marketing, with the Chinese Theatre (which now houses Mickey & Minnie's Runaway Railway) restored as the centerpiece. The second, 108-foot tower at Adventure debuted in 2002 and has served as the park's icon ever since."
+            },
+            {
+                "qid": "Q7103092",
+                "category": "religious building",
+                "label": "Orlando Florida Temple",
+                "title": "Orlando Florida Temple",
+                "sitelinks": 5,
+                "km": 15.0,
+                "description": "The Orlando Florida Temple is the 48th constructed and 46th operating temple of the Church of Jesus Christ of Latter-day Saints (LDS Church), and was the first to be built in Florida. Located near Windermere, Florida, it was built with a modern single-spire design. It is the second largest LDS temple in the Eastern United States, after the Washington D.C. Temple. The intent to build the temple was announced on February 17, 1990."
+            },
+            {
+                "qid": "Q2907471",
+                "category": "body of water",
+                "label": "Seven Seas Lagoon",
+                "title": "Seven Seas Lagoon",
+                "sitelinks": 4,
+                "km": 4.1,
+                "description": "Seven Seas Lagoon is an artificial lake at Resort in Bay Lake, Florida, near Orlando. Located south of Magic Kingdom theme park, Seven Seas Lagoon serves as a natural buffer between Magic Kingdom and its parking lot and connects with the adjacent Bay Lake. The lake reaches a depth of 14 feet (4.3 m). The lagoon is used mainly for recreational boating, as well as by the resort's three Transport ferryboats that transport guests between Magic Kingdom and the Transportation and Ticket Center."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q2897849",
+                "category": "landform",
+                "label": "Discovery Island",
+                "title": "Discovery Island (Bay Lake)",
+                "sitelinks": 9,
+                "km": 3.9,
+                "description": "Discovery Island is an 11.5-acre (4.7 ha) island in Bay Lake, Florida. It is located on the property of in the city of Bay Lake. Between 1974 and 1999, it was an attraction open to guests, who could observe its many species of animals. originally named it Treasure Island, and later renamed it Discovery Island. It currently sits abandoned, but can be seen by any watercraft in Bay Lake. Discovery Island is now the name of one of the lands in 's Animal Kingdom."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "BOUGHT",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

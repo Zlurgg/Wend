@@ -1,0 +1,487 @@
+{
+    "session_id": "game-20260824-172454-sallandse-heuvelrug-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-08-24T17:24:54Z",
+    "ended_iso": "2026-08-24T17:29:14Z",
+    "outcome": "OUT_OF_GUESSES",
+    "device": {
+        "model": "Google sdk_gphone16k_arm64",
+        "build": "emu64a16k",
+        "abi": "arm64-v8a",
+        "android_version": "17"
+    },
+    "model": {
+        "name": "Bonsai 4B Q1_0",
+        "file_path": "/data/user/0/uk.co.zlurgg/no_backup/bonsai/Bonsai-4B-Q1_0.gguf",
+        "backend": "CPU"
+    },
+    "git_commit": null,
+    "anchor_label": "Sallandse Heuvelrug National Park",
+    "jittered_coord": {
+        "lat": 52.31667,
+        "lng": 6.41667
+    },
+    "opener_cell": {
+        "anchor_label": "Sallandse Heuvelrug National Park",
+        "jittered_coord": {
+            "lat": 52.31667,
+            "lng": 6.41667
+        },
+        "menu": [
+            {
+                "name": "Natuurmuseum Holterberg",
+                "type": "SEE",
+                "description": "The nature museum functions as the southern information point for the National Park, and contains eleven life-sized nature dioramas, displaying over a thousand animals in their natural environments and behaviours.",
+                "alt": "Nature Museum Holterberg",
+                "address": "Holterbergweg 12, Holten",
+                "lat": 52.29701,
+                "lng": 6.42002,
+                "directions": null,
+                "hours": "Apr-Nov: M-Sa 10:00-17:00, Su 11:00-17:00; Nov-Apr: W-Su 11:00-17:00",
+                "price": "€7.95, kids aged 3-12 €5.50, kids under 3 have free admission",
+                "wikidata": "Q16948457"
+            },
+            {
+                "name": "Speelbospad",
+                "type": "DO",
+                "description": "A 2-km-long play forest path begins at the Nijverdal visitor centre. Huts can be built here or the kids can visit a Dachsburg. This forest path was created specifically for children. The focus is not on walking or hiking — parents can do that on their own — but on playing. If you follow the paths, you will come to the \"attractions\" such as the suspension bridge, the sand slope (on which sand lizards sunbathe), the climbing tree and the looping rope. The play forest path is accessible free of charge; the route description is available from the visitor centre for a small fee.",
+                "alt": null,
+                "address": null,
+                "lat": 52.3647,
+                "lng": 6.4379,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Eetcafé De Wieger",
+                "type": "EAT",
+                "description": "",
+                "alt": null,
+                "address": "Nijverdalsebergweg 1A, Nijverdal",
+                "lat": 52.3645,
+                "lng": 6.4423,
+                "directions": "a short way into the forest from the Buitencentrum",
+                "hours": "M W-Su 10:00-17:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "V1 Launch Site",
+                "type": "SEE",
+                "description": "One of the better-preserved V1 launch sites in the Netherlands, it was built by Nazi Germany to launch V1-rockets at Great Britain. These rockets needed a guidance rail to be fired from, which is missing on this example, but the framework and foundation remain to be seen still.",
+                "alt": null,
+                "address": "Near Nijverdalsebergweg 2",
+                "lat": 52.3627,
+                "lng": 6.4406,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hellendoorn Adventure Park",
+                "type": "DO",
+                "description": "Amusement park north of the national park in the more touristy part of the Sallandse Heuvelrug with over 30 attractions and shows.",
+                "alt": null,
+                "address": "Luttenbergerweg 22, Hellendoorn",
+                "lat": 52.3895,
+                "lng": 6.4353,
+                "directions": null,
+                "hours": "10:00 at the earliest, 22:00 at the latest. No consistent times, see website.",
+                "price": "€29.50",
+                "wikidata": "Q2874483"
+            },
+            {
+                "name": "De Sallandse Berg",
+                "type": "EAT",
+                "description": "International cuisine, all-inclusive restaurant. You pay a fixed price based on the length of your stay.",
+                "alt": null,
+                "address": "Grotestraat 285, Nijverdal",
+                "lat": 52.3662,
+                "lng": 6.4418,
+                "directions": "by the Buitencentrum",
+                "hours": "Tu-Th 16:30-22:00, F 16:30-22:30, Sa 16:00-22:30, Su 16:00-22:00",
+                "price": "From €37.95 for 2 hours; F-Su and every additional 30 minutes +€2",
+                "wikidata": null
+            },
+            {
+                "name": "Holten Canadian War Cemetery",
+                "type": "SEE",
+                "description": "One of the largest military cemeteries in the Netherlands, in which soldiers killed during World War II are buried. The Commonwealth War Graves Commission maintains the graves of the Canadian soldiers buried at this cemetery. The cemetery contains 1394 graves, of which 1355 are the final resting place of Canadians, and is accessible to the public.",
+                "alt": null,
+                "address": "Eekhoornweg 10",
+                "lat": 52.29952,
+                "lng": 6.42935,
+                "directions": "on the Wullenberg",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2694144"
+            },
+            {
+                "name": "Het Ravijn swimming pool",
+                "type": "DO",
+                "description": "Indoor and outdoor swimming pool with many pools and activities.",
+                "alt": null,
+                "address": "Piet Heinweg 16, Nijverdal",
+                "lat": 52.3679,
+                "lng": 6.4483,
+                "directions": null,
+                "hours": "M-Th 07:30-20:30, F 07:30-18:00, Sa 08:00-11:30, Su 98:30-14:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Publiekssterrenwacht Hellendoorn",
+                "type": "SEE",
+                "description": "Observatory built on top of the information centre near Nijverdal. The location has relatively little light pollution. The observatory is equipped with three telescopes, and has an observation platform where you can stargaze with the naked eye or with binoviewers. Inside, a planetarium is built which doubles as a presentation room. Public viewings are organised on Friday nights, and you will have to book in advance. Doors close at 20:00 due to safety concerns. The same applies to Saturday openings.",
+                "alt": "Public Observatory Hellendoorn",
+                "address": "Grotestraat 281, Nijverdal",
+                "lat": 52.365858,
+                "lng": 6.443653,
+                "directions": null,
+                "hours": "F 20:00, Sa 14:30-15:30.",
+                "price": "F €7, Sa €5 (ages 6-13 for half price)",
+                "wikidata": "Q22735073"
+            },
+            {
+                "name": "Memorial for Labour Camp Twilhaar",
+                "type": "SEE",
+                "description": "This memorial was revealed in October 2003, along the Paltheweg in Nijverdal. The memorial is dedicated to the men transported from this camp in 1942 to camp Westerbork; almost all of whom were murdered at Auschwitz-Birkenau.",
+                "alt": null,
+                "address": "Near Paltheweg 5",
+                "lat": 52.364055,
+                "lng": 6.428095,
+                "directions": "on the Nijverdalse Berg",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1871011"
+            },
+            {
+                "name": "Uitzichtpunt Noetselerberg",
+                "type": "SEE",
+                "description": "While its elevation doesn't make it the highest point of the park, the Noetselerberg offers nice panoramic views over the southern half of the park. With great weather, you might even see as far as Zwolle, which lies some away.",
+                "alt": "Panoramic viewing point Noetselerberg",
+                "address": "Nijverdalsebergweg 3, Nijverdal",
+                "lat": 52.3529,
+                "lng": 6.4333,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Natuurmuseum Holterberg",
+                "type": "SEE",
+                "description": "The nature museum functions as the southern information point for the National Park, and contains eleven life-sized nature dioramas, displaying over a thousand animals in their natural environments and behaviours.",
+                "alt": "Nature Museum Holterberg",
+                "address": "Holterbergweg 12, Holten",
+                "lat": 52.29701,
+                "lng": 6.42002,
+                "directions": null,
+                "hours": "Apr-Nov: M-Sa 10:00-17:00, Su 11:00-17:00; Nov-Apr: W-Su 11:00-17:00",
+                "price": "€7.95, kids aged 3-12 €5.50, kids under 3 have free admission",
+                "wikidata": "Q16948457"
+            },
+            {
+                "name": "Speelbospad",
+                "type": "DO",
+                "description": "A 2-km-long play forest path begins at the Nijverdal visitor centre. Huts can be built here or the kids can visit a Dachsburg. This forest path was created specifically for children. The focus is not on walking or hiking — parents can do that on their own — but on playing. If you follow the paths, you will come to the \"attractions\" such as the suspension bridge, the sand slope (on which sand lizards sunbathe), the climbing tree and the looping rope. The play forest path is accessible free of charge; the route description is available from the visitor centre for a small fee.",
+                "alt": null,
+                "address": null,
+                "lat": 52.3647,
+                "lng": 6.4379,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Eetcafé De Wieger",
+                "type": "EAT",
+                "description": "",
+                "alt": null,
+                "address": "Nijverdalsebergweg 1A, Nijverdal",
+                "lat": 52.3645,
+                "lng": 6.4423,
+                "directions": "a short way into the forest from the Buitencentrum",
+                "hours": "M W-Su 10:00-17:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "V1 Launch Site",
+                "type": "SEE",
+                "description": "One of the better-preserved V1 launch sites in the Netherlands, it was built by Nazi Germany to launch V1-rockets at Great Britain. These rockets needed a guidance rail to be fired from, which is missing on this example, but the framework and foundation remain to be seen still.",
+                "alt": null,
+                "address": "Near Nijverdalsebergweg 2",
+                "lat": 52.3627,
+                "lng": 6.4406,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Hellendoorn Adventure Park",
+                "type": "DO",
+                "description": "Amusement park north of the national park in the more touristy part of the Sallandse Heuvelrug with over 30 attractions and shows.",
+                "alt": null,
+                "address": "Luttenbergerweg 22, Hellendoorn",
+                "lat": 52.3895,
+                "lng": 6.4353,
+                "directions": null,
+                "hours": "10:00 at the earliest, 22:00 at the latest. No consistent times, see website.",
+                "price": "€29.50",
+                "wikidata": "Q2874483"
+            },
+            {
+                "name": "De Sallandse Berg",
+                "type": "EAT",
+                "description": "International cuisine, all-inclusive restaurant. You pay a fixed price based on the length of your stay.",
+                "alt": null,
+                "address": "Grotestraat 285, Nijverdal",
+                "lat": 52.3662,
+                "lng": 6.4418,
+                "directions": "by the Buitencentrum",
+                "hours": "Tu-Th 16:30-22:00, F 16:30-22:30, Sa 16:00-22:30, Su 16:00-22:00",
+                "price": "From €37.95 for 2 hours; F-Su and every additional 30 minutes +€2",
+                "wikidata": null
+            },
+            {
+                "name": "Holten Canadian War Cemetery",
+                "type": "SEE",
+                "description": "One of the largest military cemeteries in the Netherlands, in which soldiers killed during World War II are buried. The Commonwealth War Graves Commission maintains the graves of the Canadian soldiers buried at this cemetery. The cemetery contains 1394 graves, of which 1355 are the final resting place of Canadians, and is accessible to the public.",
+                "alt": null,
+                "address": "Eekhoornweg 10",
+                "lat": 52.29952,
+                "lng": 6.42935,
+                "directions": "on the Wullenberg",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q2694144"
+            },
+            {
+                "name": "Het Ravijn swimming pool",
+                "type": "DO",
+                "description": "Indoor and outdoor swimming pool with many pools and activities.",
+                "alt": null,
+                "address": "Piet Heinweg 16, Nijverdal",
+                "lat": 52.3679,
+                "lng": 6.4483,
+                "directions": null,
+                "hours": "M-Th 07:30-20:30, F 07:30-18:00, Sa 08:00-11:30, Su 98:30-14:30",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Publiekssterrenwacht Hellendoorn",
+                "type": "SEE",
+                "description": "Observatory built on top of the information centre near Nijverdal. The location has relatively little light pollution. The observatory is equipped with three telescopes, and has an observation platform where you can stargaze with the naked eye or with binoviewers. Inside, a planetarium is built which doubles as a presentation room. Public viewings are organised on Friday nights, and you will have to book in advance. Doors close at 20:00 due to safety concerns. The same applies to Saturday openings.",
+                "alt": "Public Observatory Hellendoorn",
+                "address": "Grotestraat 281, Nijverdal",
+                "lat": 52.365858,
+                "lng": 6.443653,
+                "directions": null,
+                "hours": "F 20:00, Sa 14:30-15:30.",
+                "price": "F €7, Sa €5 (ages 6-13 for half price)",
+                "wikidata": "Q22735073"
+            },
+            {
+                "name": "Memorial for Labour Camp Twilhaar",
+                "type": "SEE",
+                "description": "This memorial was revealed in October 2003, along the Paltheweg in Nijverdal. The memorial is dedicated to the men transported from this camp in 1942 to camp Westerbork; almost all of whom were murdered at Auschwitz-Birkenau.",
+                "alt": null,
+                "address": "Near Paltheweg 5",
+                "lat": 52.364055,
+                "lng": 6.428095,
+                "directions": "on the Nijverdalse Berg",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1871011"
+            },
+            {
+                "name": "Uitzichtpunt Noetselerberg",
+                "type": "SEE",
+                "description": "While its elevation doesn't make it the highest point of the park, the Noetselerberg offers nice panoramic views over the southern half of the park. With great weather, you might even see as far as Zwolle, which lies some away.",
+                "alt": "Panoramic viewing point Noetselerberg",
+                "address": "Nijverdalsebergweg 3, Nijverdal",
+                "lat": 52.3529,
+                "lng": 6.4333,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Netherlands. Lean into what is particular to here.\n\nThings you saw and did today:\n- Regge — The Regge ['rɛɣə] is a river in the Netherlands. It is sometimes described as a stream. It is a tributary to the Vecht of Overijssel. The source of the Regge is near the town Goor. It flows north through Rijssen, Nijverdal, and Hellendoorn. The Regge joins the Vecht near Ommen.\n- Noorderkerk — The Noorderkerk in the Dutch city of Rijssen is one of the largest church buildings in the Netherlands with 1,970 seats. It belongs to the Reformed Congregations in the Netherlands, one of the most conservative of all the Reformed church denominations in the Netherlands. The church building was first consecrated in 1954 with a service by Rev. P. Honkoop.\n- Natuurmuseum Holterberg — The nature museum functions as the southern information point for the National Park, and contains eleven life-sized nature dioramas, displaying over a thousand animals in their natural environments and behaviours.\n- Speelbospad — A 2-km-long play forest path begins at the Nijverdal visitor centre. Huts can be built here or the kids can visit a Dachsburg. This forest path was created specifically for children.\n- V1 Launch Site — One of the better-preserved V1 launch sites in the Netherlands, it was built by Nazi Germany to launch V1-rockets at Great Britain. These rockets needed a guidance rail to be fired from, which is missing on this example, but the framework and foundation remain to be seen still.\n- Hellendoorn Adventure Park — Amusement park north of the national park in the more touristy part of the Sallandse Heuvelrug with over 30 attractions and shows.\n- Holten Canadian War Cemetery — One of the largest military cemeteries in the Netherlands, in which soldiers killed during World War II are buried. The Commonwealth War Graves Commission maintains the graves of the Canadian soldiers buried at this cemetery. The cemetery contains 1394 graves, of which 1355 are the final resting place of Canadians, and is accessible to the public.\n- Het Ravijn swimming pool — Indoor and outdoor swimming pool with many pools and activities.\n- Publiekssterrenwacht Hellendoorn — Observatory built on top of the information centre near Nijverdal. The location has relatively little light pollution. The observatory is equipped with three telescopes, and has an observation platform where you can stargaze with the naked eye or with binoviewers.\n- Memorial for Labour Camp Twilhaar — This memorial was revealed in October 2003, along the Paltheweg in Nijverdal. The memorial is dedicated to the men transported from this camp in 1942 to camp Westerbork; almost all of whom were murdered at Auschwitz-Birkenau.\n- Uitzichtpunt Noetselerberg — While its elevation doesn't make it the highest point of the park, the Noetselerberg offers nice panoramic views over the southern half of the park. With great weather, you might even see as far as Zwolle, which lies some away.\n\nPlaces you could eat and drink:\n- Eetcafé De Wieger\n- De Sallandse Berg — International cuisine, all-inclusive restaurant. You pay a fixed price based on the length of your stay.\n\nToday is Monday 24 August 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 19°C now, feels like 17°C\n- high 20°C, low 7°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 312345,
+                "text": "I walked along the Regge near Goor, the water cold and steady, cutting through Rijssen and Hellendoorn like a blade through mist. The river hummed with the quiet rhythm of old Dutch farms, and I stopped to watch a family on a bench near Ommen, the Vecht of Overijssel turning silver in the morning light.  \n\nAt Noorderkerk in Rijssen, the stone walls felt heavy with time, the stained-glass windows catching the sun in sharp, clean patterns. It was still early, and the air smelled of wood polish and old bread, the kind you’d find in a town church.  \n\nI wandered through the Speelbospad, the path winding through tall grass and fallen logs, where kids laughed and built huts from scrap wood. The Dachsburg stood still, its iron gates rusted but still functional, and I saw a boy pointing at a bird perched on a branch — not a photo, not a sign, just real.  \n\nAt the V1 Launch Site in the countryside, the foundation stood like a silent witness, the rails still in place, though no rockets had ever flown. The wind carried the scent of damp earth and rust, and the sky above was clear, but the silence felt heavier than the air.  \n\nI stood at the Holten Canadian War Cemetery, the graves neatly arranged in rows like soldiers’ lines, the soil cool under my boots, the Canadian flag still fluttering in a breeze that smelled of wet soil and iron.  \n\nI swam in the Het Ravijn pool, the water clear and cool, the tiles smooth beneath me, the sun glinting off the surface like scattered glass.  \n\nI returned to the Publiekssterrenwacht in Hellendoorn, the telescope lenses reflecting the blue of a clear morning sky, and the telescope mounts creaked slightly as I leaned against them — a small thing, but it reminded me",
+                "duration_ms": 129259,
+                "tokens_per_sec": 8.840794964283187,
+                "prompt_tokens": 1213,
+                "prompt_ms": 83931.9,
+                "gen_tokens": 400,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": false,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 11,
+                    "words": 305,
+                    "leaked": [
+                        "Dutch"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q2137550",
+                "category": "body of water",
+                "label": "Regge",
+                "title": "Regge (river)",
+                "sitelinks": 13,
+                "km": 13.8,
+                "description": "The Regge ['rɛɣə] is a river in the Netherlands. It is sometimes described as a stream. It is a tributary to the Vecht of Overijssel. The source of the Regge is near the town Goor. It flows north through Rijssen, Nijverdal, and Hellendoorn. The Regge joins the Vecht near Ommen."
+            },
+            {
+                "qid": "Q3643813",
+                "category": "religious building",
+                "label": "Noorderkerk",
+                "title": "Noorderkerk (Rijssen)",
+                "sitelinks": 5,
+                "km": 6.7,
+                "description": "The Noorderkerk in the Dutch city of Rijssen is one of the largest church buildings in the Netherlands with 1,970 seats. It belongs to the Reformed Congregations in the Netherlands, one of the most conservative of all the Reformed church denominations in the Netherlands. The church building was first consecrated in 1954 with a service by Rev. P. Honkoop."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [
+        {
+            "kind": "COUNTRY",
+            "name": "Netherlands",
+            "serves_clues": false
+        },
+        {
+            "kind": "TOWN",
+            "name": "Sallandse Heuvelrug National Park",
+            "serves_clues": true
+        }
+    ],
+    "country_area_km2": 37378.0,
+    "guesses": [
+        {
+            "text": "pin(9.6599,143.3785) FROZEN 12000km",
+            "submitted_iso": "2026-08-24T17:27:20Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're far off, buried in the cold dark of a place where snow never melts and silence is thick with distance.  ·  ~12000 km away"
+        },
+        {
+            "text": "pin(-17.5104,-13.5199) FROZEN 8000km",
+            "submitted_iso": "2026-08-24T17:27:39Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're far off, buried deep in a frozen silence where no light reaches and no breath moves.  ·  ~8000 km away"
+        },
+        {
+            "text": "pin(57.5581,-40.6716) COLD 3000km",
+            "submitted_iso": "2026-08-24T17:27:57Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "guesses_at_rung": 3,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🥶  You're far off, in a distant corner of the world.  ·  ~3000 km away"
+        },
+        {
+            "text": "pin(50.6330,5.4006) FROZEN 199km",
+            "submitted_iso": "2026-08-24T17:28:15Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "Liège, Belgium",
+            "guess_country_code": "be",
+            "guess_region": "Liège",
+            "verdict": "🧊  You're far off, yet still near the edge of something that feels cold and distant.  ·  ~199 km away"
+        },
+        {
+            "text": "pin(51.8029,-2.3251) FROZEN 599km",
+            "submitted_iso": "2026-08-24T17:28:34Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": "England, United Kingdom",
+            "guess_country_code": "gb",
+            "guess_region": "England",
+            "verdict": "🧊  You're a step too far, and the cold is just a hint away from the edge of what’s known.  ·  ~599 km away"
+        },
+        {
+            "text": "pin(53.9400,5.1254) FROZEN 199km",
+            "submitted_iso": "2026-08-24T17:28:54Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 1,
+            "guesses_at_rung": 3,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You’re far off, yet still near the edge of something that hums with quiet energy — a place where the wind carries whispers and the sky holds still, like a breath caught in the air.  ·  ~199 km away"
+        }
+    ],
+    "clue_reveals": [
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-24T17:28:14Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-24T17:28:33Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-24T17:28:53Z",
+            "anchor_leak": false
+        }
+    ]
+}

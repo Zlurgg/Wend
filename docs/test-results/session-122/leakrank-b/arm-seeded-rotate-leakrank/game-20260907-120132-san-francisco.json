@@ -1,0 +1,387 @@
+{
+    "session_id": "game-20260907-120132-san-francisco",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T12:01:32Z",
+    "ended_iso": "2026-09-07T12:01:54Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "San Francisco",
+    "jittered_coord": {
+        "lat": 37.7857,
+        "lng": -122.4061
+    },
+    "opener_cell": {
+        "anchor_label": "San Francisco",
+        "jittered_coord": {
+            "lat": 37.7857,
+            "lng": -122.4061
+        },
+        "menu": [
+            {
+                "name": "Fourth of July",
+                "type": "DO",
+                "description": "San Francisco's main Independence Day celebrations take place on Fisherman's Wharf. There is lots of free entertainment during the day, culminating with an impressive fireworks display from the foot of Municipal Pier, and at the other end of the Wharf from barges moored off the north of Pier 39.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Fleet Week",
+                "type": "DO",
+                "description": "Usually held in the first week of October, it's a tribute to the men and women in the armed forces. A flotilla of Navy ships dock on the Wharf in parade fashion, and there are many free Deck tours available from crew members. There are also several air displays by the Navy flyers.",
+                "alt": null,
+                "address": "Fisherman's Wharf",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Escape from Alcatraz Triathlon",
+                "type": "DO",
+                "description": "Second Sunday in June. Participants (which often include world champions and Olympic medalists) swim 1.5 miles through chilly waters, bike 18 miles, and then run an extra 8 miles. The course winds its way throughout the city, but the transition and finish line is at Marina Green in the Golden Gate area.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tree Lighting Ceremony at Ghirardelli Square",
+                "type": "DO",
+                "description": "End of November. Ring in the holiday season by attending the festivities at Ghirardelli Square. There's theater, live music, and then at the end they decorate a 45-foot Christmas tree with ornaments, lights, and chocolate bars.",
+                "alt": null,
+                "address": "Ghirardelli Square, Fishermans' Wharf",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pink Saturday",
+                "type": "DO",
+                "description": "A street party in the Castro on the Saturday night before the Pride Parade and Celebration.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Italian Heritage Parade",
+                "type": "DO",
+                "description": "This hugely popular parade celebrates Italian heritage. Handmade floats run all the way from Fisherman's Wharf up Columbus Avenue through North Beach.",
+                "alt": null,
+                "address": "North Beach",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "San Francisco Lesbian, Gay, Bisexual, Transgender Pride Parade and Celebration",
+                "type": "DO",
+                "description": "One of the largest gay pride parades and festivals in North America, centered in the Civic Center area. It's a huge, happy, chaotic celebration of diversity, politics, sexuality, and San Francisco wackiness, on the last weekend in June. About a dozen stages and spaces offer everything from square dancing to hip-hop, from a family garden to Leather Alley. It's a movement, it's a market, it's a party. The parade and celebration are for everyone—straight and gay are welcome.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chinese New Year Festivities",
+                "type": "DO",
+                "description": "January or February. The San Francisco version of the Chinese New Year dates way back, with a colorful, vibrant parade with decorative costumes, lions, deafening firecrackers, \"lucky-money\" envelopes, colorful banners, ornately themed floats, martial arts groups, stilt walkers, acrobats, and, of course, a 200-foot Golden Dragon.",
+                "alt": null,
+                "address": "Chinatown",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Halloween in the Castro",
+                "type": "DO",
+                "description": "Halloween, the holiday when everyone puts on a mask, has long been a special time for gay, lesbian and bisexual people to take off the \"straight-looking mask\" they sometimes wore all year, and be themselves. It has turned into a huge, sometimes poorly controlled, street party in the Castro on the evening of October 31 each year. Police efforts have attempted to tame this and it has been much diminished.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Bay to Breakers",
+                "type": "DO",
+                "description": "Third Sunday in May. An annual footrace that is one of the largest in the country. The route runs from Downtown to Ocean Beach. Many runners do the whole thing in costume, wearing anything from elaborate costumes to wearing almost nothing at all, lending a party atmosphere to the event.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Fourth of July",
+                "type": "DO",
+                "description": "San Francisco's main Independence Day celebrations take place on Fisherman's Wharf. There is lots of free entertainment during the day, culminating with an impressive fireworks display from the foot of Municipal Pier, and at the other end of the Wharf from barges moored off the north of Pier 39.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Fleet Week",
+                "type": "DO",
+                "description": "Usually held in the first week of October, it's a tribute to the men and women in the armed forces. A flotilla of Navy ships dock on the Wharf in parade fashion, and there are many free Deck tours available from crew members. There are also several air displays by the Navy flyers.",
+                "alt": null,
+                "address": "Fisherman's Wharf",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Escape from Alcatraz Triathlon",
+                "type": "DO",
+                "description": "Second Sunday in June. Participants (which often include world champions and Olympic medalists) swim 1.5 miles through chilly waters, bike 18 miles, and then run an extra 8 miles. The course winds its way throughout the city, but the transition and finish line is at Marina Green in the Golden Gate area.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Tree Lighting Ceremony at Ghirardelli Square",
+                "type": "DO",
+                "description": "End of November. Ring in the holiday season by attending the festivities at Ghirardelli Square. There's theater, live music, and then at the end they decorate a 45-foot Christmas tree with ornaments, lights, and chocolate bars.",
+                "alt": null,
+                "address": "Ghirardelli Square, Fishermans' Wharf",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pink Saturday",
+                "type": "DO",
+                "description": "A street party in the Castro on the Saturday night before the Pride Parade and Celebration.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Italian Heritage Parade",
+                "type": "DO",
+                "description": "This hugely popular parade celebrates Italian heritage. Handmade floats run all the way from Fisherman's Wharf up Columbus Avenue through North Beach.",
+                "alt": null,
+                "address": "North Beach",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "San Francisco Lesbian, Gay, Bisexual, Transgender Pride Parade and Celebration",
+                "type": "DO",
+                "description": "One of the largest gay pride parades and festivals in North America, centered in the Civic Center area. It's a huge, happy, chaotic celebration of diversity, politics, sexuality, and San Francisco wackiness, on the last weekend in June. About a dozen stages and spaces offer everything from square dancing to hip-hop, from a family garden to Leather Alley. It's a movement, it's a market, it's a party. The parade and celebration are for everyone—straight and gay are welcome.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chinese New Year Festivities",
+                "type": "DO",
+                "description": "January or February. The San Francisco version of the Chinese New Year dates way back, with a colorful, vibrant parade with decorative costumes, lions, deafening firecrackers, \"lucky-money\" envelopes, colorful banners, ornately themed floats, martial arts groups, stilt walkers, acrobats, and, of course, a 200-foot Golden Dragon.",
+                "alt": null,
+                "address": "Chinatown",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Halloween in the Castro",
+                "type": "DO",
+                "description": "Halloween, the holiday when everyone puts on a mask, has long been a special time for gay, lesbian and bisexual people to take off the \"straight-looking mask\" they sometimes wore all year, and be themselves. It has turned into a huge, sometimes poorly controlled, street party in the Castro on the evening of October 31 each year. Police efforts have attempted to tame this and it has been much diminished.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Bay to Breakers",
+                "type": "DO",
+                "description": "Third Sunday in May. An annual footrace that is one of the largest in the country. The route runs from Downtown to Ocean Beach. Many runners do the whole thing in costume, wearing anything from elaborate costumes to wearing almost nothing at all, lending a party atmosphere to the event.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- Pink Triangle Park — The Pink Triangle Park is a triangle-shaped mini-park located in the Castro District of , California. The park is less than 4,000 square feet (370 m2) and faces Market Street with 17th Street to its back. The park sits directly above the Castro Street Station of Muni Metro, across from Harvey Milk Plaza.\n- Lake Merritt — Lake Merritt is a lake located in a large tidal lagoon basin in the center of Oakland, California, just east of Downtown. It is named after Samuel Merritt, Oakland's mayor in 1867–1869, who had the lagoon dammed turning the varying tidal lagoon into a stable salt-water lake. It is surrounded by parkland and city neighborhoods.\n- SS City of Rio de Janeiro — SS City of Rio de Janeiro was an iron-hulled steam-powered passenger ship, launched in 1878, which sailed between and various Asian Pacific ports. On 22 February 1901, the vessel sank after striking a submerged reef at the entry to Bay while inward bound from Hong Kong. Of the approximately 220 passengers and crew on board, fewer than 85 people survived the sinking, while 135 others were killed in the catastrophe.\n- Fourth of July — San Francisco's main Independence Day celebrations take place on Fisherman's Wharf. There is lots of free entertainment during the day, culminating with an impressive fireworks display from the foot of Municipal Pier, and at the other end of the Wharf from barges moored off the north of Pier 39.\n- Fleet Week — Usually held in the first week of October, it's a tribute to the men and women in the armed forces. A flotilla of Navy ships dock on the Wharf in parade fashion, and there are many free Deck tours available from crew members. There are also several air displays by the Navy flyers.\n- Escape from Alcatraz Triathlon — Second Sunday in June. Participants (which often include world champions and Olympic medalists) swim 1.5 miles through chilly waters, bike 18 miles, and then run an extra 8 miles. The course winds its way throughout the city, but the transition and finish line is at Marina Green in the Golden Gate area.\n- Tree Lighting Ceremony at Ghirardelli Square — End of November. Ring in the holiday season by attending the festivities at Ghirardelli Square. There's theater, live music, and then at the end they decorate a 45-foot Christmas tree with ornaments, lights, and chocolate bars.\n- Pink Saturday — A street party in the Castro on the Saturday night before the Pride Parade and Celebration.\n- Italian Heritage Parade — This hugely popular parade celebrates Italian heritage. Handmade floats run all the way from Fisherman's Wharf up Columbus Avenue through North Beach.\n- San Francisco Lesbian, Gay, Bisexual, Transgender Pride Parade and Celebration — One of the largest gay pride parades and festivals in North America, centered in the Civic Center area. It's a huge, happy, chaotic celebration of diversity, politics, sexuality, and San Francisco wackiness, on the last weekend in June. About a dozen stages and spaces offer everything from square dancing to hip-hop, from a family garden to Leather Alley. It's a movement, it's a market, it's a party. The parade and celebration are for everyone—straight and gay are welcome.\n- Chinese New Year Festivities — January or February. The San Francisco version of the Chinese New Year dates way back, with a colorful, vibrant parade with decorative costumes, lions, deafening firecrackers, \"lucky-money\" envelopes, colorful banners, ornately themed floats, martial arts groups, stilt walkers, acrobats, and, of course, a 200-foot Golden Dragon.\n- Halloween in the Castro — Halloween, the holiday when everyone puts on a mask, has long been a special time for gay, lesbian and bisexual people to take off the \"straight-looking mask\" they sometimes wore all year, and be themselves. It has turned into a huge, sometimes poorly controlled, street party in the Castro on the evening of October 31 each year. Police efforts have attempted to tame this and it has been much diminished.\n- Bay to Breakers — Third Sunday in May. An annual footrace that is one of the largest in the country. The route runs from Downtown to Ocean Beach. Many runners do the whole thing in costume, wearing anything from elaborate costumes to wearing almost nothing at all, lending a party atmosphere to the event.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- 12°C now, feels like 11°C\n- high 26°C, low 12°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the oldest thing you saw, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 625427,
+                "text": "Today was Monday, September 7, 2026.\n\nThe weather was clear and pleasant. I started my day at the SS City of Rio de Janeiro, a ship that had once sailed to Asia and the Pacific. I stood on the deck and took in the view, feeling the cool breeze on my face.\n\nNext, I headed to Lake Merritt, a large tidal lagoon basin in the center of Oakland. I walked along the shore and watched the ducks swim in the water. I felt a sense of peace and tranquility as I sat on a bench and watched the sunset.\n\nFinally, I went to the San Francisco Lesbian, Gay, Bisexual, Transgender Pride Parade and Celebration. I stood on the sidelines and watched the parade pass by, feeling a sense of pride and joy. I felt a sense of belonging and community as I watched the parade pass by.",
+                "duration_ms": 4405,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 10,
+                    "words": 147,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1893618",
+                "category": "monument",
+                "label": "Pink Triangle Park",
+                "title": "Pink Triangle Park",
+                "sitelinks": 13,
+                "km": 3.7,
+                "description": "The Pink Triangle Park is a triangle-shaped mini-park located in the Castro District of , California. The park is less than 4,000 square feet (370 m2) and faces Market Street with 17th Street to its back. The park sits directly above the Castro Street Station of Muni Metro, across from Harvey Milk Plaza. It is the first permanent, free-standing memorial in America dedicated to the thousands of persecuted homosexuals in Nazi Germany during the Holocaust of World War II. Fifteen triangular granite pylons, or columns, are dedicated to the thousands of homosexual, bisexual, and transgender victims that were killed during Hitler's Nazi regime. In the center of the park is a loose rock-filled triangle that includes rose crystals. Visitors are encouraged to take a crystal as part of the memorial experience. The triangle theme recalls the Nazis forcing homosexual men to wear pink triangles sewn to their clothes as an identifier and badge of shame. The Pink Triangle Park was dedicated on the United Nations Human Rights Day, December 10, 2001, by the Eureka Valley Promotion Association. According to the non-profit that maintains the space, the Pink Triangle Park serves as \"a physical reminder of how the persecution of any individual or single group of people damages all humanity.\" The Castro serves as an LGBT neighborhood for the and Bay Areas communities, as well as a tourist destination for its part in modern LGBT history."
+            },
+            {
+                "qid": "Q3623431",
+                "category": "park / protected area",
+                "label": "Lake Merritt",
+                "title": "Lake Merritt",
+                "sitelinks": 11,
+                "km": 13.1,
+                "description": "Lake Merritt is a lake located in a large tidal lagoon basin in the center of Oakland, California, just east of Downtown. It is named after Samuel Merritt, Oakland's mayor in 1867–1869, who had the lagoon dammed turning the varying tidal lagoon into a stable salt-water lake. It is surrounded by parkland and city neighborhoods. Historically significant as the first official wildlife refuge in the United States, designated in 1870, the lake has been listed as a National Historic Landmark since 1963. The circumference of the lake is 3.4 miles (5.5 km), with an area of 155 acres (63 ha). The lake features grassy shores, several artificial islands intended as bird refuges, and an interpretive center called the Rotary Nature Center at Lakeside Park. There is a small fairy-tale themed amusement park called Children's Fairyland and The Gardens at Lake Merritt is also in the park. A popular walking and jogging path runs along the lake's perimeter."
+            },
+            {
+                "qid": "Q1094169",
+                "category": "archaeological site",
+                "label": "SS City of Rio de Janeiro",
+                "title": "SS City of Rio de Janeiro",
+                "sitelinks": 5,
+                "km": 7.9,
+                "description": "SS City of Rio de Janeiro was an iron-hulled steam-powered passenger ship, launched in 1878, which sailed between and various Asian Pacific ports. On 22 February 1901, the vessel sank after striking a submerged reef at the entry to Bay while inward bound from Hong Kong. Of the approximately 220 passengers and crew on board, fewer than 85 people survived the sinking, while 135 others were killed in the catastrophe. The wreck lies in 287 feet (87 m) of water just off the Golden Gate and is listed in the National Register of Historic Places as nationally significant. City of Rio de Janeiro was one of many ships that were lost due to challenging navigational conditions in this area."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q930276",
+                "category": "tourist attraction",
+                "label": "Lombard Street",
+                "title": "Lombard Street (San Francisco)",
+                "sitelinks": 29,
+                "km": 2.1,
+                "description": "Lombard Street is an east–west street in , California, that has a steep, one-block section with eight hairpin turns. The street stretches from The Presidio east to The Embarcadero (with a gap on Telegraph Hill). Most of Lombard Street's western segment is a major thoroughfare designated as part of U.S. Route 101. The one-block section, claimed to be \"the crookedest street in the world\", is located along the eastern segment in the Russian Hill neighborhood. It is a major tourist attraction, receiving around two million visitors per year and up to 17,000 per day on busy summer weekends, as of 2015. surveyor Jasper O'Farrell named the road after Lombard Street in Philadelphia."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "OLDEST",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

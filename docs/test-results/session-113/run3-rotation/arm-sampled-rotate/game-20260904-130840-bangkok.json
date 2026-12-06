@@ -1,0 +1,495 @@
+{
+    "session_id": "game-20260904-130840-bangkok",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T13:08:40Z",
+    "ended_iso": "2026-09-04T13:09:05Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "rotate_angle": true
+    },
+    "anchor_label": "Bangkok",
+    "jittered_coord": {
+        "lat": 13.752222,
+        "lng": 100.493889
+    },
+    "opener_cell": {
+        "anchor_label": "Bangkok",
+        "jittered_coord": {
+            "lat": 13.752222,
+            "lng": 100.493889
+        },
+        "menu": [
+            {
+                "name": "Ramkhamhaeng University",
+                "type": "SEE",
+                "description": "Thailand's largest public university.",
+                "alt": null,
+                "address": null,
+                "lat": 13.755236,
+                "lng": 100.620142,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1185548"
+            },
+            {
+                "name": "Go Bangkok Tours",
+                "type": "DO",
+                "description": "Bicycle tours, some of which are GPS-guided, and bicycle rentals. Small groups, max 6. Safe and fun.",
+                "alt": null,
+                "address": "51 Charoen Krung, Soi 44, Bang Rak",
+                "lat": 13.72095,
+                "lng": 100.515082,
+                "directions": "BTS Saphan Taksin exit 1, 3 min walk",
+                "hours": null,
+                "price": "350-1,500 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Wan Fah",
+                "type": "EAT",
+                "description": "These 2-hr dinner cruises include a set meal of farang-friendly Thai food and seafood, live music and Thai classical dancing. Departure from River City.",
+                "alt": null,
+                "address": "292 Rachawongse Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Departure 19:00 daily",
+                "price": "1,000 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Chulalongkorn University",
+                "type": "SEE",
+                "description": "The oldest and most prestigious institute of higher education in Thailand.",
+                "alt": null,
+                "address": null,
+                "lat": 13.738361,
+                "lng": 100.532111,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q855730"
+            },
+            {
+                "name": "Bangkok Biking",
+                "type": "DO",
+                "description": "Bicycle tours in small groups to and through unseen parts of Bangkok. Mostly free of traffic. A fun excursion for the whole family.",
+                "alt": null,
+                "address": "Baan Sri Kung 350/123, Soi 71, Rama III Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "950-2,400 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Loy Nava",
+                "type": "EAT",
+                "description": "This dinner cruise heads out with 70-seater rice barges. Departure from Si Phraya pier (near River City), and there is a free pickup from most hotels.",
+                "alt": null,
+                "address": "1367 Charoen Nakhorn Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Departure 18:00 or 20:10 daily",
+                "price": "1,400 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Assumption University",
+                "type": "SEE",
+                "description": "Thailand's most prestigious private Catholic university.",
+                "alt": null,
+                "address": null,
+                "lat": 13.612056,
+                "lng": 100.837694,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q745391"
+            },
+            {
+                "name": "Co van Kessel",
+                "type": "DO",
+                "description": "Many cycling tours through Bangkok, taking in Chinatown, the canals of Thonburi, the \"Bangkok Jungle\" and many other places in between.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "950-1,950 baht",
+                "wikidata": null
+            },
+            {
+                "name": "National Institute of Development Administration",
+                "type": "SEE",
+                "description": "The only university in Thailand that focuses on business education.",
+                "alt": null,
+                "address": null,
+                "lat": 13.769621,
+                "lng": 100.652622,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1528410"
+            },
+            {
+                "name": "SpiceRoads",
+                "type": "DO",
+                "description": "Many one and multi-day cycling trips in and around Bangkok. There are trips to the Bangkok Jungle, Ko Kret, Yaowarat, and Thonburi.",
+                "alt": null,
+                "address": "45 Soi Pannee, Pridi Banomyong Soi 26, Sukhumvit Soi 71",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "2,950 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Follow Me Bicycle Tours",
+                "type": "DO",
+                "description": "Half-day bicycle tours through Bangkok's residential streets. Included in the price is a fish spa and a barbecue meal after the tour.",
+                "alt": null,
+                "address": "126 Sathorn Tai Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "1,000 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Grasshopper Adventures",
+                "type": "DO",
+                "description": "Tours through the historic Rattanakosin district of Bangkok, to the outskirts of Bangkok and one that takes place at night.",
+                "alt": null,
+                "address": "57 Ratchadamnoen Klang Rd",
+                "lat": null,
+                "lng": null,
+                "directions": "near the Democracy Monument, right around the corner from Khao San Rd",
+                "hours": null,
+                "price": "1,000-1,600 baht",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Ramkhamhaeng University",
+                "type": "SEE",
+                "description": "Thailand's largest public university.",
+                "alt": null,
+                "address": null,
+                "lat": 13.755236,
+                "lng": 100.620142,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1185548"
+            },
+            {
+                "name": "Go Bangkok Tours",
+                "type": "DO",
+                "description": "Bicycle tours, some of which are GPS-guided, and bicycle rentals. Small groups, max 6. Safe and fun.",
+                "alt": null,
+                "address": "51 Charoen Krung, Soi 44, Bang Rak",
+                "lat": 13.72095,
+                "lng": 100.515082,
+                "directions": "BTS Saphan Taksin exit 1, 3 min walk",
+                "hours": null,
+                "price": "350-1,500 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Wan Fah",
+                "type": "EAT",
+                "description": "These 2-hr dinner cruises include a set meal of farang-friendly Thai food and seafood, live music and Thai classical dancing. Departure from River City.",
+                "alt": null,
+                "address": "292 Rachawongse Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Departure 19:00 daily",
+                "price": "1,000 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Chulalongkorn University",
+                "type": "SEE",
+                "description": "The oldest and most prestigious institute of higher education in Thailand.",
+                "alt": null,
+                "address": null,
+                "lat": 13.738361,
+                "lng": 100.532111,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q855730"
+            },
+            {
+                "name": "Bangkok Biking",
+                "type": "DO",
+                "description": "Bicycle tours in small groups to and through unseen parts of Bangkok. Mostly free of traffic. A fun excursion for the whole family.",
+                "alt": null,
+                "address": "Baan Sri Kung 350/123, Soi 71, Rama III Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "950-2,400 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Loy Nava",
+                "type": "EAT",
+                "description": "This dinner cruise heads out with 70-seater rice barges. Departure from Si Phraya pier (near River City), and there is a free pickup from most hotels.",
+                "alt": null,
+                "address": "1367 Charoen Nakhorn Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": "Departure 18:00 or 20:10 daily",
+                "price": "1,400 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Assumption University",
+                "type": "SEE",
+                "description": "Thailand's most prestigious private Catholic university.",
+                "alt": null,
+                "address": null,
+                "lat": 13.612056,
+                "lng": 100.837694,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q745391"
+            },
+            {
+                "name": "Co van Kessel",
+                "type": "DO",
+                "description": "Many cycling tours through Bangkok, taking in Chinatown, the canals of Thonburi, the \"Bangkok Jungle\" and many other places in between.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "950-1,950 baht",
+                "wikidata": null
+            },
+            {
+                "name": "National Institute of Development Administration",
+                "type": "SEE",
+                "description": "The only university in Thailand that focuses on business education.",
+                "alt": null,
+                "address": null,
+                "lat": 13.769621,
+                "lng": 100.652622,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q1528410"
+            },
+            {
+                "name": "SpiceRoads",
+                "type": "DO",
+                "description": "Many one and multi-day cycling trips in and around Bangkok. There are trips to the Bangkok Jungle, Ko Kret, Yaowarat, and Thonburi.",
+                "alt": null,
+                "address": "45 Soi Pannee, Pridi Banomyong Soi 26, Sukhumvit Soi 71",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "2,950 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Follow Me Bicycle Tours",
+                "type": "DO",
+                "description": "Half-day bicycle tours through Bangkok's residential streets. Included in the price is a fish spa and a barbecue meal after the tour.",
+                "alt": null,
+                "address": "126 Sathorn Tai Rd",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "1,000 baht",
+                "wikidata": null
+            },
+            {
+                "name": "Grasshopper Adventures",
+                "type": "DO",
+                "description": "Tours through the historic Rattanakosin district of Bangkok, to the outskirts of Bangkok and one that takes place at night.",
+                "alt": null,
+                "address": "57 Ratchadamnoen Klang Rd",
+                "lat": null,
+                "lng": null,
+                "directions": "near the Democracy Monument, right around the corner from Khao San Rd",
+                "hours": null,
+                "price": "1,000-1,600 baht",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Thailand. Lean into what is particular to here.\n\nThings you saw and did today:\n- Democracy Monument — The Democracy Monument (Thai: อนุสาวรีย์ประชาธิปไตย, romanized: Anusawari Prachathipatai) is a public monument in the city centre of , capital of Thailand. It occupies a traffic circle on the wide east–west Ratchadamnoen Avenue, at the intersection of Dinso Road. The monument is roughly halfway between Sanam Luang, the former royal cremation ground in front of Wat Phra Kaew, and the temple of the Golden Mount (Phu Kao Thong).\n- Dusit Zoo — Dusit Zoo (Thai: สวนสัตว์ดุสิต) or popularly known as Khao Din Wana (เขาดินวนา) and Khao Din (เขาดิน) was a zoo in , Thailand. Located at Khao Din Park in 's Dusit District next to the old parliament house and Dusit Palace, it was the oldest zoo in Thailand.\n- Kanchanaphisek Bridge — The Kanchanaphisek Bridge (Thai: สะพานกาญจนาภิเษก) is a cable stayed bridge crossing the Chao Phraya river in Samut Prakan Province, Thailand. It is part of the Outer Ring Road encircling . The bridge was opened to traffic on 15 November 2007 and has a main span of 500 meters.\n- Ramkhamhaeng University — Thailand's largest public university.\n- Go Bangkok Tours — Bicycle tours, some of which are GPS-guided, and bicycle rentals. Small groups, max 6. Safe and fun.\n- Chulalongkorn University — The oldest and most prestigious institute of higher education in Thailand.\n- Bangkok Biking — Bicycle tours in small groups to and through unseen parts of Bangkok. Mostly free of traffic. A fun excursion for the whole family.\n- Assumption University — Thailand's most prestigious private Catholic university.\n- Co van Kessel — Many cycling tours through Bangkok, taking in Chinatown, the canals of Thonburi, the \"Bangkok Jungle\" and many other places in between.\n- National Institute of Development Administration — The only university in Thailand that focuses on business education.\n- SpiceRoads — Many one and multi-day cycling trips in and around Bangkok. There are trips to the Bangkok Jungle, Ko Kret, Yaowarat, and Thonburi.\n- Follow Me Bicycle Tours — Half-day bicycle tours through Bangkok's residential streets. Included in the price is a fish spa and a barbecue meal after the tour.\n- Grasshopper Adventures — Tours through the historic Rattanakosin district of Bangkok, to the outskirts of Bangkok and one that takes place at night.\n\nPlaces you could eat and drink:\n- Wan Fah — These 2-hr dinner cruises include a set meal of farang-friendly Thai food and seafood, live music and Thai classical dancing. Departure from River City.\n- Loy Nava — This dinner cruise heads out with 70-seater rice barges. Departure from Si Phraya pier (near River City), and there is a free pickup from most hotels.\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 29°C now, feels like 35°C\n- high 34°C, low 26°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 549021,
+                "text": "Today, I started my day with a dinner cruise on the Chao Phraya River. As I sat on the boat, watching the city lights begin to twinkle, I felt a sense of calm wash over me. The air was filled with the scent of spicy Thai food and the sound of live music, making me feel like I was in a different world.\n\nAfter dinner, I walked through the bustling streets of Chinatown, taking in the sights and sounds of the area. I stopped at a small street food stall to try some delicious street food, including pad thai and mango sticky rice. I also visited a temple to pay my respects and pray for good luck.\n\nAs the sun began to set, I took a walk through the Bangkok Jungle, a lush green park in the middle of the city. I felt a sense of peace and tranquility as I walked through the trees and listened to the sounds of nature. As the day came to an end, I felt grateful for the experiences I had and excited for the adventures that awaited me.",
+                "duration_ms": 4918,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 12,
+                    "words": 185,
+                    "leaked": [
+                        "Bangkok",
+                        "Thai"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 549022,
+                "text": "Today is Friday, September 4, 2026. I was at Loy Nava for dinner. The weather was overcast, with light drizzle. The temperature was 29°C, and it felt like 35°C. We sat on a rice barge, with a set meal of farang-friendly Thai food and seafood. We watched live music and Thai classical dancing. Afterwards, we walked to the pier, and I took a taxi back to my hotel.\n\nI went to the Democracy Monument. It was a public monument in the city center. It was roughly halfway between Sanam Luang and the temple of the Golden Mount. I walked around the monument, and I took some photos.\n\nI went to Dusit Zoo. It was the oldest zoo in Thailand. I saw many animals, and I took some photos. I also walked around the zoo, and I took some photos.",
+                "duration_ms": 3978,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 12,
+                    "words": 139,
+                    "leaked": [
+                        "Thailand",
+                        "Thai"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 549023,
+                "text": "I went to Loy Nava, a dinner cruise on Si Phraya pier. The music was lively, and the food was delicious. We sat on a rice barge and watched the city lights come on.\n\nI walked to the Democracy Monument, a public monument in the city center. The monument is located on a traffic circle on Ratchadamnoen Avenue. The monument is roughly halfway between Sanam Luang and the temple of the Golden Mount.\n\nI went to Kanchanaphisek Bridge, a cable-stayed bridge crossing the Chao Phraya River. The bridge is part of the Outer Ring Road encircling Bangkok. The bridge was opened to traffic on November 15, 2007.",
+                "duration_ms": 3342,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 12,
+                    "words": 107,
+                    "leaked": [
+                        "Bangkok"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1186076",
+                "category": "monument",
+                "label": "Democracy Monument",
+                "title": "Democracy Monument",
+                "sitelinks": 20,
+                "km": 1.0,
+                "description": "The Democracy Monument (Thai: อนุสาวรีย์ประชาธิปไตย, romanized: Anusawari Prachathipatai) is a public monument in the city centre of , capital of Thailand. It occupies a traffic circle on the wide east–west Ratchadamnoen Avenue, at the intersection of Dinso Road. The monument is roughly halfway between Sanam Luang, the former royal cremation ground in front of Wat Phra Kaew, and the temple of the Golden Mount (Phu Kao Thong). Once completed, Democracy Monument MRT station on MRT Purple Line and MRT Orange Line will serve the area."
+            },
+            {
+                "qid": "Q1267646",
+                "category": "tourist attraction",
+                "label": "Dusit Zoo",
+                "title": "Dusit Zoo",
+                "sitelinks": 15,
+                "km": 3.3,
+                "description": "Dusit Zoo (Thai: สวนสัตว์ดุสิต) or popularly known as Khao Din Wana (เขาดินวนา) and Khao Din (เขาดิน) was a zoo in , Thailand. Located at Khao Din Park in 's Dusit District next to the old parliament house and Dusit Palace, it was the oldest zoo in Thailand."
+            },
+            {
+                "qid": "Q1723648",
+                "category": "body of water",
+                "label": "Kanchanaphisek Bridge",
+                "title": "Kanchanaphisek Bridge",
+                "sitelinks": 12,
+                "km": 14.1,
+                "description": "The Kanchanaphisek Bridge (Thai: สะพานกาญจนาภิเษก) is a cable stayed bridge crossing the Chao Phraya river in Samut Prakan Province, Thailand. It is part of the Outer Ring Road encircling . The bridge was opened to traffic on 15 November 2007 and has a main span of 500 meters. the bridge's name was bestowed by King Bhumibol Adulyadej following the Golden Jubilee celebrations, 'Kanchanaphisek Road', meaning 'Golden Jubilee Bridge'. The bridge is 52 meters above sea level to allow cargo vessels to enter and exit. The bridge is the first bridge in Samut Prakan Province across the Chao Phraya River that connects Phra Pradaeng District on the east and west side. The bridge was designed by Parsons Brinckerhoff. The bridge is part of the Kanchanaphisek Expressway, There is a toll for its use."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q873769",
+                "category": "museum",
+                "label": "Grand Palace",
+                "title": "Grand Palace",
+                "sitelinks": 48,
+                "km": 0.3,
+                "description": "The Grand Palace (Thai: พระบรมมหาราชวัง, RTGS: Phra Borom Maha Ratcha Wang, pronounced [pʰrá bɔ̄ː.rōm má.hǎː râːt.tɕʰá wāŋ] lit. 'The Supreme Grand Palace') is a complex of buildings at the heart of , Thailand. The palace has been the official residence of the Kings of Siam (and later Thailand) since 1782. The king, his court, and his royal government were based on the grounds of the palace until 1925. King Bhumibol Adulyadej (Rama IX), resided at the Chitralada Royal Villa and his successor King Vajiralongkorn (Rama X) resides at the Amphorn Sathan Residential Hall, both in the Dusit Palace, but the Grand Palace is still used for official events. Several royal ceremonies and state functions are held within the walls of the palace every year. The palace is one of the most popular tourist attractions in Thailand, with over eight million people visiting each year. Construction of the palace began on 6 May 1782, at the order of King Phutthayotfa Chulalok (Rama I), the founder of the Chakri dynasty, when he moved the capital city from Thonburi to . Throughout successive reigns, many new buildings and structures were added, especially during the reign of King Chulalongkorn (Rama V). By 1925, the king, the Royal Family and the government were no longer permanently settled at the palace, and had moved to other residences. After the abolition of absolute monarchy in 1932, all government agencies completely moved out of the palace. In shape, the palace complex is roughly rectangular and has a combined area of 218,400 square metres (2,351,000 sq ft), surrounded by four walls. It is situated on the banks of the Chao Phraya River at the heart of the Rattanakosin Island, today in the Phra Nakhon District. The Grand Palace is bordered by Sanam Luang and Na Phra Lan Road to the north, Maharaj Road to the west, Sanam Chai Road to the east and Thai Wang Road to the south. Rather than being a single structure, the Grand Palace is made up of numerous buildings, halls, pavilions set around open lawns, gardens and courtyards. Its asymmetry and eclectic styles are due to its organic development, with additions and rebuilding being made by successive reigning kings over 200 years of history. It is divided into several quarters: the Temple of the Emerald Buddha; the Outer Court, with many public buildings; the Middle Court, including the Phra Maha Monthien Buildings, the Phra Maha Prasat Buildings and the Chakri Maha Prasat Buildings; the Inner Court and the Siwalai Gardens quarter. The Grand Palace is currently partially open to the public as a museum, but it remains a working palace, with several royal offices still situated inside."
+            },
+            {
+                "qid": "Q1045876",
+                "category": "religious building",
+                "label": "Wat Phra Kaew",
+                "title": "Wat Phra Kaew",
+                "sitelinks": 45,
+                "km": 0.2,
+                "description": "Wat Phra Kaew (Thai: วัดพระแก้ว, RTGS: Wat Phra Kaeo, pronounced [wát pʰrá(ʔ) kɛ̂ːw] ), commonly known in English as the Temple of the Emerald Buddha and officially as Wat Phra Si Rattana Satsadaram, is regarded as the most sacred Buddhist temple in Thailand. The complex consists of a number of buildings within the precincts of the Grand Palace in the historical centre of . It houses the statue of the Emerald Buddha, which is venerated as the country's palladium. Construction of the temple began in 1783 under the orders of Rama I, the first king of the Chakri dynasty. Since then, each successive king has been personally involved in adding, restoring and embellishing the temple during their reigns as a way of making religious merit and glorifying the dynasty. Many important state and royal ceremonies are held within the temple each year, presided by the king in person and attended by government officials. This makes the temple the nation's preeminent place of worship and a national shrine for the monarchy and the state. Throughout the years, each king has donated sacred and valuable objects to the temple, making it a treasury as well. The temple complex comprises various buildings for specific religious purposes built in a variety of Thai architectural styles, while still adhering to the traditional principles of Thai religious architecture."
+            },
+            {
+                "qid": "Q2132910",
+                "category": "landform",
+                "label": "Rattanakosin Island",
+                "title": "Rattanakosin Island",
+                "sitelinks": 24,
+                "km": 0.4,
+                "description": "Rattanakosin Island (Thai: เกาะรัตนโกสินทร์, RTGS: Ko Rattanakosin, pronounced [kɔ̀ʔ rát.tà.ná(ʔ).kōː.sǐn]) is a historic area in the Phra Nakhon District in the city of , Thailand. It is bordered by the Chao Phraya River to the west and multiple canals to the east that were dug to serve as moats for what was originally the fortified city center. Situated on the eastern convex bank of a meander in the Chao Phraya River, the island is the site of the Grand Palace and 's City Pillar Shrine, among other places of historical significance."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

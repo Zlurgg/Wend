@@ -1,0 +1,242 @@
+[
+    {
+        "label": "Saas-Fee",
+        "lat": 46.1097222,
+        "lng": 7.9291667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Saas-Fee"
+    },
+    {
+        "label": "Subang Jaya",
+        "lat": 3.064444,
+        "lng": 101.593611,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Subang Jaya"
+    },
+    {
+        "label": "Vlieland",
+        "lat": 53.274444,
+        "lng": 4.979722,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Vlieland"
+    },
+    {
+        "label": "Baltimore/West Baltimore",
+        "lat": 39.297,
+        "lng": -76.703,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Baltimore/West Baltimore"
+    },
+    {
+        "label": "Yamagata",
+        "lat": 38.25,
+        "lng": 140.3333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yamagata"
+    },
+    {
+        "label": "Sydney/Darling Harbour",
+        "lat": -33.8708,
+        "lng": 151.2006,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sydney/Darling Harbour"
+    },
+    {
+        "label": "Pacsa",
+        "lat": 46.7202,
+        "lng": 17.0109,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Pacsa"
+    },
+    {
+        "label": "Toucheng",
+        "lat": 24.85,
+        "lng": 121.8167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Toucheng"
+    },
+    {
+        "label": "Corpus Christi",
+        "lat": 27.742778,
+        "lng": -97.401944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Corpus Christi"
+    },
+    {
+        "label": "Wengen",
+        "lat": 46.606111111111,
+        "lng": 7.9225,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Wengen"
+    },
+    {
+        "label": "Barentsburg",
+        "lat": 78.066667,
+        "lng": 14.216667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Barentsburg"
+    },
+    {
+        "label": "Boston/Fenway-Kenmore",
+        "lat": 42.342053,
+        "lng": -71.100253,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Boston/Fenway-Kenmore"
+    },
+    {
+        "label": "Sárospatak",
+        "lat": 48.3214,
+        "lng": 21.5656,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sárospatak"
+    },
+    {
+        "label": "St. Augustine",
+        "lat": 29.89461,
+        "lng": -81.31436,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "St. Augustine"
+    },
+    {
+        "label": "Washington, D.C.",
+        "lat": 38.90092,
+        "lng": -77.02446,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Washington, D.C."
+    },
+    {
+        "label": "Jimbaran",
+        "lat": -8.769444,
+        "lng": 115.173889,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Jimbaran"
+    },
+    {
+        "label": "Sillamäe",
+        "lat": 59.4,
+        "lng": 27.75,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sillamäe"
+    },
+    {
+        "label": "Ko Lipe",
+        "lat": 6.49,
+        "lng": 99.3,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ko Lipe"
+    },
+    {
+        "label": "Gimcheon",
+        "lat": 36.1192,
+        "lng": 128.1153,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Gimcheon"
+    },
+    {
+        "label": "Kingston (Jamaica)",
+        "lat": 17.97097,
+        "lng": -76.788239,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kingston (Jamaica)"
+    },
+    {
+        "label": "Amed",
+        "lat": -8.33461,
+        "lng": 115.64089,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Amed"
+    },
+    {
+        "label": "Nagykanizsa",
+        "lat": 46.4547,
+        "lng": 16.9925,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nagykanizsa"
+    },
+    {
+        "label": "Poros",
+        "lat": 37.53274,
+        "lng": 23.44809,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Poros"
+    },
+    {
+        "label": "Zalakaros",
+        "lat": 46.5496,
+        "lng": 17.1221,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Zalakaros"
+    },
+    {
+        "label": "Munga-Thirri–Simpson Desert National Park",
+        "lat": -26.246149,
+        "lng": 137.872968,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Munga-Thirri–Simpson Desert National Park"
+    },
+    {
+        "label": "Hartz Mountains National Park",
+        "lat": -43.2297,
+        "lng": 146.756,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Hartz Mountains National Park"
+    },
+    {
+        "label": "Winnipeg",
+        "lat": 49.8988,
+        "lng": -97.1258,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Winnipeg"
+    },
+    {
+        "label": "Glen Innes",
+        "lat": -29.73737,
+        "lng": 151.73823,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Glen Innes"
+    },
+    {
+        "label": "Porvoo",
+        "lat": 60.4,
+        "lng": 25.6667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Porvoo"
+    },
+    {
+        "label": "Paris/3rd arrondissement",
+        "lat": 48.8627,
+        "lng": 2.3607,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Paris/3rd arrondissement"
+    }
+]

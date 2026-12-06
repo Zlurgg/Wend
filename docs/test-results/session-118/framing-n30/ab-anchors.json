@@ -1,0 +1,242 @@
+[
+    {
+        "label": "Beowa National Park",
+        "lat": -37.165,
+        "lng": 150.001111,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Beowa National Park"
+    },
+    {
+        "label": "Sierra Vista",
+        "lat": 31.49338,
+        "lng": -110.26634,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sierra Vista"
+    },
+    {
+        "label": "Tarra-Bulga National Park",
+        "lat": -38.4409,
+        "lng": 146.5505,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tarra-Bulga National Park"
+    },
+    {
+        "label": "Puerto Escondido",
+        "lat": 15.865,
+        "lng": -97.069,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Puerto Escondido"
+    },
+    {
+        "label": "Rome/Old Rome",
+        "lat": 41.8992,
+        "lng": 12.4697,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Rome/Old Rome"
+    },
+    {
+        "label": "Morelia",
+        "lat": 19.6984,
+        "lng": -101.187,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Morelia"
+    },
+    {
+        "label": "Alice Springs",
+        "lat": -23.7,
+        "lng": 133.87,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Alice Springs"
+    },
+    {
+        "label": "Ann Arbor",
+        "lat": 42.28201,
+        "lng": -83.74843,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ann Arbor"
+    },
+    {
+        "label": "Praia",
+        "lat": 14.916667,
+        "lng": -23.516667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Praia"
+    },
+    {
+        "label": "Kingston (Jamaica)",
+        "lat": 17.97097,
+        "lng": -76.788239,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kingston (Jamaica)"
+    },
+    {
+        "label": "Alexandria",
+        "lat": 31.19929,
+        "lng": 29.90925,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Alexandria"
+    },
+    {
+        "label": "Lynchburg",
+        "lat": 37.41389,
+        "lng": -79.14222,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Lynchburg"
+    },
+    {
+        "label": "San Francisco/Fisherman's Wharf",
+        "lat": 37.808313,
+        "lng": -122.415673,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Francisco/Fisherman's Wharf"
+    },
+    {
+        "label": "Washington, D.C./Anacostia",
+        "lat": 38.867246,
+        "lng": -76.965803,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Washington, D.C./Anacostia"
+    },
+    {
+        "label": "Figueres",
+        "lat": 42.266667,
+        "lng": 2.965,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Figueres"
+    },
+    {
+        "label": "Yonaguni",
+        "lat": 24.455,
+        "lng": 122.989,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yonaguni"
+    },
+    {
+        "label": "London/Soho",
+        "lat": 51.5137,
+        "lng": -0.1355,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "London/Soho"
+    },
+    {
+        "label": "Rochester (New York)",
+        "lat": 43.1656,
+        "lng": -77.6114,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Rochester (New York)"
+    },
+    {
+        "label": "Munich/Maxvorstadt",
+        "lat": 48.145753,
+        "lng": 11.565375,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Munich/Maxvorstadt"
+    },
+    {
+        "label": "Ölgii",
+        "lat": 48.968333,
+        "lng": 89.968611,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ölgii"
+    },
+    {
+        "label": "Kingston upon Hull",
+        "lat": 53.76563,
+        "lng": -0.33693,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kingston upon Hull"
+    },
+    {
+        "label": "Bedugul",
+        "lat": -8.2833,
+        "lng": 115.1667,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bedugul"
+    },
+    {
+        "label": "Helsinki/Central",
+        "lat": 60.166667,
+        "lng": 24.943333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Helsinki/Central"
+    },
+    {
+        "label": "Suwon",
+        "lat": 37.2667,
+        "lng": 127.0167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Suwon"
+    },
+    {
+        "label": "Ho Chi Minh City",
+        "lat": 10.769444,
+        "lng": 106.681944,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Ho Chi Minh City"
+    },
+    {
+        "label": "Churchill",
+        "lat": 58.769167,
+        "lng": -94.169167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Churchill"
+    },
+    {
+        "label": "Gjoa Haven",
+        "lat": 68.625833,
+        "lng": -95.875,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Gjoa Haven"
+    },
+    {
+        "label": "Concord (California)",
+        "lat": 37.972,
+        "lng": -122.0,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Concord (California)"
+    },
+    {
+        "label": "London/Hampstead",
+        "lat": 51.554,
+        "lng": -0.174,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "London/Hampstead"
+    },
+    {
+        "label": "Livermore",
+        "lat": 37.681944,
+        "lng": -121.768056,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Livermore"
+    }
+]

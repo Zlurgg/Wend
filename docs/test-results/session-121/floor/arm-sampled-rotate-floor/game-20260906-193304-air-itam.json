@@ -1,0 +1,421 @@
+{
+    "session_id": "game-20260906-193304-air-itam",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T19:33:04Z",
+    "ended_iso": "2026-09-06T19:33:18Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_PICTURE_FLOOR",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": false,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Air Itam",
+    "jittered_coord": {
+        "lat": 5.41607,
+        "lng": 100.27539
+    },
+    "opener_cell": {
+        "anchor_label": "Air Itam",
+        "jittered_coord": {
+            "lat": 5.41607,
+            "lng": 100.27539
+        },
+        "menu": [
+            {
+                "name": "Sri Aruloli Thirumurugan Temple",
+                "type": "SEE",
+                "description": "A small Hindu temple that is also one of the oldest in Penang.",
+                "alt": null,
+                "address": null,
+                "lat": 5.425284,
+                "lng": 100.268172,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Penang Hill",
+                "type": "DO",
+                "description": "A hill station established by the British, arguably the best views of George Town and the Malacca Strait can be found here, especially at night. Most people take the funicular rail to the top of the hill. The trains, upgraded in 2011, lift you out of the heat and humidity of the coastal plain and up to a fabulous view and cool breezes, taking around 10min to the top. Those who are adventurous and fit have the choice of hiking to the top of the hill, taking around 2-3h. Trails start around the Botanical Gardens at the Moon Gate near the Botanical Gardens, inside the Gardens just before the reservoir, or along the boring paved road next to the entrance of the Gardens. When you reach the summit, you can walk around the hilltop, stop for tea, enjoy a leisurely lunch, buy a souvenir, try to photograph George Town and the Strait, or simply breathe deep lungfuls of cool, clean hill air. Can be very crowded during weekends.",
+                "alt": "Bukit Bendera",
+                "address": "Jl Bukit Bendera",
+                "lat": 5.408662,
+                "lng": 100.277154,
+                "directions": "Bus 204, last stop",
+                "hours": "Ticket counter hours: M-F 06:30-21:00, Sa Su 06:30-22:00 (Last train to base 1h after counter closes)",
+                "price": "Funicular fare Malaysians/Foreigners: Adult RM12/30, Child RM6/15 (Fast lane tickets available for about double the price)",
+                "wikidata": null
+            },
+            {
+                "name": "Air Itam Market",
+                "type": "BUY",
+                "description": "The main market within Air Itam, selling almost fresh produce, clothing and other products. The market spills out beyond the main market building and runs along Jl Air Itam. There are also a variety of hawker stalls scattered throughout.",
+                "alt": "Pasar Awam Air Itam",
+                "address": "Cnr Jl Pasar and Jl Air Itam",
+                "lat": 5.40107,
+                "lng": 100.27811,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Astaka Bukit Bendera",
+                "type": "EAT",
+                "description": "A modern multi-storey hawker centre located at the top of Penang Hill. The hawkers sell some decent local cuisine that you typically see around Penang, with a slight inflation on the price.",
+                "alt": null,
+                "address": "Penang Hill Complex, Jl Stesen Bukit Bendera",
+                "lat": 5.424486,
+                "lng": 100.268853,
+                "directions": null,
+                "hours": "09:00-18:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Air Itam Dam",
+                "type": "SEE",
+                "description": "This was the first dam to be built on the island and is popular with locals as a picnic spot and jogging. The views of George Town at the crest of the dam are spectacular and rival Penang Hill. To reach the Dam you will require your own form of transport. Many locals walk or cycle up to the dam, taking around 40 minutes on foot from the Air Itam town centre.",
+                "alt": null,
+                "address": "Jl Balik Pulau",
+                "lat": 5.39584,
+                "lng": 100.26327,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sister's Curry Mee",
+                "type": "EAT",
+                "description": "A hawker stall that is popular among locals and run by two elderly sisters, selling Curry Mee.",
+                "alt": null,
+                "address": null,
+                "lat": 5.400358,
+                "lng": 100.278168,
+                "directions": null,
+                "hours": "08:00-12:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jade Emperor's Pavilion",
+                "type": "SEE",
+                "description": "A Taoist temple located near the foot of Penang Hill dedicated to the Jade Emperor, one of the most important figures in Taoism. The current temple dates back to 1905, with a former temple existing on the grounds since 1869. The temple underwent restoration in 2002. During the Jade Emperor's Birthday, the 9th day of Chinese New Year, throngs of pilgrims come to visit and pray here.",
+                "alt": "Thni Kong Tnua",
+                "address": "Lorong Pokok Celi",
+                "lat": 5.4097,
+                "lng": 100.2772,
+                "directions": "Bus 204, last stop",
+                "hours": null,
+                "price": "Free, donations welcome",
+                "wikidata": null
+            },
+            {
+                "name": "War Memorial Park",
+                "type": "SEE",
+                "description": "A small park that is dedicated to the fallen of World War II.",
+                "alt": null,
+                "address": "Cnr Jl Bukit Bendera & Jl Paya Terubong",
+                "lat": 5.405645,
+                "lng": 100.282639,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kek Lok Si Temple",
+                "type": "SEE",
+                "description": "An impressive and expansive hillside temple complex, reputed to be the largest Buddhist temple in South-east Asia. Much of the temple is free and you could easily spend a few hours exploring the halls and shrines. Within the temple complex is the Pagoda of Ten Thousand Buddhas, or Ban Po Thar, which is part of a separate paid area. The pagoda, completed in 1930, is styled with Khmer, Thai and Chinese influence and is one of the main attractions of the temple. A mini funicular train can take visitors to the summit of the complex where there is a giant, one hundred foot high, bronze statue of Kuan Yin, the Goddess of Mercy, unveiled in 2002. The world's largest pavilion (two hundred foot high) was completed in 2009 to shelter it from the sun. There is a Koi carp pond and well manicured gardens, along with a few more temples. Views from the summit are impressive and are worth the trip up. One unfortunate side of the temple is that it reeks of commercialism with stalls scattered throughout, including in prayer halls, selling trinkets and junk. The temple is popular with pilgrims during the weekend. During the fifteen days of Chinese New Year the temple is colourfully lit with thousands of lanterns and remains open until late. If you are in Penang at this time the temple is worthy of a night visit after 19:20. Chinese history buffs should look out for the 大雄寶殿 plaque in the temple's main prayer hall, which was presented to it by Emperor Guangxu of China, and the 海天佛地 plaque in the archway in front of the pagoda, which was presented by Empress Dowager Cixi. There is also a 勿忘故國 carving on a rock in the handwriting of Kang Youwei, who had personally visited the temple.",
+                "alt": null,
+                "address": "1 Tokong Kek Lok Si, off Jl Balik Pulau",
+                "lat": 5.400131,
+                "lng": 100.274222,
+                "directions": "Bus 203, last stop",
+                "hours": "Daily 07:00-21:00, Chinese New Year 09:00-23:00, funicular 09:00-18:00",
+                "price": "Free, Entry to Pagoda of Ten Thousand Buddhas: RM6, Funicular train charge: RM6",
+                "wikidata": null
+            },
+            {
+                "name": "Penang Hill Mosque",
+                "type": "SEE",
+                "description": "A simple but ornate mosque located at the top of Penang Hill.",
+                "alt": "Masjid Bukit Bendera",
+                "address": null,
+                "lat": 5.424657,
+                "lng": 100.268123,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Sri Aruloli Thirumurugan Temple",
+                "type": "SEE",
+                "description": "A small Hindu temple that is also one of the oldest in Penang.",
+                "alt": null,
+                "address": null,
+                "lat": 5.425284,
+                "lng": 100.268172,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Penang Hill",
+                "type": "DO",
+                "description": "A hill station established by the British, arguably the best views of George Town and the Malacca Strait can be found here, especially at night. Most people take the funicular rail to the top of the hill. The trains, upgraded in 2011, lift you out of the heat and humidity of the coastal plain and up to a fabulous view and cool breezes, taking around 10min to the top. Those who are adventurous and fit have the choice of hiking to the top of the hill, taking around 2-3h. Trails start around the Botanical Gardens at the Moon Gate near the Botanical Gardens, inside the Gardens just before the reservoir, or along the boring paved road next to the entrance of the Gardens. When you reach the summit, you can walk around the hilltop, stop for tea, enjoy a leisurely lunch, buy a souvenir, try to photograph George Town and the Strait, or simply breathe deep lungfuls of cool, clean hill air. Can be very crowded during weekends.",
+                "alt": "Bukit Bendera",
+                "address": "Jl Bukit Bendera",
+                "lat": 5.408662,
+                "lng": 100.277154,
+                "directions": "Bus 204, last stop",
+                "hours": "Ticket counter hours: M-F 06:30-21:00, Sa Su 06:30-22:00 (Last train to base 1h after counter closes)",
+                "price": "Funicular fare Malaysians/Foreigners: Adult RM12/30, Child RM6/15 (Fast lane tickets available for about double the price)",
+                "wikidata": null
+            },
+            {
+                "name": "Air Itam Market",
+                "type": "BUY",
+                "description": "The main market within Air Itam, selling almost fresh produce, clothing and other products. The market spills out beyond the main market building and runs along Jl Air Itam. There are also a variety of hawker stalls scattered throughout.",
+                "alt": "Pasar Awam Air Itam",
+                "address": "Cnr Jl Pasar and Jl Air Itam",
+                "lat": 5.40107,
+                "lng": 100.27811,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Astaka Bukit Bendera",
+                "type": "EAT",
+                "description": "A modern multi-storey hawker centre located at the top of Penang Hill. The hawkers sell some decent local cuisine that you typically see around Penang, with a slight inflation on the price.",
+                "alt": null,
+                "address": "Penang Hill Complex, Jl Stesen Bukit Bendera",
+                "lat": 5.424486,
+                "lng": 100.268853,
+                "directions": null,
+                "hours": "09:00-18:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Air Itam Dam",
+                "type": "SEE",
+                "description": "This was the first dam to be built on the island and is popular with locals as a picnic spot and jogging. The views of George Town at the crest of the dam are spectacular and rival Penang Hill. To reach the Dam you will require your own form of transport. Many locals walk or cycle up to the dam, taking around 40 minutes on foot from the Air Itam town centre.",
+                "alt": null,
+                "address": "Jl Balik Pulau",
+                "lat": 5.39584,
+                "lng": 100.26327,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sister's Curry Mee",
+                "type": "EAT",
+                "description": "A hawker stall that is popular among locals and run by two elderly sisters, selling Curry Mee.",
+                "alt": null,
+                "address": null,
+                "lat": 5.400358,
+                "lng": 100.278168,
+                "directions": null,
+                "hours": "08:00-12:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jade Emperor's Pavilion",
+                "type": "SEE",
+                "description": "A Taoist temple located near the foot of Penang Hill dedicated to the Jade Emperor, one of the most important figures in Taoism. The current temple dates back to 1905, with a former temple existing on the grounds since 1869. The temple underwent restoration in 2002. During the Jade Emperor's Birthday, the 9th day of Chinese New Year, throngs of pilgrims come to visit and pray here.",
+                "alt": "Thni Kong Tnua",
+                "address": "Lorong Pokok Celi",
+                "lat": 5.4097,
+                "lng": 100.2772,
+                "directions": "Bus 204, last stop",
+                "hours": null,
+                "price": "Free, donations welcome",
+                "wikidata": null
+            },
+            {
+                "name": "War Memorial Park",
+                "type": "SEE",
+                "description": "A small park that is dedicated to the fallen of World War II.",
+                "alt": null,
+                "address": "Cnr Jl Bukit Bendera & Jl Paya Terubong",
+                "lat": 5.405645,
+                "lng": 100.282639,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kek Lok Si Temple",
+                "type": "SEE",
+                "description": "An impressive and expansive hillside temple complex, reputed to be the largest Buddhist temple in South-east Asia. Much of the temple is free and you could easily spend a few hours exploring the halls and shrines. Within the temple complex is the Pagoda of Ten Thousand Buddhas, or Ban Po Thar, which is part of a separate paid area. The pagoda, completed in 1930, is styled with Khmer, Thai and Chinese influence and is one of the main attractions of the temple. A mini funicular train can take visitors to the summit of the complex where there is a giant, one hundred foot high, bronze statue of Kuan Yin, the Goddess of Mercy, unveiled in 2002. The world's largest pavilion (two hundred foot high) was completed in 2009 to shelter it from the sun. There is a Koi carp pond and well manicured gardens, along with a few more temples. Views from the summit are impressive and are worth the trip up. One unfortunate side of the temple is that it reeks of commercialism with stalls scattered throughout, including in prayer halls, selling trinkets and junk. The temple is popular with pilgrims during the weekend. During the fifteen days of Chinese New Year the temple is colourfully lit with thousands of lanterns and remains open until late. If you are in Penang at this time the temple is worthy of a night visit after 19:20. Chinese history buffs should look out for the 大雄寶殿 plaque in the temple's main prayer hall, which was presented to it by Emperor Guangxu of China, and the 海天佛地 plaque in the archway in front of the pagoda, which was presented by Empress Dowager Cixi. There is also a 勿忘故國 carving on a rock in the handwriting of Kang Youwei, who had personally visited the temple.",
+                "alt": null,
+                "address": "1 Tokong Kek Lok Si, off Jl Balik Pulau",
+                "lat": 5.400131,
+                "lng": 100.274222,
+                "directions": "Bus 203, last stop",
+                "hours": "Daily 07:00-21:00, Chinese New Year 09:00-23:00, funicular 09:00-18:00",
+                "price": "Free, Entry to Pagoda of Ten Thousand Buddhas: RM6, Funicular train charge: RM6",
+                "wikidata": null
+            },
+            {
+                "name": "Penang Hill Mosque",
+                "type": "SEE",
+                "description": "A simple but ornate mosque located at the top of Penang Hill.",
+                "alt": "Masjid Bukit Bendera",
+                "address": null,
+                "lat": 5.424657,
+                "lng": 100.268123,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing about your day, like a note to yourself — not a diary and not every detail. A few stops, in your own plain words: enough that someone reading it could picture where you'd been.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Malaysia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Penang Strait — The Penang Strait is an 11-kilometre-wide (6.8 mi) strait that separates Penang Island from mainland Malay Peninsula. Penang Island is to the west of the channel, while Seberang Perai, the mainland half of the State of Penang, is to the east.\n- Penang Islamic Museum — The Penang Islamic Museum (Malay: Muzium Islam Pulau Pinang) is a museum about Islam in George Town, Penang, Malaysia.\n- Cenotaph, Penang — The Cenotaph is a war memorial in George Town within the Malaysian state of Penang. Constructed in 1929, the memorial commemorates Allied servicemen who lost their lives during World War I. Located at the city's Esplanade, it serves as a venue for Remembrance Day ceremonies.\n- Komtar Skywalk — The Komtar Skywalk is the highest outdoor glass sky walk in Malaysia. It is located at the top of Komtar, the tallest skyscraper in George Town, Penang. The horseshoe-shaped cantilever bridge with a glass walkway sits at an elevation of 248.\n- Sia Boey Urban Archaeological Park — The Sia Boey Urban Archaeological Park, also colloquially known as the Sia Boey, is an urban archaeology park within the city of George Town in the Malaysian state of Penang. Located at Prangin Road, it is touted as the first Urban Archaeological Park in the country. The Sia Boey Urban Archaeological Park contains various recreational amenities, such as a koi fish-filled revitalised Prangin Canal, aged-old trees and a playground for the kids, all of which are open to the public.\n- Sri Aruloli Thirumurugan Temple — A small Hindu temple that is also one of the oldest in Penang.\n- Penang Hill — A hill station established by the British, arguably the best views of George Town and the Malacca Strait can be found here, especially at night. Most people take the funicular rail to the top of the hill. The trains, upgraded in 2011, lift you out of the heat and humidity of the coastal plain and up to a fabulous view and cool breezes, taking around 10min to the top.\n- Air Itam Market — The main market within Air Itam, selling almost fresh produce, clothing and other products. The market spills out beyond the main market building and runs along Jl Air Itam. There are also a variety of hawker stalls scattered throughout.\n- Air Itam Dam — This was the first dam to be built on the island and is popular with locals as a picnic spot and jogging. The views of George Town at the crest of the dam are spectacular and rival Penang Hill. To reach the Dam you will require your own form of transport. Many locals walk or cycle up to the dam, taking around 40 minutes on foot from the Air Itam town centre.\n- Jade Emperor's Pavilion — A Taoist temple located near the foot of Penang Hill dedicated to the Jade Emperor, one of the most important figures in Taoism. The current temple dates back to 1905, with a former temple existing on the grounds since 1869. The temple underwent restoration in 2002. During the Jade Emperor's Birthday, the 9th day of Chinese New Year, throngs of pilgrims come to visit and pray here.\n- War Memorial Park — A small park that is dedicated to the fallen of World War II.\n- Kek Lok Si Temple — An impressive and expansive hillside temple complex, reputed to be the largest Buddhist temple in South-east Asia. Much of the temple is free and you could easily spend a few hours exploring the halls and shrines. Within the temple complex is the Pagoda of Ten Thousand Buddhas, or Ban Po Thar, which is part of a separate paid area.\n- Penang Hill Mosque — A simple but ornate mosque located at the top of Penang Hill.\n\nPlaces you could eat and drink:\n- Astaka Bukit Bendera — A modern multi-storey hawker centre located at the top of Penang Hill. The hawkers sell some decent local cuisine that you typically see around Penang, with a s\n- Sister's Curry Mee — A hawker stall that is popular among locals and run by two elderly sisters, selling Curry Mee.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- overcast\n- thunderstorm over the day\n- 26°C now, feels like 30°C\n- high 28°C, low 23°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 126744,
+                "text": "I ate at Astaka Bukit Bendera, the hawker centre at the top of Penang Hill. The weather was already overcast and the thunderstorm had started, but it was cool enough to sit outside. The air was thick with the smell of hot food and the sound of people chatting and laughing.\n\nNext, I visited the Penang Islamic Museum. The museum was impressive, with a wide variety of exhibits about Islam, including historical artifacts and photographs. The museum was well-organized and informative, and I learned a lot about the religion and its history.\n\nFinally, I visited the War Memorial Park. The park was quiet and peaceful, with a variety of monuments and memorials dedicated to the fallen soldiers of World War I and II. I took a moment to reflect on the sacrifices made by these men and women, and I felt a deep sense of respect and gratitude for their bravery.",
+                "duration_ms": 4565,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 10,
+                    "words": 151,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q3045413",
+                "category": "body of water",
+                "label": "Penang Strait",
+                "title": "Penang Strait",
+                "sitelinks": 11,
+                "km": 12.1,
+                "description": "The Penang Strait is an 11-kilometre-wide (6.8 mi) strait that separates Penang Island from mainland Malay Peninsula. Penang Island is to the west of the channel, while Seberang Perai, the mainland half of the State of Penang, is to the east. The northern and southern ends of the channel join the Strait of Malacca, one of the world's busiest maritime routes. The strait provides deepwater passage to the Port of Penang, which is located in Butterworth in Seberang Perai. In addition, Swettenham Pier in George Town, Penang's capital city that is situated on Penang Island, is a popular destination for cruise ships, serving as one of the major entry points into Penang. Since the foundation of Penang as a trading outpost of the British Empire in 1786, the Penang Strait has historically been a busy shipping route."
+            },
+            {
+                "qid": "Q7393361",
+                "category": "museum",
+                "label": "Penang Islamic Museum",
+                "title": "Penang Islamic Museum",
+                "sitelinks": 8,
+                "km": 6.7,
+                "description": "The Penang Islamic Museum (Malay: Muzium Islam Pulau Pinang) is a museum about Islam in George Town, Penang, Malaysia."
+            },
+            {
+                "qid": "Q23073292",
+                "category": "monument",
+                "label": "Cenotaph, Penang",
+                "title": "The Cenotaph, Penang",
+                "sitelinks": 5,
+                "km": 7.4,
+                "description": "The Cenotaph is a war memorial in George Town within the Malaysian state of Penang. Constructed in 1929, the memorial commemorates Allied servicemen who lost their lives during World War I. Located at the city's Esplanade, it serves as a venue for Remembrance Day ceremonies."
+            },
+            {
+                "qid": "Q29341922",
+                "category": "tourist attraction",
+                "label": "Komtar Skywalk",
+                "title": "Komtar Skywalk",
+                "sitelinks": 3,
+                "km": 6.0,
+                "description": "The Komtar Skywalk is the highest outdoor glass sky walk in Malaysia. It is located at the top of Komtar, the tallest skyscraper in George Town, Penang. The horseshoe-shaped cantilever bridge with a glass walkway sits at an elevation of 248.7 metres (816 ft) above ground. Launched in 2016, the Komtar Skywalk, also known as the Rainbow Skywalk, was part of the major facelift of Komtar undertaken by Only World Group, a local private limited firm specialising in food and beverages. The U-shaped 16 metre-long glass walkway offers visitors an unimpeded panoramic view of the cityscape of George Town, its surrounding suburbs such as Tanjung Tokong, Pulau Tikus and , and the Penang Hill."
+            },
+            {
+                "qid": "Q110916772",
+                "category": "archaeological site",
+                "label": "Sia Boey Urban Archaeological Park",
+                "title": "Sia Boey Urban Archaeological Park",
+                "sitelinks": 3,
+                "km": 6.5,
+                "description": "The Sia Boey Urban Archaeological Park, also colloquially known as the Sia Boey, is an urban archaeology park within the city of George Town in the Malaysian state of Penang. Located at Prangin Road, it is touted as the first Urban Archaeological Park in the country. The Sia Boey Urban Archaeological Park contains various recreational amenities, such as a koi fish-filled revitalised Prangin Canal, aged-old trees and a playground for the kids, all of which are open to the public. The park is maintained by the Penang Development Corporation. The cost of diverting and restoring the old canal, as well as the construction of the new canal and \"archaeological\" works, was RM9.1 million ringgit, while the Old Prangin Market was being restored at a cost of RM5.1 million."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q1150673",
+                "category": "landform",
+                "label": "Penang Island",
+                "title": "Penang Island",
+                "sitelinks": 36,
+                "km": 4.4,
+                "description": "Penang Island is the main constituent island of the Malaysian state of Penang. It is located off the western coast of Peninsular Malaysia by the Malacca Strait, with the Penang Strait separating the island from Seberang Perai on the mainland. The 295 km2 (114 sq mi) island makes up approximately 28% of Penang's total land mass and is home to about 45% of the state's population as of 2020. The entire island falls under the city of George Town, which also administers the surrounding islets."
+            },
+            {
+                "qid": "Q822518",
+                "category": "religious building",
+                "label": "Kek Lok Si",
+                "title": "Kek Lok Si",
+                "sitelinks": 19,
+                "km": 2.0,
+                "description": "The Kek Lok Si Temple (simplified Chinese: 极乐寺; traditional Chinese: 極樂寺) is a Buddhist temple in George Town in the Malaysian state of Penang. Located at Ayer , it is the largest Buddhist temple in Malaysia and an important pilgrimage centre for Buddhists from Hong Kong, the Philippines, Singapore and other parts of Southeast Asia. The entire complex of temples was built over a period from 1890 to 1930, an inspirational initiative of Beow Lean, the abbot. The main feature of the complex is the seven-story Ten Thousand Buddhas Pagoda commissioned by the late Thai king Rama VI, featuring 10,000 alabaster and bronze statues of Buddha and the 36.57-metre-tall (120 ft) bronze statue of Guanyin (Kuan Yin), the Goddess of Mercy. The 10,000 Buddhas concept belongs to the Chinese Mahāyāna school of Buddhism while Rama VI was king over a Theravāda country and Buddhist tradition. Mahayana Buddhism, Theravada Buddhism, and traditional Chinese rituals blend into a harmonious whole, both in the temple architecture and artwork as well as in the daily activities of worshippers."
+            },
+            {
+                "qid": "Q7162231",
+                "category": "park / protected area",
+                "label": "Penang National Park",
+                "title": "Penang National Park",
+                "sitelinks": 11,
+                "km": 9.3,
+                "description": "Penang National Park (Malay: Taman Negara Pulau Pinang; تامن نݢارا ڤولاو ڤينڠ; Chinese: 槟城国家公园; Bīnchéng guójiā gōngyuán; Tamil: பினாங்கு தேசியப் பூங்காக்கள்; Piṉāṅku tēciyap pūṅkākkaḷ) is a national park in northwestern Malaysia that spans 1,213 ha of land and sea and is used by scientists, researchers, and nature lovers to explore its natural treasures. Previously known as the Pantai Acheh Forest Reserve, it was declared the Penang National Park in April 2003. The site, located at the northwestern tip of Penang Island, is known to harbour 417 flora and 143 fauna species. Penang National Park is the first protected area legally gazetted under Malaysia's National Park Act of 1980, signifying the state and federal governments' environmental protection efforts. It was established to preserve flora and fauna as well as objects with geological, archaeological, historical, ethnological, scientific, and scenic interests. Natural attractions of the park include hill/lowland dipterocarp forests, mangrove forest, sandy beach habitats, a seasonal meromictic lake, and open coastal seas. Stands of seraya (Shorea curtisii) trees, a common feature of coastal dipterocarp forests, can be seen on steep slopes around Muka Head. There are over 1,000 species of plants recorded, dominated by the families Dipterocarpaceae, Leguminosae, Apocynaceae, Anacardiaceae, Euphorbiaceae, and Moraceae."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

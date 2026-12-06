@@ -1,0 +1,199 @@
+
+==============================================================================
+baseline  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Budapest                                       132    3/3     4    4.8 km         43%
+Tallinn                                         38    3/4    14    7.6 km         18%
+Kraainem                                        24    3/4    10    9.3 km         23%
+Vientiane                                       22    1/2    16    5.8 km          6%
+Semarang                                        15    2/3    13    4.2 km         13%
+Visegrád                                        11    1/3    14   12.3 km          7%
+Canberra/Tuggeranong and Country ACT             5    1/3     1   14.9 km         50%
+Chicago/Loop                                     5    3/3     0   13.4 km        100%
+Igls                                             4    2/3     4    5.6 km         33%
+Xi'an                                            4    0/3     2         —          0%
+Air Itam                                         3    2/4     0    6.7 km        100%
+Bandung/North                                    3    2/3     5   11.6 km         29%
+Walt Disney World                                3    0/3     3         —          0%
+Putnok                                           2    0/1     2         —          0%
+Uppsala                                          2    0/3     3         —          0%
+Sheffield                                        2    1/3     3   10.6 km         25%
+Walnut Creek                                     2    2/3     1   13.6 km         67%
+Hong Kong/Kowloon                                2    2/3     2    4.5 km         50%
+Stockholm                                        2    1/3     2    3.2 km         33%
+Nairobi                                          2    2/3     2    1.2 km         50%
+Columbia (South Carolina)                        2    2/3     1    3.9 km         67%
+Barentsburg                                      2    0/2     8         —          0%
+Bangkok/Ratchadaphisek                           1    2/3     1    8.1 km         67%
+Bangkok/Siam Square                              1    2/3     1    3.7 km         67%
+Gaspé                                            1    1/2     2   12.3 km         33%
+Cheyenne                                         1    0/2     5         —          0%
+Tokyo/Asakusa                                    1    1/2     2    5.4 km         33%
+San Francisco/Haight                             1    0/3     3         —          0%
+Seoul/Yongsan                                    1    0/3     2         —          0%
+Colonia                                          1    0/2     2         —          0%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                        13/30
+openers naming a pin >5 km away                 14/30
+openers >50% off-anchor                          6/30
+
+5-grams shared by 2+ games: 153   ·   by 3+ games: 60   (n=30 — NOT comparable across batch sizes)
+   11/30 games: "i started my day at"
+   10/30 games: "started my day at the"
+   10/30 games: "day i went to the"
+   7/30 games: "was a good day i"
+   7/30 games: "today was a good day"
+   7/30 games: "today was a clear day"
+   7/30 games: "overcast over the day i"
+   7/30 games: "i saw a lot of"
+   6/30 games: "today was a sunday september"
+   6/30 games: "i felt a sense of"
+
+==============================================================================
+sampled  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Bangkok/Ratchadaphisek                         201    2/3     1    8.1 km         67%
+Tokyo/Asakusa                                   50    1/2    11    5.4 km          8%
+Chicago/Loop                                    36    2/3     0    3.3 km        100%
+Bangkok/Siam Square                              5    2/3     2    3.7 km         50%
+Bandung/North                                    5    2/3     5   11.6 km         29%
+Visegrád                                         4    2/3     1   12.3 km         67%
+Xi'an                                            4    0/3     3         —          0%
+Barentsburg                                      4    0/2     2         —          0%
+Air Itam                                         3    2/4     0    6.7 km        100%
+Kraainem                                         3    3/4     2    9.3 km         60%
+Seoul/Yongsan                                    3    2/3     1    4.1 km         67%
+Tallinn                                          2    0/4     1         —          0%
+Uppsala                                          2    0/3     3         —          0%
+San Francisco/Haight                             2    1/3     2    1.2 km         33%
+Stockholm                                        2    1/3     1    3.2 km         50%
+Columbia (South Carolina)                        2    2/3     1    3.9 km         67%
+Semarang                                         2    3/3     3    4.2 km         50%
+Walt Disney World                                2    1/3     2   15.0 km         33%
+Igls                                             1    1/3     3    5.6 km         25%
+Putnok                                           1    1/1     3    8.5 km         25%
+Canberra/Tuggeranong and Country ACT             1    2/3     1   13.9 km         67%
+Vientiane                                        1    1/2     2    5.8 km         33%
+Gaspé                                            1    1/2     2    3.0 km         33%
+Sheffield                                        1    0/3     3         —          0%
+Cheyenne                                         1    0/2     3         —          0%
+Walnut Creek                                     1    0/3     3         —          0%
+Hong Kong/Kowloon                                1    3/3     0    6.5 km        100%
+Budapest                                         1    1/3     2    4.8 km         33%
+Nairobi                                          1    3/3     3   11.1 km         50%
+Colonia                                          1    1/2     3    4.2 km         25%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                        11/30
+openers naming a pin >5 km away                 13/30
+openers >50% off-anchor                          9/30
+
+5-grams shared by 2+ games: 107   ·   by 3+ games: 31   (n=30 — NOT comparable across batch sizes)
+   9/30 games: "i felt a sense of"
+   6/30 games: "and i felt a sense"
+   4/30 games: "sense of peace and tranquility"
+   4/30 games: "sense of connection to the"
+   4/30 games: "learned a lot about the"
+   4/30 games: "it was a great day"
+   4/30 games: "felt a sense of peace"
+   4/30 games: "felt a sense of connection"
+   4/30 games: "day i went to the"
+   4/30 games: "a sense of peace and"
+
+==============================================================================
+sampled-rotate-no-short-note  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Vientiane                                       88    0/2    17         —          0%
+Kraainem                                        13    3/4    13    9.3 km         19%
+Putnok                                           3    0/1     3         —          0%
+Visegrád                                         2    0/3     3         —          0%
+Budapest                                         2    2/3     2    4.8 km         50%
+Nairobi                                          2    3/3     0   11.1 km        100%
+Columbia (South Carolina)                        2    2/3     1   12.7 km         67%
+Colonia                                          2    0/2     4         —          0%
+Walt Disney World                                2    1/3     3    4.1 km         25%
+Igls                                             1    1/3     1    5.6 km         50%
+Tallinn                                          1    1/4     4    0.5 km         20%
+Canberra/Tuggeranong and Country ACT             1    1/3     2   14.9 km         33%
+Bangkok/Ratchadaphisek                           1    2/3     1    8.1 km         67%
+Bangkok/Siam Square                              1    2/3     1    3.7 km         67%
+Xi'an                                            1    0/3     2         —          0%
+Gaspé                                            1    0/2     3         —          0%
+Uppsala                                          1    0/3     2         —          0%
+Sheffield                                        1    0/3     4         —          0%
+Cheyenne                                         1    0/2     3         —          0%
+Tokyo/Asakusa                                    1    0/2     2         —          0%
+Air Itam                                         1    1/4     4    6.5 km         20%
+Bandung/North                                    1    0/3     3         —          0%
+Walnut Creek                                     1    1/3     3   13.6 km         25%
+San Francisco/Haight                             1    1/3     2    4.5 km         33%
+Hong Kong/Kowloon                                1    1/3     3    4.5 km         25%
+Stockholm                                        1    2/3     3    3.2 km         40%
+Seoul/Yongsan                                    1    0/3     3         —          0%
+Chicago/Loop                                     1    1/3     2    3.3 km         33%
+Barentsburg                                      1    0/2     2         —          0%
+Semarang                                         1    1/3     2    4.2 km         33%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         3/30
+openers naming a pin >5 km away                  8/30
+openers >50% off-anchor                          4/30
+
+5-grams shared by 2+ games: 49   ·   by 3+ games: 17   (n=30 — NOT comparable across batch sizes)
+   9/30 games: "i felt a sense of"
+   5/30 games: "finally i headed to the"
+   4/30 games: "spent the afternoon exploring the"
+   4/30 games: "i spent the afternoon exploring"
+   4/30 games: "felt a sense of peace"
+   4/30 games: "and i felt a sense"
+   4/30 games: "a sense of peace and"
+   3/30 games: "the sun began to set"
+   3/30 games: "that i headed to the"
+   3/30 games: "sun began to set i"
+
+==============================================================================
+PAIRED — frame / farthest-pin-named / pins-named:menu-named
+==============================================================================
+anchor                                          baseline               sampled  sampled-rotate-no-sh
+----------------------------------------------------------------------------------------------------
+Air Itam                                      f3 7km 2:0            f3 7km 2:0            f1 6km 1:4  <<
+Bandung/North                                f3 12km 2:5           f5 12km 2:5              f1 · 0:3  <<
+Bangkok/Ratchadaphisek                        f1 8km 2:1          f201 8km 2:1            f1 8km 2:1  <<
+Bangkok/Siam Square                           f1 4km 2:1            f5 4km 2:2            f1 4km 2:1  <<
+Barentsburg                                     f2 · 0:8              f4 · 0:2              f1 · 0:2  <<
+Budapest                                    f132 5km 3:4            f1 5km 1:2            f2 5km 2:2  <<
+Canberra/Tuggeranong and Country A           f5 15km 1:1           f1 14km 2:1           f1 15km 1:2  <<
+Cheyenne                                        f1 · 0:5              f1 · 0:3              f1 · 0:3  <<
+Chicago/Loop                                 f5 13km 3:0           f36 3km 2:0            f1 3km 1:2  <<
+Colonia                                         f1 · 0:2            f1 4km 1:3              f2 · 0:4  <<
+Columbia (South Carolina)                     f2 4km 2:1            f2 4km 2:1           f2 13km 2:1  <<
+Gaspé                                        f1 12km 1:2            f1 3km 1:2              f1 · 0:3  <<
+Hong Kong/Kowloon                             f2 4km 2:2            f1 6km 3:0            f1 4km 1:3  <<
+Igls                                          f4 6km 2:4            f1 6km 1:3            f1 6km 1:1  <<
+Kraainem                                    f24 9km 3:10            f3 9km 3:2          f13 9km 3:13  <<
+Nairobi                                       f2 1km 2:2           f1 11km 3:3           f2 11km 3:0  <<
+Putnok                                          f2 · 0:2            f1 8km 1:3              f3 · 0:3  <<
+San Francisco/Haight                            f1 · 0:3            f2 1km 1:2            f1 4km 1:2  <<
+Semarang                                    f15 4km 2:13            f2 4km 3:3            f1 4km 1:2  <<
+Seoul/Yongsan                                   f1 · 0:2            f3 4km 2:1              f1 · 0:3  <<
+Sheffield                                    f2 11km 1:3              f1 · 0:3              f1 · 0:4  <<
+Stockholm                                     f2 3km 1:2            f2 3km 1:1            f1 3km 2:3  <<
+Tallinn                                     f38 8km 3:14              f2 · 0:1            f1 0km 1:4  <<
+Tokyo/Asakusa                                 f1 5km 1:2          f50 5km 1:11              f1 · 0:2  <<
+Uppsala                                         f2 · 0:3              f2 · 0:3              f1 · 0:2  <<
+Vientiane                                   f22 6km 1:16            f1 6km 1:2            f88 · 0:17  <<
+Visegrád                                   f11 12km 1:14           f4 12km 2:1              f2 · 0:3  <<
+Walnut Creek                                 f2 14km 2:1              f1 · 0:3           f1 14km 1:3  <<
+Walt Disney World                               f3 · 0:3           f2 15km 1:2            f2 4km 1:3  <<
+Xi'an                                           f4 · 0:2              f4 · 0:3              f1 · 0:2  <<
+----------------------------------------------------------------------------------------------------
+named a pin >5 km                                  14/30                 13/30                  8/30
+frame 3x+                                          13/30                 11/30                  3/30
+COST · openers naming ANY pin                      21/30                 23/30                 17/30
+COST · pins named, total                           39/30                 40/30                 26/30
+COST · menu items named, total                    128/30                 69/30                 98/30
+worst frame in the batch                             132                   201                    88

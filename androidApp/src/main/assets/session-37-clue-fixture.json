@@ -1,0 +1,261 @@
+{
+  "captured_at": "2026-06-28T08:07:03Z",
+  "source_batch_id": "session-31-opener-appetiteform-20260628-0807",
+  "source_prompt_strategy": "gemma4-e2b-temp08-opener-writer-v4-appetite-form",
+  "openers": [
+    {
+      "opener_cell_id": "BristolHarbourside-j1",
+      "anchor_label": "Bristol harbourside",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 51.45,
+        "lng": -2.598
+      },
+      "menu": [
+        "M Shed Museum",
+        "Arnolfini Gallery",
+        "St Mary Redcliffe Church",
+        "Clifton and Durdham Downs",
+        "Suspension Bridge",
+        "Bristol Zoo",
+        "Red Lodge",
+        "The Louisiana",
+        "Odeon Cinema",
+        "Slow Food Market",
+        "Sunday Market at theTobacco Factory",
+        "St Nicholas Market",
+        "Doms Coffee House"
+      ],
+      "opener_text": "The Slow Food Market was a riot of colours and smells, all stalls piled high with things that looked like they’d been grown just yesterday. I stopped at a stall selling preserved lemons, the brine sharp and salty, and watched a vendor meticulously arrange dried figs in a terracotta bowl. I picked up a chunk of dark bread, the crust hard enough to crack, and tasted it.\n\nNext, I moved towards the Tobacco Factory. The Sunday Market there was louder, more chaotic. I navigated through stalls selling anything from hand-thrown pottery to vintage textiles. I spent a good chunk of time just watching a woman barter over a bolt of indigo fabric, the way she held it out, the way the light caught the dye. I bought a small, chipped ceramic mug—it felt cool and uneven in my palm.\n\nSt Nicholas Market next. It was packed, a dense collection of food vendors and people moving in streams. I found a little stand selling smoked fish, the smell of the curing salt heavy in the air. I didn't linger much, just grabbed a small portion of something grilled on the spot, something that tasted intensely of smoke and sea salt.\n\nAfter that, the pull shifted inward. I found Doms Coffee House. It was quiet inside, the kind of space where you can hear the grinder whirring. I ordered a black coffee, the steam rising up and carrying the scent of dark roast and something earthy. I watched people read the newspapers spread across the wooden tables, the way they leaned in close to the paper. I kept my mug warm, just sitting there, feeling the heat against my fingers.\n\nI left Doms after an hour, the energy of the markets still humming under my skin, the taste of the smoked fish lingering. I walked back towards the docks, the damp brick of the warehouses feeling solid beneath my boots. I stopped by the edge where the harbour meets the road, just watching the boats come in, their nets draped over the gunwales, waiting for the next tide. The specific sound of a winch dragging in a line was the last thing I really registered before turning away.",
+      "identified_clues": [],
+      "picked_items": [
+        "Slow Food Market",
+        "Sunday Market at theTobacco Factory",
+        "St Nicholas Market",
+        "Doms Coffee House"
+      ],
+      "get_around": "===Maps=== Visit Bristol, the official tourism website for Bristol has maps of the city to download. Distinctive blue A3 tourist maps which cover the city centre, the Harbourside and Clifton, are available for free from locations such as libraries, shops, Temple Meads railway station, hotels and the YHA hostel. These really are excellent maps and you should obtain a copy or two. They indicate main streets, attractions, hotels and areas of the city in the central area and in Clifton. You can also buy commercially produced maps before you leave from sites such as Amazon. The pocket-sized \"Bristol Pop-Out Map\" is useful, as are the pocket-sized A-Z maps. Bristol is also home to a branch of Stanfords, a very large supplier of maps and tour guides (e.g. their store at Covent Garden in London is"
+    },
+    {
+      "opener_cell_id": "EdinburghOld-j1",
+      "anchor_label": "Edinburgh Old Town",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 55.9486,
+        "lng": -3.1903
+      },
+      "menu": [
+        "St Anthony's Chapel",
+        "Tron Kirk",
+        "National Library of Scotland",
+        "Gladstone's Land",
+        "Talbot Rice Gallery",
+        "St Cecilia's Hall",
+        "The Edinburgh Dungeon",
+        "Usher Hall",
+        "Scotch Whisky Experience",
+        "Armstrongs",
+        "Cadenhead's Whisky Shop",
+        "Red Door Gallery",
+        "The Witchery by the Castle"
+      ],
+      "opener_text": "I stood in St Anthony's Chapel, the stone cool under my palms as I traced the carvings on the damp wall. The way the light hit the faded fresco on the apse made the colours bleed a bit, showing the wear from centuries of breath. It felt like I was touching something that hadn't been touched in a long time.\n\nNext, I moved toward Tron Kirk. The interior was heavy, the dark wood smelling of old incense and beeswax. I watched the way the shadows fell across the worn pews, seeing the patterns left by countless people sitting there, listening to things long forgotten.\n\nThe National Library of Scotland was a different kind of weight. I didn't just look at the shelves; I ran my fingers over the spines, the leather cracked and softened from handling. I stopped at a section where the bindings were visibly brittle, the paper yellowed to the colour of old parchment. I pulled out a volume bound in dark, uneven cloth, the edges already frayed, and just held it, letting the silence of the room absorb the age.\n\nI headed up toward the Castle area. The Witchery was dark, the stone damp and slick with moss in the shadowed corners. I walked along the narrow passage, noticing how the masonry slumped where the mortar had given way. There was a specific kind of decay there, a slow surrender to the elements that was palpable.\n\nThen I found the Red Door Gallery. The space was brighter, but the pieces were all layered. I stopped at a small wooden sculpture, the paint chipped along the edges, revealing the raw wood underneath. I didn't linger on any one thing, just letting my eyes track the way the different eras of craftsmanship overlapped on the wall.\n\nI spent a long time just walking the cobbled street near the Castle, noticing how the stones shifted underfoot, the way the shadows of the tall tenements stretched and contracted across the uneven paving. The pull was always toward the texture of the history, the way the old building material felt under pressure.\n\nI stopped at a small doorway near the Royal Mile, just to hear the sound of a distant, muffled street musician playing a fiddle. It was a sharp, thin sound against the deep, resonant quiet of the stone buildings. I turned and walked away, the weight of the old layers still pressing in on my shoulders. The handle of the door I used to leave pulled back just a little further than before.",
+      "identified_clues": [],
+      "picked_items": [
+        "St Anthony's Chapel",
+        "Tron Kirk",
+        "National Library of Scotland",
+        "The Witchery by the Castle",
+        "Red Door Gallery"
+      ],
+      "get_around": "Walk: distances are short, but factor in the gradients, and streets that bridge Cowgate without an intersection. High Street, the upper part of Royal Mile, is a pedestrian zone. Frequent buses cross it north-south: at the top from Forrest Rd and George IV Bridge to descend the Mound into New Town, and at South Bridge towards Waverley station. See Edinburgh#Get around for using the buses. Bus 35 runs along Canongate the lower part every 30 min, from Heriot Watt University west edge of the city through Tolcross, Lauriston Place, Chambers St, South Bridge, Canongate, Holyrood Palace, Abbeyhill and north to Leith. Other services through Tolcross and Lauriston Place go over George IV Bridge to the Mound. Bus 2 runs from Hermiston west edge of the city every 20-30 min to Haymarket, Lothian Rd, G"
+    },
+    {
+      "opener_cell_id": "SnowdoniaLlanberis-j1",
+      "anchor_label": "Snowdonia / Llanberis",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 53.1162,
+        "lng": -4.1281
+      },
+      "menu": [
+        "Snowdon",
+        "Caernarfon castle",
+        "Llechwedd Slate Mines",
+        "Bala Lake Railway",
+        "Harlech",
+        "Ffestiniog Railway",
+        "Dolbadarn castle",
+        "Snowdon Mountain Railway",
+        "Talyllyn Railway",
+        "Llanberis Lake Railway",
+        "Dolwyddelan castle",
+        "River Tryweryn",
+        "Plas y Brenin"
+      ],
+      "opener_text": "The grit of the slope was under my boots as I started the climb up Snowdon. Not the summit push, but the initial scramble through the scree near the base, looking for something stuck in the loose rock. I found a shard of mica, dull and flat, catching the weak light of the morning. It was sharp, cold against my palm, and I kept it.\n\nNext, I moved towards the valley floor, drawn by the sound of rushing water. I followed the sound until I reached the River Tryweryn. I didn't just watch the flow; I knelt by the bank, feeling the slick, cold moss clinging to the stones where the current hit hardest. I picked up a piece of quartz; it was milky white, threaded with tiny, dark inclusions, and the texture felt rough and almost gritty under my fingers.\n\nThe air shifted when I got near the Llechwedd Slate Mines. The sound there was different—a heavy, echoing clang, the constant rush of machinery. I spent time near an old processing area where the slate had been broken. I found a piece of slate, thin and grey, but there was a vein of copper oxide clinging to the edge, a faint, almost orange sheen under the shadow of a dripping pipe. It felt sharp when I tapped it against a piece of rough, pitted stone.\n\nLater, I headed towards the railway area. The Llanberis Lake Railway. I walked along the edge of the trackbed, the ballast stones uneven under my worn shoes. I focused on the small details: a rusted bolt jutting out from a wooden sleeper, the way the dampness had eaten the paint on the metal rails, and the specific shade of rust on the coupling hook. I leaned against a retaining wall near the water, tracing the pattern of lichen growing on the damp stone, a pale, flaky green.\n\nThe late afternoon brought the quiet of Llanberis Lake. I walked around the perimeter of the lake, looking at the way the water settled against the dark, jagged shoreline. I found a small, smooth pebble near the water's edge—dark grey, polished by the constant flow. It was perfectly round, utterly devoid of any sharp edges, and I held it until the sun dipped low, the surface reflecting the fading light in a smear of dull silver.",
+      "identified_clues": [],
+      "picked_items": [
+        "Snowdon",
+        "Llechwedd Slate Mines",
+        "River Tryweryn",
+        "Llanberis Lake Railway"
+      ],
+      "get_around": "===Towns and villages=== Below are the principal towns and villages within and around the National Park. All the places listed have a variety of accommodation and other services. {| | *Aberdyfi *Bala *Bangor *Barmouth *Beddgelert *Bethesda *Betws-y-Coed *Blaenau Ffestiniog *Caernarfon || *Capel Curig *Conwy *Dinas Dinlle *Dolgellau *Harlech *Llanberis *Penmaenpool *Porthmadog *Rhyd Ddu *Tywyn | |} ===By train=== (See also Get in above for details of lines into and across North Wales) * The narrow-gauge Ffestiniog Railway connects the Cambrian Coast line at Porthmadog with the Conwy Valley line at Blaenau Ffestiniog * Another narrow gauge line, the Welsh Highland Railway connects Porthmadog to Caernarfon via Beddgelert, Rhyd Ddu and Waunfawr. ===By bus=== *Bws Gwynedd operates a network of "
+    },
+    {
+      "opener_cell_id": "LakeDistrict-j1",
+      "anchor_label": "Lake District / Keswick",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 54.6013,
+        "lng": -3.1372
+      },
+      "menu": [
+        "Retro Zone Museum",
+        "Keswick Brewery Tours",
+        "Keswick Museum & Art Gallery",
+        "Mirehouse House and Gardens",
+        "Derwent Pencil Museum",
+        "Threlkeld Quarry & Mining Museum",
+        "Catbells",
+        "Skiddaw",
+        "Grisedale Pike",
+        "George Fisher",
+        "Packhorse Court Shopping Centre",
+        "Lakeland Toys And Hobbies"
+      ],
+      "opener_text": "The tour at the Keswick Brewery was loud and smelled sharp, like hops and yeast. I stood in the space where they let you see the mash tun, the dark liquid swirling in the copper stills. It was busy, people talking over the hiss of the machinery, but I kept my eyes on the path out, toward the hills.\n\nAfter that, I walked up to Mirehouse House. The gardens were all clipped hedges and stone paths, the moss thick on the north-facing walls. I didn’t linger by the main house; I followed a narrow track that dipped down toward the lower bog, the ground becoming spongy under my boots. I found myself tracing the edge of a particular patch of wild heather near the old stone wall.\n\nThe next push was up to Catbells. The ascent wasn't a steady climb; it was a series of steep, uneven switchbacks carved into the moorland. The wind hit hard once I cleared the lower slopes, whipping the loose grit around my legs. I reached the summit just as the light started to turn that deep, bruised grey. I stopped by the stone railing, just to look over the expanse, the way the distant ridges looked like broken teeth.\n\nThen it was Skiddaw. That trip demanded a different kind of focus. The path immediately became rougher, exposed. I scrambled over scree near the tarns—the water was cold, dark, and tasted mineral. I kept my eyes on the next outcrop, the way the shadows pooled in the hollows. There was a section where the path narrowed to a sheer drop; I just moved, placing my weight carefully on the wet, jagged stone.\n\nI found myself pausing at a small, rocky ledge halfway up Skiddaw, just to check the angle of the next climb. The air got thin, sharp, carrying the smell of damp earth and something metallic from the exposed rock. I didn't think about the whole route, just the next foothold, the next move.\n\nFinally, the descent back down from Skiddaw was a different kind of movement—faster, less careful. I navigated the loose shale, the ground giving way under my weight, feeling the quickening rhythm of my steps matching the steepness of the terrain. I hit the valley floor near the road where I started, the change from the exposed heights to the sheltered valley floor hitting me hard.\n\nI stopped near a stone wall that separated the farm fields, just to lean against it. The stones were cool beneath my palm, rough and uneven, and I just stood there, letting the quiet settle in after the effort of the climb.",
+      "identified_clues": [],
+      "picked_items": [
+        "Keswick Brewery Tours",
+        "Mirehouse House and Gardens",
+        "Catbells",
+        "Skiddaw"
+      ],
+      "get_around": "Within town, distances are short so walking is easy. Buses run all over the Lake District from Keswick and these can make a good way to get out to or back from a day's walking destination. The Keswick Launch water taxis run on Derwentwater with both clockwise and anticlockwise routes serving seven jetties around the lake. thumb|300px|right|Thirlmere, a lake on the way to Keswick"
+    },
+    {
+      "opener_cell_id": "Whitstable-j1",
+      "anchor_label": "Whitstable",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 51.3614,
+        "lng": 1.0294
+      },
+      "menu": [
+        "Herne Bay",
+        "Herne Windmill",
+        "Whitstable Castle",
+        "Whitstable Museum and Gallery",
+        "Playhouse Theatre",
+        "Whitstable Rocks Oyster Festival",
+        "Whitstable Oyster Fishery Co",
+        "The Old Neptune"
+      ],
+      "opener_text": "The smell of brine and something sharp, like drying kelp, hit me the second I stepped onto the cobbled street near the harbour. I headed straight for the castle, just to see what people were doing there. The stone walls of Whitstable Castle felt solid under my hands, cold and damp. I didn't bother with the grand tours; I just moved through the ramparts, listening to the voices drifting down from the sea. They were all low, rough, the way people talk when they’re working hard. I stopped by a doorway where an older man was leaning against the archway, pointing something out with a thick finger. He was talking about the catch, using a phrase I didn't catch, but the quick, clipped way he spoke about the tide line was familiar.\n\nAfter that, I moved toward the museum. It was quieter in there, filled with old tools and preserved things. I spent a good chunk of time near the display of old nets. A woman was showing a guide some sketches, tracing lines on the glass with a fingertip. She kept repeating a story about a boat that went out past the Dover, her voice taking on a faraway quality. I just stood there, letting the sound of her retelling fill the space between me and the glass.\n\nThe real draw hit later at the Oyster Fishery Co. It was busy, all crates and crates moving, the smell of fresh shellfish overpowering everything else. I didn't ask for anything; I just watched the workers. They moved with a practiced rhythm, hauling nets, shouting short instructions over the noise. I caught a couple of men haggling over the size of a haul, their voices rising and falling in that thick, salty accent. They weren't arguing much, just trading specifics about the water, the currents, the day’s yield. I leaned against a wooden crate, just absorbing the noise of the transaction.\n\nFinally, I found The Old Neptune. It was small, tucked away, and the interior was dark, smelling strongly of old wood and something faintly smoky. I sat at the bar and watched the locals. They weren't talking about the catch or the history; they were talking about the weather, about the next market, about a specific pub opening down the road. I listened as someone recounted a story about a storm that ripped through the coast, their hands gesturing big and slow. The way they spoke about the spray hitting the windowpane, the way their eyes flicked towards the door, that was the kind of detail I kept catching, the small, sharp bits of their lives they weren't trying to sell. I ordered a glass of something strong, the ice clinking loud in the low-ceilinged room.",
+      "identified_clues": [],
+      "picked_items": [
+        "Whitstable Castle",
+        "Whitstable Museum and Gallery",
+        "Whitstable Oyster Fishery Co",
+        "The Old Neptune"
+      ],
+      "get_around": "The Triangle Bus is the best option along the coast between Whitstable, Tankerton, Swalecliffe, Hampton and Herne Bay. It doesn't reach Reculver. The eastbound trains run half a mile from the coast, stopping at Chestfield & Swalecliffe and Herne Bay, before heading across the fields to Margate, Broadstairs and Ramsgate. Abacus Cars are the local taxi firm, +44 1227 277728 or 277745; from Herne Bay call 283666 or 283777. There's also Uber in this area. See below for the Crab & Winkle cycle path from Canterbury."
+    },
+    {
+      "opener_cell_id": "York-j1",
+      "anchor_label": "York",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 53.959,
+        "lng": -1.0815
+      },
+      "menu": [
+        "York Minster",
+        "St Olave",
+        "Goddards House",
+        "The Bar Convent",
+        "Beningbrough Hall",
+        "City Sightseeing York",
+        "York Chocolate Festival",
+        "Coney Street",
+        "Shambles Market",
+        "Parliament Street",
+        "Spring Espresso",
+        "The Micklegate",
+        "York Food and Drink Festival"
+      ],
+      "opener_text": "I spent the morning near Minster, just moving through the stone courtyards, noticing the way the light hit the tracery. Then I headed straight for the Shambles. The noise there was a thick current, shouting vendors and the clatter of metal cups. I stopped at a stall selling something deep purple, something I didn't know what it was, and just took a look before moving on.\n\nAfter that, I found Spring Espresso. The smell of dark roast and yeast hit me immediately. I ordered something bitter and watched the steam rise, taking a slow sip. It was the kind of focused, hot thing that settled something down.\n\nThe afternoon was spent navigating the festival grounds. I didn't just look at the stalls; I moved toward the food vendors. I stopped at a cart where they were frying something oily and sweet, the sound of the sizzling dominating the air. I picked up a piece—it was dense, and I chewed fast. Another stop was at a display of cheeses, the smell sharp and earthy, and I tasted one, letting it melt on my tongue.\n\nLater, I found a small vendor selling something baked, something warm and crusty, and I bought a small bag. The walk back felt different; the energy had shifted from the loud market to the quieter, more focused energy of the food stalls. I carried the bag, the weight of the purchase in my hand. I took the bus home, the sound of the city fading as I focused on the texture of the bread in my pocket.",
+      "identified_clues": [],
+      "picked_items": [
+        "York Minster",
+        "Shambles Market",
+        "Spring Espresso",
+        "York Food and Drink Festival"
+      ],
+      "get_around": "thumb|417px|York within the city walls thumb|417px|York and its surrounding villages The City of York Council have a website named i-Travel York, which provides unbiased information for travelling around the city on foot, by bike, by bus and by car. === On foot === The best way to discover York: the city centre is small enough to walk from one side to the other in 20 minutes, and there is only a short distance on flat terrain between most of the sights. That said, the winding, narrow streets can be confusing and aren't always well-signposted, so a map is handy. Some streets within the old city (i.e. inside the city walls) are pedestrianised during the day, closed to all cars except disabled drivers and emergency vehicles between 10:30AM and 5PM daily. You can see a map of these roads, loca"
+    },
+    {
+      "opener_cell_id": "CornwallSt-j1",
+      "anchor_label": "Cornwall / St Ives",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 50.2084,
+        "lng": -5.491
+      },
+      "menu": [
+        "Tate St Ives",
+        "Barbara Hepworth Museum and Sculpture Garden",
+        "Leach Pottery",
+        "The St. Ives Museum",
+        "Blas Burgerworks",
+        "The Legion",
+        "New Year's Eve Fancy Dress",
+        "St Ives"
+      ],
+      "opener_text": "I spent the morning in the Tate St Ives, just moving through the galleries, tracing the lines on the old canvases. Then I went to the Barbara Hepworth Museum. I stopped by the sculptures, looking at how the stone was worked, the way the forms were cut away. It felt like looking at things that had been there a long time, shaped by hands that moved differently.\n\nAfter that, I went to the Leach Pottery. I stood by the kiln, watching the heat still radiate off the clay. I picked up a piece of ware, feeling the weight of the firing, the way the glaze had settled. It was all about the making, the slow build-up of something solid.\n\nThe St. Ives Museum was next. I didn't try to follow a tight path; I just drifted through the collection, stopping by the display cases where the older objects were kept. I focused on the things that looked broken or worn, the patina on the metal, the way the surfaces had been rubbed down by time or use.\n\nLater, I wandered around the Sculpture Garden at Hepworth. I didn't just look at the main pieces; I walked around the edges, touching the rough texture of the exposed earth near some of the older pieces. There was a section of low stone wall where the moss had taken hold, making the edges soft.\n\nI found myself lingering near a display case in the museum, examining a piece of pottery with a deep, uneven crack running through it. The way the color had bled into the fissure, the way the clay itself seemed to have fought the break—that was where my attention stayed. I kept turning back to the museum, looking for other traces of that kind of wear.\n\nI left the area after lunch, heading toward the harbour. I walked along the quay, watching the fishing boats bob, and I noticed the weathered wooden pilings sticking out of the sand near the old harbour wall. They were bleached grey where the salt had eaten the wood.",
+      "identified_clues": [],
+      "picked_items": [
+        "Tate St Ives",
+        "Barbara Hepworth Museum and Sculpture Garden",
+        "Leach Pottery",
+        "The St. Ives Museum"
+      ],
+      "get_around": "Walking is best for St Ives centre, where the streets are narrow and congested. Don't bring a car here, but driving makes sense for outlying accommodation and beaches at Carbis Bay, Lelant and Hayle. For Penzance, bus A2 runs hourly via Lelant, St Erth and Marazion (for St Michael's Mount), 45 min, from 9AM to 10PM. For Land's End, bus A3 runs hourly along the B3306 via St Just, Pendeen and Zennor. Or go to Penzance then take bus A1, which runs hourly via Newlyn, Lamorna and Porthcurno, one hour, from 7AM to 6PM. These \"A\"-buses, operated by First Kernow, are blue open-top double-deckers in summer. For bus travel plus rail, a good deal is the Ride Cornwall Ranger (adult £13) described above. For bus only, buy a Day Rider for £12 (child £6) from the Bus Station or from the driver on boardin"
+    },
+    {
+      "opener_cell_id": "Cambridge-j1",
+      "anchor_label": "Cambridge",
+      "jitter_index": 0,
+      "jittered_coord": {
+        "lat": 52.2053,
+        "lng": 0.1218
+      },
+      "menu": [
+        "King's Parade",
+        "University Senate House",
+        "Great St Mary's Church",
+        "King's College Chapel",
+        "River Cam",
+        "Cambridge Science Centre",
+        "Pembroke College",
+        "Museum of Technology",
+        "All Saints, Jesus Lane",
+        "Parker's Piece",
+        "Cambridge United",
+        "Cambridge Folk Festival",
+        "Cambridge University Press Bookshop"
+      ],
+      "opener_text": "The King's Parade was just a stretch of cobbled stone. I stopped at the edge where the parade met the river. The water of the Cam was moving slow then, muddy brown near the banks where the reeds grew thick and yellowed. I dropped a small, smooth grey stone into the current; it bobbed once and then was pulled under a clump of water-logged ivy.\n\nNext, I headed toward the Museum of Technology. I spent time by the display case where they kept the old brass mechanisms. I reached out and brushed the cool, slightly oxidized metal of a gear, feeling the faint scratch marks from where something had been pressed into it. I pulled out a small, tarnished compass that wasn't quite straight, its needle twitching weakly.\n\nThen I found myself at the University Press Bookshop. The shelves were packed tight with hardbacks. I ran my fingers over the spines, stopping at a volume with the worn, slightly softened leather cover. I pulled a slim, unbound pamphlet from a stack; the paper felt thin and crisp, smelling faintly of old ink and dust. I settled on a small, folded map tucked into the page—it was a sketch of the old college grounds, the lines faded but still discernible. I traced the edge of the fold with my thumb.",
+      "identified_clues": [],
+      "picked_items": [
+        "King's Parade",
+        "River Cam",
+        "Museum of Technology",
+        "Cambridge University Press Bookshop"
+      ],
+      "get_around": "Cambridge is mostly pedestrian-friendly: most sights can be easily reached on foot and much of the central area is traffic-free. Some of the pavements are shared use between pedestrians and cyclists; this can catch you out unless you watch out for it. Cambridge walking directions can be planned online with Google maps & other websites & apps. Students and locals often use bikes to get around and hiring a bike is a viable alternative to simply walking. You can also opt for a hop-on, hop-off open-top sightseeing bus which provides commentary in several languages. The sightseeing bus passes the railway station, American Cemetery, and many of the historic colleges, but as the city centre is pedestrianised, it can approach the more central colleges on only Sundays. There is little need to use t"
+    }
+  ]
+}

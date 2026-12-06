@@ -1,0 +1,413 @@
+{
+    "session_id": "game-20260907-115453-denpasar",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T11:54:53Z",
+    "ended_iso": "2026-09-07T11:55:08Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Denpasar",
+    "jittered_coord": {
+        "lat": -8.65,
+        "lng": 115.2167
+    },
+    "opener_cell": {
+        "anchor_label": "Denpasar",
+        "jittered_coord": {
+            "lat": -8.65,
+            "lng": 115.2167
+        },
+        "menu": [
+            {
+                "name": "Pura Maospahit",
+                "type": "SEE",
+                "description": "An ancient temple with a long and glorious history thought to originate in the 14th century. This is a temple typical of the peak of the Majapahit period being constructed largely from red brick. Sadly, much of it was destroyed in the early 20th century earthquake but there are some original remnants including the guardian statues in the inner courtyard. This is a charming temple and one which is seldom visited by tourists, and so there's every chance you will have it to yourself.",
+                "alt": "Maospahit Temple",
+                "address": "Jl Sutomo",
+                "lat": -8.653794,
+                "lng": 115.210089,
+                "directions": null,
+                "hours": "TBD 09:00-18:00?",
+                "price": null,
+                "wikidata": "Q48730124"
+            },
+            {
+                "name": "Kereneng Night Market",
+                "type": "EAT",
+                "description": "This market starts up at sunset every day and is open until dawn. All manner of Indonesian food served from dozens of stalls. It is rough and ready, but the food is excellent and 100% authentic.",
+                "alt": "Pasar Malam Kereneng",
+                "address": "Jl Hayam Wuruk/Jl Kamboja",
+                "lat": -8.655437,
+                "lng": 115.224937,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kopi Bali",
+                "type": "DRINK",
+                "description": "An absolute must for coffee lovers. Indonesia produces some of the best coffee in the world and here you can order your favourite brew as well as buy the beans. Products include coffee from Central Java, Toraja from Sulawesi, Mandailing from Sumatra, and of course the very best of Bali coffee. The outlet of the famous Butterfly Globe brand.",
+                "alt": null,
+                "address": "Jl Gajah Madah 80",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Bali Museum",
+                "type": "SEE",
+                "description": "A much under-patronised place by visitors which offers an informative introduction to all things Balinese, both historical and modern-day. It was opened in 1910, but the building was brought down in the 1917 earthquake and languished until 1932 when resident German artist Walter Spies sparked a major revival. The grounds and architecture are quite charming, and the museum is housed in four separate pavilions. The main pavilion has a great collection including ancient stone, bronze and wooden artifact. The southern pavilion houses many textiles, the northern pavilion concentrates on the history of Balinese performance art, and the central pavilion is devoted to Balinese Hinduism and ritual. If this place was in Kuta or Nusa Dua it would be swamped with tourists.",
+                "alt": "Museum Negeri Propinsi Bali",
+                "address": "Jl Mayor Wisnu",
+                "lat": -8.6575,
+                "lng": 115.218528,
+                "directions": "eastern side of the Alun-Alun Puputan",
+                "hours": "Sa-Th 08:00-16:30, F 08:00-14:30",
+                "price": "Foreigners adult/children Rp 100,000/50,000, domestic Rp 30,000/20,000, students domestic or Bali Rp 5,000-20,000, customary or pre-wedding photo Rp 1,000,000-2,000,000",
+                "wikidata": "Q1992789"
+            },
+            {
+                "name": "Alun-Alun Puputan",
+                "type": "SEE",
+                "description": "The huge four-faced, eight-armed Catur Mukha statue is situated here at the centre point of the city (Jl Gajah Mada/Jl Suprati). Representing the Lord Brahma and it serves as a guardian of each cardinal point. The square is a key point of orientation for the whole city. If you get lost, find your way back here and all will be clear. Often, locals play kite in the day and evening.",
+                "alt": "Puputan Square, Alun Alun Kota Denpasar, Lapangan Puputan Badung I Gusti Ngurah Made Agung",
+                "address": "Dauh Puri Kangin, Denpasar Barat",
+                "lat": -8.657138549999999,
+                "lng": 115.21767036903961,
+                "directions": null,
+                "hours": null,
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Pura Agung Jagatnata",
+                "type": "SEE",
+                "description": "A state temple which was built in 1953. Dedicated to the supreme being Sanghyang Widi Wasa, this temple is open to all worshipers without any restriction as it is a government building and not a village temple. 15-30 min visit. There are large ceremonies here twice a month at full moon and dark moon. Ask at the tourist office for a detailed schedule.",
+                "alt": "Jagatnata Temple",
+                "address": null,
+                "lat": -8.6566,
+                "lng": 115.2188,
+                "directions": "adjacent to the northern boundary of the Bali Museum",
+                "hours": null,
+                "price": "Register and donation, usually Rp 20,000-100,000 with sarong. Guide Rp 10,000-50,000 (be clear to refuse if you don't want it, else they may stick to you)",
+                "wikidata": null
+            },
+            {
+                "name": "Bajra Sandhi Monument",
+                "type": "SEE",
+                "description": "A monument to the struggles of the Balinese people throughout history. The monument was built in 1987, inaugurated by President Megawati Sukarnoputri on June 14, 2003.",
+                "alt": "Bajra Sandhi",
+                "address": "Jl. Raya Puputan No.142, Panjer, Kec. Denpasar Sel",
+                "lat": -8.671667,
+                "lng": 115.233889,
+                "directions": "in front of the Bali Governor's Office",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q4848938"
+            },
+            {
+                "name": "Palace of Satria and the Royal Temples",
+                "type": "SEE",
+                "description": "The palace and temple of the royal family of Denpasar which is beautifully kept. It is open to all residents of Denpasar for worship. Some wonderfully ornate carvings, even by Balinese standards.",
+                "alt": null,
+                "address": "Jl Veteren",
+                "lat": null,
+                "lng": null,
+                "directions": "about 300 metres north of Alun-Alun Puputan",
+                "hours": "08:00-16:00 daily",
+                "price": "Donation",
+                "wikidata": null
+            },
+            {
+                "name": "Taman Wedhi Budaya Cultural Centre",
+                "type": "SEE",
+                "description": "A museum that covers the history and essence of Balinese art. The classical schools are well represented by both paintings and sculpture and there is a large section featuring contemporary Balinese art. Gamelan orchestra performances are also held.",
+                "alt": null,
+                "address": "Jl Nusa Indah",
+                "lat": -8.656,
+                "lng": 115.2339,
+                "directions": null,
+                "hours": "08:00-15:30 daily",
+                "price": "Rp 3,000",
+                "wikidata": null
+            },
+            {
+                "name": "Lapangan Puputan Margarana",
+                "type": "SEE",
+                "description": "This rather grandiose park is home to the huge Bajra Sandhi monument (literally Balinese People's Struggle). The design of the grey stone monument symbolises the date of Indonesian independence, August 17th 1945. There are eight entrances, 17 corners and the height is 45 m. The monument is most significant though for its commemoration of the various puputans (suicidal fight to the death) of the Balinese in the struggle against the Dutch in the early 20th century. At the northern edge of the park you will find the governor's office and other government buildings.",
+                "alt": "Puputan Park, Lapangan Puputan Renon",
+                "address": "Renon, Denpasar Selatan, Panjer, Denpasar Selatan",
+                "lat": -8.6719914,
+                "lng": 115.23393616091647,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sidik Jari Museum",
+                "type": "SEE",
+                "description": "Small, private fine art museum established and owned by I Gusti Ngurah Gede Pemecutan and which exhibits his own work as well as that of other artists. Also has facilities for public dance and other performances.",
+                "alt": "Finger Painting Museum",
+                "address": "Jl Hayam Wuruk 175",
+                "lat": -8.6633,
+                "lng": 115.2404,
+                "directions": null,
+                "hours": "09:00-17:00 daily",
+                "price": null,
+                "wikidata": "Q109433064"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Pura Maospahit",
+                "type": "SEE",
+                "description": "An ancient temple with a long and glorious history thought to originate in the 14th century. This is a temple typical of the peak of the Majapahit period being constructed largely from red brick. Sadly, much of it was destroyed in the early 20th century earthquake but there are some original remnants including the guardian statues in the inner courtyard. This is a charming temple and one which is seldom visited by tourists, and so there's every chance you will have it to yourself.",
+                "alt": "Maospahit Temple",
+                "address": "Jl Sutomo",
+                "lat": -8.653794,
+                "lng": 115.210089,
+                "directions": null,
+                "hours": "TBD 09:00-18:00?",
+                "price": null,
+                "wikidata": "Q48730124"
+            },
+            {
+                "name": "Kereneng Night Market",
+                "type": "EAT",
+                "description": "This market starts up at sunset every day and is open until dawn. All manner of Indonesian food served from dozens of stalls. It is rough and ready, but the food is excellent and 100% authentic.",
+                "alt": "Pasar Malam Kereneng",
+                "address": "Jl Hayam Wuruk/Jl Kamboja",
+                "lat": -8.655437,
+                "lng": 115.224937,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kopi Bali",
+                "type": "DRINK",
+                "description": "An absolute must for coffee lovers. Indonesia produces some of the best coffee in the world and here you can order your favourite brew as well as buy the beans. Products include coffee from Central Java, Toraja from Sulawesi, Mandailing from Sumatra, and of course the very best of Bali coffee. The outlet of the famous Butterfly Globe brand.",
+                "alt": null,
+                "address": "Jl Gajah Madah 80",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Bali Museum",
+                "type": "SEE",
+                "description": "A much under-patronised place by visitors which offers an informative introduction to all things Balinese, both historical and modern-day. It was opened in 1910, but the building was brought down in the 1917 earthquake and languished until 1932 when resident German artist Walter Spies sparked a major revival. The grounds and architecture are quite charming, and the museum is housed in four separate pavilions. The main pavilion has a great collection including ancient stone, bronze and wooden artifact. The southern pavilion houses many textiles, the northern pavilion concentrates on the history of Balinese performance art, and the central pavilion is devoted to Balinese Hinduism and ritual. If this place was in Kuta or Nusa Dua it would be swamped with tourists.",
+                "alt": "Museum Negeri Propinsi Bali",
+                "address": "Jl Mayor Wisnu",
+                "lat": -8.6575,
+                "lng": 115.218528,
+                "directions": "eastern side of the Alun-Alun Puputan",
+                "hours": "Sa-Th 08:00-16:30, F 08:00-14:30",
+                "price": "Foreigners adult/children Rp 100,000/50,000, domestic Rp 30,000/20,000, students domestic or Bali Rp 5,000-20,000, customary or pre-wedding photo Rp 1,000,000-2,000,000",
+                "wikidata": "Q1992789"
+            },
+            {
+                "name": "Alun-Alun Puputan",
+                "type": "SEE",
+                "description": "The huge four-faced, eight-armed Catur Mukha statue is situated here at the centre point of the city (Jl Gajah Mada/Jl Suprati). Representing the Lord Brahma and it serves as a guardian of each cardinal point. The square is a key point of orientation for the whole city. If you get lost, find your way back here and all will be clear. Often, locals play kite in the day and evening.",
+                "alt": "Puputan Square, Alun Alun Kota Denpasar, Lapangan Puputan Badung I Gusti Ngurah Made Agung",
+                "address": "Dauh Puri Kangin, Denpasar Barat",
+                "lat": -8.657138549999999,
+                "lng": 115.21767036903961,
+                "directions": null,
+                "hours": null,
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Pura Agung Jagatnata",
+                "type": "SEE",
+                "description": "A state temple which was built in 1953. Dedicated to the supreme being Sanghyang Widi Wasa, this temple is open to all worshipers without any restriction as it is a government building and not a village temple. 15-30 min visit. There are large ceremonies here twice a month at full moon and dark moon. Ask at the tourist office for a detailed schedule.",
+                "alt": "Jagatnata Temple",
+                "address": null,
+                "lat": -8.6566,
+                "lng": 115.2188,
+                "directions": "adjacent to the northern boundary of the Bali Museum",
+                "hours": null,
+                "price": "Register and donation, usually Rp 20,000-100,000 with sarong. Guide Rp 10,000-50,000 (be clear to refuse if you don't want it, else they may stick to you)",
+                "wikidata": null
+            },
+            {
+                "name": "Bajra Sandhi Monument",
+                "type": "SEE",
+                "description": "A monument to the struggles of the Balinese people throughout history. The monument was built in 1987, inaugurated by President Megawati Sukarnoputri on June 14, 2003.",
+                "alt": "Bajra Sandhi",
+                "address": "Jl. Raya Puputan No.142, Panjer, Kec. Denpasar Sel",
+                "lat": -8.671667,
+                "lng": 115.233889,
+                "directions": "in front of the Bali Governor's Office",
+                "hours": null,
+                "price": null,
+                "wikidata": "Q4848938"
+            },
+            {
+                "name": "Palace of Satria and the Royal Temples",
+                "type": "SEE",
+                "description": "The palace and temple of the royal family of Denpasar which is beautifully kept. It is open to all residents of Denpasar for worship. Some wonderfully ornate carvings, even by Balinese standards.",
+                "alt": null,
+                "address": "Jl Veteren",
+                "lat": null,
+                "lng": null,
+                "directions": "about 300 metres north of Alun-Alun Puputan",
+                "hours": "08:00-16:00 daily",
+                "price": "Donation",
+                "wikidata": null
+            },
+            {
+                "name": "Taman Wedhi Budaya Cultural Centre",
+                "type": "SEE",
+                "description": "A museum that covers the history and essence of Balinese art. The classical schools are well represented by both paintings and sculpture and there is a large section featuring contemporary Balinese art. Gamelan orchestra performances are also held.",
+                "alt": null,
+                "address": "Jl Nusa Indah",
+                "lat": -8.656,
+                "lng": 115.2339,
+                "directions": null,
+                "hours": "08:00-15:30 daily",
+                "price": "Rp 3,000",
+                "wikidata": null
+            },
+            {
+                "name": "Lapangan Puputan Margarana",
+                "type": "SEE",
+                "description": "This rather grandiose park is home to the huge Bajra Sandhi monument (literally Balinese People's Struggle). The design of the grey stone monument symbolises the date of Indonesian independence, August 17th 1945. There are eight entrances, 17 corners and the height is 45 m. The monument is most significant though for its commemoration of the various puputans (suicidal fight to the death) of the Balinese in the struggle against the Dutch in the early 20th century. At the northern edge of the park you will find the governor's office and other government buildings.",
+                "alt": "Puputan Park, Lapangan Puputan Renon",
+                "address": "Renon, Denpasar Selatan, Panjer, Denpasar Selatan",
+                "lat": -8.6719914,
+                "lng": 115.23393616091647,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Sidik Jari Museum",
+                "type": "SEE",
+                "description": "Small, private fine art museum established and owned by I Gusti Ngurah Gede Pemecutan and which exhibits his own work as well as that of other artists. Also has facilities for public dance and other performances.",
+                "alt": "Finger Painting Museum",
+                "address": "Jl Hayam Wuruk 175",
+                "lat": -8.6633,
+                "lng": 115.2404,
+                "directions": null,
+                "hours": "09:00-17:00 daily",
+                "price": null,
+                "wikidata": "Q109433064"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Indonesia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Ayung River — The Ayung River is the longest river on the Indonesian island of Bali. It runs 68.5 km from the northern mountain ranges, passing the Bangli, Badung, Gianyar regencies and the city of , before discharging into the Badung Strait at Sanur. The river is famous for white water rafting.\n- Bali Bird Park — Bali Bird Park (Indonesian: Taman Burung Bali) is a tourist attraction in Bali, Indonesia. It is located at the Gianyar Regency and has an area of 2 hectares (20,000 m2). The park houses more than 1,300 birds representing more than 250 species in an enclosed aviary.\n- Tegenungan Waterfall — Tegenungan Waterfall is a waterfall in Bali, Indonesia. It is located at the village of Tegenungan Kemenuh, also known as Kemenuh Village on the Petanu River in the Gianyar Regency, north from the capital and close to the Balinese artist village of Ubud. The Petanu River ranks among the longest rivers in Bali following the renowned Ayung and Telaga Waja Rivers.\n- Pura Maospahit — An ancient temple with a long and glorious history thought to originate in the 14th century. This is a temple typical of the peak of the Majapahit period being constructed largely from red brick. Sadly, much of it was destroyed in the early 20th century earthquake but there are some original remnants including the guardian statues in the inner courtyard. This is a charming temple and one which is seldom visited by tourists, and so there's every chance you will have it to yourself.\n- Bali Museum — A much under-patronised place by visitors which offers an informative introduction to all things Balinese, both historical and modern-day. It was opened in 1910, but the building was brought down in the 1917 earthquake and languished until 1932 when resident German artist Walter Spies sparked a major revival. The grounds and architecture are quite charming, and the museum is housed in four separate pavilions.\n- Alun-Alun Puputan — The huge four-faced, eight-armed Catur Mukha statue is situated here at the centre point of the city (Jl Gajah Mada/Jl Suprati). Representing the Lord Brahma and it serves as a guardian of each cardinal point. The square is a key point of orientation for the whole city. If you get lost, find your way back here and all will be clear. Often, locals play kite in the day and evening.\n- Pura Agung Jagatnata — A state temple which was built in 1953. Dedicated to the supreme being Sanghyang Widi Wasa, this temple is open to all worshipers without any restriction as it is a government building and not a village temple. 15-30 min visit. There are large ceremonies here twice a month at full moon and dark moon. Ask at the tourist office for a detailed schedule.\n- Bajra Sandhi Monument — A monument to the struggles of the Balinese people throughout history. The monument was built in 1987, inaugurated by President Megawati Sukarnoputri on June 14, 2003.\n- Palace of Satria and the Royal Temples — The palace and temple of the royal family of Denpasar which is beautifully kept. It is open to all residents of Denpasar for worship. Some wonderfully ornate carvings, even by Balinese standards.\n- Taman Wedhi Budaya Cultural Centre — A museum that covers the history and essence of Balinese art. The classical schools are well represented by both paintings and sculpture and there is a large section featuring contemporary Balinese art. Gamelan orchestra performances are also held.\n- Lapangan Puputan Margarana — This rather grandiose park is home to the huge Bajra Sandhi monument (literally Balinese People's Struggle). The design of the grey stone monument symbolises the date of Indonesian independence, August 17th 1945. There are eight entrances, 17 corners and the height is 45 m.\n- Sidik Jari Museum — Small, private fine art museum established and owned by I Gusti Ngurah Gede Pemecutan and which exhibits his own work as well as that of other artists. Also has facilities for public dance and other performances.\n\nPlaces you could eat and drink:\n- Kereneng Night Market — This market starts up at sunset every day and is open until dawn. All manner of Indonesian food served from dozens of stalls. It is rough and ready, but the foo\n- Kopi Bali — An absolute must for coffee lovers. Indonesia produces some of the best coffee in the world and here you can order your favourite brew as well as buy the beans.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 26°C now, feels like 28°C\n- high 28°C, low 22°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 861487,
+                "text": "I sat at the Kereneng Night Market, the night air cool and humid, the distant hum of traffic a constant background noise. The market was alive with activity, stalls lined with everything from fresh fruits to handmade crafts. I ordered a bowl of nasi goreng, the spicy aroma mingling with the sweet scent of coconut.\n\nAfter dinner, I made my way to the Bali Bird Park. The park was a lush oasis, the air filled with the chirping of birds and the rustling of leaves. I wandered through the enclosures, marveling at the diversity of birds I saw. It was a peaceful escape from the bustling city.\n\nI ended my day with a visit to the Palace of Satria and the Royal Temples. The palace was a stunning example of Balinese architecture, with ornate carvings and intricate designs. I spent some time exploring the temples, feeling a sense of awe at the beauty of the place. It was a truly memorable day.",
+                "duration_ms": 5020,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 11,
+                    "words": 162,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1863583",
+                "category": "body of water",
+                "label": "Ayung River",
+                "title": "Ayung River",
+                "sitelinks": 17,
+                "km": 6.1,
+                "description": "The Ayung River is the longest river on the Indonesian island of Bali. It runs 68.5 km from the northern mountain ranges, passing the Bangli, Badung, Gianyar regencies and the city of , before discharging into the Badung Strait at Sanur. The river is famous for white water rafting."
+            },
+            {
+                "qid": "Q16744229",
+                "category": "tourist attraction",
+                "label": "Bali Bird Park",
+                "title": "Bali Bird Park",
+                "sitelinks": 8,
+                "km": 6.7,
+                "description": "Bali Bird Park (Indonesian: Taman Burung Bali) is a tourist attraction in Bali, Indonesia. It is located at the Gianyar Regency and has an area of 2 hectares (20,000 m2). The park houses more than 1,300 birds representing more than 250 species in an enclosed aviary."
+            },
+            {
+                "qid": "Q25462922",
+                "category": "landform",
+                "label": "Tegenungan Waterfall",
+                "title": "Tegenungan Waterfall",
+                "sitelinks": 5,
+                "km": 11.6,
+                "description": "Tegenungan Waterfall is a waterfall in Bali, Indonesia. It is located at the village of Tegenungan Kemenuh, also known as Kemenuh Village on the Petanu River in the Gianyar Regency, north from the capital and close to the Balinese artist village of Ubud. The Petanu River ranks among the longest rivers in Bali following the renowned Ayung and Telaga Waja Rivers. Stretching approximately 46.96 kilometers, this river flows past Tegenungan Waterfall originating from the highlands of Mount Batur in Kintamani. It meanders through regions like Tampaksiring, Ubud, and the village of Blahbatuh. The local community believes that the Petanu River provides both physical sustenance and spiritual protection making the area a sacred place for meditation and prayer. Tegenungan Waterfall can be visited year-round with each season offering a distinct experience. The dry season which runs from April to October is considered the most favorable time for visitors. During this period the weather is generally clear, the water is cleaner, and trekking conditions are more manageable which making it ideal for photography and swimming. The rainy season from November to March brings heavier rainfall which resulting in a more powerful and dramatic flow of the waterfall. While the scenery can be particularly striking, paths may become slippery and less accessible during this time. The waterfall is isolated but has become a popular tourist attraction. It is one of the few waterfalls in Bali that is not situated in highlands or mountainous territory. The amount and clarity of the water at the site depend on rainfall but it does contain green surroundings. The waterfall includes varying highs that can be climbed after the descent down stairs to reach it. This attraction also features a viewing point to the jungle and waterfall at the main entrance."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q515253",
+                "category": "religious building",
+                "label": "Tanah Lot",
+                "title": "Tanah Lot",
+                "sitelinks": 33,
+                "km": 14.6,
+                "description": "Tanah Lot (Balinese: ᬢᬦᬄᬮᭀᬢ᭄) is a rock formation off the Indonesian island of Bali. It is home to the ancient Hindu pilgrimage temple Pura Tanah Lot (literally \"Tanah Lot temple\"), a popular tourist and cultural icon for photography."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

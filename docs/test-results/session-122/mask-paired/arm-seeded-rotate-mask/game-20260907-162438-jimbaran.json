@@ -1,0 +1,377 @@
+{
+    "session_id": "game-20260907-162438-jimbaran",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T16:24:38Z",
+    "ended_iso": "2026-09-07T16:24:55Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": false,
+        "mask_answer_terms": true
+    },
+    "anchor_label": "Jimbaran",
+    "jittered_coord": {
+        "lat": -8.769444,
+        "lng": 115.173889
+    },
+    "opener_cell": {
+        "anchor_label": "Jimbaran",
+        "jittered_coord": {
+            "lat": -8.769444,
+            "lng": 115.173889
+        },
+        "menu": [
+            {
+                "name": "Henna Spa",
+                "type": "DO",
+                "description": "5-star standard spa providing Javanese and Balinese style treatments.",
+                "alt": null,
+                "address": "Jalan Uluwatu 18x",
+                "lat": -8.77998,
+                "lng": 115.16915,
+                "directions": "At Villa Balquisse, opposite the Intercontinental hotel",
+                "hours": "Daily 11:00-21:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jenggala Gallery",
+                "type": "BUY",
+                "description": "Large gallery and retail showroom for Balinese ceramics. Regular exhibitions of paintings and other art by up and coming local artists. Worth a visit, and it's hard to miss the enormous pink limestone clad building. Has an excellent cafe.",
+                "alt": null,
+                "address": "Jalan Uluwatu II, Jimbaran",
+                "lat": -8.7848,
+                "lng": 115.1708,
+                "directions": null,
+                "hours": "Daily 09:00-18:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Depot Joko",
+                "type": "EAT",
+                "description": "A very popular, a no-frills local restaurant serving all manner of Indonesian food. Recommended if you want a real taste of Indonesia.",
+                "alt": null,
+                "address": "Jl Raya Uluwatu",
+                "lat": null,
+                "lng": null,
+                "directions": "just north of junction with Jl Melasti",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The beach",
+                "type": "DO",
+                "description": "Jimbaran Bay is fringed by one of the best beaches in Bali. The sand is fine and white, and the calm waters make it very suitable for swimming, children and adults alike. The southern end of the beach close to the Four Seasons Resort is the quietest but the whole stretch is very pleasant indeed.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jimbaran Market",
+                "type": "BUY",
+                "description": "Slightly further north of the boutique and antique area is Jimbaran Market. This is a hive of activity every morning as the local community goes about its business and is a notably good place to purchase fresh produce.",
+                "alt": null,
+                "address": "Jl Uluwatu",
+                "lat": -8.75725,
+                "lng": 115.1769,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Warung Curhat",
+                "type": "EAT",
+                "description": "An inexpensive little Indonesian warung with small portions.",
+                "alt": null,
+                "address": "Uluwatu St",
+                "lat": -8.783994,
+                "lng": 115.166427,
+                "directions": null,
+                "hours": null,
+                "price": "Rp10,000–20,000",
+                "wikidata": null
+            },
+            {
+                "name": "Bliss Massage",
+                "type": "DO",
+                "description": "Not a spa as such, but a traditional massage parlour. Excellent, traditional Balinese-style therapeutic treatments.",
+                "alt": null,
+                "address": "Jl Uluwatu II",
+                "lat": -8.78561,
+                "lng": 115.16751,
+                "directions": "just east of the Four Seasons roundabout on the north side of Jl UluwatuII",
+                "hours": "daily 10:00-22:00",
+                "price": "Balinese massage is Rp 77,000 at their place or Rp 120,000 if they come to your hotel",
+                "wikidata": null
+            },
+            {
+                "name": "Alam Jimbaran Spa",
+                "type": "DO",
+                "description": "Day spa, traditional Balinese massage, Indian ayurvedic spa, hot stone therapy and hammam herbal therapy.",
+                "alt": "formerly Aroma Talk Alam Jimbaran",
+                "address": "JL Kampus Udayana No.9",
+                "lat": -8.800191,
+                "lng": 115.170447,
+                "directions": "In front of tennis court",
+                "hours": "daily 09:00-21:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Bamboo Spa, By L'Occitane",
+                "type": "DO",
+                "description": "5 single treatment rooms, 9 double treatment suites for couples, a private steam room, a relaxation lounge, reflexology area and the L’Occitane retail boutique. All therapists in Bamboo Spa have received French style training from L'Occitane en Provence.",
+                "alt": null,
+                "address": "Jl. Uluwatu Jimbaran",
+                "lat": -8.7835,
+                "lng": 115.1659,
+                "directions": "in Jimbaran Corner, at the intersection between Jalan Uluwatu and Jalan Four Seasons",
+                "hours": "daily 10:00-22:00",
+                "price": "Around USD90 for 75 minutes",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Henna Spa",
+                "type": "DO",
+                "description": "5-star standard spa providing Javanese and Balinese style treatments.",
+                "alt": null,
+                "address": "Jalan Uluwatu 18x",
+                "lat": -8.77998,
+                "lng": 115.16915,
+                "directions": "At Villa Balquisse, opposite the Intercontinental hotel",
+                "hours": "Daily 11:00-21:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jenggala Gallery",
+                "type": "BUY",
+                "description": "Large gallery and retail showroom for Balinese ceramics. Regular exhibitions of paintings and other art by up and coming local artists. Worth a visit, and it's hard to miss the enormous pink limestone clad building. Has an excellent cafe.",
+                "alt": null,
+                "address": "Jalan Uluwatu II, Jimbaran",
+                "lat": -8.7848,
+                "lng": 115.1708,
+                "directions": null,
+                "hours": "Daily 09:00-18:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Depot Joko",
+                "type": "EAT",
+                "description": "A very popular, a no-frills local restaurant serving all manner of Indonesian food. Recommended if you want a real taste of Indonesia.",
+                "alt": null,
+                "address": "Jl Raya Uluwatu",
+                "lat": null,
+                "lng": null,
+                "directions": "just north of junction with Jl Melasti",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The beach",
+                "type": "DO",
+                "description": "Jimbaran Bay is fringed by one of the best beaches in Bali. The sand is fine and white, and the calm waters make it very suitable for swimming, children and adults alike. The southern end of the beach close to the Four Seasons Resort is the quietest but the whole stretch is very pleasant indeed.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Jimbaran Market",
+                "type": "BUY",
+                "description": "Slightly further north of the boutique and antique area is Jimbaran Market. This is a hive of activity every morning as the local community goes about its business and is a notably good place to purchase fresh produce.",
+                "alt": null,
+                "address": "Jl Uluwatu",
+                "lat": -8.75725,
+                "lng": 115.1769,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Warung Curhat",
+                "type": "EAT",
+                "description": "An inexpensive little Indonesian warung with small portions.",
+                "alt": null,
+                "address": "Uluwatu St",
+                "lat": -8.783994,
+                "lng": 115.166427,
+                "directions": null,
+                "hours": null,
+                "price": "Rp10,000–20,000",
+                "wikidata": null
+            },
+            {
+                "name": "Bliss Massage",
+                "type": "DO",
+                "description": "Not a spa as such, but a traditional massage parlour. Excellent, traditional Balinese-style therapeutic treatments.",
+                "alt": null,
+                "address": "Jl Uluwatu II",
+                "lat": -8.78561,
+                "lng": 115.16751,
+                "directions": "just east of the Four Seasons roundabout on the north side of Jl UluwatuII",
+                "hours": "daily 10:00-22:00",
+                "price": "Balinese massage is Rp 77,000 at their place or Rp 120,000 if they come to your hotel",
+                "wikidata": null
+            },
+            {
+                "name": "Alam Jimbaran Spa",
+                "type": "DO",
+                "description": "Day spa, traditional Balinese massage, Indian ayurvedic spa, hot stone therapy and hammam herbal therapy.",
+                "alt": "formerly Aroma Talk Alam Jimbaran",
+                "address": "JL Kampus Udayana No.9",
+                "lat": -8.800191,
+                "lng": 115.170447,
+                "directions": "In front of tennis court",
+                "hours": "daily 09:00-21:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Bamboo Spa, By L'Occitane",
+                "type": "DO",
+                "description": "5 single treatment rooms, 9 double treatment suites for couples, a private steam room, a relaxation lounge, reflexology area and the L’Occitane retail boutique. All therapists in Bamboo Spa have received French style training from L'Occitane en Provence.",
+                "alt": null,
+                "address": "Jl. Uluwatu Jimbaran",
+                "lat": -8.7835,
+                "lng": 115.1659,
+                "directions": "in Jimbaran Corner, at the intersection between Jalan Uluwatu and Jalan Four Seasons",
+                "hours": "daily 10:00-22:00",
+                "price": "Around USD90 for 75 minutes",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Indonesia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Pura Luhur — Uluwatu Temple (Balinese: ᬧᬸᬭᬮᬸᬳᬸᬃᬉᬮᬸᬯᬢᬸ, romanized: Pura Luhur Uluwatu) is a Balinese Hindu temple located on the south-western tip of the Bukit Peninsula in Uluwatu (South Kuta), Badung Regency, Bali, Indonesia. It is the only Balinese sea temple (pura segara) that is also one of the nine directional temples (Pura Kahyangan Jagat or Pura Kahyangan Padma Bhuwana). It is dedicated to Sang Hyang Widhi Wasa in his manifestation as Rudra.\n- Nusa Dua — Nusa Dua is a resort area built in the 1970s in the southern part of Bali, Indonesia. Known as an enclave of large five-star resorts, it covers 350 hectares of land and encloses more than 20 resorts. It is located 22 kilometers from Denpasar, the provincial capital of Bali, and is administered as part of Benoa urban village (kelurahan) in South Kuta District of Badung Regency.\n- Bali Museum — The Bali Museum is a museum of art and history located in Denpasar, Bali, Indonesia.\n- Henna Spa — 5-star standard spa providing Javanese and Balinese style treatments.\n- Jenggala Gallery — Large gallery and retail showroom for Balinese ceramics. Regular exhibitions of paintings and other art by up and coming local artists. Worth a visit, and it's hard to miss the enormous pink limestone clad building. Has an excellent cafe.\n- The beach — Jimbaran Bay is fringed by one of the best beaches in Bali. The sand is fine and white, and the calm waters make it very suitable for swimming, children and adults alike. The southern end of the beach close to the Four Seasons Resort is the quietest but the whole stretch is very pleasant indeed.\n- Jimbaran Market — Slightly further north of the boutique and antique area is Jimbaran Market. This is a hive of activity every morning as the local community goes about its business and is a notably good place to purchase fresh produce.\n- Bliss Massage — Not a spa as such, but a traditional massage parlour. Excellent, traditional Balinese-style therapeutic treatments.\n- Alam Jimbaran Spa — Day spa, traditional Balinese massage, Indian ayurvedic spa, hot stone therapy and hammam herbal therapy.\n- Bamboo Spa, By L'Occitane — 5 single treatment rooms, 9 double treatment suites for couples, a private steam room, a relaxation lounge, reflexology area and the L’Occitane retail boutique. All therapists in Bamboo Spa have received French style training from L'Occitane en Provence.\n\nPlaces you could eat and drink:\n- Depot Joko — A very popular, a no-frills local restaurant serving all manner of Indonesian food. Recommended if you want a real taste of Indonesia.\n- Warung Curhat — An inexpensive little Indonesian warung with small portions.\n\nToday is Tuesday 8 September 2026.\n\nThe weather where you are, today:\n- overcast\n- dense drizzle over the day\n- 25°C now, feels like 28°C\n- high 28°C, low 24°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 846075,
+                "text": "Today, Tuesday, 8 September 2026, I ate at Depot Joko. The food was authentic Indonesian, and I enjoyed it. The weather was overcast and drizzly, but it didn't dampen my spirits.\n\nAfter lunch, I visited the Bali Museum in Denpasar. It was a fascinating place, and I learned a lot about the history and culture of Bali. I also visited the Jenggala Gallery, which was a beautiful building and housed some excellent art.\n\nIn the evening, I went for a walk on the beach at Jimbaran Bay. The sand was fine and white, and the water was calm. I also visited the Jimbaran Market, which was a bustling hive of activity. It was a great place to purchase fresh produce and souvenirs.",
+                "duration_ms": 3863,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 9,
+                    "words": 122,
+                    "leaked": [
+                        "Jimbaran",
+                        "Indonesian"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 846077,
+                "text": "Depot Joko was a no-frills local restaurant serving all manner of Indonesian food. I sat at the counter and ordered a bowl of nasi goreng, a popular dish made with rice, vegetables, and meat. The weather was overcast, and the dense drizzle over the day made it feel like 28 degrees Celsius.\n\nAfter eating, I walked to the Jimbaran Beach. The sand was fine and white, and the calm waters made it very suitable for swimming, children, and adults alike. I spent the afternoon relaxing on the beach, reading a book and enjoying the peaceful atmosphere.\n\nIn the evening, I visited the Jenggala Gallery. The large gallery and retail showroom for Balinese ceramics was worth a visit, and it was hard to miss the enormous pink limestone-clad building. I spent the evening browsing through the art and ceramics, and I even bought a small piece of Balinese pottery as a souvenir.",
+                "duration_ms": 4041,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 9,
+                    "words": 151,
+                    "leaked": [
+                        "Jimbaran",
+                        "Indonesian"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1381933",
+                "category": "religious building",
+                "label": "Pura Luhur",
+                "title": "Uluwatu Temple",
+                "sitelinks": 25,
+                "km": 11.9,
+                "description": "Uluwatu Temple (Balinese: ᬧᬸᬭᬮᬸᬳᬸᬃᬉᬮᬸᬯᬢᬸ, romanized: Pura Luhur Uluwatu) is a Balinese Hindu temple located on the south-western tip of the Bukit Peninsula in Uluwatu (South Kuta), Badung Regency, Bali, Indonesia. It is the only Balinese sea temple (pura segara) that is also one of the nine directional temples (Pura Kahyangan Jagat or Pura Kahyangan Padma Bhuwana). It is dedicated to Sang Hyang Widhi Wasa in his manifestation as Rudra."
+            },
+            {
+                "qid": "Q277598",
+                "category": "landform",
+                "label": "Nusa Dua",
+                "title": "Nusa Dua",
+                "sitelinks": 23,
+                "km": 6.9,
+                "description": "Nusa Dua is a resort area built in the 1970s in the southern part of Bali, Indonesia. Known as an enclave of large five-star resorts, it covers 350 hectares of land and encloses more than 20 resorts. It is located 22 kilometers from Denpasar, the provincial capital of Bali, and is administered as part of Benoa urban village (kelurahan) in South Kuta District of Badung Regency. Nusa Dua means two islands (nusa 'island', dua 'two'), because there are two islands in the bay of the Indonesia Tourism Development Corporation (ITDC) area. On the southern side lies Peninsula Island, and on the northern side lies Nusa Dharma Island, which is smaller but shadier, and which contains the Pura/Temple Nusa Dharma. The core area of ITDC Nusa Dua is a gated community. There are security checkpoints, and visitors are charged a fee to enter."
+            },
+            {
+                "qid": "Q1992789",
+                "category": "museum",
+                "label": "Bali Museum",
+                "title": "Bali Museum",
+                "sitelinks": 15,
+                "km": 13.4,
+                "description": "The Bali Museum is a museum of art and history located in Denpasar, Bali, Indonesia."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

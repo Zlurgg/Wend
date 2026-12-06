@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Budakeszi",
+        "lat": 47.5097,
+        "lng": 18.9292,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Budakeszi"
+    },
+    {
+        "label": "Törökbálint",
+        "lat": 47.433,
+        "lng": 18.914,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Törökbálint"
+    },
+    {
+        "label": "Kingston (Ontario)",
+        "lat": 44.2315,
+        "lng": -76.47936,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kingston (Ontario)"
+    },
+    {
+        "label": "Yangon",
+        "lat": 16.8,
+        "lng": 96.15,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yangon"
+    },
+    {
+        "label": "Nundle",
+        "lat": -31.46667,
+        "lng": 151.13333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nundle"
+    },
+    {
+        "label": "Canberra/Civic",
+        "lat": -35.2812,
+        "lng": 149.1304,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Canberra/Civic"
+    },
+    {
+        "label": "Mexico City/Polanco",
+        "lat": 19.4333333,
+        "lng": -99.2,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mexico City/Polanco"
+    },
+    {
+        "label": "Sde Boker",
+        "lat": 30.868889,
+        "lng": 34.7925,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sde Boker"
+    },
+    {
+        "label": "Bandung/North",
+        "lat": -6.88,
+        "lng": 107.62,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bandung/North"
+    },
+    {
+        "label": "Copenhagen/Amager",
+        "lat": 55.6167,
+        "lng": 12.6167,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Copenhagen/Amager"
+    },
+    {
+        "label": "Adelaide/City and North Adelaide",
+        "lat": -34.9,
+        "lng": 138.59,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Adelaide/City and North Adelaide"
+    },
+    {
+        "label": "Elsinore",
+        "lat": 56.03,
+        "lng": 12.617,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Elsinore"
+    }
+]

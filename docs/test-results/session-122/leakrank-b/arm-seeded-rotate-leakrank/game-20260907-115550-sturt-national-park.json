@@ -1,0 +1,214 @@
+{
+    "session_id": "game-20260907-115550-sturt-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T11:55:50Z",
+    "ended_iso": "2026-09-07T11:56:13Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Sturt National Park",
+    "jittered_coord": {
+        "lat": -29.215,
+        "lng": 141.967778
+    },
+    "opener_cell": {
+        "anchor_label": "Sturt National Park",
+        "jittered_coord": {
+            "lat": -29.215,
+            "lng": 141.967778
+        },
+        "menu": [
+            {
+                "name": "Outdoor Pastoral Museum",
+                "type": "SEE",
+                "description": "Learn about what life was like working as a European settler in the NSW Outback, and how typical farms looked.",
+                "alt": null,
+                "address": "Pastoral Heritage Rd, Tibooburra",
+                "lat": -29.48892,
+                "lng": 142.250199,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cameron Corner Store",
+                "type": "EAT",
+                "description": "This is the only place anywhere in Australia to have a Qld postcode, an NSW postal address, and a South Australian phone number and one of only two places where three states meet. Provides meals, camping services, and fuel as well.",
+                "alt": null,
+                "address": "Camerons Corner Rd, Cameron Corner QLD",
+                "lat": -28.997121,
+                "lng": 140.999744,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Courthouse Museum",
+                "type": "SEE",
+                "description": "Contains artifacts of early settlers working at sheep stations in the Outback, as well as some old equipment used by the RFDS and just old photographs.",
+                "alt": null,
+                "address": "51 Briscoe St, Tibooburra",
+                "lat": -29.429882,
+                "lng": 142.011184,
+                "directions": "next to Sturt Visitor Centre",
+                "hours": "M-F 8:30AM-4:30PM",
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Cameron Corner Survey Marker",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q28164902"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Outdoor Pastoral Museum",
+                "type": "SEE",
+                "description": "Learn about what life was like working as a European settler in the NSW Outback, and how typical farms looked.",
+                "alt": null,
+                "address": "Pastoral Heritage Rd, Tibooburra",
+                "lat": -29.48892,
+                "lng": 142.250199,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cameron Corner Store",
+                "type": "EAT",
+                "description": "This is the only place anywhere in Australia to have a Qld postcode, an NSW postal address, and a South Australian phone number and one of only two places where three states meet. Provides meals, camping services, and fuel as well.",
+                "alt": null,
+                "address": "Camerons Corner Rd, Cameron Corner QLD",
+                "lat": -28.997121,
+                "lng": 140.999744,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Courthouse Museum",
+                "type": "SEE",
+                "description": "Contains artifacts of early settlers working at sheep stations in the Outback, as well as some old equipment used by the RFDS and just old photographs.",
+                "alt": null,
+                "address": "51 Briscoe St, Tibooburra",
+                "lat": -29.429882,
+                "lng": 142.011184,
+                "directions": "next to Sturt Visitor Centre",
+                "hours": "M-F 8:30AM-4:30PM",
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Cameron Corner Survey Marker",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q28164902"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Outdoor Pastoral Museum — Learn about what life was like working as a European settler in the NSW Outback, and how typical farms looked.\n- Courthouse Museum — Contains artifacts of early settlers working at sheep stations in the Outback, as well as some old equipment used by the RFDS and just old photographs.\n- Cameron Corner Survey Marker\n\nPlaces you could eat and drink:\n- Cameron Corner Store — This is the only place anywhere in Australia to have a Qld postcode, an NSW postal address, and a South Australian phone number and one of only two places where\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- 16°C now, feels like 13°C\n- high 23°C, low 11°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 476365,
+                "text": "Cameron Corner Store was a small, nondescript building. I could see the sun shining through the glass windows, illuminating the dusty shelves filled with canned goods and other essentials. The air was dry and hot, and I took a sip of water from my bottle, feeling the coolness on my lips.\n\nI then walked to the Courthouse Museum, which was located just a short distance away. The museum was housed in a historic building, and I was struck by the old photographs and artifacts on display. The exhibits were informative and engaging, and I learned a lot about the history of the area and the people who lived there.\n\nFinally, I visited the Cameron Corner Survey Marker, which was located on a hilltop overlooking the desert. The marker was a large, stone structure, and I was impressed by its size and durability. I took a few photos of the marker, and I felt a sense of awe and wonder at the vastness of the desert and the history that lay beneath it.\n\nAs I left the area, I felt a sense of accomplishment and a deep appreciation for the history and culture of the region. I knew that I would remember this day for a long time, and I was grateful for the opportunity to learn about the past and to experience the beauty of the Australian Outback.",
+                "duration_ms": 5174,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 4,
+                    "words": 228,
+                    "leaked": [
+                        "Australian"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 476367,
+                "text": "Monday, September 7, 2026.\n\nI went to Cameron Corner Store. It was a very hot day, and I felt like I was in a desert. The store was very hot inside, and it was the only place where I could get something to drink. \n\nI went to the Outdoor Pastoral Museum. I learned about what life was like working as a European settler in the NSW Outback. I saw typical farms and learned about the sheep stations. \n\nI went to the Courthouse Museum. I saw artifacts of early settlers working at sheep stations in the Outback. I saw old equipment used by the RFDS and just old photographs. \n\nI went to the Cameron Corner Survey Marker. I saw the marker and learned about the history of the area. I felt a sense of wonder and awe at the beauty of the Outback.",
+                "duration_ms": 3150,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 4,
+                    "words": 142,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

@@ -1,0 +1,335 @@
+{
+    "session_id": "game-20260907-114316-vienna",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T11:43:16Z",
+    "ended_iso": "2026-09-07T11:43:47Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": false
+    },
+    "anchor_label": "Vienna",
+    "jittered_coord": {
+        "lat": 48.208,
+        "lng": 16.373
+    },
+    "opener_cell": {
+        "anchor_label": "Vienna",
+        "jittered_coord": {
+            "lat": 48.208,
+            "lng": 16.373
+        },
+        "menu": [
+            {
+                "name": "Rathaus",
+                "type": "BUY",
+                "description": "More of a fairground than a Christmas market, this is Vienna's largest and busiest incarnation. Located on the large town square between Rathaus and Burgtheater, the Wiener Christkindlmarkt is by far the largest and probably best known Christmas market in Vienna. Large Christmas tree in front of the townhall, skating possibility, adorned trees in the park, often crowded!",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Rosa Lilla Villa",
+                "type": "DRINK",
+                "description": "A gay resource center with an excellent bar and restaurant. (Pilgramgasse U4)",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Schönbrunn",
+                "type": "BUY",
+                "description": "One of the better markets with higher quality goods and a more festive atmosphere in front of Schönbrunn palace. It is easier to spread out here and the specialties are food, handmade soaps, and candles.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Why Not",
+                "type": "DRINK",
+                "description": "Vienna's mainstream everyday gay disco. The crowd is varied. It is in the 1st District at Tiefer Graben 22 (Herrengasse U3). Saturdays are house music free.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Spittelberg",
+                "type": "BUY",
+                "description": "Probably the most delightful, though often quite packed Christmas market in Vienna, the Spittelberg market is scattered over a series of lanes lined with picturesque early 19th century Biedermeier houses (many of them former brothels, which is the reason the area was spared early 20th century urban renewal). Some of the stalls are extensions of the shops and bars of this normally rather sleepy area.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Freyung",
+                "type": "BUY",
+                "description": "A fine market in the First District frequented by locals and professionals on their lunch break and downtown shoppers. Focus on handicrafts and original gifts such as hand-made Christmas decorations, mangers or objects made of natural materials. Christmas cakes and biscuits as well as hot punch and Glühwein. There are usually fewer tourists.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Maria-Theresien-Platz",
+                "type": "BUY",
+                "description": "A relatively new market between the two museums and en route to/from the MuseumsQuartier (MQ). It is easy to maneuver than some and the quality of the goods is better than most.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Belvedere",
+                "type": "BUY",
+                "description": "Another addition to the city's Christmas markets, the market in front of the Belvedere palace is spacious and emphasizes the homespun.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Rathaus",
+                "type": "BUY",
+                "description": "More of a fairground than a Christmas market, this is Vienna's largest and busiest incarnation. Located on the large town square between Rathaus and Burgtheater, the Wiener Christkindlmarkt is by far the largest and probably best known Christmas market in Vienna. Large Christmas tree in front of the townhall, skating possibility, adorned trees in the park, often crowded!",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Rosa Lilla Villa",
+                "type": "DRINK",
+                "description": "A gay resource center with an excellent bar and restaurant. (Pilgramgasse U4)",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Schönbrunn",
+                "type": "BUY",
+                "description": "One of the better markets with higher quality goods and a more festive atmosphere in front of Schönbrunn palace. It is easier to spread out here and the specialties are food, handmade soaps, and candles.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Why Not",
+                "type": "DRINK",
+                "description": "Vienna's mainstream everyday gay disco. The crowd is varied. It is in the 1st District at Tiefer Graben 22 (Herrengasse U3). Saturdays are house music free.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Spittelberg",
+                "type": "BUY",
+                "description": "Probably the most delightful, though often quite packed Christmas market in Vienna, the Spittelberg market is scattered over a series of lanes lined with picturesque early 19th century Biedermeier houses (many of them former brothels, which is the reason the area was spared early 20th century urban renewal). Some of the stalls are extensions of the shops and bars of this normally rather sleepy area.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Freyung",
+                "type": "BUY",
+                "description": "A fine market in the First District frequented by locals and professionals on their lunch break and downtown shoppers. Focus on handicrafts and original gifts such as hand-made Christmas decorations, mangers or objects made of natural materials. Christmas cakes and biscuits as well as hot punch and Glühwein. There are usually fewer tourists.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Maria-Theresien-Platz",
+                "type": "BUY",
+                "description": "A relatively new market between the two museums and en route to/from the MuseumsQuartier (MQ). It is easy to maneuver than some and the quality of the goods is better than most.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Belvedere",
+                "type": "BUY",
+                "description": "Another addition to the city's Christmas markets, the market in front of the Belvedere palace is spacious and emphasizes the homespun.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Austria. Lean into what is particular to here.\n\nThings you saw and did today:\n- Schönbrunn Zoo — Schönbrunn Zoo (German: Tiergarten Schönbrunn; also simply called Zoo) is a 17-hectare (42-acre) zoo in the city of , Austria. Established in 1752, it is the world's oldest zoo still in operation. It is also a UNESCO World Heritage Site, being a part of the Schönbrunn Palace gardens.\n- Vindobona — Vindobona (Latin pronunciation: [wɪnˈdɔbɔna]; from Gaulish windo- \"white\" and bona \"base/bottom\") was a Roman military camp (or castra) in the province of Pannonia, located on the site of the modern city of in Austria. The settlement area took on a new name in the 13th century, being changed to Berghof, or now simply known as Alter Berghof (the Old Berghof). Around 1 AD, the kingdom of Noricum was included in the Roman Empire.\n- Lobau — The Lobau (German pronunciation: [loˈbaʊ̯] ) is a floodplain in , Austria. Located in the south-east of the city, on the northern bank of the Danube, it is a part of the Danube-Auen National Park.\n- Rathaus — More of a fairground than a Christmas market, this is Vienna's largest and busiest incarnation. Located on the large town square between Rathaus and Burgtheater, the Wiener Christkindlmarkt is by far the largest and probably best known Christmas market in Vienna. Large Christmas tree in front of the townhall, skating possibility, adorned trees in the park, often crowded!\n- Schönbrunn — One of the better markets with higher quality goods and a more festive atmosphere in front of Schönbrunn palace. It is easier to spread out here and the specialties are food, handmade soaps, and candles.\n- Spittelberg — Probably the most delightful, though often quite packed Christmas market in Vienna, the Spittelberg market is scattered over a series of lanes lined with picturesque early 19th century Biedermeier houses (many of them former brothels, which is the reason the area was spared early 20th century urban renewal). Some of the stalls are extensions of the shops and bars of this normally rather sleepy area.\n- Freyung — A fine market in the First District frequented by locals and professionals on their lunch break and downtown shoppers. Focus on handicrafts and original gifts such as hand-made Christmas decorations, mangers or objects made of natural materials. Christmas cakes and biscuits as well as hot punch and Glühwein. There are usually fewer tourists.\n- Maria-Theresien-Platz — A relatively new market between the two museums and en route to/from the MuseumsQuartier (MQ). It is easy to maneuver than some and the quality of the goods is better than most.\n- Belvedere — Another addition to the city's Christmas markets, the market in front of the Belvedere palace is spacious and emphasizes the homespun.\n\nPlaces you could eat and drink:\n- Rosa Lilla Villa — A gay resource center with an excellent bar and restaurant. (Pilgramgasse U4)\n- Why Not — Vienna's mainstream everyday gay disco. The crowd is varied. It is in the 1st District at Tiefer Graben 22 (Herrengasse U3). Saturdays are house music free.\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- overcast\n- 25°C now, feels like 23°C\n- high 27°C, low 13°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 725858,
+                "text": "Rosa Lilla Villa\n\nI sat at the bar, watching the crowd, trying to make sense of it all. The gay resource center was bustling with people, a mix of locals and tourists. The atmosphere was vibrant, but I felt out of place, like a stranger in a crowd.\n\nSchönbrunn\n\nI walked through the zoo, past the lions and elephants, feeling a sense of wonder. The weather was overcast, but I didn't mind. The zoo was beautiful, with its lush gardens and historic buildings.\n\nBelvedere\n\nI walked through the market, past the stalls selling handmade crafts and souvenirs. The weather was overcast, but I didn't mind. The market was lively, with people chatting and laughing.",
+                "duration_ms": 3879,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 8,
+                    "words": 114,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q752283",
+                "category": "tourist attraction",
+                "label": "Schönbrunn Zoo",
+                "title": "Schönbrunn Zoo",
+                "sitelinks": 37,
+                "km": 6.0,
+                "description": "Schönbrunn Zoo (German: Tiergarten Schönbrunn; also simply called Zoo) is a 17-hectare (42-acre) zoo in the city of , Austria. Established in 1752, it is the world's oldest zoo still in operation. It is also a UNESCO World Heritage Site, being a part of the Schönbrunn Palace gardens. It generally receives more than 2 million visitors every year. As of 2021, it presented a total of 707 different species with around 8,250 specimens. Its primary attractions include the giant pandas, being one of only 27 zoos in the world to house them. Anthony Sheridan's zoo rankings recognised Schönbrunn Zoo as the best zoo in Europe in years 2008, 2010, 2012, 2014, 2018 and 2021. Zoologist Stephan Hering-Hagenbeck has been the zoo's director since 2019."
+            },
+            {
+                "qid": "Q871525",
+                "category": "archaeological site",
+                "label": "Vindobona",
+                "title": "Vindobona",
+                "sitelinks": 33,
+                "km": 0.4,
+                "description": "Vindobona (Latin pronunciation: [wɪnˈdɔbɔna]; from Gaulish windo- \"white\" and bona \"base/bottom\") was a Roman military camp (or castra) in the province of Pannonia, located on the site of the modern city of in Austria. The settlement area took on a new name in the 13th century, being changed to Berghof, or now simply known as Alter Berghof (the Old Berghof). Around 1 AD, the kingdom of Noricum was included in the Roman Empire. Henceforth, the Danube marked the border of the empire, and the Romans built fortifications and settlements on the banks of the Danube, including Vindobona with an estimated population of 15,000 to 20,000."
+            },
+            {
+                "qid": "Q263630",
+                "category": "park / protected area",
+                "label": "Lobau",
+                "title": "Lobau",
+                "sitelinks": 16,
+                "km": 11.0,
+                "description": "The Lobau (German pronunciation: [loˈbaʊ̯] ) is a floodplain in , Austria. Located in the south-east of the city, on the northern bank of the Danube, it is a part of the Danube-Auen National Park."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q46242",
+                "category": "museum",
+                "label": "Hofburg Palace",
+                "title": "Hofburg",
+                "sitelinks": 55,
+                "km": 0.6,
+                "description": "The Hofburg (German: [ˈhoːfbʊʁk]) is the former principal imperial palace of the Habsburg dynasty in Austria. Located in the center of , it was built in the 13th century by Ottokar II of Bohemia and expanded several times afterwards. It also served as the imperial winter residence, as Schönbrunn Palace was the summer residence. Since 1946, it has been the official residence and workplace of the president of Austria. Since 1279, the Hofburg area has been the documented seat of government. The Hofburg has been expanded over the centuries to include various residences (with the Amalienburg and the Albertina), the imperial chapel (Hofkapelle or Burgkapelle), the imperial library (Hofbibliothek), the treasury (Schatzkammer), the Burgtheater, the Spanish Riding School (Hofreitschule), the imperial mews (Stallburg and Hofstallungen). The palace faces the Heldenplatz (Heroes' Square) ordered under the reign of Emperor Franz Joseph I, as part of what was planned to become the Kaiserforum but which was never completed. Numerous architects have executed work at the Hofburg as it expanded, notably the Italian architect-engineer Filiberto Luchese, Lodovico Burnacini and Martino and Domenico Carlone, the Baroque architects Lukas von Hildebrandt and Joseph Emanuel Fischer von Erlach, Johann Fischer von Erlach, and the architects of the Neue Burg built between 1881 and 1913."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

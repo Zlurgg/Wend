@@ -1,0 +1,368 @@
+{
+    "session_id": "game-20260904-105618-new-orleans-bywater",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T10:56:18Z",
+    "ended_iso": "2026-09-04T10:56:39Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "MINIMAL",
+        "retries": false,
+        "max_menu_lines": 18
+    },
+    "anchor_label": "New Orleans/Bywater",
+    "jittered_coord": {
+        "lat": 29.964,
+        "lng": -90.037
+    },
+    "opener_cell": {
+        "anchor_label": "New Orleans/Bywater",
+        "jittered_coord": {
+            "lat": 29.964,
+            "lng": -90.037
+        },
+        "menu": [
+            {
+                "name": "Dr Bob's Art Gallery",
+                "type": "SEE",
+                "description": "A small gallery run by local self-taught folk artist, (you'll see examples of his work at local bars, cafes, and restaurants all over town) with eccentric artwork for sale that will immediately conjure New Orleans and the nearby Cajun Country.",
+                "alt": null,
+                "address": "3027 Chartres St",
+                "lat": 29.9615,
+                "lng": -90.0412,
+                "directions": null,
+                "hours": "Officially open by appointment only, but if you're passing by and see the gates open with the",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chazfest",
+                "type": "DO",
+                "description": "Annual one day music festival held the first Wednesday in April, between the Jazz Fest weekends. (The name is a pun on \"Jazz Fest\" and popular local bandleader \"Washboard Chaz\".) 10 hours of great local music on 2 outdoor stages.",
+                "alt": null,
+                "address": "3020 St. Claude Avenue",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "$25 in advance; $30 at the gate",
+                "wikidata": null
+            },
+            {
+                "name": "Sankofa Marketplace",
+                "type": "BUY",
+                "description": "Weekly market with farm fresh produce, prepared food, crafts. The second Saturday of each month also has live music and other special events; sometimes music other Saturdays as well.",
+                "alt": null,
+                "address": "3819 St Claude Ave",
+                "lat": null,
+                "lng": null,
+                "directions": "at Pauline St in the ARISE Academy Complex",
+                "hours": "Sa 10AM-2PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Markey's Bar",
+                "type": "EAT",
+                "description": "Great pub food in what can only be described as a standard, classic neighborhood bar (with a few microbrews on tap). Big juicy burgers, fresh salads, and the best wings in the neighborhood. Daily specials and crawfish on Fridays (in season).",
+                "alt": null,
+                "address": "640 Louisa St",
+                "lat": 29.9631,
+                "lng": -90.0438,
+                "directions": "corner of Royal",
+                "hours": "M-Th 2-10PM, F Sa noon-10PM",
+                "price": "$7-18",
+                "wikidata": null
+            },
+            {
+                "name": "BJ's Lounge",
+                "type": "DRINK",
+                "description": "Friendly neighborhood dive with a colorful cast of characters. Beer and booze bar-you're not gonna get an apple martini here. Cookoffs and potlucks are fairly frequent, occasional live music. If you are at Vaughan's Lounge, hop on in and get a bit stronger dose of Bywater.",
+                "alt": null,
+                "address": "4301 Burgundy St",
+                "lat": 29.9664,
+                "lng": -90.0602,
+                "directions": null,
+                "hours": "Lunchtime-very late",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Great War Memorial",
+                "type": "SEE",
+                "description": "The first of it kind erected at the end of WWI, this monument pays tribute the fallen residents of the 9th Ward.",
+                "alt": null,
+                "address": "Burgundy St.",
+                "lat": null,
+                "lng": null,
+                "directions": "between Alvar and Pauline",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Alombrados Oasis",
+                "type": "DO",
+                "description": "This temple of the Ordo Templi Orientis hosts performances of The Gnostic Mass, conducts initiatory ceremonies, seasonal mystery plays, frequent classes on Thelema, Magick, Yoga, Gnosticism, QBL, Hermetic and Rosicrucian Science, and intensive training programs of Scientific Illuminism. The Oasis also hosts occasional art shows featuring local artists. Contact by phone to attend events. The Alombrados Oasis temple. .",
+                "alt": null,
+                "address": "3154 St Claude Ave",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "St Claude Arts District/SCAD",
+                "type": "SEE",
+                "description": "New Orleans newest and hottest arts district that's not your usual tourist-centric arts destination. A true \"only in New Orleans\" experience. Check website for current exhibits, times, and addresses.",
+                "alt": null,
+                "address": "Multiple venues",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Spellcaster Lodge",
+                "type": "DO",
+                "description": "Home of the Amazing Mr. Quintron, Miss Pussycat, and the Drum Buddy workshops. Only open a handful of nights in the year, but this is home to some wild bohemian parties and performances, and, as a visitor, you'll really blow the locals' minds for simply knowing of the place. Stop in if you get a chance.",
+                "alt": null,
+                "address": "3052 St Claude Ave",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "cover: $5-15",
+                "wikidata": null
+            },
+            {
+                "name": "Vaughan's Lounge",
+                "type": "DO",
+                "description": "Bywater's most famous music venue. Thursday nights when righteous-trumpter/bandleader Kermit Ruffins is in town, he and his BBQ swingers play here; Thursday with Kermit as Vaughan's is a New Orleans favorite. 8:30 PM they say; don't expect shows to start at their clock time in New Orleans, but now that Kermit is a family man, things here tend to start a bit more punctually than they did years ago. Expect crowds and good times. Boiled crawfish or shrimp every Friday. Free Food during Saints games. Following glowing attention in David Simon's series Treme, this place has indeed been discovered by the tourists, but the locals and old-timers don't really care and still show up each Thursdays for some dancing and general fun. Thursdays see free steaming pots of red beans and rice all night long.",
+                "alt": null,
+                "address": "4226 Dauphine St",
+                "lat": null,
+                "lng": null,
+                "directions": "Corner of Lessesps, a block up from Poland Avenue",
+                "hours": "noon-close daily",
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Dr Bob's Art Gallery",
+                "type": "SEE",
+                "description": "A small gallery run by local self-taught folk artist, (you'll see examples of his work at local bars, cafes, and restaurants all over town) with eccentric artwork for sale that will immediately conjure New Orleans and the nearby Cajun Country.",
+                "alt": null,
+                "address": "3027 Chartres St",
+                "lat": 29.9615,
+                "lng": -90.0412,
+                "directions": null,
+                "hours": "Officially open by appointment only, but if you're passing by and see the gates open with the",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Chazfest",
+                "type": "DO",
+                "description": "Annual one day music festival held the first Wednesday in April, between the Jazz Fest weekends. (The name is a pun on \"Jazz Fest\" and popular local bandleader \"Washboard Chaz\".) 10 hours of great local music on 2 outdoor stages.",
+                "alt": null,
+                "address": "3020 St. Claude Avenue",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "$25 in advance; $30 at the gate",
+                "wikidata": null
+            },
+            {
+                "name": "Sankofa Marketplace",
+                "type": "BUY",
+                "description": "Weekly market with farm fresh produce, prepared food, crafts. The second Saturday of each month also has live music and other special events; sometimes music other Saturdays as well.",
+                "alt": null,
+                "address": "3819 St Claude Ave",
+                "lat": null,
+                "lng": null,
+                "directions": "at Pauline St in the ARISE Academy Complex",
+                "hours": "Sa 10AM-2PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Markey's Bar",
+                "type": "EAT",
+                "description": "Great pub food in what can only be described as a standard, classic neighborhood bar (with a few microbrews on tap). Big juicy burgers, fresh salads, and the best wings in the neighborhood. Daily specials and crawfish on Fridays (in season).",
+                "alt": null,
+                "address": "640 Louisa St",
+                "lat": 29.9631,
+                "lng": -90.0438,
+                "directions": "corner of Royal",
+                "hours": "M-Th 2-10PM, F Sa noon-10PM",
+                "price": "$7-18",
+                "wikidata": null
+            },
+            {
+                "name": "BJ's Lounge",
+                "type": "DRINK",
+                "description": "Friendly neighborhood dive with a colorful cast of characters. Beer and booze bar-you're not gonna get an apple martini here. Cookoffs and potlucks are fairly frequent, occasional live music. If you are at Vaughan's Lounge, hop on in and get a bit stronger dose of Bywater.",
+                "alt": null,
+                "address": "4301 Burgundy St",
+                "lat": 29.9664,
+                "lng": -90.0602,
+                "directions": null,
+                "hours": "Lunchtime-very late",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Great War Memorial",
+                "type": "SEE",
+                "description": "The first of it kind erected at the end of WWI, this monument pays tribute the fallen residents of the 9th Ward.",
+                "alt": null,
+                "address": "Burgundy St.",
+                "lat": null,
+                "lng": null,
+                "directions": "between Alvar and Pauline",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Alombrados Oasis",
+                "type": "DO",
+                "description": "This temple of the Ordo Templi Orientis hosts performances of The Gnostic Mass, conducts initiatory ceremonies, seasonal mystery plays, frequent classes on Thelema, Magick, Yoga, Gnosticism, QBL, Hermetic and Rosicrucian Science, and intensive training programs of Scientific Illuminism. The Oasis also hosts occasional art shows featuring local artists. Contact by phone to attend events. The Alombrados Oasis temple. .",
+                "alt": null,
+                "address": "3154 St Claude Ave",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "St Claude Arts District/SCAD",
+                "type": "SEE",
+                "description": "New Orleans newest and hottest arts district that's not your usual tourist-centric arts destination. A true \"only in New Orleans\" experience. Check website for current exhibits, times, and addresses.",
+                "alt": null,
+                "address": "Multiple venues",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "The Spellcaster Lodge",
+                "type": "DO",
+                "description": "Home of the Amazing Mr. Quintron, Miss Pussycat, and the Drum Buddy workshops. Only open a handful of nights in the year, but this is home to some wild bohemian parties and performances, and, as a visitor, you'll really blow the locals' minds for simply knowing of the place. Stop in if you get a chance.",
+                "alt": null,
+                "address": "3052 St Claude Ave",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "cover: $5-15",
+                "wikidata": null
+            },
+            {
+                "name": "Vaughan's Lounge",
+                "type": "DO",
+                "description": "Bywater's most famous music venue. Thursday nights when righteous-trumpter/bandleader Kermit Ruffins is in town, he and his BBQ swingers play here; Thursday with Kermit as Vaughan's is a New Orleans favorite. 8:30 PM they say; don't expect shows to start at their clock time in New Orleans, but now that Kermit is a family man, things here tend to start a bit more punctually than they did years ago. Expect crowds and good times. Boiled crawfish or shrimp every Friday. Free Food during Saints games. Following glowing attention in David Simon's series Treme, this place has indeed been discovered by the tourists, but the locals and old-timers don't really care and still show up each Thursdays for some dancing and general fun. Thursdays see free steaming pots of red beans and rice all night long.",
+                "alt": null,
+                "address": "4226 Dauphine St",
+                "lat": null,
+                "lng": null,
+                "directions": "Corner of Lessesps, a block up from Poland Avenue",
+                "hours": "noon-close daily",
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nWrite about your day, going through the places below. Use only what you were given.\n\nRules, obey exactly:\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nFinish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- St. Louis Cathedral — The Cathedral-Basilica of Saint Louis, King of France (French: Cathédrale-Basilique de Saint-Louis, Roi-de-France, Spanish: Catedral-Basílica de San Luis, Rey de Francia), also called St. Louis Cathedral, is a Catholic cathedral and basilica in New , Louisiana. It is the seat of the Archdiocese of New and is the oldest cathedral in continuous use in the United States alongside the Royal Presidio Chapel in Monterey, California.\n- Industrial Canal — The Industrial Canal is a 5.5-mile (8.9 km) waterway in New , Louisiana, United States.\n- Chalmette National Cemetery — Chalmette National Cemetery is a United States National Cemetery located within Jean Lafitte National Historical Park and Preserve in Chalmette, Louisiana. The cemetery is a 17.5-acre (7.\n- Dr Bob's Art Gallery — A small gallery run by local self-taught folk artist, (you'll see examples of his work at local bars, cafes, and restaurants all over town) with eccentric artwork for sale that will immediately conjure New Orleans and the nearby Cajun Country.\n- Chazfest — Annual one day music festival held the first Wednesday in April, between the Jazz Fest weekends. (The name is a pun on \"Jazz Fest\" and popular local bandleader \"Washboard Chaz\".) 10 hours of great local music on 2 outdoor stages.\n- Sankofa Marketplace — Weekly market with farm fresh produce, prepared food, crafts. The second Saturday of each month also has live music and other special events; sometimes music other Saturdays as well.\n- The Great War Memorial — The first of it kind erected at the end of WWI, this monument pays tribute the fallen residents of the 9th Ward.\n- Alombrados Oasis — This temple of the Ordo Templi Orientis hosts performances of The Gnostic Mass, conducts initiatory ceremonies, seasonal mystery plays, frequent classes on Thelema, Magick, Yoga, Gnosticism, QBL, Hermetic and Rosicrucian Science, and intensive training programs of Scientific Illuminism. The Oasis also hosts occasional art shows featuring local artists. Contact by phone to attend events. The Alombrados Oasis temple. .\n- St Claude Arts District/SCAD — New Orleans newest and hottest arts district that's not your usual tourist-centric arts destination. A true \"only in New Orleans\" experience. Check website for current exhibits, times, and addresses.\n- The Spellcaster Lodge — Home of the Amazing Mr. Quintron, Miss Pussycat, and the Drum Buddy workshops. Only open a handful of nights in the year, but this is home to some wild bohemian parties and performances, and, as a visitor, you'll really blow the locals' minds for simply knowing of the place. Stop in if you get a chance.\n- Vaughan's Lounge — Bywater's most famous music venue. Thursday nights when righteous-trumpter/bandleader Kermit Ruffins is in town, he and his BBQ swingers play here; Thursday with Kermit as Vaughan's is a New Orleans favorite. 8:30 PM they say; don't expect shows to start at their clock time in New Orleans, but now that Kermit is a family man, things here tend to start a bit more punctually than they did years ago.\n\nPlaces you could eat and drink:\n- Markey's Bar — Great pub food in what can only be described as a standard, classic neighborhood bar (with a few microbrews on tap). Big juicy burgers, fresh salads, and the be\n- BJ's Lounge — Friendly neighborhood dive with a colorful cast of characters. Beer and booze bar-you're not gonna get an apple martini here. Cookoffs and potlucks are fairly f\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- partly cloudy\n- slight rain showers over the day\n- 26°C now, feels like 32°C\n- high 30°C, low 26°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 874719,
+                "text": "Today was a day of exploration and discovery. I began my journey at the St. Louis Cathedral, a magnificent structure that stood tall and proud against the partly cloudy sky. The cathedral's intricate architecture and serene atmosphere left me in awe.\n\nNext, I made my way to the Industrial Canal, a picturesque waterway that meandered through the city. The canal was lined with lush greenery and vibrant flowers, creating a beautiful contrast with the urban landscape. I took a leisurely stroll along the canal, enjoying the peaceful ambiance and the gentle sound of the water.\n\nAs the day came to an end, I found myself at Vaughan's Lounge, a popular music venue in Bywater. The venue was filled with energetic locals and visitors alike, all eager to catch a show. I joined the crowd and danced the night away, feeling the rhythm of the music and the excitement of the moment.\n\nDespite the slight rain showers that occasionally fell throughout the day, the weather was pleasant enough to enjoy the city's attractions. The high temperature of 30°C made it a perfect day for exploring and enjoying the local culture. Overall, it was a memorable day of adventure and discovery.",
+                "duration_ms": 5289,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 10,
+                    "words": 199,
+                    "leaked": [
+                        "Bywater"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q167538",
+                "category": "religious building",
+                "label": "St. Louis Cathedral",
+                "title": "St. Louis Cathedral (New Orleans)",
+                "sitelinks": 15,
+                "km": 2.6,
+                "description": "The Cathedral-Basilica of Saint Louis, King of France (French: Cathédrale-Basilique de Saint-Louis, Roi-de-France, Spanish: Catedral-Basílica de San Luis, Rey de Francia), also called St. Louis Cathedral, is a Catholic cathedral and basilica in New , Louisiana. It is the seat of the Archdiocese of New and is the oldest cathedral in continuous use in the United States alongside the Royal Presidio Chapel in Monterey, California. It is dedicated to Saint Louis, also known as King Louis IX of France. The first church on the site was built in 1718; the second church was burned during the great fire of 1788. The third, under Spanish rule, was built in 1789, raised to cathedral rank in 1793 and was expanded and largely rebuilt and completed in the 1850s with little of the 1789 structure remaining. Saint Louis Cathedral is in the French Quarter of New , Louisiana, United States, on the Place John Paul II (French: Place Jean-Paul II), a promenaded section of Chartres Street (rue de Chartres) that runs for one block between St. Peter Street (rue Saint-Pierre) on the upriver boundary and St. Ann Street (rue Sainte-Anne) on the downriver boundary. It is located next to Jackson Square and facing the Mississippi River in the heart of New , situated between the historic buildings of the Cabildo and the Presbytère."
+            },
+            {
+                "qid": "Q928918",
+                "category": "body of water",
+                "label": "Industrial Canal",
+                "title": "Industrial Canal",
+                "sitelinks": 7,
+                "km": 5.4,
+                "description": "The Industrial Canal is a 5.5-mile (8.9 km) waterway in New , Louisiana, United States. The waterway's proper name, as used by the U.S. Army Corps of Engineers and on NOAA nautical charts, is Inner Harbor Navigation Canal (IHNC). The more common \"Industrial Canal\" name is used locally, both by commercial mariners and by landside residents. The canal connects the Mississippi River to Lake Pontchartrain. It separates New East from the rest of the city, and the Lower 9th Ward from the Upper 9th Ward. Approximately half of the waterway's course, from Industrial Lock to a point north of the Florida Avenue Bridge, is confluent with both the Gulf Intracoastal Waterway and the Mississippi River Gulf Outlet (MRGO). The entirety of the canal passes through the 9th Ward of the city. Along the riverfront, the canal constitutes the boundary of the Upper 9th Ward on the upriver side of the canal and the Lower 9th Ward neighborhood on the downriver side. Near the lake, it is generally considered to be the eastern boundary of the Gentilly neighborhood and the western boundary of New East."
+            },
+            {
+                "qid": "Q5069021",
+                "category": "monument",
+                "label": "Chalmette National Cemetery",
+                "title": "Chalmette National Cemetery",
+                "sitelinks": 3,
+                "km": 5.3,
+                "description": "Chalmette National Cemetery is a United States National Cemetery located within Jean Lafitte National Historical Park and Preserve in Chalmette, Louisiana. The cemetery is a 17.5-acre (7.1 ha) graveyard adjacent to the site that was once the battleground of the Battle of New , which took place at the end of the War of 1812. Despite its proximity to the site of the Battle of New in the War of 1812, the majority of the interments are of soldiers who were casualties or veterans of the American Civil War, the Spanish-American War, World War I, World War II, the Korean War, or the Vietnam War. The cemetery was subsequently closed to new interments."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

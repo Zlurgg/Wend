@@ -1,0 +1,147 @@
+
+==============================================================================
+seeded-rotate-leakrank  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Cheongsong County                               20    1/2    15    8.4 km          6%
+Bangkok/Phahonyothin                            12    2/3    16   12.9 km         11%
+Budaörs                                          8    2/3     5   11.4 km         29%
+Nagoya                                           4    2/3     2    7.0 km         50%
+Berneray                                         3    0/3     4         —          0%
+Dhilba Guuranda–Innes National Park              3    0/2     6         —          0%
+Paris/1st arrondissement                         3    2/2     1   13.3 km         67%
+Nashville                                        2    0/3     4         —          0%
+Kraków                                           2    0/3     2         —          0%
+Trabzon                                          2    0/1     3         —          0%
+Tampere                                          2    1/3     2    0.4 km         33%
+Mount Buller                                     2    0/2     3         —          0%
+Monterrey/Western suburbs                        2    1/3     3    6.9 km         25%
+Rochester (New York)                             1    0/4     3         —          0%
+Buffalo                                          1    0/3     3         —          0%
+Oulu                                             1    1/3     2    0.4 km         33%
+Tombstone Territorial Park                       1    1/1     2   10.8 km         33%
+Columbia (South Carolina)                        1    2/3     1   12.7 km         67%
+Sturgeon Bay                                     1    0/3     2         —          0%
+Arequipa                                         1    0/1     2         —          0%
+Baltimore/Midtown                                1    1/3     2    2.4 km         33%
+Canberra/South Canberra                          1    0/3     3         —          0%
+Mexico City/Chapultepec                          1    1/3     2   11.6 km         33%
+Hévíz                                            1    1/3     2   10.6 km         33%
+Fordingbridge                                    1    0/3     2         —          0%
+Buenos Aires                                     1    1/3     2    1.4 km         33%
+Hilo                                             1    0/2     4         —          0%
+Mungo National Park                              1    0/1     1         —          0%
+Franklin (Pennsylvania)                          1    0/3     2         —          0%
+Quito                                            1    1/3     2    7.6 km         33%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         7/30
+openers naming a pin >5 km away                 11/30
+openers >50% off-anchor                          2/30
+
+5-grams shared by 2+ games: 82   ·   by 3+ games: 20   (n=30 — NOT comparable across batch sizes)
+   4/30 games: "the weather was partly cloudy"
+   4/30 games: "sense of peace and tranquility"
+   4/30 games: "i felt a sense of"
+   4/30 games: "i enjoyed a delicious meal"
+   4/30 games: "and i felt a sense"
+   4/30 games: "about the history of the"
+   4/30 games: "a sense of peace and"
+   3/30 games: "with a visit to the"
+   3/30 games: "where i enjoyed a delicious"
+   3/30 games: "took a walk along the"
+
+==============================================================================
+seeded-rotate-no-short-note  ·  30 games
+==============================================================================
+anchor                                       frame   pins  menu  farthest  off-anchor
+─────────────────────────────────────────────────────────────────────────────────────
+Cheongsong County                               20    1/2    15    8.4 km          6%
+Budaörs                                          8    2/3     5   11.4 km         29%
+Nagoya                                           4    2/3     2    7.0 km         50%
+Berneray                                         3    0/3     4         —          0%
+Dhilba Guuranda–Innes National Park              3    0/2     6         —          0%
+Paris/1st arrondissement                         3    2/2     1   13.3 km         67%
+Nashville                                        2    0/3     4         —          0%
+Kraków                                           2    0/3     2         —          0%
+Trabzon                                          2    0/1     3         —          0%
+Tampere                                          2    1/3     2    0.4 km         33%
+Mount Buller                                     2    0/2     3         —          0%
+Monterrey/Western suburbs                        2    1/3     3    6.9 km         25%
+Rochester (New York)                             1    0/4     3         —          0%
+Buffalo                                          1    0/3     3         —          0%
+Oulu                                             1    2/3     3    1.4 km         40%
+Tombstone Territorial Park                       1    1/1     2   10.8 km         33%
+Bangkok/Phahonyothin                             1    2/3     1   12.9 km         67%
+Columbia (South Carolina)                        1    2/3     1   12.7 km         67%
+Sturgeon Bay                                     1    0/3     2         —          0%
+Arequipa                                         1    0/1     2         —          0%
+Baltimore/Midtown                                1    1/3     2    2.4 km         33%
+Canberra/South Canberra                          1    0/3     3         —          0%
+Mexico City/Chapultepec                          1    1/3     2   11.6 km         33%
+Hévíz                                            1    1/3     2   10.6 km         33%
+Fordingbridge                                    1    0/3     2         —          0%
+Buenos Aires                                     1    1/3     2    1.4 km         33%
+Hilo                                             1    0/2     4         —          0%
+Mungo National Park                              1    0/1     1         —          0%
+Franklin (Pennsylvania)                          1    1/3     2    7.6 km         33%
+Quito                                            1    1/3     2    7.6 km         33%
+─────────────────────────────────────────────────────────────────────────────────────
+openers with a frame 3x+                         6/30
+openers naming a pin >5 km away                 12/30
+openers >50% off-anchor                          3/30
+
+5-grams shared by 2+ games: 86   ·   by 3+ games: 18   (n=30 — NOT comparable across batch sizes)
+   4/30 games: "the weather was partly cloudy"
+   4/30 games: "sense of peace and tranquility"
+   4/30 games: "i felt a sense of"
+   4/30 games: "i enjoyed a delicious meal"
+   4/30 games: "and i felt a sense"
+   4/30 games: "about the history of the"
+   4/30 games: "a sense of peace and"
+   3/30 games: "with a visit to the"
+   3/30 games: "took a walk along the"
+   3/30 games: "the weather was clear and"
+
+==============================================================================
+PAIRED — frame / farthest-pin-named / pins-named:menu-named
+==============================================================================
+anchor                              seeded-rotate-leakra  seeded-rotate-no-sho
+------------------------------------------------------------------------------
+Arequipa                                        f1 · 0:2              f1 · 0:2
+Baltimore/Midtown                             f1 2km 1:2            f1 2km 1:2
+Bangkok/Phahonyothin                       f12 13km 2:16           f1 13km 2:1  <<
+Berneray                                        f3 · 0:4              f3 · 0:4
+Budaörs                                      f8 11km 2:5           f8 11km 2:5
+Buenos Aires                                  f1 1km 1:2            f1 1km 1:2
+Buffalo                                         f1 · 0:3              f1 · 0:3
+Canberra/South Canberra                         f1 · 0:3              f1 · 0:3
+Cheongsong County                           f20 8km 1:15          f20 8km 1:15
+Columbia (South Carolina)                    f1 13km 2:1           f1 13km 2:1
+Dhilba Guuranda–Innes National Par              f3 · 0:6              f3 · 0:6
+Fordingbridge                                   f1 · 0:2              f1 · 0:2
+Franklin (Pennsylvania)                         f1 · 0:2            f1 8km 1:2  <<
+Hilo                                            f1 · 0:4              f1 · 0:4
+Hévíz                                        f1 11km 1:2           f1 11km 1:2
+Kraków                                          f2 · 0:2              f2 · 0:2
+Mexico City/Chapultepec                      f1 12km 1:2           f1 12km 1:2
+Monterrey/Western suburbs                     f2 7km 1:3            f2 7km 1:3
+Mount Buller                                    f2 · 0:3              f2 · 0:3
+Mungo National Park                             f1 · 0:1              f1 · 0:1
+Nagoya                                        f4 7km 2:2            f4 7km 2:2
+Nashville                                       f2 · 0:4              f2 · 0:4
+Oulu                                          f1 0km 1:2            f1 1km 2:3  <<
+Paris/1st arrondissement                     f3 13km 2:1           f3 13km 2:1
+Quito                                         f1 8km 1:2            f1 8km 1:2
+Rochester (New York)                            f1 · 0:3              f1 · 0:3
+Sturgeon Bay                                    f1 · 0:2              f1 · 0:2
+Tampere                                       f2 0km 1:2            f2 0km 1:2
+Tombstone Territorial Park                   f1 11km 1:2           f1 11km 1:2
+Trabzon                                         f2 · 0:3              f2 · 0:3
+------------------------------------------------------------------------------
+named a pin >5 km                                  11/30                 12/30
+frame 3x+                                           7/30                  6/30
+COST · openers naming ANY pin                      15/30                 16/30
+COST · pins named, total                           20/30                 22/30
+COST · menu items named, total                    103/30                 89/30
+worst frame in the batch                              20                    20

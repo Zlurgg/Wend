@@ -1,0 +1,77 @@
+
+==========================================================================
+arm-baseline  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 16/30
+  of those, INERT (byte-identical)              16/16   100%  ← greedy's signature, pure cost
+  of those, first attempt LEAKED                16/16
+    → leak RESCUED                               0/16
+    → leak PERSISTED                            16/16
+    → rescued BUT broke it (cut/runaway)          n/a — no rescue to judge
+   Tallinn                            INERT   picked 0  words 1479/1479      leaked Tallinn,Estonia → Tallinn,Estonia
+   Bangkok/Ratchadaphisek             INERT   picked 0  words 124/124        leaked Thailand → Thailand
+   Bangkok/Siam Square                INERT   picked 0  words 185/185        leaked Bangkok → Bangkok
+   Vientiane                          INERT   picked 0  words 1229/1229      leaked Vientiane,Laos,Lao → Vientiane,Laos,Lao
+   Uppsala                            INERT   picked 0  words 257/257        leaked Uppsala,Sweden → Uppsala,Sweden
+   Sheffield                          INERT   picked 0  words 167/167        leaked Sheffield → Sheffield
+   Cheyenne                           INERT   picked 0  words 118/118        leaked Cheyenne → Cheyenne
+   Tokyo/Asakusa                      INERT   picked 0  words 118/118        leaked Tokyo,Japan → Tokyo,Japan
+   Air Itam                           INERT   picked 0  words 75/75          leaked Malaysia → Malaysia
+   Bandung/North                      INERT   picked 0  words 158/158        leaked Indonesia → Indonesia
+   San Francisco/Haight               INERT   picked 0  words 66/66          leaked San Francisco → San Francisco
+   Kraainem                           INERT   picked 0  words 758/758        leaked Belgian → Belgian
+   Seoul/Yongsan                      INERT   picked 0  words 42/42          leaked Seoul → Seoul
+   Budapest                           INERT   picked 0  words 2020/2020      leaked Budapest → Budapest
+   Nairobi                            INERT   picked 0  words 186/186        leaked Nairobi,Kenya → Nairobi,Kenya
+   Semarang                           INERT   picked 0  words 181/181        leaked Indonesian → Indonesian
+
+==========================================================================
+arm-sampled  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 14/30
+  of those, INERT (byte-identical)               0/14   0%
+  of those, first attempt LEAKED                13/14
+    → leak RESCUED                               5/13
+    → leak PERSISTED                             8/13
+    → rescued BUT broke it (cut/runaway)         0/5
+   Tallinn                            varied  picked 0  words 105/1534       leaked · → ·
+   Bangkok/Siam Square                varied  picked 0  words 153/484        leaked Thai → Thai
+   Vientiane                          varied  picked 0  words 203/131        leaked Laos → Lao
+   Xi'an                              varied  picked 1  words 125/213        leaked Chinese → ·
+   Sheffield                          varied  picked 1  words 279/125        leaked Sheffield → ·
+   Tokyo/Asakusa                      varied  picked 0  words 1101/158       leaked Japan → Tokyo,Japan
+   Air Itam                           varied  picked 1  words 169/61         leaked Malaysia,Malaysian → ·
+   Walnut Creek                       varied  picked 0  words 108/44         leaked Walnut Creek,American → Walnut Creek
+   Kraainem                           varied  picked 0  words 225/123        leaked Belgium → ·
+   Budapest                           varied  picked 1  words 197/99         leaked Budapest,Hungary,Hungarian → ·
+   Nairobi                            varied  picked 0  words 248/103        leaked Kenya → Kenya
+   Colonia                            varied  picked 0  words 177/122        leaked Colonia,Uruguay → Colonia
+   Barentsburg                        varied  picked 1  words 1542/182       leaked Barentsburg,Norway → ·
+   Semarang                           varied  picked 0  words 137/97         leaked Semarang → Semarang
+
+==========================================================================
+arm-sampled-rotate-no-short-note  ·  30 games
+==========================================================================
+retries fired (THE DENOMINATOR)                 17/30
+  of those, INERT (byte-identical)               0/17   0%
+  of those, first attempt LEAKED                16/17
+    → leak RESCUED                               5/16
+    → leak PERSISTED                            11/16
+    → rescued BUT broke it (cut/runaway)         1/5
+   Visegrád                           varied  picked 1  words 42/142         leaked Hungarian → ·
+   Tallinn                            varied  picked 0  words 166/1389       leaked Tallinn,Estonia → Tallinn,Estonia
+   Bangkok/Ratchadaphisek             varied  picked 0  words 84/237         leaked Thai → Bangkok
+   Bangkok/Siam Square                varied  picked 1  words 217/168        leaked Thai → ·
+   Vientiane                          varied  picked 0  words 1362/103       leaked Vientiane,Laos,Lao → Laos
+   Gaspé                              varied  picked 1  words 197/73         leaked · → ·
+   Sheffield                          varied  picked 0  words 183/195        leaked Sheffield → Sheffield
+   Tokyo/Asakusa                      varied  picked 0  words 165/49         leaked Japan,Japanese → ·
+   Air Itam                           varied  picked 1  words 120/134        leaked Air Itam → ·
+   Bandung/North                      varied  picked 1  words 81/27          leaked Indonesia → ·
+   Hong Kong/Kowloon                  varied  picked 1  words 191/83         leaked Hong Kong → ·
+   Kraainem                           varied  picked 1  words 87/715/141     leaked Kraainem → Belgian → Kraainem,Belgian
+   Seoul/Yongsan                      varied  picked 0  words 99/134         leaked Korean → Yongsan,Korean
+   Budapest                           varied  picked 0  words 265/60         leaked Budapest,Hungary,Hungarian → ·
+   Nairobi                            varied  picked 0  words 195/126        leaked Kenya,Kenyan → Kenya,Kenyan
+   Colonia                            varied  picked 0  words 126/147        leaked Colonia,Uruguay → Colonia
+   Semarang                           varied  picked 0  words 182/189        leaked Semarang → Semarang

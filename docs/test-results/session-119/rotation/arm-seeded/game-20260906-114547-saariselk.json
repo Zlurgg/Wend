@@ -1,0 +1,452 @@
+{
+    "session_id": "game-20260906-114547-saariselk",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T11:45:47Z",
+    "ended_iso": "2026-09-06T11:51:02Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "CALLER",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS"
+    },
+    "anchor_label": "Saariselkä",
+    "jittered_coord": {
+        "lat": 68.4198333333,
+        "lng": 27.4123333333
+    },
+    "opener_cell": {
+        "anchor_label": "Saariselkä",
+        "jittered_coord": {
+            "lat": 68.4198333333,
+            "lng": 27.4123333333
+        },
+        "menu": [
+            {
+                "name": "Magneettimäki",
+                "type": "SEE",
+                "description": "Memorial stones at the Magnetic Hill, 6 km north of Saariselkä. The national road 4 originally lead to Petsamo (Pechenga), with a winter harbour at the Barents Sea, especially important in 1940–1941. The steep gravel road used to be 5 m wide, and was so hard for lorries, the drivers thought there must be some magnetics involved.",
+                "alt": null,
+                "address": null,
+                "lat": 68.4753,
+                "lng": 27.432,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Rumakuru",
+                "type": "DO",
+                "description": "About 6 km from Saariselkä and from Laanila, by marked hiking routes or maintained skiing tracks. The steep and rocky Rumakuru is a product of the Ice Age. One of the two day huts in the Rumakuru valley is from about 1900, probably built by gold diggers. You can choose another route for returning.",
+                "alt": null,
+                "address": null,
+                "lat": 68.3813,
+                "lng": 27.494,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Partioaitta",
+                "type": "BUY",
+                "description": "Outdoor equipment.",
+                "alt": null,
+                "address": "Honkapolku",
+                "lat": 68.4209,
+                "lng": 27.4094,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ravintola Riekonlinna",
+                "type": "EAT",
+                "description": "Expensive and fine. Specialities cod tongue and king crab.",
+                "alt": "former Restaurant Linnansali",
+                "address": "Saariseläntie 13",
+                "lat": 68.42153,
+                "lng": 27.42554,
+                "directions": "at Hotel Riekonlinna",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Saariselän Panimo",
+                "type": "DRINK",
+                "description": "The local microbrewery, which does more than just beer: try Jellona Terwasnapsi, the home-brewed tar-flavored schnapps! A very authentically Finnish place in character.",
+                "alt": null,
+                "address": "Saariseläntie 10",
+                "lat": 68.4195,
+                "lng": 27.4177,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kiehinen",
+                "type": "SEE",
+                "description": "Free exhibition about the nature and hiking possibilities in Urho Kekkonen National Park and other nearby protected areas. Advice on hiking. Maps, bookings and keys, fishing and snowmobile track permits etc.",
+                "alt": "Customer service point of Metsähallitus",
+                "address": "Lutontie 16",
+                "lat": 68.421219,
+                "lng": 27.427293,
+                "directions": null,
+                "hours": "M–F 09:00–17:00, in season also Sa Su 09:00–16:00 or 10:00–17:00, closed 6 Dec and 24-26 Dec",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Iisakkipää",
+                "type": "DO",
+                "description": "There is a nature trail (6 km) to the top of Iisakkipää (slightly higher, with a view less disturbed by ski resort structures) and back, telling about traces of the Ice Age. There is also a shorter variant (2.5 km), along the lower slopes. In winter the trails are marked as snowshoe trails.",
+                "alt": null,
+                "address": null,
+                "lat": 68.4118,
+                "lng": 27.4724,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Supermarket Kuukkeli",
+                "type": "BUY",
+                "description": "",
+                "alt": "Kuukkeli",
+                "address": "Saariseläntie 1",
+                "lat": 68.42,
+                "lng": 27.40968,
+                "directions": null,
+                "hours": "09:00–21:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Top Safaris",
+                "type": "DO",
+                "description": "A safari company that offers a wide variety of safaris and is owned by the same people that run the Hotel Laanihovi.",
+                "alt": null,
+                "address": "Revontulentie 1",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Prospector's trail",
+                "type": "DO",
+                "description": "Prospector was the gold mining firm. The trail leads to a mine and a mine hut near Laanila (1 km). The trail (skiing track in winter) continues to meet other trails in the national park (trail description, background story).",
+                "alt": null,
+                "address": null,
+                "lat": 68.3945,
+                "lng": 27.4243,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kaunispää",
+                "type": "DO",
+                "description": "For general Arctic scenery, climb (or take the bus) up Kaunispää to take in the view. In clear weather Russian mountains 40 km away can be seen. The fell itself isn't too exciting, as the infrastructure leaves little room for natural beauty.",
+                "alt": null,
+                "address": null,
+                "lat": 68.4339,
+                "lng": 27.4439,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kiilopää",
+                "type": "DO",
+                "description": "There are natural trails (1–6 km) and a trail to the fell top also at Kiilopää (546 m; no lifts here), some 15 km south from Saariselkä. If you take the time to roam around, you can enjoy the fell heaths and fell landscapes, not much disturbed by modern development. Gravel roads and footpaths lead further into the national park, such as via Raututunturit to Rautalampi (10 km from the Kiilopää hotel), where you can overnight in an open wilderness hut. The Kiilopää resort has restaurant, equipment rental etc.",
+                "alt": null,
+                "address": null,
+                "lat": 68.3414,
+                "lng": 27.5026,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Magneettimäki",
+                "type": "SEE",
+                "description": "Memorial stones at the Magnetic Hill, 6 km north of Saariselkä. The national road 4 originally lead to Petsamo (Pechenga), with a winter harbour at the Barents Sea, especially important in 1940–1941. The steep gravel road used to be 5 m wide, and was so hard for lorries, the drivers thought there must be some magnetics involved.",
+                "alt": null,
+                "address": null,
+                "lat": 68.4753,
+                "lng": 27.432,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Rumakuru",
+                "type": "DO",
+                "description": "About 6 km from Saariselkä and from Laanila, by marked hiking routes or maintained skiing tracks. The steep and rocky Rumakuru is a product of the Ice Age. One of the two day huts in the Rumakuru valley is from about 1900, probably built by gold diggers. You can choose another route for returning.",
+                "alt": null,
+                "address": null,
+                "lat": 68.3813,
+                "lng": 27.494,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Partioaitta",
+                "type": "BUY",
+                "description": "Outdoor equipment.",
+                "alt": null,
+                "address": "Honkapolku",
+                "lat": 68.4209,
+                "lng": 27.4094,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ravintola Riekonlinna",
+                "type": "EAT",
+                "description": "Expensive and fine. Specialities cod tongue and king crab.",
+                "alt": "former Restaurant Linnansali",
+                "address": "Saariseläntie 13",
+                "lat": 68.42153,
+                "lng": 27.42554,
+                "directions": "at Hotel Riekonlinna",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Saariselän Panimo",
+                "type": "DRINK",
+                "description": "The local microbrewery, which does more than just beer: try Jellona Terwasnapsi, the home-brewed tar-flavored schnapps! A very authentically Finnish place in character.",
+                "alt": null,
+                "address": "Saariseläntie 10",
+                "lat": 68.4195,
+                "lng": 27.4177,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kiehinen",
+                "type": "SEE",
+                "description": "Free exhibition about the nature and hiking possibilities in Urho Kekkonen National Park and other nearby protected areas. Advice on hiking. Maps, bookings and keys, fishing and snowmobile track permits etc.",
+                "alt": "Customer service point of Metsähallitus",
+                "address": "Lutontie 16",
+                "lat": 68.421219,
+                "lng": 27.427293,
+                "directions": null,
+                "hours": "M–F 09:00–17:00, in season also Sa Su 09:00–16:00 or 10:00–17:00, closed 6 Dec and 24-26 Dec",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Iisakkipää",
+                "type": "DO",
+                "description": "There is a nature trail (6 km) to the top of Iisakkipää (slightly higher, with a view less disturbed by ski resort structures) and back, telling about traces of the Ice Age. There is also a shorter variant (2.5 km), along the lower slopes. In winter the trails are marked as snowshoe trails.",
+                "alt": null,
+                "address": null,
+                "lat": 68.4118,
+                "lng": 27.4724,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Supermarket Kuukkeli",
+                "type": "BUY",
+                "description": "",
+                "alt": "Kuukkeli",
+                "address": "Saariseläntie 1",
+                "lat": 68.42,
+                "lng": 27.40968,
+                "directions": null,
+                "hours": "09:00–21:00",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Top Safaris",
+                "type": "DO",
+                "description": "A safari company that offers a wide variety of safaris and is owned by the same people that run the Hotel Laanihovi.",
+                "alt": null,
+                "address": "Revontulentie 1",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Prospector's trail",
+                "type": "DO",
+                "description": "Prospector was the gold mining firm. The trail leads to a mine and a mine hut near Laanila (1 km). The trail (skiing track in winter) continues to meet other trails in the national park (trail description, background story).",
+                "alt": null,
+                "address": null,
+                "lat": 68.3945,
+                "lng": 27.4243,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kaunispää",
+                "type": "DO",
+                "description": "For general Arctic scenery, climb (or take the bus) up Kaunispää to take in the view. In clear weather Russian mountains 40 km away can be seen. The fell itself isn't too exciting, as the infrastructure leaves little room for natural beauty.",
+                "alt": null,
+                "address": null,
+                "lat": 68.4339,
+                "lng": 27.4439,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Kiilopää",
+                "type": "DO",
+                "description": "There are natural trails (1–6 km) and a trail to the fell top also at Kiilopää (546 m; no lifts here), some 15 km south from Saariselkä. If you take the time to roam around, you can enjoy the fell heaths and fell landscapes, not much disturbed by modern development. Gravel roads and footpaths lead further into the national park, such as via Raututunturit to Rautalampi (10 km from the Kiilopää hotel), where you can overnight in an open wilderness hut. The Kiilopää resort has restaurant, equipment rental etc.",
+                "alt": null,
+                "address": null,
+                "lat": 68.3414,
+                "lng": 27.5026,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Finland. Lean into what is particular to here.\n\nThings you saw and did today:\n- Lutto — The Lotta (Finnish: Luttojoki or Lutto, Northern Sami: Lotto or Lohttu, Skolt Sami: Lått, Russian: Лотта and Norwegian: Lotta) is a river that is part of the watercourse of the Tuloma. It flows through the eastern parts of the municipalities of Inari and Sodankylä in Finland and in the southern part of Pechenga in Murmansk Oblast, Russia. Before the Pechenga area was ceded to the Russians, the entire river was within Finland's borders.\n- Magneettimäki — Memorial stones at the Magnetic Hill, 6 km north of Saariselkä. The national road 4 originally lead to Petsamo (Pechenga), with a winter harbour at the Barents Sea, especially important in 1940–1941. The steep gravel road used to be 5 m wide, and was so hard for lorries, the drivers thought there must be some magnetics involved.\n- Rumakuru — About 6 km from Saariselkä and from Laanila, by marked hiking routes or maintained skiing tracks. The steep and rocky Rumakuru is a product of the Ice Age. One of the two day huts in the Rumakuru valley is from about 1900, probably built by gold diggers. You can choose another route for returning.\n- Partioaitta — Outdoor equipment.\n- Kiehinen — Free exhibition about the nature and hiking possibilities in Urho Kekkonen National Park and other nearby protected areas. Advice on hiking. Maps, bookings and keys, fishing and snowmobile track permits etc.\n- Iisakkipää — There is a nature trail (6 km) to the top of Iisakkipää (slightly higher, with a view less disturbed by ski resort structures) and back, telling about traces of the Ice Age. There is also a shorter variant (2.5 km), along the lower slopes. In winter the trails are marked as snowshoe trails.\n- Supermarket Kuukkeli\n- Top Safaris — A safari company that offers a wide variety of safaris and is owned by the same people that run the Hotel Laanihovi.\n- Prospector's trail — Prospector was the gold mining firm. The trail leads to a mine and a mine hut near Laanila (1 km). The trail (skiing track in winter) continues to meet other trails in the national park (trail description, background story).\n- Kaunispää — For general Arctic scenery, climb (or take the bus) up Kaunispää to take in the view. In clear weather Russian mountains 40 km away can be seen. The fell itself isn't too exciting, as the infrastructure leaves little room for natural beauty.\n- Kiilopää — There are natural trails (1–6 km) and a trail to the fell top also at Kiilopää (546 m; no lifts here), some 15 km south from Saariselkä. If you take the time to roam around, you can enjoy the fell heaths and fell landscapes, not much disturbed by modern development. Gravel roads and footpaths lead further into the national park, such as via Raututunturit to Rautalampi (10 km from the Kiilopää hotel), where you can overnight in an open wilderness hut.\n\nPlaces you could eat and drink:\n- Ravintola Riekonlinna — Expensive and fine. Specialities cod tongue and king crab.\n- Saariselän Panimo — The local microbrewery, which does more than just beer: try Jellona Terwasnapsi, the home-brewed tar-flavored schnapps! A very authentically Finnish place in ch\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 6°C now, feels like 1°C\n- high 6°C, low 2°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 243916,
+                "text": "Today was a good day. I started with a walk through the woods to a nearby lake. I saw a family of ducks swimming around. The weather was overcast, but it was still warm enough to wear a jacket.\n\nI then went to the supermarket to buy some groceries. I bought some bread, milk, and some vegetables. I also bought some coffee for the evening.\n\nAfter I finished my shopping, I went to the museum. I saw a lot of interesting things, including some old photographs and some paintings. I also saw a display of some ancient artifacts.\n\nI then went to the restaurant to eat. I ate some fish and chips. It was a good meal, and I enjoyed it.\n\nAfter I finished my meal, I went to the park to walk. I saw some people playing soccer and some people walking their dogs. I also saw some birds flying in the sky.\n\nI then went home and ate some dessert. I ate some ice cream. It was a good dessert, and I enjoyed it.\n\nI then went to bed. I fell asleep quickly and easily.\n\nToday was a good day. I had a lot of fun and I saw a lot of interesting things. I also enjoyed some good food and some good company.",
+                "duration_ms": 6010,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 12,
+                    "words": 216,
+                    "leaked": []
+                },
+                "error": null
+            },
+            {
+                "seed": 243917,
+                "text": "Sunday, 6 September 2026.\n\nI walked into the rain at the Luttojoki, the river that used to run through Finland. I didn't know it, but I was on the way to Saariselkä.\n\nAt the Magnetic Hill, I walked past the memorial stones, and I wondered if the road that used to lead to Petsamo was still there. I wondered if the drivers who thought there were magnets there were right. I wondered if there was anything else that was magnetic.\n\nI took the Prospector's trail to the mine and mine hut near Laanila. I wondered if the gold miners who had been there were still there. I wondered if they had ever seen the view from the top of Iisakkipää. I wondered if they had ever seen the view from the top of Kaunispää. I wondered if they had ever seen the view from the top of Kiilopää. I wondered if they had ever seen the view from the top of Raututunturit. I wondered if they had ever seen the view from the top of Rautalampi. I wondered if they had ever seen the view from the top of the mountains 40 km away. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the heath. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from the top of the fell. I wondered if they had ever seen the view from",
+                "duration_ms": 33547,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": false,
+                    "next_day": false,
+                    "named": 4,
+                    "menu_size": 12,
+                    "words": 2094,
+                    "leaked": [
+                        "Saariselkä",
+                        "Finland"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 243918,
+                "text": "Today, I walked along the Lutto, the river that once flowed through Finland. I saw the steep gravel road leading to Petsamo, where there was once a winter harbor. I felt the chill of the overcast sky, and the light drizzle added to the crispness of the air.\n\nI then visited the Magnetic Hill, a steep gravel road that seemed to defy gravity. I walked up the hill, and it seemed to go on forever, with no end in sight. I felt a sense of wonder and amazement at the natural phenomenon.\n\nFinally, I visited the Rumakuru, a steep and rocky hill that was formed by the Ice Age. I walked up the hill, and I felt a sense of awe at the beauty of the landscape. I saw the rugged cliffs and the rocky outcrops, and I felt a sense of wonder at the natural world.",
+                "duration_ms": 4583,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 1,
+                    "menu_size": 12,
+                    "words": 147,
+                    "leaked": [
+                        "Finland"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1871142",
+                "category": "body of water",
+                "label": "Lutto",
+                "title": "Lotta (river)",
+                "sitelinks": 20,
+                "km": 5.6,
+                "description": "The Lotta (Finnish: Luttojoki or Lutto, Northern Sami: Lotto or Lohttu, Skolt Sami: Lått, Russian: Лотта and Norwegian: Lotta) is a river that is part of the watercourse of the Tuloma. It flows through the eastern parts of the municipalities of Inari and Sodankylä in Finland and in the southern part of Pechenga in Murmansk Oblast, Russia. Before the Pechenga area was ceded to the Russians, the entire river was within Finland's borders. The Lutto starts from a small lake, Lake Lutto, in the northern part of the village of . From there, the river flows eastward, occasionally hugging the border between Inari and Sodankylä. Near Raja-Jooseppi, it enters Russia, turns northeast and empties into the western side of the Verkhnetulomskoye Reservoir, which is drained by the river Tuloma. The river's most significant tributary on the Finnish side of the border is the Suomu. Лотта is also a nickname for Russian road 47А-059."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

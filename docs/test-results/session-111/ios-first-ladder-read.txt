@@ -1,0 +1,97 @@
+1 games from /private/tmp/claude-502/-Users-josephbrightman-StudioProjects-Wend/94efc0f7-1583-4e8f-af02-a27c45771cde/scratchpad/ios-records
+
+── Køge   [GUESSED_CORRECTLY]
+   chain: COUNTRY(Denmark) → TOWN(Køge)   country 42,925 km²
+   opener: named 1/18   pins fed 2, reserved 0
+   frame: (55.67, 10.33)   the whole country (54.5…58.0N, 7.7…15.6E)
+   bullseye: 10.4 km (scaled down from 25 — country is 42,925 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 Chuuk, Federated States of Micronesia
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY HOT          119km  REVEAL-AND-ADVANCE    📍 Sweden
+     3. TOWN    WARM          20km  spent 1/3             📍 Region Zealand, Denmark
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 Region Zealand, Denmark
+     clue [COUNTRY] named n/a  17w  waited 6.3s  slice Talk+1
+        “The sound of the language here is more guttural than the lilting languages found to the north.”
+        fed: Denmark
+        ↳ RECITED 8 words verbatim: “than the lilting languages found to the north”
+        ↳ typed forbidden: Copenhagen · Danish krone · kr. · kr · DKK
+     IMAGE [COUNTRY] P41 'Flag of Denmark.svg' (Q35)  clue #2 at the rung
+     clue [TOWN] named 1/2  12w  waited 0.0s
+        “The Zealand Round on Bike was a large one-day/night amateur bicycle tour.”
+        fed: Sjællands Veteran Traktor Klub · Zealand Round on Bike
+        ↳ RECITED 7 words verbatim: “large one day night amateur bicycle tour”
+     clue [TOWN] named 0/2  52w  waited 0.0s  ↻retry
+        “The medieval cellar at the spa was dimly lit, with stone walls and a high ceiling. The jacuzzi was surrounded by a wooden deck, and the infrared sauna was situated in a separate room. The steam bath was located in a separate room, and the shower was located in a separate room.”
+        fed: Kapellangaarden Spa and Wellness · Vallø Castle
+     clue [TOWN]: · pre-generated, never reached the player
+
+════════════════════════════════════════════════════════════════════════
+OPENER NAMING    min 1  median 1  max 1   (S97 baseline: median 2)   {1: 1}
+OPENER LEAKS     SHIPPED 0/1   (S98 baseline: 4/10)
+  leak gate never fired — no first attempt leaked
+OPENER LENGTH    words min 87  median 87  max 87   (S98: median 176, max 304)   ends_clean 1/1
+  viability gate fired  0/1   (S97 baseline: 1/10 — if it starts firing more, the reserve is too big)
+PINS             fed Counter({2: 1})   reserved Counter({0: 1})
+  opener left with NO pin  0/1   (the floor means this should only ever be an anchor with no pins at all)
+OUTCOMES         {'GUESSED_CORRECTLY': 1}
+CHAIN SHAPES     {'COUNTRY→TOWN': 1}
+CAMERA           whole-unit 1   bulk-only 0   centre-only 0   unframed 0
+GUESSES/GAME     min 5  median 5  max 5
+RUNG MOVES       earned 0   reveal-and-advance 1   town-rung exhausted 0
+CLUES BY RUNG    {'COUNTRY': 1, 'TOWN': 3}   (served 3, dropped 0)
+ROTATION         lead {'Talk': 1}   window {1: 1}
+  no unit was drawn twice in this batch, so the per-country repetition fix is UNEXERCISED here — not passed. (S100's defect needed two USA games to show.)
+RECITATION       2/3 clues lift ≥6 words verbatim   longest 8w   median 8w
+     8w  Køge [COUNTRY]: “than the lilting languages found to the north”
+     7w  Køge [TOWN]: “large one day night amateur bicycle tour”
+WELDS            none detected on either side — the sentence cut is holding at the section boundary.
+STRIP RESIDUE    none on either side — every excision closed up after itself.
+MISATTRIBUTION   UNEXERCISED — no fed slice opened a sentence on a named place carrying a figure, so this row could not have failed.
+
+UNIT IMAGE       1 served / 1 fetched   by rung {'COUNTRY': 1}
+  degrade        {'P41': 1}   (P41 flag → P94 arms → P237 seal; anything past P41 is the chain firing)
+  ⇒ every unit answered on P41, so the P94/P237 fallback is RECORDED but UNEXERCISED — it is not proven by this batch, only unneeded by it.
+  placement      0 filled a rung that said NOTHING   1 sat after a text clue at the same rung
+  clue index     {1: 1}   (0 = the rung's first clue; 1 = after the text clue)
+  note: no image fired at a silent rung in this batch. S100's 5-of-27 thin-unit figure is a PROBE figure, not this corpus's rate — the units it counted have not been drawn, so the arrow-only case remains PROJECTED.
+  repeat         within a game 0   across the batch none
+  ?? DOES IT RESOLVE THE UNIT, and DOES IT RESOLVE IT TOO FAST — neither is computable here. Both are questions about a PLAYER, and this is what was served:
+       Køge [COUNTRY] Denmark: Flag of Denmark.svg
+
+TOWN IMAGE       0 served with a picture / 2 town clues served = 0%   (projection: 59%, 1.29 a game)
+  source         {}   (predicted 28% pin / 24% listing; a listing's id has been on disk since S81 and read by nothing until now)
+  ⇒ no listing answered in this batch, so `Listing.wikidata` — a quarter of the supply — is RECORDED but UNEXERCISED, not disproven.
+  keying         0 of the item the clue NAMED (case A, mismatch impossible)   0 of the item it was FED after naming nothing (case B, needs the human read)
+  no picture     2 town clue(s) served text alone — the designed behaviour for the ~20% zero, and there is no fallback to the town's lead photo (it is already in the opener)
+  revealed       0/0 blurred pictures were tapped
+  ?? DOES THE BLURRED STATE READ AS A CLUE, and DOES REVEALING END THE GAME — neither is computable here. The town rung IS the answer, so the second is this channel's leak question. What was served:
+TYPED FORBIDDEN  1/1 rungs supplied their own typed terms   {'Copenhagen': 1, 'DKK': 1, 'Danish krone': 1, 'kr': 1, 'kr.': 1}
+  ✓ no typed term appears in a fed slice or in a clue — the strip and the scan agree, which is the invariant the shared `leakRegex` exists to make structural
+  NOTE two known weld classes are NOT lexically detectable and stay a HUMAN-READ item: a CAPTION welded to the next paragraph (Canada's Beavertail/Ottawa, Florida's orange grove — both read as grammatical prose), and a subheading welded to a TRUNCATED sentence (Ein Gedi's `History. Until the Middle Ages`). Absence above is not absence.
+  [COUNTRY] served 1   grounding n/a (nothing nameable was fed)   words min 17 median 17 max 17
+  [TOWN] served 2   grounded (named >=1 fed item) 1/2   words min 12 median 52 max 52
+  all rungs: grounded (named >=1 fed item) 1/2   words min 12 median 17 max 52
+  gate retried  1/3  [('Køge', 'TOWN')]
+  WAITED  median 0.0s  max 6.3s   served without a wait (<1s) 2/3   (S97 baseline: 0/22, median 33s)
+  pre-generated  3/3
+  · 1 clue(s) pre-generated and never reached the player — the architecture's cost, not a failure
+  partition holds: no SERVED item was fed to two clues in one game.
+  !! 1 clue(s) named nothing they were fed (gate kept them after a retry):
+     Køge [TOWN] fed 2: The medieval cellar at the spa was dimly lit, with stone walls and a high ceiling. The jac
+PINS REFUSED     0 (none)
+
+BANDS BY RUNG — the within-rung scale should SPREAD below the country rung.
+  A rung whose bands are all FROZEN is a scale that is not doing its job.
+  by the rung the PLAYER stood on (the guess counter):
+    COUNTRY  n=  3   HOT:1  FROZEN:2
+    TOWN     n=  2   BULLSEYE:1  WARM:1
+  by the rung the guess was VOICED at (the description):
+    COUNTRY  n=  3   HOT:1  FROZEN:2
+    TOWN     n=  2   BULLSEYE:1  WARM:1
+
+WRONG-COUNTRY PINS — a pin outside the answer's country, whatever rung was reached.
+  2 of 5 guesses.
+    Køge                             pin in fm   FROZEN     12000km  voiced at COUNTRY
+    Køge                             pin in se   HOT          119km  voiced at COUNTRY
+  all of them were voiced at COUNTRY — the S95 routing is holding.
+  below-country verdicts this batch: 2

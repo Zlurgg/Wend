@@ -1,0 +1,85 @@
+[versions]
+agp = "9.5.3"
+android-compileSdk = "37"
+# S110 — 26, raised from 24 by com.google.mlkit:genai-prompt, whose own manifest declares 26.
+# The alternative AGP offers is tools:overrideLibrary, which its own message says "may lead to
+# runtime failures" — a SILENT failure, and this bench has spent enough sessions on those. The
+# raised floor is a real COST OF THE PLATFORM PATH and belongs in the breakpoint map: a Gemini
+# Nano device is Android 14+ in practice anyway, so 26 constrains nothing we can actually run on.
+android-minSdk = "26"
+android-targetSdk = "37"
+androidx-activity = "1.13.0"
+androidx-appcompat = "1.8.0"
+androidx-core = "1.19.1"
+androidx-espresso = "3.7.0"
+androidx-lifecycle = "2.11.0"
+androidx-testExt = "1.3.0"
+coil = "3.6.3"
+composeMultiplatform = "1.12.2"
+coroutines = "1.11.0"
+junit = "4.13.2"
+kotlin = "2.4.21"
+ktor = "3.6.0"
+maplibreCompose = "0.20.0"
+# S110 — ML Kit GenAI Prompt API (Gemini Nano via AICore). The platform-model arm.
+mlkitGenaiPrompt = "1.0.0-beta5"
+material3 = "1.11.0-alpha07"
+# S111 — pinned to what androidApp ALREADY RESOLVES via ktor 3.5.2, so the move changes no behaviour.
+serialization = "1.12.0"
+
+[libraries]
+kotlin-test = { module = "org.jetbrains.kotlin:kotlin-test", version.ref = "kotlin" }
+# S111 — the engine moved to :shared (KMP). commonMain needs these EXPLICITLY; on androidApp they
+# arrived transitively through ktor, which a Kotlin/Native target does not reproduce.
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+# S110 — the second PlaceNarrator. Gemini Nano through AICore, on-device.
+mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkitGenaiPrompt" }
+kotlin-testJunit = { module = "org.jetbrains.kotlin:kotlin-test-junit", version.ref = "kotlin" }
+# S94 — virtual-time test dispatcher, so a GameSession integration test can drive a whole ladder
+# batch (which launches into appScope and delays for Nominatim courtesy) without real waiting.
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+junit = { module = "junit:junit", version.ref = "junit" }
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidx-core" }
+androidx-testExt-junit = { module = "androidx.test.ext:junit", version.ref = "androidx-testExt" }
+androidx-espresso-core = { module = "androidx.test.espresso:espresso-core", version.ref = "androidx-espresso" }
+androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "androidx-appcompat" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+compose-uiTooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "composeMultiplatform" }
+androidx-lifecycle-viewmodelCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "androidx-lifecycle" }
+androidx-lifecycle-runtimeCompose = { module = "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose", version.ref = "androidx-lifecycle" }
+compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-material3 = { module = "org.jetbrains.compose.material3:material3", version.ref = "material3" }
+compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
+compose-uiToolingPreview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+ktor-client-okhttp = { module = "io.ktor:ktor-client-okhttp", version.ref = "ktor" }
+# S111 — the iOS engine. NOT referenced from Kotlin anywhere: ktor resolves the default engine from
+# whatever engine artifact is on the classpath, which is why the five `HttpClient(OkHttp)` sites
+# became `HttpClient` and needed no expect/actual at all.
+ktor-client-darwin = { module = "io.ktor:ktor-client-darwin", version.ref = "ktor" }
+ktor-client-contentNegotiation = { module = "io.ktor:ktor-client-content-negotiation", version.ref = "ktor" }
+ktor-serialization-kotlinxJson = { module = "io.ktor:ktor-serialization-kotlinx-json", version.ref = "ktor" }
+coil-compose = { module = "io.coil-kt.coil3:coil-compose", version.ref = "coil" }
+coil-network-okhttp = { module = "io.coil-kt.coil3:coil-network-okhttp", version.ref = "coil" }
+# S59 — map-pin guess mechanic. Compose Multiplatform map (org.maplibre.compose), default demo tiles,
+# no API key/billing. Android+iOS ~90% in 0.13.0 → carries to the Track-B iOS port.
+maplibre-compose = { module = "org.maplibre.compose:maplibre-compose", version.ref = "maplibreCompose" }
+# S104 — 0.15.0 SPLIT THE RENDER BACKEND OUT OF THE LIBRARY. `maplibre-compose` now ships only the
+# JavaCPP JNI shim (libjniMaplibreNativeC.so); the actual renderer — libmaplibre-native-c.so, 13 MB —
+# lives in a separate runtime artifact you pick per backend, and WITHOUT IT THE APP COMPILES AND THEN
+# DIES ON dlopen the first time a map composes. OpenGL, not the docs' Vulkan example: minSdk is 24,
+# the bench runs on an emulator, and MapLibre's Android renderer has always been GL. Track-B can
+# re-argue it on a real Adreno device.
+maplibre-runtime-opengl = { module = "org.maplibre.compose:maplibre-compose-runtime-opengl-android", version.ref = "maplibreCompose" }
+
+[plugins]
+androidApplication = { id = "com.android.application", version.ref = "agp" }
+androidMultiplatformLibrary = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
+kotlinJvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlinSerialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

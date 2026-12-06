@@ -1,0 +1,17 @@
+POSITIVE — a strict improvement must be ACCEPTED
+  Ulaanbaatar                  ['Ulaanbaatar', 'Mongolia']            → ['Mongolian']          accept=True
+  Chipping Norton              ['Chipping Norton', 'English', 'United → ['United Kingdom']     accept=True
+  Chicago                      ['American', 'Americans', 'Chicago']   → ['Americans']          accept=True
+  Bandung                      ['Bandung', 'Indonesia']               → ['Indonesia']          accept=True
+  Cheshire (Massachusetts)     ['Cheshire', 'Massachusetts']          → ['Massachusetts']      accept=True
+NEGATIVE — the shorter list that names the TOWN must be REFUSED
+  Kingston (Ontario)           ['Canada', 'Ontario']                  → ['Kingston']           accept=False
+    …and the reverse           ['Kingston']                           → ['Canada', 'Ontario']  accept=True
+NEGATIVE — a clean retry must still win (the OFF rule is a subset)
+  empty profile beats every non-empty one                              : True
+NEGATIVE — an unclassifiable term must return None, never a demonym
+  a term no data claims is excluded, not binned                        : True
+PARTITION — town and region cover anchorOwnNames exactly, without overlap
+  six label shapes partition cleanly                                   : True
+
+VALIDATED — both directions

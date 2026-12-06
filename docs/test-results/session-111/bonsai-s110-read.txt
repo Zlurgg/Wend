@@ -1,0 +1,448 @@
+10 games from docs/test-results/session-110/bonsai-device-gpu
+
+── Copenhagen/Christianshavn   [GUESSED_CORRECTLY]
+   chain: COUNTRY(Denmark) → TOWN(Copenhagen/Christianshavn)   country 42,925 km²
+   opener: named 2/16   pins fed 3, reserved 2
+   frame: (55.67, 10.33)   the whole country (54.5…58.0N, 7.7…15.6E)
+   bullseye: 10.4 km (scaled down from 25 — country is 42,925 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY HOT          119km  REVEAL-AND-ADVANCE    📍 Sweden
+     3. TOWN    WARM          20km  spent 1/3             📍 Capital Region of Denmark, Denmark
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 Capital Region of Denmark, Denmark
+     clue [COUNTRY] named n/a  72w  waited 9.3s  slice Eat+0
+        “The country has a history dating back to the 6th century, when the Danes began to be recorded in writings, and became known during the Viking age when they established settlements and engaged in trade, raids, and migration across distant lands. Dining in is generally affordable, especially in child-friendly cafes and restaurants, though meals can be expensive. The region experiences a long, grey winter with frequent overcast days and limited natural sunlight.”
+        fed: Denmark
+        ↳ header residue in feed: History
+        ↳ typed forbidden: Copenhagen · Danish krone · kr. · kr · DKK
+     IMAGE [COUNTRY] P41 'Flag of Denmark.svg' (Q35)  clue #2 at the rung
+     IMAGE [TOWN] 'CopenhagenTivoliEntrance.jpg' of 'Tivoli Gardens' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  68w  waited 0.0s
+        “I walked through the gardens at Tivoli Gardens and noticed the old wooden carousel, still intact, with a rusted chain and one broken horse head. Near it, a small fountain with cracked stone and a single yellow lily sat untouched for decades, the water barely moving. I also saw a bench where children had once sat, its wood splintered and the seat worn smooth from decades of use.”
+        fed: Tivoli Gardens · Overgaden, institut for samtidskunst
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     IMAGE [TOWN] 'Rosenborg Castle Copenhagen 1.jpg' of 'Rosenborg Castle' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  53w  waited 0.0s  ↻retry
+        “I saw Rosenborg Castle, a renaissance-style structure originally built in 1606 as a summerhouse, with its current form developed through several expansions, and I saw the café on the canal, where a rowing boat rental station is located, offering rowing services for the canals and selling picnic baskets for use on the boats.”
+        fed: Rosenborg Castle · Christianshavns bådudlejning of café
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+
+── Lenti   [OUT_OF_GUESSES]
+   chain: COUNTRY(Hungary) → TOWN(Lenti)   country 93,011 km²
+   opener: named 2/18   pins fed 2, reserved 0
+   frame: (47.18, 19.51)   the whole country (45.7…48.6N, 16.1…22.9E)
+   bullseye: 15.2 km (scaled down from 25 — country is 93,011 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY COLD        2999km  REVEAL-AND-ADVANCE    📍 —
+     3. TOWN    WARM          30km  spent 1/3             📍 Transdanubia, Hungary
+     4. TOWN    LUKEWARM      57km  spent 2/3             📍 Transdanubia, Hungary
+     5. TOWN    WARM          30km  OUT OF GUESSES (game ends)  📍 Transdanubia, Hungary
+     clue [COUNTRY] named n/a  61w  waited 7.6s  slice Talk+1
+        “The country has a Finno-Ugric language base, with Finnish and Estonian being the primary languages spoken. Tip is not customary; instead, the price of services is always clearly stated at the time of payment. During winter, temperatures can drop to -20°C, while in summer they reach up to 39°C. Rainfall patterns are highly variable and not reliably predictable throughout the year.”
+        fed: Hungary
+        ↳ typed forbidden: Budapest · forint · Ft · HUF
+     IMAGE [COUNTRY] P41 'Flag of Hungary.svg' (Q28)  clue #2 at the rung
+     IMAGE [TOWN] 'Selo, Moravske Toplice - Kobiljski potok 1.jpg' of 'Kobilje Creek' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  64w  waited 0.0s
+        “I saw Kobilje Creek flowing through a narrow valley with rocky outcrops, passing over a small stone bridge where the water splits into a tributary that eventually joins the Ledava. The creek meanders for 24 kilometers through the region, beginning at Kamenek Hill and flowing westward before returning to the central part of the valley where the terrain opens into a flat, open area.”
+        fed: Kobilje Creek · Martin's Day
+     clue [TOWN] named 2/2  102w  waited 0.0s
+        “I walked along the edge of Sárberki Fishing Lake, where a narrow wooden dock led to a shallow, man-made body of water with a few scattered fishing rods and a rusted iron fishing net hanging from a post. Nearby, the House of Traditions had a display of hand-carved wooden tables, a single quilt with a faded pattern of sheep and wheat, and a porcelain jug with a crack running from the handle to the base. The tables were from a 1730s design, and the jug was from a 1745 batch. All were original pieces from the first half of the 18th century.”
+        fed: Sárberki Fishing Lake · House of Traditions
+        ↳ RECITED 7 words verbatim: “the first half of the 18th century”
+     IMAGE [TOWN] 'Church Tornyiszentmiklós.jpg' of 'Saint Nicholas Roman Catholic Church' (listing, the item it NAMED)
+     clue [TOWN] named 2/2  111w  waited 0.0s
+        “I saw the Saint Nicholas Roman Catholic Church, built in 1770, standing in a central plaza with a prominent bell tower and a façade featuring intricate stucco and gilded moldings. The church's interior had a high ceiling, with stained glass windows depicting scenes from the nativity and the life of Saint Nicholas. On the day of the town's May Day, I noticed a large crowd gathering near the church, carrying flags and flags in the shape of a red star, and a parade of traditional vehicles moving through the square. People were dressed in red and white, and the air smelled faintly of wood polish and hot coffee from small carts.”
+        fed: Saint Nicholas Roman Catholic Church · Town's May Day
+        ↳ RECITED 8 words verbatim: “saint nicholas roman catholic church built in 1770”
+
+── Bouzigues   [GUESSED_CORRECTLY]
+   chain: COUNTRY(France) → TOWN(Bouzigues)   country 643,801 km²
+   opener: named 2/18   pins fed 2, reserved 0  ↻gate
+   frame: (46.60, 1.89)   the BULK only — its box reaches past the clamp (16.0…51.3N, -42.7…46.5E)
+     0. COUNTRY FROZEN     11999km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY COLD        3000km  REVEAL-AND-ADVANCE    📍 —
+     3. TOWN    WARM          51km  spent 1/3             📍 Occitania, France
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 Occitania, France
+     clue [COUNTRY] named n/a  61w  waited 5.6s  slice Eat+2
+        “The country has a temperate climate, with warm and humid summers, especially in the southern and western parts, and temperate winters that make for consistent but not extreme conditions throughout most of the country.  
+
+Outside of major tourist areas, English is rare among waiters, so visitors may need to rely on local phrases or have a basic understanding of regional dialects.”
+        fed: France
+        ↳ STRIP RESIDUE IN FEED (ours): stranded preposition
+        ↳ typed forbidden: Paris
+     IMAGE [COUNTRY] P41 'Flag of France.svg' (Q142)  clue #2 at the rung
+     IMAGE [TOWN] 'Sète (6).jpg' of 'Étang de Thau' (pin, the item it NAMED)  ⚠ 2 CANDIDATES — the pick chose, it did not resolve
+     clue [TOWN] named 1/2  32w  waited 0.0s  ↻retry
+        “I saw the Étang de Thau, a large, high-salinity lagoon located along the French coast between the Rhône river and the Pyrenees foothills, and it is the third largest lake in France.”
+        fed: Étang de Thau · Oyster Fair
+        ↳ RECITED 6 words verbatim: “the third largest lake in france”
+     clue [TOWN] named 0/2  63w  waited 9.8s  ↻retry
+        “I walked down one of the four jetties and saw a row of traditional wooden fishing boats, their oars still slightly worn from decades of saltwater use, moored against the weathered stone walls of the wharf. Beside them, a sleek black yacht with a red stripe anchored in a deeper channel, its mast tipped with a single, white flag, caught the morning light.”
+        fed: Valmagne Abbey · Fishing port and marina
+
+── Candidasa   [OUT_OF_GUESSES]
+   chain: COUNTRY(Indonesia) → TOWN(Candidasa)   country 1,904,570 km²
+   opener: named 2/7   pins fed 1, reserved 0
+   frame: (-2.48, 117.89)   the whole country (-11.2…6.3N, 94.8…141.0E)
+     0. COUNTRY FROZEN     11999km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY WARM         120km  EARNED → rung 1       📍 West Nusa Tenggara, Indonesia  ↑TOWN
+     3. TOWN    WARM          88km  spent 1/3             📍 West Nusa Tenggara, Indonesia
+     4. TOWN    LUKEWARM     262km  spent 2/3             📍 Indonesia
+     5. TOWN    WARM          88km  OUT OF GUESSES (game ends)  📍 Bali, Indonesia
+     clue [COUNTRY] named n/a  93w  waited 9.1s  slice Climate+0
+        “The air is warm and damp, carrying the scent of wet soil and tropical foliage.  
+
+The only official language is Bahasa, a language spoken by a majority of the population across the archipelago.  
+
+In the coastal zones, particularly along the western edge, fresh vegetable and herb dishes are served raw, often with a dipping sauce made from local fish and coconut.  
+
+The archipelago stretches from west to east as wide as the combined width of the United States and Western and Eastern Europe, with over two-thirds of the landmass submerged beneath the sea.”
+        fed: Indonesia
+        ↳ RECITED 9 words verbatim: “stretches from west to east as wide as the”
+        ↳ typed forbidden: Jakarta · rupiah · Rp · IDR
+     IMAGE [COUNTRY] P41 'Flag of Indonesia.svg' (Q252)  clue #2 at the rung
+     clue [TOWN]: ⊘ NOTHING SERVED — every attempt leaked: Candidasa
+     clue [TOWN] named 2/2  87w  waited 12.9s
+        “I saw a dive operator named Divelite at the lagoon, wearing a blue wetsuit and a helmet, guiding visitors through the clear turquoise water near a reef with visible coral formations. The dive operator spoke in Japanese, using a simple phrasebook with gestures and hand signs to explain the dive site. Nearby, Raja's restaurant had a long line on a wooden dock at 7:00 PM, with customers waiting in a row of folding chairs outside the red awning, all wearing casual clothes and carrying small paper menus.”
+        fed: Divelite · Raja's
+     clue [TOWN] named 1/1  46w  waited 0.0s
+        “Gedong Gandhi Ashram holds yoga classes in English on Tuesdays, Thursdays, and Sundays at 16:30, located between the lagoon and the ocean, with the entrance next to an ATM; the classes are by donation and guests can stay for Rp 250,000 per night including all meals.”
+        fed: Gedong Gandhi Ashram
+        ↳ RECITED 8 words verbatim: “gedong gandhi ashram holds yoga classes in english”
+        ↳ WELD IN FEED (ours): Tu · Th · Sa · Rp
+        ↳ WELD IN CLUE (reached the player): Rp
+     clue [TOWN]: ⊘ NOTHING SERVED — every attempt leaked: Candidasa
+
+── Copenhagen/Nørrebro   [GUESSED_CORRECTLY]
+   chain: COUNTRY(Denmark) → TOWN(Copenhagen/Nørrebro)   country 42,925 km²
+   opener: named 0/18   pins fed 3, reserved 1
+   frame: (55.67, 10.33)   the whole country (54.5…58.0N, 7.7…15.6E)
+   bullseye: 10.4 km (scaled down from 25 — country is 42,925 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY HOT          120km  REVEAL-AND-ADVANCE    📍 Sweden
+     3. TOWN    WARM          20km  spent 1/3             📍 Capital Region of Denmark, Denmark
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 Capital Region of Denmark, Denmark
+     clue [COUNTRY] named n/a  60w  waited 6.9s  slice Eat+2
+        “The city has seen three Michelin-starred establishments since 2015, and several provincial eateries are now included in international food guides. Winter brings a quiet, snow-draped atmosphere, while summer offers long, golden days with frequent coastal breezes. In spring, the air is soft and the streets are lined with cherry blossoms, and autumn is marked by crisp mornings and dense foliage.”
+        fed: Denmark
+        ↳ typed forbidden: Copenhagen · Danish krone · kr. · kr · DKK
+     IMAGE [COUNTRY] P41 'Flag of Denmark.svg' (Q35)  clue #2 at the rung
+     clue [TOWN]: ⊘ NOTHING SERVED — every attempt leaked: Nørrebro
+     clue [TOWN] named 0/2  32w  waited 14.8s  ↻retry
+        “I saw a 223-hectare nature reserve with meadows, lakes, forests, and Highland cattle. The reserve features a range of wildlife, including Highland cattle, and the land is managed to support natural habitats.”
+        fed: Amager Fælled · Barbie Doll Museum
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     clue [TOWN] named 1/2  55w  waited 0.0s
+        “I saw a small museum in the old stables of a former cemetery, located near the entrance to a disused railway station, featuring paintings of trolls and gnomes by Herman Stilling. Inside, the building had a stage that hosted jazz and rock concerts, as well as art exhibitions, as listed on the station’s official program.”
+        fed: Herman Stilling Museum · Lygten Station
+
+── Keszthely   [OUT_OF_GUESSES]
+   chain: COUNTRY(Hungary) → TOWN(Keszthely)   country 93,011 km²
+   opener: named 2/18   pins fed 3, reserved 0
+   frame: (47.18, 19.51)   the whole country (45.7…48.6N, 16.1…22.9E)
+   bullseye: 15.2 km (scaled down from 25 — country is 93,011 km²)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY COLD        2999km  REVEAL-AND-ADVANCE    📍 —
+     3. TOWN    WARM          30km  spent 1/3             📍 Transdanubia, Hungary
+     4. TOWN    LUKEWARM      57km  spent 2/3             📍 Transdanubia, Hungary
+     5. TOWN    WARM          30km  OUT OF GUESSES (game ends)  📍 Transdanubia, Hungary
+     clue [COUNTRY] named n/a  48w  waited 10.2s  slice Eat+1
+        “The country has a continental climate with temperatures ranging from -20°C to 39°C, and rainfall is highly variable. It is home to the largest synagogue in Europe, the largest medicinal bath in Europe, the third largest church in Europe, and the second largest territorial abbey in the world.”
+        fed: Hungary
+        ↳ RECITED 9 words verbatim: “is home to the largest synagogue in europe the”
+        ↳ typed forbidden: Budapest · forint · Ft · HUF
+     IMAGE [COUNTRY] P41 'Flag of Hungary.svg' (Q28)  clue #2 at the rung
+     IMAGE [TOWN] 'Keszthely Synagogue.JPG' of 'Synagogue' (listing, the item it NAMED)
+     clue [TOWN] named 1/2  61w  waited 0.0s
+        “I saw the synagogue built in 1852 in neo-classical style, with its symmetrical columns and classical pediment, and in 1894 it was remodeled in eclecticism, with a blend of Gothic and Italian influences in its façade. Inside, the organ, installed in 1898 by Sándor Országh, stood as a central feature, its brass fittings and carved details visible through the stained-glass windows.”
+        fed: Synagogue · Károly Goldmark Community Center
+     clue [TOWN] named 0/2  76w  waited 0.0s  ↻retry
+        “I saw a wooden sleigh with a red velvet strap, standing near a group of children on a sand dune, being pulled by two horses with brass reins. The sleigh had a carved oak frame and a long, curved handle, and the red velvet was slightly worn at the corners. Nearby, a small bench with a blue linen cover had a weathered map of the coast, drawn in pencil, showing the position of the bouncy castle.”
+        fed: Libás Beach · Coach Exhibition
+        ↳ WELD IN FEED (ours): Wi · Fi
+     clue [TOWN] named 1/2  35w  waited 0.0s
+        “I saw marzipan sculptures arranged in a row at the exhibition, each piece shaped like a bird or a flower, and the confectionery stall had small, hand-painted jars of marzipan filled with sweet, warm syrup.”
+        fed: Marzipan Exhibition and Confectionery · DoszFeszt
+
+── Petrified Forest National Park   [GUESSED_CORRECTLY]
+   chain: COUNTRY(United States) → REGION(Arizona) → TOWN(Petrified Forest National Park)   country 9,826,675 km²
+   opener: named 5/13   pins fed 1, reserved 0
+   frame: (39.78, -100.45)   the BULK only — its box reaches past the clamp (9.2…70.4N, -140.3…-60.6E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 Kufra, Libya
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY COLD        2999km  REVEAL-AND-ADVANCE    📍 —
+     3. REGION  WARM         200km  spent 1/3             📍 New Mexico, United States
+     4. REGION  LUKEWARM     595km  spent 2/3             📍 New Mexico, United States
+     5. REGION  WARM         200km  EARNED → rung 2       📍 Arizona, United States  ↑TOWN
+     6. TOWN    HOT          119km  spent 1/3             📍 Arizona, United States
+     7. TOWN    BULLSEYE       0km  spent 2/3             📍 Arizona, United States
+     clue [COUNTRY] named n/a  62w  waited 7.8s  slice Eat+1
+        “In a major city, you can find a restaurant serving dishes from Japan, Thailand, and several African nations, all using the same menu.  
+Summer days are hot and humid, with average temperatures ranging from 85 to 95 degrees Fahrenheit.  
+There are regular gatherings of people learning foreign languages, often meeting in community centers or parks, where they exchange words and exchange stories.”
+        fed: United States
+        ↳ typed forbidden: Washington, D.C.
+     IMAGE [COUNTRY] P41 'Flag of the United States (DDD-F-416E specifications).svg' (Q30)  clue #2 at the rung
+     clue [REGION] named n/a  77w  waited 0.0s  slice Eat+0
+        “The city's downtown features a number of traditional Mexican eateries serving authentic Sonoran dishes, such as grilled chiles en nogada and mole. During the summer, outdoor spaces near the central highlands remain cool due to the region's elevation, enabling people to enjoy shaded patios and watered-down fruit juices. The city is also known for its vibrant Native American communities, each with distinct languages and cultural practices, and several local restaurants that serve fusion cuisine using regional ingredients.”
+        fed: Arizona
+        ↳ WELD IN FEED (ours): ee
+        ↳ WELD IN CLUE (reached the player): en
+        ↳ typed forbidden: Phoenix
+     IMAGE [REGION] P41 'Flag of Arizona.svg' (Q816)  clue #2 at the rung
+     clue [TOWN] named 1/2  59w  waited 0.0s
+        “I saw a stream named Little Lithodendron Wash, located east of the Puerco River in Navajo County, Arizona, and it flows into the Puerco River. Near it, on a loop trail about 0.8 miles long, I walked along a paved path that wound through a section of the landscape with petrified logs that had deep red and purple hues.”
+        fed: Little Lithodendron Wash · Crystal Forest Trail
+        ↳ RECITED 6 words verbatim: “it flows into the puerco river”
+     clue [TOWN] named 1/2  63w  waited 0.0s
+        “I painted the Desert Inn National Historic Landmark at Kachina Point, 2 miles from the north entrance at exit #311 on I-40, which once housed travelers along Route 66 and now features exhibits and a view platform from the building. The structure is a historic landmark, standing as a preserved remnant of early 20th-century accommodation, with painted facade elements visible from the road.”
+        fed: Painted Desert Inn National Historic Landmark · Puerco Pueblo
+        ↳ RECITED 7 words verbatim: “from the north entrance at exit 311”
+     IMAGE [TOWN] 'Newspaper Rock Petroglyphs.jpg' of 'Newspaper Rock' (listing, the item it NAMED)  · pre-generated, never reached the player
+     clue [TOWN]: · pre-generated, never reached the player
+
+── Washington, D.C./Upper Northwest   [GAVE_UP]
+   chain: COUNTRY(United States) → REGION(District of Columbia) → TOWN(Washington, D.C./Upper Northwest)   country 9,826,675 km²
+   opener: named 3/17   pins fed 3, reserved 0
+   frame: (39.78, -100.45)   the BULK only — its box reaches past the clamp (9.2…70.4N, -140.3…-60.6E)
+     0. COUNTRY FROZEN     11999km  spent 1/3             📍 Al Wusta Governorate, Oman
+     1. COUNTRY FROZEN      7999km  spent 2/3             📍 —
+     2. COUNTRY HOT          119km  EARNED → rung 1       📍 Pennsylvania, United States  ↑REGION
+     3. REGION  WARM         200km  spent 1/3             📍 Pennsylvania, United States
+     4. REGION  LUKEWARM     595km  spent 2/3             📍 New York, United States
+     5. REGION  WARM         200km  REVEAL-AND-ADVANCE    📍 Virginia, United States
+     ⊘  refused: Ontario, Canada  (outside COUNTRY)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Virginia, United States  (outside REGION)
+     ⊘  refused: Virginia, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Virginia, United States  (outside REGION)
+     ⊘  refused: Virginia, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     ⊘  refused: Maryland, United States  (outside REGION)
+     clue [COUNTRY] named n/a  119w  waited 19.8s  slice Climate+2
+        “The coastal regions experience high humidity in summer, with temperatures often reaching the mid-90s, and most residents use English daily, though some local businesses offer bilingual signage. Meals at roadside diners and family-run restaurants frequently feature dishes like fried plantains, grilled mahi-mahi, or sweet potato casseroles, each with its own regional twist, reflecting the cultural mix of the region. The Great Lakes stretch along the eastern and central coasts, and the Gulf coast has a distinct coastal climate with frequent fog and strong seasonal wind patterns. The country shares land borders with Canada and Mexico, and its interior is defined by a mix of plains, forests, and low-lying river valleys, where agriculture and fishing remain central to daily life.”
+        fed: United States
+        ↳ typed forbidden: Washington, D.C.
+     IMAGE [COUNTRY] P41 'Flag of the United States (DDD-F-416E specifications).svg' (Q30)  clue #2 at the rung
+     clue [REGION] named n/a  84w  waited 0.0s  slice Climate+2
+        “The city's climate features short, cool winters and hot, humid summers, typical of areas with similar temperature patterns to New York and the Northeast. There are ethnic takeout spots offering good food, and several high-cost dining establishments—some exceeding $1,000 for a meal for two—where lobbyists and lobbyists' influence is strong. Fine dining is available, though the city saw a political shift after disaffected American soldiers, with the tacit backing of the Pennsylvania government, pushed out the legislators and led to their relocation to Princeton.”
+        fed: District of Columbia
+        ↳ RECITED 7 words verbatim: “1 000 for a meal for two”
+     IMAGE [REGION] P41 'Flag of Washington, D.C.svg' (Q61)  clue #2 at the rung
+     IMAGE [TOWN] 'Vietnam Memorial Wall with Washington Monument.jpg' of 'Vietnam Veterans Memorial' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  57w  waited 0.0s  ↻retry
+        “I saw the Vietnam Veterans Memorial, a tall, narrow obelisk of granite with the names of 58,538 service members engraved in white letters on the front. I also heard that Fort Reno hosted a concert series where local indie rock bands played in a modest outdoor amphitheater, drawing a mix of fans who came from nearby neighborhoods.”
+        fed: Vietnam Veterans Memorial · Fort Reno Concerts
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     IMAGE [TOWN] 'Kreeger Museum.jpg' of 'Kreeger Museum' (listing, the item it NAMED)  · pre-generated, never reached the player
+     clue [TOWN]: · pre-generated, never reached the player
+     IMAGE [TOWN] 'GunboatPhiladelphia.jpg' of 'USS Philadelphia' (pin, the item it NAMED)  · pre-generated, never reached the player
+     clue [TOWN]: · pre-generated, never reached the player
+
+── Seaspray   [GUESSED_CORRECTLY]
+   chain: COUNTRY(Australia) → REGION(Victoria) → TOWN(Seaspray)   country 7,692,024 km²
+   opener: named 2/4   pins fed 2, reserved 0
+   frame: (-24.78, 134.75)   the BULK only — its box reaches past the clamp (-55.3…-9.1N, 101.0…168.2E)
+     0. COUNTRY FROZEN     12000km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY HOT          120km  EARNED → rung 2       📍 Victoria, Australia  ↑TOWN
+     3. TOWN    HOT           51km  spent 1/3             📍 Victoria, Australia
+     4. TOWN    BULLSEYE       0km  spent 2/3             📍 Victoria, Australia
+     clue [COUNTRY] named n/a  76w  waited 10.8s  slice Talk+2
+        “The government requires all public schools to teach foreign languages, but only the most common ones—such as Spanish, Mandarin, and basic French—receive consistent instruction, with little exposure to more complex or regional variants. In the city center, local markets sell dishes like grilled lamb with smoked paprika and mashed potato with butter, but tourists often encounter "kangaroo burgers" and "crocodile kebabs" at roadside stalls, frequently labeled as "authentic" by locals who cannot clearly define the ingredients.”
+        fed: Australia
+        ↳ typed forbidden: Canberra
+     IMAGE [COUNTRY] P41 'Flag of Australia (converted).svg' (Q408)  clue #2 at the rung
+     IMAGE [TOWN] '90mile beach 147.41000E 38.24102S.jpg' of 'Ninety Mile Beach Marine National Park' (pin, the item it NAMED)
+     clue [TOWN] named 1/1  76w  waited 5.1s
+        “I walked along the shoreline of the Ninety Mile Beach Marine National Park, where the sea met the sand at a gentle curve just 30 kilometres south of Sale. The water was clear and cold, with occasional patches of kelp and small schools of silver bream darting between rocks. I spotted a single, stranded sea turtle near the tide line, its shell slightly sunken, and a red-tailed herring gazing from the edge of a shallow cove.”
+        fed: Ninety Mile Beach Marine National Park
+        ↳ RECITED 7 words verbatim: “the ninety mile beach marine national park”
+     clue [TOWN] named 0/1  47w  waited 4.1s  ↻retry
+        “I saw the Bistro restaurant at the Surf Life Saving Club, with outdoor seating that faces the beach, serving food and drinks in a bright, open space. Live music was playing in the background, a mix of acoustic and electric bands playing songs from the local scene.”
+        fed: Waves Bistro & Sandbar
+     clue [REGION]: · pre-generated, never reached the player
+     IMAGE [REGION] P41 'Flag of Victoria (Australia).svg' (Q36687)  no index on disk  · pre-generated, never reached the player
+
+── Oulu   [OUT_OF_GUESSES]
+   chain: COUNTRY(Finland) → TOWN(Oulu)   country 338,478 km²
+   opener: named 2/18   pins fed 3, reserved 0  ↻gate
+   frame: (63.25, 25.92)   the whole country (59.5…70.1N, 19.1…31.6E)
+     0. COUNTRY FROZEN     11999km  spent 1/3             📍 —
+     1. COUNTRY FROZEN      8000km  spent 2/3             📍 —
+     2. COUNTRY COLD        3000km  REVEAL-AND-ADVANCE    📍 Greenland
+     3. TOWN    WARM          49km  spent 1/3             📍 North Ostrobothnia, Finland
+     4. TOWN    LUKEWARM     110km  spent 2/3             📍 North Ostrobothnia, Finland
+     5. TOWN    WARM          50km  OUT OF GUESSES (game ends)  📍 North Ostrobothnia, Finland
+     clue [COUNTRY] named n/a  108w  waited 30.5s  slice Eat+0
+        “The main dishes include boiled potatoes and a variety of rye bread, often served with smoked herring and smoked salmon, and dairy is commonly consumed with buttered milk or cheese, such as sharp cheddar and aged gouda.  
+
+The climate remains temperate to subarctic, with mild winters due to the Gulf Stream's moderating effect, and the people historically relied on coastal trade and raids rather than settlement, avoiding the area where shamans were known to inhabit.  
+
+In the 1100s, a period of strong expansion began with Sweden, culminating in the establishment of a centralized power that extended from the coastal region of Proper to the inland area of Tavastia.”
+        fed: Finland
+        ↳ typed forbidden: Helsinki · EUR
+     IMAGE [COUNTRY] P41 'Flag of Finland.svg' (Q33)  clue #2 at the rung
+     IMAGE [TOWN] 'Oulujoki river at Laanila, Oulu.jpg' of 'Oulujoki' (pin, the item it NAMED)
+     clue [TOWN] named 1/2  67w  waited 0.0s
+        “I saw the Oulujoki river, which flows into the Bothnian Bay at the mouth of the Oulujärvi watershed, and its name in Finnish means "flood river" — a reference to its historical origin as a river that once flooded the land. The river has a clear, slow flow, and the water at the mouth is calm with a light greenish tint, typical of the region’s coastal estuary.”
+        fed: Oulujoki · Vauhtipuisto
+        ↳ RECITED 6 words verbatim: “flows into the bothnian bay at”
+        ↳ STRIP RESIDUE IN FEED (ours): dangling punct
+     clue [TOWN] named 0/2  43w  waited 0.0s  ↻retry
+        “I walked through the park where the fish path stretches 750 meters long, with 64 stairs leading down to the water. The path is crossed by small streams, and I passed the Northern Ostrobothnia Museum, located near the western edge of the park.”
+        fed: Hupisaaret park, Fountains and salmon stairs · Pateniemi Sawmill Museum
+     clue [TOWN]: ⊘ NOTHING SERVED — every attempt leaked: Oulu
+     clue [TOWN] named 2/2  73w  waited 25.5s
+        “Tietomaa Science Centre is closed for renovation until 2026, and it is located in the former Åström leather factory, where you can ride the glass lift up the 19th-century brick water tower. The building features mostly kinematic and interactive exhibits, and it is accessible to both pre-teens and adults, though the renovation has not yet begun. Snooker Time is a laid-back bar with cheap drinks, offering pinball, darts, and billiards as popular activities.”
+        fed: Tietomaa Science Centre · Snooker Time
+        ↳ RECITED 13 words verbatim: “you can ride the glass lift up the 19th century brick water tower”
+
+════════════════════════════════════════════════════════════════════════
+OPENER NAMING    min 0  median 2  max 5   (S97 baseline: median 2)   {0: 1, 2: 7, 3: 1, 5: 1}
+OPENER LEAKS     SHIPPED 0/10   (S98 baseline: 4/10)
+  leak gate fired  1/10   rescued 1/1   ['Bouzigues']
+OPENER LENGTH    words min 96  median 213  max 293   (S98: median 176, max 304)   ends_clean 9/10
+  viability gate fired  2/10   (S97 baseline: 1/10 — if it starts firing more, the reserve is too big)  ['Bouzigues', 'Oulu']
+PINS             fed Counter({3: 5, 2: 3, 1: 2})   reserved Counter({0: 8, 2: 1, 1: 1})
+  opener left with NO pin  0/10   (the floor means this should only ever be an anchor with no pins at all)
+OUTCOMES         {'GUESSED_CORRECTLY': 5, 'OUT_OF_GUESSES': 4, 'GAVE_UP': 1}
+CHAIN SHAPES     {'COUNTRY→TOWN': 7, 'COUNTRY→REGION→TOWN': 3}
+CAMERA           whole-unit 6   bulk-only 4   centre-only 0   unframed 0
+  ·  bulk only, box reaches past the clamp (a wrap, or a far-flung dependency): ['Bouzigues', 'Petrified Forest National Park', 'Washington, D.C./Upper Northwest', 'Seaspray']
+GUESSES/GAME     min 5  median 6  max 8
+RUNG MOVES       earned 4   reveal-and-advance 8   town-rung exhausted 4
+CLUES BY RUNG    {'COUNTRY': 10, 'TOWN': 29, 'REGION': 3}   (served 34, dropped 4)
+ROTATION         lead {'Climate': 3, 'Eat': 7, 'Talk': 2}   window {0: 4, 1: 3, 2: 5}
+  Denmark: drawn 2× — 2 distinct feeds
+  Hungary: drawn 2× — 2 distinct feeds
+  United States: drawn 2× — 2 distinct feeds
+RECITATION       12/34 clues lift ≥6 words verbatim   longest 13w   median 7w
+    13w  Oulu [TOWN]: “you can ride the glass lift up the 19th century brick water tower”
+     9w  Candidasa [COUNTRY]: “stretches from west to east as wide as the”
+     9w  Keszthely [COUNTRY]: “is home to the largest synagogue in europe the”
+     8w  Lenti [TOWN]: “saint nicholas roman catholic church built in 1770”
+     8w  Candidasa [TOWN]: “gedong gandhi ashram holds yoga classes in english”
+WELDS            fed 3/34   reached the player 2/34   (S100: 4/15 in the clue, before the sentence cut)
+    Candidasa [TOWN]  feed: Tu · Th · Sa · Rp   CLUE: Rp
+    Keszthely [TOWN]  feed: Wi · Fi
+    Petrified Forest National Park [REGION]  feed: ee   CLUE: en
+STRIP RESIDUE    fed 6/34   reached the player 0/34   {'dangling punct': 5, 'stranded preposition': 1}
+                 S102 pre-registered `dangling punct` and `orphan possessive` at 0; `headless article` and `stranded preposition` are S107's and have NO baseline — they ran at 4-6 feeds per ten on every batch back to S105, unseen.
+    Copenhagen/Christianshavn [TOWN]  feed: dangling punct
+    Copenhagen/Christianshavn [TOWN]  feed: dangling punct
+    Bouzigues [COUNTRY]  feed: stranded preposition
+    Copenhagen/Nørrebro [TOWN]  feed: dangling punct
+    Washington, D.C./Upper Northwest [TOWN]  feed: dangling punct
+    Oulu [TOWN]  feed: dangling punct
+MISATTRIBUTION   0 clue(s) gave the UNIT a figure their slice gives to a place inside it   (of 4/34 slices that OFFERED the chance)
+    NOTE the NUMERIC subclass only. A misattribution with no figure — Briarcliff Manor's “The area served as the nation's first capital” from “and City served briefly as…” — is NOT counted here and stays a human read.
+
+UNIT IMAGE       12 served / 13 fetched   by rung {'COUNTRY': 10, 'REGION': 2}
+  degrade        {'P41': 13}   (P41 flag → P94 arms → P237 seal; anything past P41 is the chain firing)
+  ⇒ every unit answered on P41, so the P94/P237 fallback is RECORDED but UNEXERCISED — it is not proven by this batch, only unneeded by it.
+  placement      0 filled a rung that said NOTHING   12 sat after a text clue at the same rung
+  clue index     {1: 12}   (0 = the rung's first clue; 1 = after the text clue)
+  note: no image fired at a silent rung in this batch. S100's 5-of-27 thin-unit figure is a PROBE figure, not this corpus's rate — the units it counted have not been drawn, so the arrow-only case remains PROJECTED.
+  repeat         within a game 0   across the batch {'Flag of Denmark.svg': 2, 'Flag of Hungary.svg': 2, 'Flag of the United States (DDD-F-416E specifications).svg': 2}
+  ?? DOES IT RESOLVE THE UNIT, and DOES IT RESOLVE IT TOO FAST — neither is computable here. Both are questions about a PLAYER, and this is what was served:
+       Copenhagen/Christianshavn [COUNTRY] Denmark: Flag of Denmark.svg
+       Lenti [COUNTRY] Hungary: Flag of Hungary.svg
+       Bouzigues [COUNTRY] France: Flag of France.svg
+       Candidasa [COUNTRY] Indonesia: Flag of Indonesia.svg
+       Copenhagen/Nørrebro [COUNTRY] Denmark: Flag of Denmark.svg
+       Keszthely [COUNTRY] Hungary: Flag of Hungary.svg
+       Petrified Forest National Park [COUNTRY] United States: Flag of the United States (DDD-F-416E specifications).svg
+       Petrified Forest National Park [REGION] Arizona: Flag of Arizona.svg
+       Washington, D.C./Upper Northwest [COUNTRY] United States: Flag of the United States (DDD-F-416E specifications).svg
+       Washington, D.C./Upper Northwest [REGION] District of Columbia: Flag of Washington, D.C.svg
+       Seaspray [COUNTRY] Australia: Flag of Australia (converted).svg
+       Oulu [COUNTRY] Finland: Flag of Finland.svg
+
+TOWN IMAGE       9 served with a picture / 22 town clues served = 41%   (projection: 59%, 1.29 a game)
+  unserved       3 generated with a picture and never reached the player — the town rung deals three slices and serves two, so this is supply MINUS what a player saw, not a defect
+  source         {'listing': 2, 'pin': 7}   (predicted 28% pin / 24% listing; a listing's id has been on disk since S81 and read by nothing until now)
+  keying         9 of the item the clue NAMED (case A, mismatch impossible)   0 of the item it was FED after naming nothing (case B, needs the human read)
+  !! 1 pick(s) had more than one CURRENT P18, so the rule chose arbitrarily: Étang de Thau (2)
+  no picture     13 town clue(s) served text alone — the designed behaviour for the ~20% zero, and there is no fallback to the town's lead photo (it is already in the opener)
+  revealed       0/9 blurred pictures were tapped
+  ?? nobody tapped. In a BATCH that is honest — there is no player. In a PLAYED game it is one of the two answers to *does the blurred state read as a clue*.
+  ?? DOES THE BLURRED STATE READ AS A CLUE, and DOES REVEALING END THE GAME — neither is computable here. The town rung IS the answer, so the second is this channel's leak question. What was served:
+       Copenhagen/Christianshavn: 'CopenhagenTivoliEntrance.jpg' of 'Tivoli Gardens' (pin)
+       Copenhagen/Christianshavn: 'Rosenborg Castle Copenhagen 1.jpg' of 'Rosenborg Castle' (pin)
+       Lenti: 'Selo, Moravske Toplice - Kobiljski potok 1.jpg' of 'Kobilje Creek' (pin)
+       Lenti: 'Church Tornyiszentmiklós.jpg' of 'Saint Nicholas Roman Catholic Church' (listing)
+       Bouzigues: 'Sète (6).jpg' of 'Étang de Thau' (pin)
+       Keszthely: 'Keszthely Synagogue.JPG' of 'Synagogue' (listing)
+       Washington, D.C./Upper Northwest: 'Vietnam Memorial Wall with Washington Monument.jpg' of 'Vietnam Veterans Memorial' (pin)
+       Seaspray: '90mile beach 147.41000E 38.24102S.jpg' of 'Ninety Mile Beach Marine National Park' (pin)
+       Oulu: 'Oulujoki river at Laanila, Oulu.jpg' of 'Oulujoki' (pin)
+HEADER RESIDUE   1/34 feeds carry a bare subheading token   {'History': 1}   (by design, not a defect on its own)
+TYPED FORBIDDEN  11/12 rungs supplied their own typed terms   {'Budapest': 2, 'Canberra': 1, 'Copenhagen': 2, 'DKK': 2, 'Danish krone': 2, 'EUR': 1, 'Ft': 2, 'HUF': 2, 'Helsinki': 1, 'IDR': 1, 'Jakarta': 1, 'Paris': 1, 'Phoenix': 1, 'Rp': 1, 'Washington, D.C.': 2, 'forint': 2, 'kr': 2, 'kr.': 2, 'rupiah': 1}
+  ✓ no typed term appears in a fed slice or in a clue — the strip and the scan agree, which is the invariant the shared `leakRegex` exists to make structural
+  NOTE two known weld classes are NOT lexically detectable and stay a HUMAN-READ item: a CAPTION welded to the next paragraph (Canada's Beavertail/Ottawa, Florida's orange grove — both read as grammatical prose), and a subheading welded to a TRUNCATED sentence (Ein Gedi's `History. Until the Middle Ages`). Absence above is not absence.
+  [COUNTRY] served 10   grounding n/a (nothing nameable was fed)   words min 48 median 72 max 119
+  [REGION] served 2   grounding n/a (nothing nameable was fed)   words min 77 median 84 max 84
+  [TOWN] served 22   grounded (named >=1 fed item) 17/22   words min 32 median 63 max 111
+  all rungs: grounded (named >=1 fed item) 17/22   words min 32 median 63 max 119
+  gate retried  8/34  [('Copenhagen/Christianshavn', 'TOWN'), ('Bouzigues', 'TOWN'), ('Bouzigues', 'TOWN'), ('Copenhagen/Nørrebro', 'TOWN'), ('Keszthely', 'TOWN'), ('Washington, D.C./Upper Northwest', 'TOWN'), ('Seaspray', 'TOWN'), ('Oulu', 'TOWN')]
+  WAITED  median 0.0s  max 30.5s   served without a wait (<1s) 18/34   (S97 baseline: 0/22, median 33s)
+  pre-generated  33/34   (the rest fell through to the inline degrade)
+  · 4 clue(s) pre-generated and never reached the player — the architecture's cost, not a failure
+  · 1 item(s) fed to two clues that were both DROPPED — generations spent twice on material that failed twice (not a repeat any player saw):
+     Candidasa: 'Bali Bubbles Dive Center' attempted 2×
+  partition holds: no SERVED item was fed to two clues in one game.
+  !! 5 clue(s) named nothing they were fed (gate kept them after a retry):
+     Bouzigues [TOWN] fed 2: I walked down one of the four jetties and saw a row of traditional wooden fishing boats, t
+     Copenhagen/Nørrebro [TOWN] fed 2: I saw a 223-hectare nature reserve with meadows, lakes, forests, and Highland cattle. The 
+     Keszthely [TOWN] fed 2: I saw a wooden sleigh with a red velvet strap, standing near a group of children on a sand
+     Seaspray [TOWN] fed 1: I saw the Bistro restaurant at the Surf Life Saving Club, with outdoor seating that faces 
+     Oulu [TOWN] fed 2: I walked through the park where the fish path stretches 750 meters long, with 64 stairs le
+  ⊘ 4 clue(s) attempted and NOT served: {'every attempt leaked: Candidasa': 2, 'every attempt leaked: Nørrebro': 1, 'every attempt leaked: Oulu': 1}
+PINS REFUSED     14 ({'COUNTRY': 1, 'REGION': 13})
+    Washington, D.C./Upper Northwest Ontario, Canada                        outside COUNTRY
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    Washington, D.C./Upper Northwest Virginia, United States                outside REGION
+    Washington, D.C./Upper Northwest Virginia, United States                outside REGION
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    Washington, D.C./Upper Northwest Virginia, United States                outside REGION
+    Washington, D.C./Upper Northwest Virginia, United States                outside REGION
+    Washington, D.C./Upper Northwest Maryland, United States                outside REGION
+    … and 2 more
+
+BANDS BY RUNG — the within-rung scale should SPREAD below the country rung.
+  A rung whose bands are all FROZEN is a scale that is not doing its job.
+  by the rung the PLAYER stood on (the guess counter):
+    COUNTRY  n= 30   HOT:4  WARM:1  COLD:5  FROZEN:20
+    REGION   n=  6   WARM:4  LUKEWARM:2
+    TOWN     n= 22   BULLSEYE:5  HOT:2  WARM:11  LUKEWARM:4
+  by the rung the guess was VOICED at (the description):
+    COUNTRY  n= 27   HOT:2  COLD:5  FROZEN:20
+    REGION   n=  6   HOT:1  WARM:3  LUKEWARM:2
+    TOWN     n= 25   BULLSEYE:5  HOT:3  WARM:13  LUKEWARM:4
+
+WRONG-COUNTRY PINS — a pin outside the answer's country, whatever rung was reached.
+  5 of 58 guesses.
+    Copenhagen/Christianshavn        pin in se   HOT          119km  voiced at COUNTRY
+    Copenhagen/Nørrebro              pin in se   HOT          120km  voiced at COUNTRY
+    Petrified Forest National Park   pin in ly   FROZEN     12000km  voiced at COUNTRY
+    Washington, D.C./Upper Northwest pin in om   FROZEN     11999km  voiced at COUNTRY
+    Oulu                             pin in gl   COLD        3000km  voiced at COUNTRY
+  all of them were voiced at COUNTRY — the S95 routing is holding.
+  below-country verdicts this batch: 31

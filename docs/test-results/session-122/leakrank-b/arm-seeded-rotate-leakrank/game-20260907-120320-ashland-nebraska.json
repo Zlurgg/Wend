@@ -1,0 +1,417 @@
+{
+    "session_id": "game-20260907-120320-ashland-nebraska",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T12:03:20Z",
+    "ended_iso": "2026-09-07T12:03:53Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Ashland (Nebraska)",
+    "jittered_coord": {
+        "lat": 41.040556,
+        "lng": -96.3725
+    },
+    "opener_cell": {
+        "anchor_label": "Ashland (Nebraska)",
+        "jittered_coord": {
+            "lat": 41.040556,
+            "lng": -96.3725
+        },
+        "menu": [
+            {
+                "name": "Willow Point Gallery",
+                "type": "SEE",
+                "description": "A collection of dioramas showcasing 29 animal species in their natural habitat. Paintings by Gene Roncka are also on display, telling the history of Nebraska.",
+                "alt": null,
+                "address": "1431 Silver St",
+                "lat": 41.038948,
+                "lng": -96.36923,
+                "directions": null,
+                "hours": "M-Sa 10AM-6PM, Su noon-4PM",
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Iron Horse Golf Club",
+                "type": "DO",
+                "description": "A challenging course with some great views. Built around a rock quarry, this course allows for some great sightlines. Take your time and enjoy the challenge of the back 9. Golf attire required.",
+                "alt": null,
+                "address": "900 Club House Dr",
+                "lat": 41.043968,
+                "lng": -96.351833,
+                "directions": "on Hwy 6 between Ashland and the Platte River",
+                "hours": "7:30AM-6PM",
+                "price": "$55 for 18 holes, $30 for 9 holes",
+                "wikidata": null
+            },
+            {
+                "name": "No Frills Supermarket",
+                "type": "BUY",
+                "description": "A supermarket with low prices.",
+                "alt": null,
+                "address": "2301 Silver St",
+                "lat": 41.038486,
+                "lng": -96.38133,
+                "directions": "on the corner of Silver St and S 23rd St",
+                "hours": "6AM-10PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "BW's Pub & Grill",
+                "type": "EAT",
+                "description": "A classic American diner featuring burgers, pizza, and beer. Offers Keno and hosts live music.",
+                "alt": null,
+                "address": "115 N 14th St",
+                "lat": 41.039584,
+                "lng": -96.368257,
+                "directions": null,
+                "hours": "M-Th 11AM-10PM, F Sa 11AM-11PM, Su 11AM-9PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cellar 426 Winery",
+                "type": "DRINK",
+                "description": "Cellar 426 sits high on one of the highest points in the area offering commanding views of the valley below. The expansive outdoor seating area allows you to soak up the sun while enjoying fine wine and charcuterie plates. Reservations are not necessary, wine tastings are available during normal hours except during live music events.",
+                "alt": null,
+                "address": "1402 S 9th St",
+                "lat": 41.026083,
+                "lng": -96.365092,
+                "directions": "on the eastside of US-6, take NE-66, the first right hand turn is S 9th St, follow that until the 2nd right hand turn",
+                "hours": "M-Th 1-7PM, F Sa noon-9PM, Su noon-6PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Strategic Air Command & Aerospace Museum",
+                "type": "SEE",
+                "description": "A museum dedicated to the advancement in aircraft and spacecraft during the Cold War. Featuring a SR-71 Blackbird and a B52 Stratofortress, visitors can walks around and admire the size and capabilities of once highly classified aircraft. The museum also works on restoring specific aircraft. Check out the permanent exhibits featuring Nebraska's role in the Second World War and the Korean War.",
+                "alt": "SAC Museum",
+                "address": "28210 W Park Hwy",
+                "lat": 41.018086,
+                "lng": -96.32016,
+                "directions": "take Exit 426 from I-80 and head west; look for the rocket ships",
+                "hours": "9AM-5PM, closed on Thanksgiving, Christmas, New Year's, and Easter holidays",
+                "price": "$14 Adults, $7 children, $11 seniors, $12 military",
+                "wikidata": "Q200866"
+            },
+            {
+                "name": "Ashland Golf Club",
+                "type": "DO",
+                "description": "A relaxing course, good for new golfers. A golf cart is included in the price and staff is friendly. Golf attire required.",
+                "alt": null,
+                "address": "16119 US-6",
+                "lat": 41.004438,
+                "lng": -96.396917,
+                "directions": "take US-6 south",
+                "hours": "7AM-7PM",
+                "price": "$20 for 9 holes, $40 for 18 holes",
+                "wikidata": null
+            },
+            {
+                "name": "A Coin Shop",
+                "type": "BUY",
+                "description": "Offering gold coins, foreign currency, and printing errors, this small operation gives customers a wide selection of valuable coins for any type of collection.",
+                "alt": null,
+                "address": "110 N 14th St",
+                "lat": 41.039529,
+                "lng": -96.368537,
+                "directions": null,
+                "hours": "M Tu 10AM-5PM, W 11AM-6PM, Th-Sa 10AM-5PM, closed Su",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lee G. Simmons Conservation Park & Wildlife Safari",
+                "type": "SEE",
+                "description": "This 440-acre park allows guest to drive through the different biomes of the Great Plains and see native wildlife in their habitat. See American Bison, Bald Eagles, Black Bears, and more as you drive or hike through the park, admiring the scenery and animals. Check the calendar for special events, where zoologist come and share their love of animals.",
+                "alt": "Wildlife Safari Park",
+                "address": "16406 292nd St",
+                "lat": 41.0152,
+                "lng": -96.2993,
+                "directions": null,
+                "hours": "9AM-5PM",
+                "price": "$8 adults, $6 children, $7 seniors and military",
+                "wikidata": "Q6513638"
+            },
+            {
+                "name": "Quarry Oaks Golf Club",
+                "type": "DO",
+                "description": "A challenging course built into an abandoned quarry. Navigate the rocky terrain and enjoy the view of the river as you tackle this course's holes. Golf attire required, no outside food or drink.",
+                "alt": null,
+                "address": "16600 Quarry Oaks Dr",
+                "lat": 41.012732,
+                "lng": -96.279371,
+                "directions": "take Exit 426 from I-80 and head east on E Park Hwy, turn left on Quarry Oaks Dr",
+                "hours": "9AM-5PM",
+                "price": "$43 for 9 holes, $80 for 18 holes",
+                "wikidata": null
+            },
+            {
+                "name": "Eugene T. Mahoney State Park",
+                "type": "SEE",
+                "description": "This state park covers almost 700 acres, with activities including rock climbing, horseback riding, and swimming. Features a water park and cabins for rent. A great place to get outdoors.",
+                "alt": null,
+                "address": "28500 W Park Hwy",
+                "lat": 41.0264,
+                "lng": -96.3142,
+                "directions": "take Exit 426 off I-80 and head west, it's the second right hand turn",
+                "hours": "8AM-5PM",
+                "price": "Nebraska Residents $6/day, Non-Nebraska Residents $8/day",
+                "wikidata": "Q5407778"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Willow Point Gallery",
+                "type": "SEE",
+                "description": "A collection of dioramas showcasing 29 animal species in their natural habitat. Paintings by Gene Roncka are also on display, telling the history of Nebraska.",
+                "alt": null,
+                "address": "1431 Silver St",
+                "lat": 41.038948,
+                "lng": -96.36923,
+                "directions": null,
+                "hours": "M-Sa 10AM-6PM, Su noon-4PM",
+                "price": "Free",
+                "wikidata": null
+            },
+            {
+                "name": "Iron Horse Golf Club",
+                "type": "DO",
+                "description": "A challenging course with some great views. Built around a rock quarry, this course allows for some great sightlines. Take your time and enjoy the challenge of the back 9. Golf attire required.",
+                "alt": null,
+                "address": "900 Club House Dr",
+                "lat": 41.043968,
+                "lng": -96.351833,
+                "directions": "on Hwy 6 between Ashland and the Platte River",
+                "hours": "7:30AM-6PM",
+                "price": "$55 for 18 holes, $30 for 9 holes",
+                "wikidata": null
+            },
+            {
+                "name": "No Frills Supermarket",
+                "type": "BUY",
+                "description": "A supermarket with low prices.",
+                "alt": null,
+                "address": "2301 Silver St",
+                "lat": 41.038486,
+                "lng": -96.38133,
+                "directions": "on the corner of Silver St and S 23rd St",
+                "hours": "6AM-10PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "BW's Pub & Grill",
+                "type": "EAT",
+                "description": "A classic American diner featuring burgers, pizza, and beer. Offers Keno and hosts live music.",
+                "alt": null,
+                "address": "115 N 14th St",
+                "lat": 41.039584,
+                "lng": -96.368257,
+                "directions": null,
+                "hours": "M-Th 11AM-10PM, F Sa 11AM-11PM, Su 11AM-9PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cellar 426 Winery",
+                "type": "DRINK",
+                "description": "Cellar 426 sits high on one of the highest points in the area offering commanding views of the valley below. The expansive outdoor seating area allows you to soak up the sun while enjoying fine wine and charcuterie plates. Reservations are not necessary, wine tastings are available during normal hours except during live music events.",
+                "alt": null,
+                "address": "1402 S 9th St",
+                "lat": 41.026083,
+                "lng": -96.365092,
+                "directions": "on the eastside of US-6, take NE-66, the first right hand turn is S 9th St, follow that until the 2nd right hand turn",
+                "hours": "M-Th 1-7PM, F Sa noon-9PM, Su noon-6PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Strategic Air Command & Aerospace Museum",
+                "type": "SEE",
+                "description": "A museum dedicated to the advancement in aircraft and spacecraft during the Cold War. Featuring a SR-71 Blackbird and a B52 Stratofortress, visitors can walks around and admire the size and capabilities of once highly classified aircraft. The museum also works on restoring specific aircraft. Check out the permanent exhibits featuring Nebraska's role in the Second World War and the Korean War.",
+                "alt": "SAC Museum",
+                "address": "28210 W Park Hwy",
+                "lat": 41.018086,
+                "lng": -96.32016,
+                "directions": "take Exit 426 from I-80 and head west; look for the rocket ships",
+                "hours": "9AM-5PM, closed on Thanksgiving, Christmas, New Year's, and Easter holidays",
+                "price": "$14 Adults, $7 children, $11 seniors, $12 military",
+                "wikidata": "Q200866"
+            },
+            {
+                "name": "Ashland Golf Club",
+                "type": "DO",
+                "description": "A relaxing course, good for new golfers. A golf cart is included in the price and staff is friendly. Golf attire required.",
+                "alt": null,
+                "address": "16119 US-6",
+                "lat": 41.004438,
+                "lng": -96.396917,
+                "directions": "take US-6 south",
+                "hours": "7AM-7PM",
+                "price": "$20 for 9 holes, $40 for 18 holes",
+                "wikidata": null
+            },
+            {
+                "name": "A Coin Shop",
+                "type": "BUY",
+                "description": "Offering gold coins, foreign currency, and printing errors, this small operation gives customers a wide selection of valuable coins for any type of collection.",
+                "alt": null,
+                "address": "110 N 14th St",
+                "lat": 41.039529,
+                "lng": -96.368537,
+                "directions": null,
+                "hours": "M Tu 10AM-5PM, W 11AM-6PM, Th-Sa 10AM-5PM, closed Su",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Lee G. Simmons Conservation Park & Wildlife Safari",
+                "type": "SEE",
+                "description": "This 440-acre park allows guest to drive through the different biomes of the Great Plains and see native wildlife in their habitat. See American Bison, Bald Eagles, Black Bears, and more as you drive or hike through the park, admiring the scenery and animals. Check the calendar for special events, where zoologist come and share their love of animals.",
+                "alt": "Wildlife Safari Park",
+                "address": "16406 292nd St",
+                "lat": 41.0152,
+                "lng": -96.2993,
+                "directions": null,
+                "hours": "9AM-5PM",
+                "price": "$8 adults, $6 children, $7 seniors and military",
+                "wikidata": "Q6513638"
+            },
+            {
+                "name": "Quarry Oaks Golf Club",
+                "type": "DO",
+                "description": "A challenging course built into an abandoned quarry. Navigate the rocky terrain and enjoy the view of the river as you tackle this course's holes. Golf attire required, no outside food or drink.",
+                "alt": null,
+                "address": "16600 Quarry Oaks Dr",
+                "lat": 41.012732,
+                "lng": -96.279371,
+                "directions": "take Exit 426 from I-80 and head east on E Park Hwy, turn left on Quarry Oaks Dr",
+                "hours": "9AM-5PM",
+                "price": "$43 for 9 holes, $80 for 18 holes",
+                "wikidata": null
+            },
+            {
+                "name": "Eugene T. Mahoney State Park",
+                "type": "SEE",
+                "description": "This state park covers almost 700 acres, with activities including rock climbing, horseback riding, and swimming. Features a water park and cabins for rent. A great place to get outdoors.",
+                "alt": null,
+                "address": "28500 W Park Hwy",
+                "lat": 41.0264,
+                "lng": -96.3142,
+                "directions": "take Exit 426 off I-80 and head west, it's the second right hand turn",
+                "hours": "8AM-5PM",
+                "price": "Nebraska Residents $6/day, Non-Nebraska Residents $8/day",
+                "wikidata": "Q5407778"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nThings you saw and did today:\n- Elkhorn River — The Elkhorn River is a river in northeastern Nebraska, United States, that originates in the eastern Sandhills and is one of the largest tributaries of the Platte River, flowing 290 miles (470 km) and joining the Platte just southwest of Omaha, approximately 1 mile (1.6 km) south and 3 miles (4.8 km) west of Gretna.\n- Holy Family Shrine — The Holy Family Shrine is a Catholic shrine located along Interstate 80 outside of Omaha, Nebraska, near the town of Gretna. Inspired by the work of the architect E. Fay Jones, it was designed by Jim Dennel.\n- Willow Point Gallery — A collection of dioramas showcasing 29 animal species in their natural habitat. Paintings by Gene Roncka are also on display, telling the history of Nebraska.\n- Iron Horse Golf Club — A challenging course with some great views. Built around a rock quarry, this course allows for some great sightlines. Take your time and enjoy the challenge of the back 9. Golf attire required.\n- No Frills Supermarket — A supermarket with low prices.\n- Strategic Air Command & Aerospace Museum — A museum dedicated to the advancement in aircraft and spacecraft during the Cold War. Featuring a SR-71 Blackbird and a B52 Stratofortress, visitors can walks around and admire the size and capabilities of once highly classified aircraft. The museum also works on restoring specific aircraft. Check out the permanent exhibits featuring Nebraska's role in the Second World War and the Korean War.\n- Ashland Golf Club — A relaxing course, good for new golfers. A golf cart is included in the price and staff is friendly. Golf attire required.\n- A Coin Shop — Offering gold coins, foreign currency, and printing errors, this small operation gives customers a wide selection of valuable coins for any type of collection.\n- Lee G. Simmons Conservation Park & Wildlife Safari — This 440-acre park allows guest to drive through the different biomes of the Great Plains and see native wildlife in their habitat. See American Bison, Bald Eagles, Black Bears, and more as you drive or hike through the park, admiring the scenery and animals. Check the calendar for special events, where zoologist come and share their love of animals.\n- Quarry Oaks Golf Club — A challenging course built into an abandoned quarry. Navigate the rocky terrain and enjoy the view of the river as you tackle this course's holes. Golf attire required, no outside food or drink.\n- Eugene T. Mahoney State Park — This state park covers almost 700 acres, with activities including rock climbing, horseback riding, and swimming. Features a water park and cabins for rent. A great place to get outdoors.\n\nPlaces you could eat and drink:\n- BW's Pub & Grill — A classic American diner featuring burgers, pizza, and beer. Offers Keno and hosts live music.\n- Cellar 426 Winery — Cellar 426 sits high on one of the highest points in the area offering commanding views of the valley below. The expansive outdoor seating area allows you to so\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 20°C now, feels like 22°C\n- high 34°C, low 20°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting at the water's edge, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 864754,
+                "text": "My day started at the Elkhorn River, where the water was clear and cool. I walked along the riverbank, enjoying the peaceful surroundings and the gentle rustling of the leaves in the breeze. After a while, I decided to head to the Holy Family Shrine, where I spent some time reflecting and admiring the beautiful architecture.\n\nFrom the shrine, I drove to the Willow Point Gallery, where I saw a fascinating collection of dioramas and paintings. I learned about the history of Nebraska and the various species of animals that inhabit the state. After the gallery, I headed to the Iron Horse Golf Club, where I played a round of golf and enjoyed the stunning views of the quarry.\n\nIn the afternoon, I visited the Strategic Air Command & Aerospace Museum, where I learned about the history of aircraft and spacecraft during the Cold War. I was amazed by the size and capabilities of the SR-71 Blackbird and the B52 Stratofortress. After the museum, I headed to the Lee G. Simmons Conservation Park & Wildlife Safari, where I drove through the different biomes of the Great Plains and saw native wildlife in their habitat.\n\nI ended my day at the Eugene T. Mahoney State Park, where I enjoyed a swim in the water park and hiked through the park's trails. I felt a sense of relaxation and contentment as I watched the sunset and reflected on the beauty of the natural world.",
+                "duration_ms": 5460,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 5,
+                    "menu_size": 11,
+                    "words": 242,
+                    "leaked": [
+                        "Nebraska"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 864756,
+                "text": "I walked along the Elkhorn River, where the water flowed gently. The sky was clear, but it was overcast for most of the day. I felt a slight breeze on my face.\n\nI arrived at the Holy Family Shrine and took a moment to admire the architecture. It was a beautiful shrine, and I felt a sense of peace.\n\nI went to the Willow Point Gallery and saw a collection of dioramas. I was fascinated by the animals and their habitats. I also saw some paintings by Gene Roncka, and I liked them.\n\nI went to the Iron Horse Golf Club and played a round of golf. I enjoyed the course and the views. I also played a few holes on the back nine.\n\nI went to the No Frills Supermarket and bought some groceries. I also went to the Strategic Air Command & Aerospace Museum and learned about the Cold War. I also saw a SR-71 Blackbird and a B52 Stratofortress.\n\nI went to the Ashland Golf Club and played a round of golf. I enjoyed the course and the staff. I also played a few holes on the back nine.\n\nI went to the Coin Shop and bought some coins. I also went to the Lee G. Simmons Conservation Park & Wildlife Safari and saw native wildlife. I saw American Bison, Bald Eagles, Black Bears, and more.\n\nI went to the Quarry Oaks Golf Club and played a round of golf. I enjoyed the course and the views. I also played a few holes on the back nine.\n\nI went to Eugene T. Mahoney State Park and did some activities. I climbed a rock, rode a horse, and swam in the water park. I also saw some cabins for rent.\n\nI went to BW's Pub & Grill and ate some food. I also listened to live music. I also played Keno.\n\nI went to Cellar 426 Winery and drank some wine. I also sat outside and enjoyed the views.\n\nToday was a great day. I saw a lot of things and did a lot of things. I felt a sense of accomplishment.",
+                "duration_ms": 7501,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 11,
+                    "menu_size": 11,
+                    "words": 354,
+                    "leaked": [
+                        "American"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q3051329",
+                "category": "body of water",
+                "label": "Elkhorn River",
+                "title": "Elkhorn River",
+                "sitelinks": 6,
+                "km": 10.2,
+                "description": "The Elkhorn River is a river in northeastern Nebraska, United States, that originates in the eastern Sandhills and is one of the largest tributaries of the Platte River, flowing 290 miles (470 km) and joining the Platte just southwest of Omaha, approximately 1 mile (1.6 km) south and 3 miles (4.8 km) west of Gretna. Located in northeast and north-central Nebraska, the Elkhorn River basin encompasses approximately 7,000 square miles (18,000 km2). The Elkhorn has several tributaries, including its own North and South forks, Logan Creek Dredge, Rock Creek and Maple Creek."
+            },
+            {
+                "qid": "Q106472198",
+                "category": "religious building",
+                "label": "Holy Family Shrine",
+                "title": "Holy Family Shrine",
+                "sitelinks": 3,
+                "km": 8.8,
+                "description": "The Holy Family Shrine is a Catholic shrine located along Interstate 80 outside of Omaha, Nebraska, near the town of Gretna. Inspired by the work of the architect E. Fay Jones, it was designed by Jim Dennel."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "WATER",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

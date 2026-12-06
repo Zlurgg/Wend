@@ -1,0 +1,462 @@
+{
+    "session_id": "game-20260825-143756-perth",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-08-25T14:37:56Z",
+    "ended_iso": "2026-08-25T14:40:57Z",
+    "outcome": "GUESSED_CORRECTLY",
+    "device": {
+        "model": "Google sdk_gphone16k_arm64",
+        "build": "emu64a16k",
+        "abi": "arm64-v8a",
+        "android_version": "17"
+    },
+    "model": {
+        "name": "Bonsai 4B Q1_0",
+        "file_path": "/data/user/0/uk.co.zlurgg/no_backup/bonsai/Bonsai-4B-Q1_0.gguf",
+        "backend": "CPU"
+    },
+    "git_commit": null,
+    "anchor_label": "Perth",
+    "jittered_coord": {
+        "lat": -31.952222,
+        "lng": 115.858889
+    },
+    "opener_cell": {
+        "anchor_label": "Perth",
+        "jittered_coord": {
+            "lat": -31.952222,
+            "lng": 115.858889
+        },
+        "menu": [
+            {
+                "name": "Australian Rules Football",
+                "type": "SEE",
+                "description": "Perth, like Melbourne, is mad for its footy. Every weekend between (roughly) March and August, newly opened Perth Stadium (known as Optus Stadium) now hosts either the West Coast Eagles or the Fremantle Dockers clubs for Australian Football League (AFL) matches. Why not choose whose colours you like best and join in the fun? All games go on sale two weeks before each game, with the majority of seats having been pre-sold to club members. However, some tickets are always made available for opposing club members and then the general public. Average attendance for the venue's first AFL season (2018) was approximately 46,500. For a more intimate and accessible game, West Australian Football League (WAFL) games are held at numerous grounds around Perth during the same period. Crowds number only a few thousand, and you can even go on the field during the breaks to have a kick, or to listen to the coach address the team! Aussie rules football might be hard to understand at first, but it is quite exciting.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Watch a movie",
+                "type": "DO",
+                "description": "In addition to the multiplexes showing Hollywood blockbusters at most major shopping centres, there are also some independent or European cinemas, including Paradiso in Northbridge and The Luna cinemas in either Leederville or Fremantle. These cinemas showcase a range of local, Bollywood, French and Italian productions, international film festivals and documentaries throughout the year. If you visit in summer, check out one of the many open air cinemas, located in Kings Park, Movies by Burswood, Luna Leederville, and Mundaring. There's even a rooftop cinema in Northbridge on top of a multi-storey carpark! Perth has one remaining drive-in, located in Kingsley.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Drive Through Liquor Stores",
+                "type": "DRINK",
+                "description": "These are usually open until quite late. It is considered polite to park your car outside and walk through if you are intending to browse and take your time. Many Australians enjoy to drink in the comfort of their own home or backyard as much as they enjoy drinking in their favourite pub.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Get out",
+                "type": "DO",
+                "description": "For a day in Fremantle; great for a walk around without a specific goal in mind or for some light shopping or why not enjoy a meal or coffee and cake whilst soaking in the atmosphere? Don't miss Fremantle Markets. Fremantle Prison, the Maritime Museum, the Round House and the statue of AC/DC's Bon Scott are popular attractions.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cycle",
+                "type": "DO",
+                "description": "Perth has excellent bike paths and fantastic weather almost all year round which makes it perfect for cycling. The paths that follow the Swan River are very scenic and mostly flat. You can take your own bike or hire a bicycle from one of the bike hire providers located near the Swan River.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Visit Weekend Markets",
+                "type": "DO",
+                "description": "Sample local produce at Perth's weekend markets. Many weekend markets have appeared driven by demand by local Perth residents for quality goods. The markets normally consist of 20 to 50 individual stalls run by owners/producers/farmers and often specialise as farmers markets (fresh produce), Hawkers markets (street food), general markets (handcrafted wares, clothes, music, gifts etc.), or combinations of these. As opening hours and locations vary regularly, it is best to search online.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Go wine tasting",
+                "type": "DO",
+                "description": "Well renowned among locals and tourists alike, the Swan Valley in the hills boasts some of the country's best wineries and micro-breweries. Although the wine is perhaps not as highly regarded by seasoned wine buffs as that produced in regions such as Margaret River, the Swan Valley features the advantage of being close to the city.",
+                "alt": "Wine tour transport services",
+                "address": "Swan Valley",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Take a day trip",
+                "type": "DO",
+                "description": "As in any place with as low a density as Perth, you will spend a lot of time travelling between the sights. One of the best day trips in Perth is to visit Rottnest Island, a nature reserve off the coast of Fremantle. There is a huge variety of wildlife to see (including the famous Quokka) and opportunities to see whales, dolphins and fur seals off the coast, but this will always depend on the season. Another (closer, cheaper but smaller) option is to visit Penguin Island, home of the \"Little Penguins\" or \"Fairy Penguins\", located five minutes off the coast of Rockingham, a 45-minute drive south of Perth.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Raves and Festivals",
+                "type": "DO",
+                "description": "If dance music is your thing, many top DJ and electronic music artists will make the trip out to Perth between October and March. Perth is known as the Drum 'n' Bass capital of the southern hemisphere. There is generally a big name artist (or at least a big name local artist) to perform at least once a week.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Australian Rules Football",
+                "type": "SEE",
+                "description": "Perth, like Melbourne, is mad for its footy. Every weekend between (roughly) March and August, newly opened Perth Stadium (known as Optus Stadium) now hosts either the West Coast Eagles or the Fremantle Dockers clubs for Australian Football League (AFL) matches. Why not choose whose colours you like best and join in the fun? All games go on sale two weeks before each game, with the majority of seats having been pre-sold to club members. However, some tickets are always made available for opposing club members and then the general public. Average attendance for the venue's first AFL season (2018) was approximately 46,500. For a more intimate and accessible game, West Australian Football League (WAFL) games are held at numerous grounds around Perth during the same period. Crowds number only a few thousand, and you can even go on the field during the breaks to have a kick, or to listen to the coach address the team! Aussie rules football might be hard to understand at first, but it is quite exciting.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Watch a movie",
+                "type": "DO",
+                "description": "In addition to the multiplexes showing Hollywood blockbusters at most major shopping centres, there are also some independent or European cinemas, including Paradiso in Northbridge and The Luna cinemas in either Leederville or Fremantle. These cinemas showcase a range of local, Bollywood, French and Italian productions, international film festivals and documentaries throughout the year. If you visit in summer, check out one of the many open air cinemas, located in Kings Park, Movies by Burswood, Luna Leederville, and Mundaring. There's even a rooftop cinema in Northbridge on top of a multi-storey carpark! Perth has one remaining drive-in, located in Kingsley.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Drive Through Liquor Stores",
+                "type": "DRINK",
+                "description": "These are usually open until quite late. It is considered polite to park your car outside and walk through if you are intending to browse and take your time. Many Australians enjoy to drink in the comfort of their own home or backyard as much as they enjoy drinking in their favourite pub.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Get out",
+                "type": "DO",
+                "description": "For a day in Fremantle; great for a walk around without a specific goal in mind or for some light shopping or why not enjoy a meal or coffee and cake whilst soaking in the atmosphere? Don't miss Fremantle Markets. Fremantle Prison, the Maritime Museum, the Round House and the statue of AC/DC's Bon Scott are popular attractions.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Cycle",
+                "type": "DO",
+                "description": "Perth has excellent bike paths and fantastic weather almost all year round which makes it perfect for cycling. The paths that follow the Swan River are very scenic and mostly flat. You can take your own bike or hire a bicycle from one of the bike hire providers located near the Swan River.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Visit Weekend Markets",
+                "type": "DO",
+                "description": "Sample local produce at Perth's weekend markets. Many weekend markets have appeared driven by demand by local Perth residents for quality goods. The markets normally consist of 20 to 50 individual stalls run by owners/producers/farmers and often specialise as farmers markets (fresh produce), Hawkers markets (street food), general markets (handcrafted wares, clothes, music, gifts etc.), or combinations of these. As opening hours and locations vary regularly, it is best to search online.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Go wine tasting",
+                "type": "DO",
+                "description": "Well renowned among locals and tourists alike, the Swan Valley in the hills boasts some of the country's best wineries and micro-breweries. Although the wine is perhaps not as highly regarded by seasoned wine buffs as that produced in regions such as Margaret River, the Swan Valley features the advantage of being close to the city.",
+                "alt": "Wine tour transport services",
+                "address": "Swan Valley",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Take a day trip",
+                "type": "DO",
+                "description": "As in any place with as low a density as Perth, you will spend a lot of time travelling between the sights. One of the best day trips in Perth is to visit Rottnest Island, a nature reserve off the coast of Fremantle. There is a huge variety of wildlife to see (including the famous Quokka) and opportunities to see whales, dolphins and fur seals off the coast, but this will always depend on the season. Another (closer, cheaper but smaller) option is to visit Penguin Island, home of the \"Little Penguins\" or \"Fairy Penguins\", located five minutes off the coast of Rockingham, a 45-minute drive south of Perth.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Raves and Festivals",
+                "type": "DO",
+                "description": "If dance music is your thing, many top DJ and electronic music artists will make the trip out to Perth between October and March. Perth is known as the Drum 'n' Bass capital of the southern hemisphere. There is generally a big name artist (or at least a big name local artist) to perform at least once a week.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Swan River — The Swan River (Nyungar: Derbarl Yerrigan) is a major river in the southwest of Western Australia. The river runs through the metropolitan area of , Western Australia's capital and largest city. By convention the Swan River is deemed to run for 72 kilometres (45 mi) from the Walyunga National Park down to the river mouth at Fremantle Harbour.\n- Art Gallery of Western Australia — The Art Gallery of Western Australia (AGWA) is a public art gallery that is part of the Cultural Centre, in . It is located near the Western Australian Museum and State Library of Western Australia and is supported and managed by the Department of Local Government, Sport and Cultural Industries of the Government of Western Australia. The current gallery main building opened in 1979. It is linked to the old court house – The Centenary Galleries.\n- Matilda Bay — Matilda Bay or Crawley Bay (known originally as Currie's Bay, then Sutherland's Bay) is a natural bay in the Swan River in Western Australia, adjacent to the suburb of Crawley. It extends from Pelican Point to Mounts Bay Road below Kings Park. The University of Western Australia is immediately opposite.\n- Perry Lakes Reserve — The Perry Lakes Reserve is a nature reserve located approximately 7 kilometres (4.3 mi) west of , the capital city of Western Australia, in the suburb of Floreat. Within the 80-hectare (200-acre) reserve are two lakes, East Lake and West Lake, comprising approximately 12.\n- Pioneer Women's Memorial — The Pioneer Women's Memorial is located in the Western Australian Botanic Garden, within Kings Park, , Western Australia. It comprises a lake, sculpture and fountain and was built to honour the contributions of pioneering women to the development of the city and state. In the early 1960s there were moves to establish the memorial, with planning beginning in 1963.\n- Australian Rules Football — Perth, like Melbourne, is mad for its footy. Every weekend between (roughly) March and August, newly opened Perth Stadium (known as Optus Stadium) now hosts either the West Coast Eagles or the Fremantle Dockers clubs for Australian Football League (AFL) matches. Why not choose whose colours you like best and join in the fun?\n- Watch a movie — In addition to the multiplexes showing Hollywood blockbusters at most major shopping centres, there are also some independent or European cinemas, including Paradiso in Northbridge and The Luna cinemas in either Leederville or Fremantle. These cinemas showcase a range of local, Bollywood, French and Italian productions, international film festivals and documentaries throughout the year.\n- Get out — For a day in Fremantle; great for a walk around without a specific goal in mind or for some light shopping or why not enjoy a meal or coffee and cake whilst soaking in the atmosphere? Don't miss Fremantle Markets. Fremantle Prison, the Maritime Museum, the Round House and the statue of AC/DC's Bon Scott are popular attractions.\n- Cycle — Perth has excellent bike paths and fantastic weather almost all year round which makes it perfect for cycling. The paths that follow the Swan River are very scenic and mostly flat. You can take your own bike or hire a bicycle from one of the bike hire providers located near the Swan River.\n- Visit Weekend Markets — Sample local produce at Perth's weekend markets. Many weekend markets have appeared driven by demand by local Perth residents for quality goods. The markets normally consist of 20 to 50 individual stalls run by owners/producers/farmers and often specialise as farmers markets (fresh produce), Hawkers markets (street food), general markets (handcrafted wares, clothes, music, gifts etc.), or combinations of these. As opening hours and locations vary regularly, it is best to search online.\n- Go wine tasting — Well renowned among locals and tourists alike, the Swan Valley in the hills boasts some of the country's best wineries and micro-breweries. Although the wine is perhaps not as highly regarded by seasoned wine buffs as that produced in regions such as Margaret River, the Swan Valley features the advantage of being close to the city.\n- Take a day trip — As in any place with as low a density as Perth, you will spend a lot of time travelling between the sights. One of the best day trips in Perth is to visit Rottnest Island, a nature reserve off the coast of Fremantle. There is a huge variety of wildlife to see (including the famous Quokka) and opportunities to see whales, dolphins and fur seals off the coast, but this will always depend on the season.\n- Raves and Festivals — If dance music is your thing, many top DJ and electronic music artists will make the trip out to Perth between October and March. Perth is known as the Drum 'n' Bass capital of the southern hemisphere. There is generally a big name artist (or at least a big name local artist) to perform at least once a week.\n\nPlaces you could eat and drink:\n- Drive Through Liquor Stores — These are usually open until quite late. It is considered polite to park your car outside and walk through if you are intending to browse and take your time. Ma\n\nToday is Tuesday 25 August 2026.\n\nThe weather where you are, today:\n- overcast\n- light drizzle over the day\n- 16°C now, feels like 16°C\n- high 19°C, low 10°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 849000,
+                "text": "I walked through the grey morning air near the Swan River, the light drizzle tapping gently on the pavement like a slow, steady rhythm. The city breathed through the overcast, and I felt the cool damp seep into my jacket, making the air feel thick and still. I stopped at the edge of Walyunga National Park, where the river wound through bare earth and ancient eucalypt trees, and watched a small group of people walk past the old courthouse ruins — the Centenary Galleries still standing, though the windows were fogged with morning mist.\n\nAt Matilda Bay, I saw the bay’s edge stretch toward the old currie house, now a quiet corner of the University of Western Australia’s campus. The wind carried the scent of salt and wet concrete, and I stood on the path where the water met the road, watching a man in a red cap adjust his cap on the wind. The bay looked like it had been waiting for someone to come through.\n\nI cycled along the flat, winding paths near the Perry Lakes Reserve, the air sharp with the smell of wet grass and distant wetlands. The sun had not risen, but the clouds had thinned just enough to let the green of the lakes reflect in the low light. I passed a bench with a fountain still running, and there was a woman sitting with a sketchbook — she was drawing the shape of a bat, half-finished, half-forgotten.",
+                "duration_ms": 111523,
+                "tokens_per_sec": 12.477559491221147,
+                "prompt_tokens": 1582,
+                "prompt_ms": 87813.1,
+                "gen_tokens": 294,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 9,
+                    "words": 244,
+                    "leaked": [
+                        "Australia"
+                    ]
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q1137387",
+                "category": "body of water",
+                "label": "Swan River",
+                "title": "Swan River (Western Australia)",
+                "sitelinks": 35,
+                "km": 5.4,
+                "description": "The Swan River (Nyungar: Derbarl Yerrigan) is a major river in the southwest of Western Australia. The river runs through the metropolitan area of , Western Australia's capital and largest city. By convention the Swan River is deemed to run for 72 kilometres (45 mi) from the Walyunga National Park down to the river mouth at Fremantle Harbour. It is the same watercourse as the Avon River, which has a larger catchment area spanning much of the Wheatbelt, and the two are sometimes known as the Swan-Avon River. The Helena River is the Swan's largest tributary, with other tributaries including various brooks and drains. The Canning River is technically not a tributary of Swan, but rather a separate river which forms an estuary with the Swan at Melville Water, known as the Swan-Canning Estuary. The Swan River was named by Dutch explorer Willem de Vlamingh in 1697 after the black swans endemic to the region. Following British colonisation the Swan River Colony was established in 1829 with three settlements located on the river: the capital , the port of Fremantle, and the inland town of Guildford. European settlement brought significant changes to the river, including clearing or draining of adjacent wetlands, land reclamation and embankment (including the creation of Heirisson Island), and the removal of the original sandbar at the river mouth. Most areas adjacent to the river are now primarily residential, although the Swan Valley north of Guildford remains a significant agricultural area and wine region. The central business district is located on Water, a shallower portion of the river, and includes a ferry terminal at Elizabeth Quay, with public Transperth ferry services running to South and private services operating to Fremantle and Rottnest Island. The river and foreshore form part of the Swan Canning Riverpark which is managed by the Western Australian state government's Department of Biodiversity, Conservation and Attractions, replacing the earlier Swan River Trust in 2015."
+            },
+            {
+                "qid": "Q4796833",
+                "category": "museum",
+                "label": "Art Gallery of Western Australia",
+                "title": "Art Gallery of Western Australia",
+                "sitelinks": 11,
+                "km": 0.3,
+                "description": "The Art Gallery of Western Australia (AGWA) is a public art gallery that is part of the Cultural Centre, in . It is located near the Western Australian Museum and State Library of Western Australia and is supported and managed by the Department of Local Government, Sport and Cultural Industries of the Government of Western Australia. The current gallery main building opened in 1979. It is linked to the old court house – The Centenary Galleries."
+            },
+            {
+                "qid": "Q1248166",
+                "category": "landform",
+                "label": "Matilda Bay",
+                "title": "Matilda Bay",
+                "sitelinks": 7,
+                "km": 4.2,
+                "description": "Matilda Bay or Crawley Bay (known originally as Currie's Bay, then Sutherland's Bay) is a natural bay in the Swan River in Western Australia, adjacent to the suburb of Crawley. It extends from Pelican Point to Mounts Bay Road below Kings Park. The University of Western Australia is immediately opposite. Other landmarks on the bay include Crawley Edge Boatshed, the UWA Boat Club, Matilda Bay Restaurant, Royal Yacht Club, Mounts Bay Sailing Club, and Pelican Point Sea Scouts. A well-known bronze sculpture that is located at the site of the former Crawley Baths – Eliza is displayed just offshore from Mounts Bay Road and depicts a woman preparing to dive. Matilda Bay Reserve is a recreational parkland between Hackett Drive and the river. It includes Pelican Point, which is an important breeding sanctuary for migratory birds. Matilda Bay is believed to have been named after the wife of John Septimus Roe, Matilda (née Bennett)."
+            },
+            {
+                "qid": "Q3215862",
+                "category": "park / protected area",
+                "label": "Perry Lakes Reserve",
+                "title": "Perry Lakes Reserve",
+                "sitelinks": 3,
+                "km": 7.5,
+                "description": "The Perry Lakes Reserve is a nature reserve located approximately 7 kilometres (4.3 mi) west of , the capital city of Western Australia, in the suburb of Floreat. Within the 80-hectare (200-acre) reserve are two lakes, East Lake and West Lake, comprising approximately 12.6 hectares (31 acres). In its current form, the reserve dates from 1962 when the area was landscaped in association with the construction of Perry Lakes Stadium and associated sporting tracks and facilities for the 1962 British Empire and Commonwealth Games. The Australian Scout Jamboree has been held in the parkland twice, during the summers of 1979/80 and 1994/95. The sporting complex was demolished in 2011 to make way for housing development. The reserve has required re-evaluation as the lakes have changed over time, and subsequent studies have investigated the management of the lake areas. Control of the area has also alternated between local and state government authority."
+            },
+            {
+                "qid": "Q25183829",
+                "category": "monument",
+                "label": "Pioneer Women's Memorial",
+                "title": "Pioneer Women's Memorial (Perth)",
+                "sitelinks": 3,
+                "km": 2.2,
+                "description": "The Pioneer Women's Memorial is located in the Western Australian Botanic Garden, within Kings Park, , Western Australia. It comprises a lake, sculpture and fountain and was built to honour the contributions of pioneering women to the development of the city and state. In the early 1960s there were moves to establish the memorial, with planning beginning in 1963. The centrepiece, a 2.7-metre-tall (9 ft) bronze statue designed by Margaret Priest, stands on a stepping stone in an ornamental lake and is surrounded by five other stones and fountains. The statue was unveiled, and the fountain in the lake was officially started, by the Governor of Western Australia on 14 January 1968. The opening ceremony was hosted by the King's Park Board members and chairman, and a large group of attendees heard a speech by Geoffrey Summerhayes, the architect, which described his plan for the memorial as, \"the figure of a woman apparently mounting a stream by stepping stones … stepping stones of progress\". The area around the memorial was upgraded in 1999, and the Centenary of Western Australian Women's Suffrage Memorial was added nearby. At that time the large waterfall was removed."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [
+        {
+            "kind": "COUNTRY",
+            "name": "Australia",
+            "serves_clues": false,
+            "match_key": "au"
+        },
+        {
+            "kind": "REGION",
+            "name": "Western Australia",
+            "serves_clues": false,
+            "match_key": "western australia"
+        },
+        {
+            "kind": "TOWN",
+            "name": "Perth",
+            "serves_clues": true,
+            "match_key": null
+        }
+    ],
+    "country_area_km2": 7692024.0,
+    "guesses": [
+        {
+            "text": "pin(47.1967,-162.1787) FROZEN 12000km",
+            "submitted_iso": "2026-08-25T14:40:14Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're far off, buried in cold silence where no warmth lingers.  ·  ~12000 km away"
+        },
+        {
+            "text": "pin(-67.2312,-6.9766) FROZEN 7999km",
+            "submitted_iso": "2026-08-25T14:40:28Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 0,
+            "verdict_rung": "COUNTRY",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": false,
+            "guess_label": null,
+            "guess_country_code": null,
+            "guess_region": null,
+            "verdict": "🧊  You're far off, buried deep in a frozen silence.  ·  ~7999 km away"
+        },
+        {
+            "text": "pin(-31.0881,116.6173) HOT 120km",
+            "submitted_iso": "2026-08-25T14:40:42Z",
+            "matched": false,
+            "rung": "COUNTRY",
+            "rung_index": 0,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 0,
+            "advanced_to_rung": 2,
+            "win_reached": true,
+            "guess_label": "Western Australia, Australia",
+            "guess_country_code": "au",
+            "guess_region": "Western Australia",
+            "verdict": "🎉  You've got it — Australia, Western Australia! That's where I went.\nNow — can you pin down exactly where I was?"
+        },
+        {
+            "text": "pin(-33.6291,115.0849) WARM 200km",
+            "submitted_iso": "2026-08-25T14:40:43Z",
+            "matched": false,
+            "rung": "TOWN",
+            "rung_index": 2,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 1,
+            "advanced_to_rung": null,
+            "win_reached": true,
+            "guess_label": "Western Australia, Australia",
+            "guess_country_code": "au",
+            "guess_region": "Western Australia",
+            "verdict": "☀️  You're close, but not quite there — a gentle pull toward the right edge, not quite the finish.  ·  ~200 km away"
+        },
+        {
+            "text": "pin(-31.9522,115.8589) BULLSEYE 0km",
+            "submitted_iso": "2026-08-25T14:40:57Z",
+            "matched": true,
+            "rung": "TOWN",
+            "rung_index": 2,
+            "failure_altitude": 2,
+            "verdict_rung": "TOWN",
+            "guesses_at_rung": 2,
+            "advanced_to_rung": null,
+            "win_reached": true,
+            "guess_label": "Western Australia, Australia",
+            "guess_country_code": "au",
+            "guess_region": "Western Australia",
+            "verdict": "🎯  Spot on — that's exactly where I went. You found me!"
+        }
+    ],
+    "pin_refusals": [],
+    "clue_reveals": [
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:40:42Z",
+            "anchor_leak": false
+        },
+        {
+            "rung": "TOWN",
+            "revealed_iso": "2026-08-25T14:40:56Z",
+            "anchor_leak": false
+        }
+    ]
+}

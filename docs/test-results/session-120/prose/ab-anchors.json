@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Bangkok/Pratunam",
+        "lat": 13.760603,
+        "lng": 100.536869,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bangkok/Pratunam"
+    },
+    {
+        "label": "Buckingham",
+        "lat": 51.9956,
+        "lng": -0.9868,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Buckingham"
+    },
+    {
+        "label": "San Pedro de Atacama",
+        "lat": -23.0303,
+        "lng": -67.7574,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "San Pedro de Atacama"
+    },
+    {
+        "label": "Pyin U Lwin",
+        "lat": 22.03455,
+        "lng": 96.458747,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Pyin U Lwin"
+    },
+    {
+        "label": "Liepāja",
+        "lat": 56.511667,
+        "lng": 21.013889,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Liepāja"
+    },
+    {
+        "label": "Gillette",
+        "lat": 44.282778,
+        "lng": -105.505278,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Gillette"
+    },
+    {
+        "label": "Dharamsala",
+        "lat": 32.23564,
+        "lng": 76.32721,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Dharamsala"
+    },
+    {
+        "label": "Sillamäe",
+        "lat": 59.4,
+        "lng": 27.75,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Sillamäe"
+    },
+    {
+        "label": "Walt Disney World/Magic Kingdom",
+        "lat": 28.418611,
+        "lng": -81.581111,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Walt Disney World/Magic Kingdom"
+    },
+    {
+        "label": "Boggabilla",
+        "lat": -28.60766,
+        "lng": 150.3597,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Boggabilla"
+    },
+    {
+        "label": "Mount Rainier National Park",
+        "lat": 46.87,
+        "lng": -121.71,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mount Rainier National Park"
+    },
+    {
+        "label": "Kumamoto",
+        "lat": 32.8,
+        "lng": 130.7,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Kumamoto"
+    }
+]

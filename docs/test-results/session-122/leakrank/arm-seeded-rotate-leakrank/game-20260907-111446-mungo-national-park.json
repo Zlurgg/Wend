@@ -1,0 +1,333 @@
+{
+    "session_id": "game-20260907-111446-mungo-national-park",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-07T11:14:46Z",
+    "ended_iso": "2026-09-07T11:14:55Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro (Simulator)",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels) — SIMULATOR, host macOS asset on Mac silicon",
+        "model_version": "UNVERIFIED — no version exposed; simulator, so the asset is the HOST macOS one"
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11_NO_SHORT_NOTE",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "ROTATE",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "STOPS",
+        "display_word_cap": null,
+        "leak_severity_gate": true
+    },
+    "anchor_label": "Mungo National Park",
+    "jittered_coord": {
+        "lat": -33.74,
+        "lng": 143.13
+    },
+    "opener_cell": {
+        "anchor_label": "Mungo National Park",
+        "jittered_coord": {
+            "lat": -33.74,
+            "lng": 143.13
+        },
+        "menu": [
+            {
+                "name": "Walls of China viewing platform",
+                "type": "SEE",
+                "description": "A wheelchair-accessible lookout which is the first stop along the drive tour. It contains two boardwalks, both with information bays and mini-lookouts along the way. .",
+                "alt": null,
+                "address": "China Walls Walking Track",
+                "lat": -33.741595,
+                "lng": 143.127073,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Discover Mildura",
+                "type": "DO",
+                "description": "Tours leave infrequently from Mildura.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "Day tour (in minibus/minivan) $175 pp. Tag-along tour (self-drive in guided convoy) $125 pp. Private tour $275 pp",
+                "wikidata": null
+            },
+            {
+                "name": "Mungo Bar and Bistro",
+                "type": "EAT",
+                "description": "Being the only place to have food here, it can get crowded during the holiday seasons. Mostly serves Australian cuisine, including bush damper, schnitzels (Australian slang: schnitties), and much more Australian classic food. This place also has a cafe, mostly serving snacks and what would generally be found in any ordinary cafe. .",
+                "alt": null,
+                "address": "10142 Arumpo Rd",
+                "lat": -33.74194,
+                "lng": 143.002332,
+                "directions": null,
+                "hours": "Cafe open throughout the day, breakfast , lunch , dinner",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo lookout",
+                "type": "SEE",
+                "description": "Overlooking the vast dry bed of Lake Mungo, which was once home to kangaroos thrice the size of modern reds and carnivorous thunderbirds (Dromornis stirtoni) almost twice the height of emus, among other megafauna. You can also see some of the Walls of China from this lookout. .",
+                "alt": null,
+                "address": "Mungo Lookout Rd",
+                "lat": -33.738429,
+                "lng": 143.020584,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo Guided Tours",
+                "type": "DO",
+                "description": "Email via online form. Day, sunset, and full-moon tours, leaving from either Mildura or the Mungo Lodge.",
+                "alt": null,
+                "address": "10142 Arumpo Rd, Arumpo via Mildura",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "$49-129 per adult, depending on tour",
+                "wikidata": null
+            },
+            {
+                "name": "Zanci Homestead site",
+                "type": "SEE",
+                "description": "It may not look like much now, as parts of this once-proud homestead are in ruins. The house had two rooms and a small kitchen where the family cooked over an open fire. You can visit the \"dugout\" (an underground cool larder), the drop pine log-walled and spinifex-thatched stables, and the \"dunny out the back\" (outhouse). The shearing shed originally stood as part of the Mungo Woolshed but was transported and rebuilt at Zanci by the parks service.",
+                "alt": null,
+                "address": "Zanci Pastoral Loop",
+                "lat": -33.701736,
+                "lng": 143.031345,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo walk the Walls of China tour",
+                "type": "DO",
+                "description": "The official tour run by the NSW National Parks and Wildlife Service. These are given by an indigenous guide and last approximately two hours. Book through the website or by phone. Not suitable for wheelchair users.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "departs from the visitor centre most days of the year",
+                "hours": null,
+                "price": "$50 per adult, $35 per concession holder/pensioner, and $35 per child (aged 5-16)",
+                "wikidata": null
+            },
+            {
+                "name": "Red Top lookout and boardwalk",
+                "type": "SEE",
+                "description": "A quick short one hundred-metre walk (coloured in red on map) that is slightly elevated to best appreciate the beauty of the remarkable effects of erosion, And if you're thinking, \"what's special about a simple 100-metre boardwalk\", the answer to that is that it's one of the few places where you'll be walking slap bang right next to the Walls of China and the erosion of the lake.It's sometimes colloquially known as a photographer's secret spot, particularly during sunset or sunrise, where views particularly get more than what you expect. For those that don't know, Uluru only changes colours once every so often. The Walls of China, however, give a different light depending on sunlight. Sometimes orange, other times yellow, or even red at times.While you may encounter wildlife along this boardwalk, don't hope for it. It's only a mere 100 metres, so what can you expect? But if you do encounter wildlife, do make sure to take a photo of it. .",
+                "alt": null,
+                "address": "Red Top Walking Track",
+                "lat": -33.787941,
+                "lng": 143.113221,
+                "directions": "along the self-guided driving tour, 30 min from the visitor centre",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo Woolshed",
+                "type": "SEE",
+                "description": "Built in the drop-log style in 1869 on the Gol Gol pastoral station. Apart from being \"just another sheep woolshed\", you can admire the labour that was needed to craft hundreds of cypress pine logs into a large shed where 18 men once worked around the clock shearing 75,000 sheep by hand. .",
+                "alt": null,
+                "address": "3046 Turlee Leaghur Rd",
+                "lat": -33.7236,
+                "lng": 143.0279,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Walls of China viewing platform",
+                "type": "SEE",
+                "description": "A wheelchair-accessible lookout which is the first stop along the drive tour. It contains two boardwalks, both with information bays and mini-lookouts along the way. .",
+                "alt": null,
+                "address": "China Walls Walking Track",
+                "lat": -33.741595,
+                "lng": 143.127073,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Discover Mildura",
+                "type": "DO",
+                "description": "Tours leave infrequently from Mildura.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "Day tour (in minibus/minivan) $175 pp. Tag-along tour (self-drive in guided convoy) $125 pp. Private tour $275 pp",
+                "wikidata": null
+            },
+            {
+                "name": "Mungo Bar and Bistro",
+                "type": "EAT",
+                "description": "Being the only place to have food here, it can get crowded during the holiday seasons. Mostly serves Australian cuisine, including bush damper, schnitzels (Australian slang: schnitties), and much more Australian classic food. This place also has a cafe, mostly serving snacks and what would generally be found in any ordinary cafe. .",
+                "alt": null,
+                "address": "10142 Arumpo Rd",
+                "lat": -33.74194,
+                "lng": 143.002332,
+                "directions": null,
+                "hours": "Cafe open throughout the day, breakfast , lunch , dinner",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo lookout",
+                "type": "SEE",
+                "description": "Overlooking the vast dry bed of Lake Mungo, which was once home to kangaroos thrice the size of modern reds and carnivorous thunderbirds (Dromornis stirtoni) almost twice the height of emus, among other megafauna. You can also see some of the Walls of China from this lookout. .",
+                "alt": null,
+                "address": "Mungo Lookout Rd",
+                "lat": -33.738429,
+                "lng": 143.020584,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo Guided Tours",
+                "type": "DO",
+                "description": "Email via online form. Day, sunset, and full-moon tours, leaving from either Mildura or the Mungo Lodge.",
+                "alt": null,
+                "address": "10142 Arumpo Rd, Arumpo via Mildura",
+                "lat": null,
+                "lng": null,
+                "directions": null,
+                "hours": null,
+                "price": "$49-129 per adult, depending on tour",
+                "wikidata": null
+            },
+            {
+                "name": "Zanci Homestead site",
+                "type": "SEE",
+                "description": "It may not look like much now, as parts of this once-proud homestead are in ruins. The house had two rooms and a small kitchen where the family cooked over an open fire. You can visit the \"dugout\" (an underground cool larder), the drop pine log-walled and spinifex-thatched stables, and the \"dunny out the back\" (outhouse). The shearing shed originally stood as part of the Mungo Woolshed but was transported and rebuilt at Zanci by the parks service.",
+                "alt": null,
+                "address": "Zanci Pastoral Loop",
+                "lat": -33.701736,
+                "lng": 143.031345,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo walk the Walls of China tour",
+                "type": "DO",
+                "description": "The official tour run by the NSW National Parks and Wildlife Service. These are given by an indigenous guide and last approximately two hours. Book through the website or by phone. Not suitable for wheelchair users.",
+                "alt": null,
+                "address": null,
+                "lat": null,
+                "lng": null,
+                "directions": "departs from the visitor centre most days of the year",
+                "hours": null,
+                "price": "$50 per adult, $35 per concession holder/pensioner, and $35 per child (aged 5-16)",
+                "wikidata": null
+            },
+            {
+                "name": "Red Top lookout and boardwalk",
+                "type": "SEE",
+                "description": "A quick short one hundred-metre walk (coloured in red on map) that is slightly elevated to best appreciate the beauty of the remarkable effects of erosion, And if you're thinking, \"what's special about a simple 100-metre boardwalk\", the answer to that is that it's one of the few places where you'll be walking slap bang right next to the Walls of China and the erosion of the lake.It's sometimes colloquially known as a photographer's secret spot, particularly during sunset or sunrise, where views particularly get more than what you expect. For those that don't know, Uluru only changes colours once every so often. The Walls of China, however, give a different light depending on sunlight. Sometimes orange, other times yellow, or even red at times.While you may encounter wildlife along this boardwalk, don't hope for it. It's only a mere 100 metres, so what can you expect? But if you do encounter wildlife, do make sure to take a photo of it. .",
+                "alt": null,
+                "address": "Red Top Walking Track",
+                "lat": -33.787941,
+                "lng": 143.113221,
+                "directions": "along the self-guided driving tour, 30 min from the visitor centre",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mungo Woolshed",
+                "type": "SEE",
+                "description": "Built in the drop-log style in 1869 on the Gol Gol pastoral station. Apart from being \"just another sheep woolshed\", you can admire the labour that was needed to craft hundreds of cypress pine logs into a large shed where 18 men once worked around the clock shearing 75,000 sheep by hand. .",
+                "alt": null,
+                "address": "3046 Turlee Leaghur Rd",
+                "lat": -33.7236,
+                "lng": 143.0279,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Willandra Lakes Region — The Willandra Lakes Region is a World Heritage Site in the Far West region of New South Wales, Australia. The Willandra Lakes Region is the traditional meeting place of the Muthi Muthi, Ngiyampaa and Paakantyi Aboriginal peoples. The 2,400-square-kilometre (930 sq mi) area was inscribed on the World Heritage List at the 5th Session of the World Heritage Committee in 1981.\n- Walls of China viewing platform — A wheelchair-accessible lookout which is the first stop along the drive tour. It contains two boardwalks, both with information bays and mini-lookouts along the way. .\n- Discover Mildura — Tours leave infrequently from Mildura.\n- Mungo lookout — Overlooking the vast dry bed of Lake Mungo, which was once home to kangaroos thrice the size of modern reds and carnivorous thunderbirds (Dromornis stirtoni) almost twice the height of emus, among other megafauna. You can also see some of the Walls of China from this lookout. .\n- Mungo Guided Tours — Email via online form. Day, sunset, and full-moon tours, leaving from either Mildura or the Mungo Lodge.\n- Zanci Homestead site — It may not look like much now, as parts of this once-proud homestead are in ruins. The house had two rooms and a small kitchen where the family cooked over an open fire. You can visit the \"dugout\" (an underground cool larder), the drop pine log-walled and spinifex-thatched stables, and the \"dunny out the back\" (outhouse). The shearing shed originally stood as part of the Mungo Woolshed but was transported and rebuilt at Zanci by the parks service.\n- Mungo walk the Walls of China tour — The official tour run by the NSW National Parks and Wildlife Service. These are given by an indigenous guide and last approximately two hours. Book through the website or by phone. Not suitable for wheelchair users.\n- Red Top lookout and boardwalk — A quick short one hundred-metre walk (coloured in red on map) that is slightly elevated to best appreciate the beauty of the remarkable effects of erosion, And if you're thinking, \"what's special about a simple 100-metre boardwalk\", the answer to that is that it's one of the few places where you'll be walking slap bang right next to the Walls of China and the erosion of the lake.\n- Mungo Woolshed — Built in the drop-log style in 1869 on the Gol Gol pastoral station. Apart from being \"just another sheep woolshed\", you can admire the labour that was needed to craft hundreds of cypress pine logs into a large shed where 18 men once worked around the clock shearing 75,000 sheep by hand. .\n\nPlaces you could eat and drink:\n- Mungo Bar and Bistro — Being the only place to have food here, it can get crowded during the holiday seasons. Mostly serves Australian cuisine, including bush damper, schnitzels (Aust\n\nToday is Monday 7 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- partly cloudy over the day\n- 11°C now, feels like 8°C\n- high 17°C, low 8°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, starting with the stop where you ate or drank, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat. Close on one detail, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 129087,
+                "text": "Monday, 7 September 2026.\n\nI ate at Mungo Bar and Bistro. I ate a schnitzel. I ate bush damper. I felt the cold.\n\nI walked the Walls of China. I felt the cool breeze. I felt the sun. I felt the heat. I felt the earth.\n\nI walked the Red Top lookout. I felt the wind. I felt the air. I felt the sky. I felt the clouds.",
+                "duration_ms": 2844,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 2,
+                    "menu_size": 9,
+                    "words": 68,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q747875",
+                "category": "park / protected area",
+                "label": "Willandra Lakes Region",
+                "title": "Willandra Lakes Region",
+                "sitelinks": 42,
+                "km": 13.8,
+                "description": "The Willandra Lakes Region is a World Heritage Site in the Far West region of New South Wales, Australia. The Willandra Lakes Region is the traditional meeting place of the Muthi Muthi, Ngiyampaa and Paakantyi Aboriginal peoples. The 2,400-square-kilometre (930 sq mi) area was inscribed on the World Heritage List at the 5th Session of the World Heritage Committee in 1981. The Region contains important natural and cultural features including exceptional examples of past human civilization including the world's oldest evidence of cremation. A small section of the region is protected by the National Park. The World Heritage status of the region was created and negotiated in 1981. The site was gazetted on the Australian National Heritage List on 21 May 2007 under the Environment and Heritage Legislation Amendment Act (No. 1), 2003 (Cth). The region is also listed on the New South Wales State Heritage Register."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "STOPS",
+        "opener_angle": "EATEN",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

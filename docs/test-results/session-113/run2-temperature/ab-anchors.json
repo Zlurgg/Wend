@@ -1,0 +1,98 @@
+[
+    {
+        "label": "Yarrangobilly Caves",
+        "lat": -35.7058,
+        "lng": 148.5068,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Yarrangobilly Caves"
+    },
+    {
+        "label": "Vancouver",
+        "lat": 49.2618,
+        "lng": -123.1136,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Vancouver"
+    },
+    {
+        "label": "Paris/13th arrondissement",
+        "lat": 48.8282,
+        "lng": 2.3641,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Paris/13th arrondissement"
+    },
+    {
+        "label": "Nusa Dua",
+        "lat": -8.8,
+        "lng": 115.2333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Nusa Dua"
+    },
+    {
+        "label": "Chicago/Loop",
+        "lat": 41.8833333,
+        "lng": -87.6333333,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Chicago/Loop"
+    },
+    {
+        "label": "Mui Ne",
+        "lat": 10.9333,
+        "lng": 108.2833,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Mui Ne"
+    },
+    {
+        "label": "Richmond Hill (Ontario)",
+        "lat": 43.8849,
+        "lng": -79.4304,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Richmond Hill (Ontario)"
+    },
+    {
+        "label": "Virgin Gorda",
+        "lat": 18.46528,
+        "lng": -64.4152,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Virgin Gorda"
+    },
+    {
+        "label": "Tongren",
+        "lat": 35.51648,
+        "lng": 102.01657,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Tongren"
+    },
+    {
+        "label": "São Paulo/Southeast",
+        "lat": -23.555,
+        "lng": -46.605,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "São Paulo/Southeast"
+    },
+    {
+        "label": "Bonn",
+        "lat": 50.733889,
+        "lng": 7.099722,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Bonn"
+    },
+    {
+        "label": "Serra de Montsant Natural Park",
+        "lat": 41.2768,
+        "lng": 0.808,
+        "jitterRadiusKm": 0.0,
+        "valid": true,
+        "resolvedTitle": "Serra de Montsant Natural Park"
+    }
+]

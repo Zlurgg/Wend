@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// S144 — the demo's record (plan web-game-and-site §7). The page has no sign-in: every request is
+// unauthenticated, so these rules are the only protection. A game row is public (anonymous, and the
+// percentile counts them, user S144); a note is create-only, since free text may hold personal data.
+// Nothing may be updated or deleted from the page.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /games/{gameId} {
+      allow get, list: if true;
+      allow create: if isValidGame(request.resource.data);
+    }
+
+    match /notes/{noteId} {
+      allow create: if isValidNote(request.resource.data);
+    }
+
+    function isPlayer(data) {
+      return data.pid is string && data.pid.size() >= 16 && data.pid.size() <= 64
+             && data.day is int && data.day >= 1 && data.day <= 9999
+             && data.ver is string && data.ver.size() <= 32
+             && data.at == request.time;
+    }
+
+    function isValidGame(data) {
+      let keys = ['pid', 'day', 'ver', 'at', 'clues', 'guesses', 'rung', 'solved', 'km', 'score', 'secs'];
+      return data.keys().hasAll(keys) && data.keys().hasOnly(keys)
+             && isPlayer(data)
+             && data.clues is list && data.clues.size() <= 8
+             && data.guesses is int && data.guesses >= 0 && data.guesses <= 100
+             && data.rung is int && data.rung >= 0 && data.rung <= 8
+             && data.solved is bool
+             && (data.km == null || (data.km is number && data.km >= 0 && data.km <= 20100))
+             && data.score is int && data.score >= 0 && data.score <= 100
+             && data.secs is int && data.secs >= 0 && data.secs <= 86400;
+    }
+
+    function isValidNote(data) {
+      let keys = ['pid', 'day', 'ver', 'at', 'text'];
+      return data.keys().hasAll(keys) && data.keys().hasOnly(keys)
+             && isPlayer(data)
+             && data.text is string && data.text.size() >= 1 && data.text.size() <= 2000;
+    }
+  }
+}

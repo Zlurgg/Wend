@@ -1,0 +1,326 @@
+{
+    "session_id": "game-20260906-091005-abiquiu",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-06T09:10:05Z",
+    "ended_iso": "2026-09-06T09:10:22Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18,
+        "sampled": true,
+        "temperature": 0.5,
+        "angle_policy": "CALLER",
+        "loop_aware_pick": false,
+        "deterministic_seed": true,
+        "menu_filter": false,
+        "sampling_mode": "TOP_K",
+        "pin_framing": "PASSED"
+    },
+    "anchor_label": "Abiquiu",
+    "jittered_coord": {
+        "lat": 36.209444,
+        "lng": -106.318611
+    },
+    "opener_cell": {
+        "anchor_label": "Abiquiu",
+        "jittered_coord": {
+            "lat": 36.209444,
+            "lng": -106.318611
+        },
+        "menu": [
+            {
+                "name": "Florence Hawley Ellis Museum of Anthropology",
+                "type": "SEE",
+                "description": "Displays artifacts from ancient Paleo Indian cultures, including material excavated from sites on the Ghost Ranch property, as well as the work of local Native and Hispanic artists.",
+                "alt": null,
+                "address": "Ghost Ranch",
+                "lat": 36.331684,
+                "lng": -106.473089,
+                "directions": null,
+                "hours": "M-Sa 9AM-5PM, Su 1PM-5PM",
+                "price": "Admission by donation",
+                "wikidata": null
+            },
+            {
+                "name": "Christ in the Desert Monastery",
+                "type": "DO",
+                "description": "The Monastery is situated in a beautiful, quiet canyon in northwestern New Mexico, surrounded by miles of government-protected wilderness. The chief architect of the original monastery was George Nakashima, famous Japanese-American woodworker and architect. The church, meditation garden (next to the church), gift shop, and restrooms located in the lobby are open to the public. Visitors are welcomed.",
+                "alt": null,
+                "address": "Forest Service Road 151",
+                "lat": 36.378,
+                "lng": -106.68,
+                "directions": "just north of Mile Post 227 on US 84 is a small sign (Monastery) marking the turn, which is about 1 mile north of the Pedro Lumbre Visitor's Center and 1 mile south of Echo Amphitheater. Continue on Forest Service Road 151 for 13 miles. It is a dirt and gravel road which can be steep and narrow at points, and quite slippery when wet, but is quite safe in dry weather. There are no services on the road, and traffic is light. During the snowy winter, a four-wheel drive vehicle is advisable. Not recommended during inclimate weather. See monastery website for updates on driving conditions.",
+                "hours": "9:15AM-5PM",
+                "price": "Free",
+                "wikidata": "Q6898314"
+            },
+            {
+                "name": "Bode's General Store",
+                "type": "BUY",
+                "description": "A true general store since 1919. Also the last gas station going north until Cebolla. Variety of groceries, snacks, beer, wine and spirit. Organic frozen meats, selection of wines, large selection of cold beer and drinks. Cleaning and paper products, household and picnic needs. Also a cafe with fresh-brewed coffee, pastries, pies, muffins and cookies. They serve up breakfast in theAM, and burgers, burritos, frito pie, deli sandwiches and more for lunch. They also have beer on tap. After 3:30, they have a hot case with burritos and burgers, and a cold case with sandwiches and salads.",
+                "alt": null,
+                "address": "21196 U.S. 84",
+                "lat": null,
+                "lng": null,
+                "directions": "driving north on Highway 84 to Bode's, an easy hour's drive from Santa Fe",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mamacita Pizzeria",
+                "type": "EAT",
+                "description": "Excellent pizza. Right next door to Los Caminos Bar. You can eat your pizza at the bar next door as long as you get something to drink. Bartender is former kindergarten teacher who keeps the place civilized.",
+                "alt": null,
+                "address": "20814 Hwy 84",
+                "lat": null,
+                "lng": null,
+                "directions": "Corner of US 84 and NM 554",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Los Caminos Bar",
+                "type": "DRINK",
+                "description": "Serves beer on tap, also serves liquor and mixed drinks. They also have package sales. Mostly a local hangout.",
+                "alt": null,
+                "address": "Highway 84",
+                "lat": null,
+                "lng": null,
+                "directions": "About 4 miles east of the village.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ghost Ranch",
+                "type": "SEE",
+                "description": "An education and spiritual retreat center owned by the Presbyterian Church, Ghost Ranch is a large complex of lodging and conference facilities situated amidst some spectacular red rock scenery. The complex is open to anyone, with a visitor center, a pair of museums, and several hiking trails leading into the surrounding country. Most notably, Georgia O'Keeffe maintained a summer home here starting in 1934, and later purchased a home in the village proper; however, O'Keeffe's Ghost Ranch home is not open to the public. Guided hikes and horseback rides are offered. The ranch is also a common stop on the Continental Divide Trail (CDT) alternate route, and it accepts hiker resupply packages.",
+                "alt": null,
+                "address": "280 Private Drive 1708, Abiquiu, NM 87510",
+                "lat": 36.332246,
+                "lng": -106.470692,
+                "directions": "about 15 miles northwest of the village, just north of the lake off of US 84",
+                "hours": "Daily 7:30AM-6PM",
+                "price": null,
+                "wikidata": "Q587888"
+            },
+            {
+                "name": "Georgia O'Keeffe House",
+                "type": "SEE",
+                "description": "The main home and studio of Georgia O'Keeffe in Abiquiu. Open to the public on a reservation basis, you must book tours through the Georgia O'Keeffe Museum in Santa Fe, online at the link provided. No walk-ins are allowed.",
+                "alt": null,
+                "address": null,
+                "lat": 36.208056,
+                "lng": -106.316944,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5547638"
+            },
+            {
+                "name": "Ruth Hall Museum of Paleontology",
+                "type": "SEE",
+                "description": "Ghost Ranch is noted in the paleontology community for being the site of one of the best-known sources of fossils from the Triassic period, when dinosaurs began to emerge on the planet. The fossils at this small but engaging museum reflect that legacy, including the skeleton of a Coelophysis, one of the very first dinosaurs. There are also some interactive exhibits, as well as a huge block of dinosaur bones from the Ghost Ranch property that is being worked on in the middle of the museum.",
+                "alt": null,
+                "address": "Ghost Ranch",
+                "lat": 36.331684,
+                "lng": -106.473089,
+                "directions": null,
+                "hours": "M-Sa 9AM-5PM, Su 1PM-5PM",
+                "price": "$4 adults, $3 seniors, $2 children",
+                "wikidata": null
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Florence Hawley Ellis Museum of Anthropology",
+                "type": "SEE",
+                "description": "Displays artifacts from ancient Paleo Indian cultures, including material excavated from sites on the Ghost Ranch property, as well as the work of local Native and Hispanic artists.",
+                "alt": null,
+                "address": "Ghost Ranch",
+                "lat": 36.331684,
+                "lng": -106.473089,
+                "directions": null,
+                "hours": "M-Sa 9AM-5PM, Su 1PM-5PM",
+                "price": "Admission by donation",
+                "wikidata": null
+            },
+            {
+                "name": "Christ in the Desert Monastery",
+                "type": "DO",
+                "description": "The Monastery is situated in a beautiful, quiet canyon in northwestern New Mexico, surrounded by miles of government-protected wilderness. The chief architect of the original monastery was George Nakashima, famous Japanese-American woodworker and architect. The church, meditation garden (next to the church), gift shop, and restrooms located in the lobby are open to the public. Visitors are welcomed.",
+                "alt": null,
+                "address": "Forest Service Road 151",
+                "lat": 36.378,
+                "lng": -106.68,
+                "directions": "just north of Mile Post 227 on US 84 is a small sign (Monastery) marking the turn, which is about 1 mile north of the Pedro Lumbre Visitor's Center and 1 mile south of Echo Amphitheater. Continue on Forest Service Road 151 for 13 miles. It is a dirt and gravel road which can be steep and narrow at points, and quite slippery when wet, but is quite safe in dry weather. There are no services on the road, and traffic is light. During the snowy winter, a four-wheel drive vehicle is advisable. Not recommended during inclimate weather. See monastery website for updates on driving conditions.",
+                "hours": "9:15AM-5PM",
+                "price": "Free",
+                "wikidata": "Q6898314"
+            },
+            {
+                "name": "Bode's General Store",
+                "type": "BUY",
+                "description": "A true general store since 1919. Also the last gas station going north until Cebolla. Variety of groceries, snacks, beer, wine and spirit. Organic frozen meats, selection of wines, large selection of cold beer and drinks. Cleaning and paper products, household and picnic needs. Also a cafe with fresh-brewed coffee, pastries, pies, muffins and cookies. They serve up breakfast in theAM, and burgers, burritos, frito pie, deli sandwiches and more for lunch. They also have beer on tap. After 3:30, they have a hot case with burritos and burgers, and a cold case with sandwiches and salads.",
+                "alt": null,
+                "address": "21196 U.S. 84",
+                "lat": null,
+                "lng": null,
+                "directions": "driving north on Highway 84 to Bode's, an easy hour's drive from Santa Fe",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Mamacita Pizzeria",
+                "type": "EAT",
+                "description": "Excellent pizza. Right next door to Los Caminos Bar. You can eat your pizza at the bar next door as long as you get something to drink. Bartender is former kindergarten teacher who keeps the place civilized.",
+                "alt": null,
+                "address": "20814 Hwy 84",
+                "lat": null,
+                "lng": null,
+                "directions": "Corner of US 84 and NM 554",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Los Caminos Bar",
+                "type": "DRINK",
+                "description": "Serves beer on tap, also serves liquor and mixed drinks. They also have package sales. Mostly a local hangout.",
+                "alt": null,
+                "address": "Highway 84",
+                "lat": null,
+                "lng": null,
+                "directions": "About 4 miles east of the village.",
+                "hours": null,
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Ghost Ranch",
+                "type": "SEE",
+                "description": "An education and spiritual retreat center owned by the Presbyterian Church, Ghost Ranch is a large complex of lodging and conference facilities situated amidst some spectacular red rock scenery. The complex is open to anyone, with a visitor center, a pair of museums, and several hiking trails leading into the surrounding country. Most notably, Georgia O'Keeffe maintained a summer home here starting in 1934, and later purchased a home in the village proper; however, O'Keeffe's Ghost Ranch home is not open to the public. Guided hikes and horseback rides are offered. The ranch is also a common stop on the Continental Divide Trail (CDT) alternate route, and it accepts hiker resupply packages.",
+                "alt": null,
+                "address": "280 Private Drive 1708, Abiquiu, NM 87510",
+                "lat": 36.332246,
+                "lng": -106.470692,
+                "directions": "about 15 miles northwest of the village, just north of the lake off of US 84",
+                "hours": "Daily 7:30AM-6PM",
+                "price": null,
+                "wikidata": "Q587888"
+            },
+            {
+                "name": "Georgia O'Keeffe House",
+                "type": "SEE",
+                "description": "The main home and studio of Georgia O'Keeffe in Abiquiu. Open to the public on a reservation basis, you must book tours through the Georgia O'Keeffe Museum in Santa Fe, online at the link provided. No walk-ins are allowed.",
+                "alt": null,
+                "address": null,
+                "lat": 36.208056,
+                "lng": -106.316944,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q5547638"
+            },
+            {
+                "name": "Ruth Hall Museum of Paleontology",
+                "type": "SEE",
+                "description": "Ghost Ranch is noted in the paleontology community for being the site of one of the best-known sources of fossils from the Triassic period, when dinosaurs began to emerge on the planet. The fossils at this small but engaging museum reflect that legacy, including the skeleton of a Coelophysis, one of the very first dinosaurs. There are also some interactive exhibits, as well as a huge block of dinosaur bones from the Ghost Ranch property that is being worked on in the middle of the museum.",
+                "alt": null,
+                "address": "Ghost Ranch",
+                "lat": 36.331684,
+                "lng": -106.473089,
+                "directions": null,
+                "hours": "M-Sa 9AM-5PM, Su 1PM-5PM",
+                "price": "$4 adults, $3 seniors, $2 children",
+                "wikidata": null
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in United States. Lean into what is particular to here.\n\nLandmarks you passed today:\n- Tsama Pueblo — Tsama Pueblo (Tewa: Tsâmâ Ówîngeh Kayyee, pronounced [tsɑ̂mɑ̂ ʔówîŋɡè kèːjìː], transl. 'they wrestled village ruin') is a Tewa Pueblo ancestral site in an address-restricted area of Abiquiú, New Mexico. It was occupied from around 1250 until around 1500 and contained 1,100 rooms.\n\nThings you saw and did today:\n- Florence Hawley Ellis Museum of Anthropology — Displays artifacts from ancient Paleo Indian cultures, including material excavated from sites on the Ghost Ranch property, as well as the work of local Native and Hispanic artists.\n- Christ in the Desert Monastery — The Monastery is situated in a beautiful, quiet canyon in northwestern New Mexico, surrounded by miles of government-protected wilderness. The chief architect of the original monastery was George Nakashima, famous Japanese-American woodworker and architect. The church, meditation garden (next to the church), gift shop, and restrooms located in the lobby are open to the public. Visitors are welcomed.\n- Bode's General Store — A true general store since 1919. Also the last gas station going north until Cebolla. Variety of groceries, snacks, beer, wine and spirit.\n- Ghost Ranch — An education and spiritual retreat center owned by the Presbyterian Church, Ghost Ranch is a large complex of lodging and conference facilities situated amidst some spectacular red rock scenery. The complex is open to anyone, with a visitor center, a pair of museums, and several hiking trails leading into the surrounding country.\n- Georgia O'Keeffe House — The main home and studio of Georgia O'Keeffe in Abiquiu. Open to the public on a reservation basis, you must book tours through the Georgia O'Keeffe Museum in Santa Fe, online at the link provided. No walk-ins are allowed.\n- Ruth Hall Museum of Paleontology — Ghost Ranch is noted in the paleontology community for being the site of one of the best-known sources of fossils from the Triassic period, when dinosaurs began to emerge on the planet. The fossils at this small but engaging museum reflect that legacy, including the skeleton of a Coelophysis, one of the very first dinosaurs. There are also some interactive exhibits, as well as a huge block of dinosaur bones from the Ghost Ranch property that is being worked on in the middle of the museum.\n\nPlaces you could eat and drink:\n- Mamacita Pizzeria — Excellent pizza. Right next door to Los Caminos Bar. You can eat your pizza at the bar next door as long as you get something to drink. Bartender is former kind\n- Los Caminos Bar — Serves beer on tap, also serves liquor and mixed drinks. They also have package sales. Mostly a local hangout.\n\nToday is Sunday 6 September 2026.\n\nThe weather where you are, today:\n- clear sky\n- overcast over the day\n- 19°C now, feels like 15°C\n- high 33°C, low 17°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 492989,
+                "text": "Today I visited the Georgia O'Keeffe House in Abiquiu. I spent some time there, admiring the paintings. It was a beautiful day, with clear skies and a warm breeze.\n\nAfter leaving the house, I walked to the Mamacita Pizzeria for lunch. I ordered a large pizza and a drink. It was delicious, and I enjoyed it while sitting outside.\n\nLater in the afternoon, I visited the Florence Hawley Ellis Museum of Anthropology. I learned about the Paleo Indian cultures and the history of the area. It was an interesting experience, and I felt a sense of wonder and curiosity.",
+                "duration_ms": 3486,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 3,
+                    "menu_size": 8,
+                    "words": 99,
+                    "leaked": [
+                        "Abiquiu"
+                    ]
+                },
+                "error": null
+            },
+            {
+                "seed": 492991,
+                "text": "Today was a beautiful day, with a clear sky and a cool temperature, making it perfect for exploring the beautiful landscapes of New Mexico. I started my day by visiting the Florence Hawley Ellis Museum of Anthropology, where I was fascinated by the ancient Paleo Indian cultures and the beautiful artworks of local Native and Hispanic artists. After a few hours of exploring the museum, I headed to the Christ in the Desert Monastery, where I was inspired by the serene beauty of the canyon and the peaceful atmosphere of the monastery.\n\nAfter a short break, I headed to the Bode's General Store, where I bought some groceries and snacks to take with me on my hike. I then headed to Ghost Ranch, where I was amazed by the stunning red rock scenery and the peaceful atmosphere of the retreat center. I spent the afternoon exploring the visitor center and the museums at Ghost Ranch, and I was fascinated by the fossils and the history of the area.\n\nAs the sun began to set, I headed back to Los Caminos Bar, where I had a delicious pizza and a refreshing drink. I spent the rest of the evening relaxing and enjoying the beautiful view of the sunset. It was a great day, and I felt grateful for the opportunity to explore the beautiful landscapes of New Mexico.",
+                "duration_ms": 4844,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": true,
+                    "ends_clean": true,
+                    "next_day": false,
+                    "named": 5,
+                    "menu_size": 8,
+                    "words": 227,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 1,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q7849342",
+                "category": "archaeological site",
+                "label": "Tsama Pueblo",
+                "title": "Tsama Pueblo",
+                "sitelinks": 1,
+                "km": 9.4,
+                "description": "Tsama Pueblo (Tewa: Tsâmâ Ówîngeh Kayyee, pronounced [tsɑ̂mɑ̂ ʔówîŋɡè kèːjìː], transl. 'they wrestled village ruin') is a Tewa Pueblo ancestral site in an address-restricted area of Abiquiú, New Mexico. It was occupied from around 1250 until around 1500 and contained 1,100 rooms. The site and others in the area were explored by Florence Hawley Ellis in the 1960s and 1970s. In 1983, it was listed on the National Register of Historic Places listings in Rio Arriba County, New Mexico. Tsama is located 3 miles (4.8 km) from the Poshuouinge site. The Sapawe site is closely related. In December 2008, The Archaeological Conservancy extended the Tsama Archaeological Preserve by 11.6523 acres, mostly cobble mulch garden plots which were likely once constructed by the residents of Tsama Pueblo."
+            }
+        ],
+        "reserved_pins": [],
+        "pin_placement": "FIRST",
+        "pin_framing": "PASSED",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}

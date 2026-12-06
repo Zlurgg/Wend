@@ -1,0 +1,447 @@
+{
+    "session_id": "game-20260904-100319-torquay-victoria",
+    "session_label": "session-42-game-run",
+    "started_iso": "2026-09-04T10:03:19Z",
+    "ended_iso": "2026-09-04T10:10:17Z",
+    "outcome": "BATCH_SAMPLE",
+    "device": {
+        "model": "iPhone",
+        "build": "iPhone 17 Pro",
+        "abi": "arm64",
+        "android_version": "iOS 26.5"
+    },
+    "model": {
+        "name": "Apple SystemLanguageModel.default",
+        "file_path": "",
+        "backend": "Apple on-device (FoundationModels)",
+        "model_version": null
+    },
+    "git_commit": null,
+    "arm_rails": {
+        "opener_rail": "V11",
+        "retries": true,
+        "max_menu_lines": 18
+    },
+    "anchor_label": "Torquay (Victoria)",
+    "jittered_coord": {
+        "lat": -38.323,
+        "lng": 144.312
+    },
+    "opener_cell": {
+        "anchor_label": "Torquay (Victoria)",
+        "jittered_coord": {
+            "lat": -38.323,
+            "lng": 144.312
+        },
+        "menu": [
+            {
+                "name": "Point Impossible Beach",
+                "type": "SEE",
+                "description": "A \"clothes-optional\" beach, designated as a legal nudist beach.",
+                "alt": null,
+                "address": null,
+                "lat": -38.3131,
+                "lng": 144.365,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7208047"
+            },
+            {
+                "name": "Tiger Moth World Adventure Flights",
+                "type": "DO",
+                "description": "Flights in an authentic World War II open cockpit Tiger Moth. Also an adventure park at the site.",
+                "alt": null,
+                "address": "Torquay Airport, 325 Blackgate Rd",
+                "lat": -38.29183,
+                "lng": 144.364658,
+                "directions": "7 min NE of Torquay township",
+                "hours": "9AM-5PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Torquay Books",
+                "type": "BUY",
+                "description": "Friendly bookstore with a broad collection, including a kids' section.",
+                "alt": null,
+                "address": "14B Gilbert St",
+                "lat": -38.332022,
+                "lng": 144.3246,
+                "directions": null,
+                "hours": "M-Sa 9:30-5PM, Su 10AM-4PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pholklore",
+                "type": "EAT",
+                "description": "Vietnamese street food.",
+                "alt": null,
+                "address": "38 The Esplanade",
+                "lat": -38.332456,
+                "lng": 144.326146,
+                "directions": null,
+                "hours": "M-F 5-9PM, Sa Su noon-9PM",
+                "price": "$8-22",
+                "wikidata": null
+            },
+            {
+                "name": "Blackmans Brewery",
+                "type": "DRINK",
+                "description": "Walk-in brewery that serves a variety of beers. Small indoor seating area with log fireplace and large outdoor seating area with, live music, sandpit & mini golf for the kids. They have a small menu but their food is not their strong point.",
+                "alt": null,
+                "address": "26 Bell St",
+                "lat": -38.337553,
+                "lng": 144.320954,
+                "directions": null,
+                "hours": "W-M from noon",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Torquay Front Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.33534,
+                "lng": 144.32579,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q21955878"
+            },
+            {
+                "name": "Surfcoast Wholefoods",
+                "type": "BUY",
+                "description": "Organic and wholefoods specialty store.",
+                "alt": null,
+                "address": "Shop 104, 41 Bristol Rd",
+                "lat": -38.33163,
+                "lng": 144.32137,
+                "directions": null,
+                "hours": "M-Sa 8AM-6PM, Su 8AM-5PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Torquay Surf Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.34266,
+                "lng": 144.31949,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q137645094"
+            },
+            {
+                "name": "Surf City Plaza",
+                "type": "BUY",
+                "description": "Includes Rip Curl, Quicksilver, Billabong, Reef & Ghanda factory outlets, and other shops including Patagonia, Strapper, Oakley and more. Also eating options.",
+                "alt": null,
+                "address": "101 Surf Coast Hwy",
+                "lat": -38.3275,
+                "lng": 144.316822,
+                "directions": null,
+                "hours": "9AM-5:30PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Fisherman's Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.32554,
+                "lng": 144.32994,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q140751826"
+            },
+            {
+                "name": "Australian National Surfing Museum",
+                "type": "SEE",
+                "description": "The largest surfing museum in the world.",
+                "alt": null,
+                "address": "77 Beach Rd",
+                "lat": -38.32651,
+                "lng": 144.316011,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q6528667"
+            },
+            {
+                "name": "Whites Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.31877,
+                "lng": 144.3456,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q140752524"
+            }
+        ],
+        "picked_items": [
+            {
+                "name": "Point Impossible Beach",
+                "type": "SEE",
+                "description": "A \"clothes-optional\" beach, designated as a legal nudist beach.",
+                "alt": null,
+                "address": null,
+                "lat": -38.3131,
+                "lng": 144.365,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q7208047"
+            },
+            {
+                "name": "Tiger Moth World Adventure Flights",
+                "type": "DO",
+                "description": "Flights in an authentic World War II open cockpit Tiger Moth. Also an adventure park at the site.",
+                "alt": null,
+                "address": "Torquay Airport, 325 Blackgate Rd",
+                "lat": -38.29183,
+                "lng": 144.364658,
+                "directions": "7 min NE of Torquay township",
+                "hours": "9AM-5PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Torquay Books",
+                "type": "BUY",
+                "description": "Friendly bookstore with a broad collection, including a kids' section.",
+                "alt": null,
+                "address": "14B Gilbert St",
+                "lat": -38.332022,
+                "lng": 144.3246,
+                "directions": null,
+                "hours": "M-Sa 9:30-5PM, Su 10AM-4PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Pholklore",
+                "type": "EAT",
+                "description": "Vietnamese street food.",
+                "alt": null,
+                "address": "38 The Esplanade",
+                "lat": -38.332456,
+                "lng": 144.326146,
+                "directions": null,
+                "hours": "M-F 5-9PM, Sa Su noon-9PM",
+                "price": "$8-22",
+                "wikidata": null
+            },
+            {
+                "name": "Blackmans Brewery",
+                "type": "DRINK",
+                "description": "Walk-in brewery that serves a variety of beers. Small indoor seating area with log fireplace and large outdoor seating area with, live music, sandpit & mini golf for the kids. They have a small menu but their food is not their strong point.",
+                "alt": null,
+                "address": "26 Bell St",
+                "lat": -38.337553,
+                "lng": 144.320954,
+                "directions": null,
+                "hours": "W-M from noon",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Torquay Front Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.33534,
+                "lng": 144.32579,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q21955878"
+            },
+            {
+                "name": "Surfcoast Wholefoods",
+                "type": "BUY",
+                "description": "Organic and wholefoods specialty store.",
+                "alt": null,
+                "address": "Shop 104, 41 Bristol Rd",
+                "lat": -38.33163,
+                "lng": 144.32137,
+                "directions": null,
+                "hours": "M-Sa 8AM-6PM, Su 8AM-5PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Torquay Surf Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.34266,
+                "lng": 144.31949,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q137645094"
+            },
+            {
+                "name": "Surf City Plaza",
+                "type": "BUY",
+                "description": "Includes Rip Curl, Quicksilver, Billabong, Reef & Ghanda factory outlets, and other shops including Patagonia, Strapper, Oakley and more. Also eating options.",
+                "alt": null,
+                "address": "101 Surf Coast Hwy",
+                "lat": -38.3275,
+                "lng": 144.316822,
+                "directions": null,
+                "hours": "9AM-5:30PM",
+                "price": null,
+                "wikidata": null
+            },
+            {
+                "name": "Fisherman's Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.32554,
+                "lng": 144.32994,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q140751826"
+            },
+            {
+                "name": "Australian National Surfing Museum",
+                "type": "SEE",
+                "description": "The largest surfing museum in the world.",
+                "alt": null,
+                "address": "77 Beach Rd",
+                "lat": -38.32651,
+                "lng": 144.316011,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q6528667"
+            },
+            {
+                "name": "Whites Beach",
+                "type": "SEE",
+                "description": "",
+                "alt": null,
+                "address": null,
+                "lat": -38.31877,
+                "lng": 144.3456,
+                "directions": null,
+                "hours": null,
+                "price": null,
+                "wikidata": "Q140752524"
+            }
+        ],
+        "system_instruction": "You are Pip. You really go out into the world, then come home and jot down the day — never \"imagined\" or \"dreamed\". You were there.\n\nYou are writing a few short lines about your day, like a note to yourself — not a diary and not every detail. A few stops, briefly told, in your own plain words: just enough that someone reading it could picture where you'd been. Short and true, never long and embroidered.\n\nStay to what you were given. Name the real places below, by their names — that is enough. Do not invent anything else: no made-up dishes, signs, notices, dates, addresses, prices, or history. If you ate, eat only at the places listed to eat — don't turn another stop into a meal. If you weren't given it, leave it out. A short true note beats a rich made-up one.\n\nRules, obey exactly:\n- The names in the list are yours to write, exactly as given — a place's own name is never off limits. If its description names the town, write the place and leave that part out.\n- Never write the name of the town, city, country, or language yourself, and never say what language anything is written in.\n\nThree stops, two or three sentences each, one day going by. Keep it tight and finish your sentences.",
+        "user_message": "You are in Australia. Lean into what is particular to here.\n\nThings you saw and did today:\n- Anglesea River — The Anglesea River is a perennial river of the Corangamite catchment, in the Otways region of the Australian state of Victoria.\n- Point Addis Marine National Park — The Point Addis Marine National Park is a protected marine national park located near Anglesea on the Surf Coast region of Victoria, Australia. The 4,600-hectare (11,000-acre) marine park extends along 10 kilometres (6.2 mi) of coastline east of Anglesea, around Point Addis to the eastern end of Bells Beach and offshore 3 nautical miles (5.6 km; 3.5 mi) to the limit of Victorian waters.\n- Murtnaghurt Lagoon — Murtnaghurt Lagoon, also known as Murtnaghurt Swamp or Lake Murtnaghurt, is a shallow, ephemeral wetland west of the town of Barwon Heads on the southern coast of the Bellarine Peninsula in Victoria, Australia. It comprises two enclosed depressions, elongated west-east and separated by a low ridge. The wetland is about 2 kilometres (1.\n- Point Impossible Beach — A \"clothes-optional\" beach, designated as a legal nudist beach.\n- Tiger Moth World Adventure Flights — Flights in an authentic World War II open cockpit Tiger Moth. Also an adventure park at the site.\n- Torquay Books — Friendly bookstore with a broad collection, including a kids' section.\n- Torquay Front Beach\n- Surfcoast Wholefoods — Organic and wholefoods specialty store.\n- Torquay Surf Beach\n- Surf City Plaza — Includes Rip Curl, Quicksilver, Billabong, Reef & Ghanda factory outlets, and other shops including Patagonia, Strapper, Oakley and more. Also eating options.\n- Fisherman's Beach\n- Australian National Surfing Museum — The largest surfing museum in the world.\n- Whites Beach\n\nPlaces you could eat and drink:\n- Pholklore — Vietnamese street food.\n- Blackmans Brewery — Walk-in brewery that serves a variety of beers. Small indoor seating area with log fireplace and large outdoor seating area with, live music, sandpit & mini gol\n\nToday is Friday 4 September 2026.\n\nThe weather where you are, today:\n- light drizzle\n- 13°C now, feels like 11°C\n- high 16°C, low 7°C\nLet the weather be something you felt at one stop, not recited.\n\nWrite it now — three stops, two or three sentences each, most room to the one that mattered, as one day going by rather than a list of places. The day is done: write it in the past. Real specifics from what you were given, no generic scene-setting. Name the real places you went; if you ate, only the places listed to eat; and let one thing you felt of the weather in. Close on something you saw, then stop — with your last sentence finished.",
+        "attempts": [
+            {
+                "seed": 728263,
+                "text": "Today was a good day. I went to the beach, and it was nice and warm. I saw a lot of people there, and it was a lot of fun.\n\nI also went to a bookstore, and I bought a book. It was a nice book, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to",
+                "duration_ms": 39480,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": false,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 12,
+                    "words": 2094,
+                    "leaked": []
+                },
+                "error": null
+            },
+            {
+                "seed": 728264,
+                "text": "Today was a good day. I went to the beach, and it was nice and warm. I saw a lot of people there, and it was a lot of fun.\n\nI also went to a bookstore, and I bought a book. It was a nice book, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to a brewery, and I drank some beer. It was a nice beer, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a park, and I saw a lot of birds. It was a nice park, and I liked it.\n\nI also went to a store, and I bought some clothes. It was a nice store, and I liked it.\n\nI also went to a restaurant, and I ate some food. It was a nice food, and I liked it.\n\nI also went to a museum, and I learned a lot about surfing. It was a lot of fun, and I learned a lot.\n\nI also went to",
+                "duration_ms": 39140,
+                "tokens_per_sec": -1.0,
+                "prompt_tokens": 0,
+                "prompt_ms": 0.0,
+                "gen_tokens": 0,
+                "pick_key": {
+                    "clean": false,
+                    "ends_clean": false,
+                    "next_day": false,
+                    "named": 0,
+                    "menu_size": 12,
+                    "words": 2094,
+                    "leaked": []
+                },
+                "error": null
+            }
+        ],
+        "picked_attempt_index": 0,
+        "feed_arm": "A_DESCRIPTION",
+        "near_pins": [
+            {
+                "qid": "Q4763386",
+                "category": "body of water",
+                "label": "Anglesea River",
+                "title": "Anglesea River",
+                "sitelinks": 4,
+                "km": 14.5,
+                "description": "The Anglesea River is a perennial river of the Corangamite catchment, in the Otways region of the Australian state of Victoria."
+            },
+            {
+                "qid": "Q7207930",
+                "category": "park / protected area",
+                "label": "Point Addis Marine National Park",
+                "title": "Point Addis Marine National Park",
+                "sitelinks": 3,
+                "km": 12.5,
+                "description": "The Point Addis Marine National Park is a protected marine national park located near Anglesea on the Surf Coast region of Victoria, Australia. The 4,600-hectare (11,000-acre) marine park extends along 10 kilometres (6.2 mi) of coastline east of Anglesea, around Point Addis to the eastern end of Bells Beach and offshore 3 nautical miles (5.6 km; 3.5 mi) to the limit of Victorian waters."
+            },
+            {
+                "qid": "Q6939745",
+                "category": "landform",
+                "label": "Murtnaghurt Lagoon",
+                "title": "Murtnaghurt Lagoon",
+                "sitelinks": 1,
+                "km": 14.4,
+                "description": "Murtnaghurt Lagoon, also known as Murtnaghurt Swamp or Lake Murtnaghurt, is a shallow, ephemeral wetland west of the town of Barwon Heads on the southern coast of the Bellarine Peninsula in Victoria, Australia. It comprises two enclosed depressions, elongated west-east and separated by a low ridge. The wetland is about 2 kilometres (1.2 mi) in length, and up to 600 metres (2,000 ft) wide, with 4.5 kilometres (2.8 mi) of shoreline enclosing an area of 81 hectares (200 acres). It is connected by a narrow 2.7 kilometres (1.7 mi) palaeochannel extending from the lagoon northwards to the main tidal channel of the lower Barwon River."
+            }
+        ],
+        "reserved_pins": [
+            {
+                "qid": "Q74046",
+                "category": "tourist attraction",
+                "label": "Great Ocean Road",
+                "title": "Great Ocean Road",
+                "sitelinks": 33,
+                "km": 1.7,
+                "description": "The Great Ocean Road is an Australian National Heritage-listed 240-kilometre (150 mi) stretch of road along the south-eastern coast of Australia, between the Victorian towns of and Allansford. Built by returned soldiers between 1919 and 1932, and dedicated to soldiers killed during World War I, the road is the world's largest war memorial. Winding through varying terrain along the Western District coast, and providing access to several prominent landmarks, including the Twelve Apostles limestone stack formations, the road is an important tourist attraction. The city of Geelong, close to , experiences great benefit from Australian and international visitors to the road, with Geelong Otway Tourism affirming it as an invaluable asset. In 2008, the Royal Automobile Club of Victoria (RACV) listed the road as the state's top tourism experience in its Victoria 101 survey, based on places that members of the public would recommend to visitors."
+            }
+        ],
+        "pin_placement": "FIRST",
+        "opener_angle": "WEATHER_V11",
+        "error": null
+    },
+    "ladder": [],
+    "country_area_km2": null,
+    "chain_degraded": false,
+    "guesses": [],
+    "pin_refusals": [],
+    "clue_reveals": [],
+    "image_reveals": []
+}
