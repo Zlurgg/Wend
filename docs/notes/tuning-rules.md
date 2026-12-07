@@ -178,7 +178,10 @@ one warm-diarist voice (S2). **Tolkien is never referenced explicitly anywhere.*
 ## Small-model prompt patterns
 
 Apply consistently whenever touching prompt code (detail in docs/notes/on-device-ai-notes.md):
-1. Real menus, not free invention (Pip picks from real OSM-derived options; never invents a place)
+1. **Real places, not free invention** — feed retrieved places so Pip never invents one (a good food stop is a
+   named local place, S172). A pick from a fed list is **position, not choice** (*do not ask the model to pick
+   from a list* and *on Apple the order of the feed plans the day*, above), so the feed's order is part of the
+   arm; under the agentic arm the model's choice is its queries (S177).
 2. Structured profile, not history-in-context
 3. **Generate once, test it, retry only on a hard failure** — *was* "generate twice, score, pick
    better", and S89/S94 reversed it on cost: **best-of-N is a ranker and we only gate failure.**
