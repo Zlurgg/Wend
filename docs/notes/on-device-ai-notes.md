@@ -94,6 +94,9 @@ Small models fail in predictable ways. Patterns that mitigate:
 
 ### 1. Real menus, not free invention
 
+> **Superseded in part (2026-12-07):** the grounding below still holds, but the model's *pick* from a list follows
+> position, not choice (S105, S163/S169, S177). The current rule is pattern 1 in [`tuning-rules.md`](tuning-rules.md).
+
 The architectural generalisation of the classic "fact sheets, not free invention" pattern. Small models hallucinate when given open-ended factual questions ("what's a good café in Lisbon?"). They are reliable when given an explicit list and asked to pick + narrate.
 
 In Wend, the app queries OpenStreetMap for real features near a coordinate, preprocesses the tags into natural-language menu lines, and hands the menu to the LLM. The LLM's only job is to *choose one* and *narrate it in voice*. It never has to know specific places.

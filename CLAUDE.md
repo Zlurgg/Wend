@@ -50,9 +50,8 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
 and the commit gate runs only on commits; a Verify block; *On the code* and the cross-route facts moved to
 `.claude/rules/code-rules.md` (path-scoped); the doc index folded into one list; `tuning-rules.md`'s stale
-header fixed and its roadmap section moved to `session-roadmap.md`. **Open:** `tuning-rules.md`'s *"Real
-menus… Pip picks from real OSM-derived options"* against its own S177 *"do not ask the model to pick from a
-list"* — the user resolves it separately. Considered and deferred: sentence-casing the ALL-CAPS rules.
+header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
+pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. Considered and deferred: sentence-casing the ALL-CAPS rules.
 
 ## Next session brief (S183) — THE HIT COUNTERS, `plan-spike` RESEARCH, SPIKE B
 
