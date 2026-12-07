@@ -10,7 +10,11 @@ FORBIDDEN = [
      "device records are only cleared by tools/pull_records.sh, as the tail of a verified pull."),
 ]
 
-command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
+try:
+    command = json.load(sys.stdin).get("tool_input", {}).get("command", "")
+except Exception as error:  # fail closed: an unreadable call is not a permitted one
+    print(f"Blocked: the command guard could not read the call ({error}).", file=sys.stderr)
+    sys.exit(2)
 for pattern, reason in FORBIDDEN:
     if re.search(pattern, command):
         print(f"Blocked by project rule: {reason}", file=sys.stderr)

@@ -190,3 +190,18 @@ the app and the research — as planned."***
 **A secondary goal, stated by the user at S109 and worth writing down because it changes what "done"
 means:** part of the point of this work is **experience with using AI** — the practice of it, not only
 the product of it. A branch that produces a clear negative is not a wasted session by that measure.
+
+## The shape the road assumed (user, S78-close)
+
+*Moved here from `docs/notes/tuning-rules.md` (housekeeping, 2026-12-07): roadmap context, not a tuning rule.*
+
+**Step 1 — the bench ladder build + playtest — is DONE (S93–S115). The live order and every remaining
+step are above, in this file**, and the Android fork's route decision
+is in [`android-on-device-fork`](android-on-device-fork.md).
+
+**Two things about the shape, because they constrain what gets built rather than when:** Track-B is a
+KMP shared engine with NATIVE front-ends and **S111 built that shape on the bench**, so it inherits a
+proven one ([`track-b-clean-build`](track-b-clean-build.md)); and **"multi-source data
+layer" means STRUCTURE, not breadth** (S78) — almost everything Pip writes comes from *one article's
+flowing prose*, the direct cause of every weld, and **typed fields cannot weld**. Retrieved, never
+hand-authored ([[feedback-ai-driven-choices]]; [`agentic-retrieval-pcc`](agentic-retrieval-pcc.md)).
