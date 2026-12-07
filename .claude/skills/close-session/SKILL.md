@@ -18,7 +18,8 @@ never a sum done by hand; read the dates beside each suite, and say so if one di
 **When you added a standing rule to CLAUDE.md, its derivation goes to `docs/notes/lessons.md`; when you added
 a tool, its caveats go to `docs/notes/tools.md`.** The trigger is the half that has to be loaded, because it
 is what makes you stop and go and read. **A rule that fires only when an arm is TUNED** (a prompt, rail, gate,
-fetch or port mechanic) goes to `docs/notes/tuning-rules.md`, not CLAUDE.md (S134).
+fetch or port mechanic) goes to `docs/notes/tuning-rules.md`, not CLAUDE.md (S134). Write a rule's trigger in **bold
+sentence case**; caps only for labels (TOWN, WARM, OFF), never for emphasis (housekeeping, 2026-12-07).
 
 Before finishing, apply the budget in `docs/notes/session-close.md`: count CLAUDE.md plus its `@`-import, and
 ask **is any section a copy?**
