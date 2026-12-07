@@ -12,13 +12,10 @@ paths:
 
 # Tuning rules — the standing rules that fire only when a generation arm is TUNED
 
-**Unloaded from CLAUDE.md at S134**, when the project stopped being a bench being tuned and became the
-web game, the blog and the method behind them (S130). Every rule here is **verbatim** from CLAUDE.md's
-*Standing rules* as of the S133 close; they are opener / clue / rail / prompt mechanics and port
-details that fire only if someone changes a prompt, a rail, a gate, a fetch or a front-end port again.
-**Read this whole file before tuning any arm** — the trigger lives here now, the EVIDENCE still lives in
-[`lessons.md`](lessons.md). The rules that fire on generating, exporting, reading or building the web
-game stayed in CLAUDE.md. **The tuning-only MEMORIES** (11 facts, still true) are parked beside it in
+These rules fire when someone changes a prompt, a rail, a gate, a fetch or a front-end port: opener,
+clue, rail and prompt mechanics and port details. **Read this whole file before tuning any arm.** The
+evidence for each lives in [`lessons.md`](lessons.md); rules that fire on generating, exporting, reading
+or building the web game live in CLAUDE.md. **The tuning-only memories** (11 facts) are in
 [`tuning-memories/`](tuning-memories/README.md) — read them too.
 
 ## Standing rules (tuning-only)
@@ -187,16 +184,3 @@ Apply consistently whenever touching prompt code (detail in docs/notes/on-device
 3. **Generate once, test it, retry only on a hard failure** — *was* "generate twice, score, pick
    better", and S89/S94 reversed it on cost: **best-of-N is a ranker and we only gate failure.**
 4. Persona as system prompt, not character history
-
-## The shape the road assumed (user, S78-close) — parked with the bench
-
-**Step 1 — the bench ladder build + playtest — is DONE (S93–S115). The live order and every remaining
-step are in [`session-roadmap`](../plans/session-roadmap.md)**, and the Android fork's route decision
-is in [`android-on-device-fork`](../plans/android-on-device-fork.md).
-
-**Two things about the shape, because they constrain what gets built rather than when:** Track-B is a
-KMP shared engine with NATIVE front-ends and **S111 built that shape on the bench**, so it inherits a
-proven one ([`track-b-clean-build`](../plans/track-b-clean-build.md)); and **"multi-source data
-layer" means STRUCTURE, not breadth** (S78) — almost everything Pip writes comes from *one article's
-flowing prose*, the direct cause of every weld, and **typed fields cannot weld**. Retrieved, never
-hand-authored ([[feedback-ai-driven-choices]]; [`agentic-retrieval-pcc`](../plans/agentic-retrieval-pcc.md)).

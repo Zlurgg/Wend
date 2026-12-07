@@ -16,12 +16,26 @@ went, ask for clues if stuck. The calm-postcard-reader framing is deprecated —
 there is nothing to isolate a spike from. A genuinely throwaway experiment is the exception and worth
 saying out loud.
 
-**The exception has been used twice:** `on-device-model-test` (S110–S128, merged `2294cc3`) and `planned-day` (S163–S173, merged
+**The exception has been used three times:** `on-device-model-test` (S110–S128, merged `2294cc3`) and `planned-day` (S163–S173, merged
 at S174 with its arms OFF; [`planned-day-trial`](docs/plans/planned-day-trial.md)). The agentic probe is the third: `agentic-day`, cut at S178 from `8d0ccbe`.
 
 Read first: [`project-feasibility-investigation`](memory) and `docs/investigation.md` — they carry the
 framing that prevents drift back to ship-thinking. Test bench design: `docs/specs/wend-v1.md` ·
 Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-ai-notes.md`.
+
+## Verify
+
+Every meaningful task ends with something runnable: build passes, tests pass, screenshot matches, or a
+documented sample (e.g., postcards captured verbatim in the dev log). "Looks done" is not enough.
+
+- `./gradlew :shared:testAndroidHostTest` — the main suite (shared logic, harness, prompts). One class:
+  `--tests '<Class>'`; add `--rerun` when Gradle calls it up to date.
+- `./gradlew :shared:iosSimulatorArm64Test` (Native) · `:shared:jvmTest` (JVM) · `:generator:test` ·
+  `:game-rules:jsTest` (only when `game-rules` changes) · `:androidApp:testDebugUnitTest`.
+- `tools/test_totals.py` prints the suite totals from the reports: quote it, never add by hand, and read
+  the date beside each suite.
+- **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
+  It proves SOME suite ran, not all of them; Swift is outside it.
 
 ## Current state (S182, 2026-12)
 
@@ -32,18 +46,13 @@ Dev log: `docs/dev-logs/wend-devlog.md` · On-device AI: `docs/notes/on-device-a
 - **Built, 0 credits:** `fm-writer`'s echoed `research` task; arm `agentic-day-research`; `--replay-plans` (misses, plan and fed text checked); `--credit-ceiling`; Tavily 429 ⇒ HARNESS FAULT. Review: 7 defects behind green tests, fixed.
 - **Hit rate (user):** S181 ~73% of paid searches fed a stop (84% with the town, 67% without). §1h: counters → heatmap in the coverage probe → a draw filter only once earned. 84 of 1,000 credits used.
 
-## Where the history lives
-
-**[`lessons.md`](docs/notes/lessons.md) — the EVIDENCE behind every standing rule.**
-**[`tools.md`](docs/notes/tools.md) — what every tool is WRONG about.**
-**[`session-close.md`](docs/notes/session-close.md) — how this file stays small; the close checklist is `/close-session`.**
-**[`reading-results.md`](docs/notes/reading-results.md) — READ WHEN A BATCH LANDS**, before writing a
-conclusion: what "good" means, the user's four axes, and what the counters provably cannot see.
-**[`methodology-principles.md`](docs/notes/methodology-principles.md) — the evaluation-hygiene set**
-(#5 single metrics, #14 scorer ≠ extractable, #25 the knowledge-stratified guesser spread).
-**[`arc-map.md`](docs/dev-logs/arc-map.md) — one row per session; the index.** Go there to find *which*
-session answers a question, then read that session file. `wend-devlog.md` is long-form capture, not an
-index. **Read the one you need on demand; never carry them all.**
+**Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
+best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
+and the commit gate runs only on commits; a Verify block; *On the code* and the cross-route facts moved to
+`.claude/rules/code-rules.md` (path-scoped); the doc index folded into one list; `tuning-rules.md`'s stale
+header fixed and its roadmap section moved to `session-roadmap.md`. **Open:** `tuning-rules.md`'s *"Real
+menus… Pip picks from real OSM-derived options"* against its own S177 *"do not ask the model to pick from a
+list"* — the user resolves it separately. Considered and deferred: sentence-casing the ALL-CAPS rules.
 
 ## Next session brief (S183) — THE HIT COUNTERS, `plan-spike` RESEARCH, SPIKE B
 
@@ -56,7 +65,6 @@ Do not restate it here.**
 line and a session citation, nothing more. **The TUNING-only rules — opener/clue/rail/prompt mechanics,
 persona discipline, prompt patterns — moved to [`tuning-rules.md`](docs/notes/tuning-rules.md) at S134:
 read it whole before changing any prompt, rail, gate or fetch; its `paths:` load it beside the main ones, and a file not listed there still owes the read.** **When you add a rule here, its derivation goes there.**
-*(S106 re-enforced this: 83 rules had drifted back to a 242-byte mean.)*
 
 *On measuring:*
 - **A pre-registered check nobody can compute is not a check** — run it on the batch that showed the problem, and read the OUTPUT (S98/S101).
@@ -127,7 +135,7 @@ read it whole before changing any prompt, rail, gate or fetch; its `paths:` load
 - **THE THIN CLUE NEEDS NO FIX** — reading all 68 leaves **2 of 1,343** genuinely broken, and every candidate mechanism fails its own risk row: best-of-N by the back door, a tie on `named` that cannot be ranked, a length row blind in both directions, or `seam`'s already-measured 7-and-7 relocation. **It belongs to the guardrail question, not its own** (S126). **Do not re-open.**
 - **THE STOCK DAY-END CLOSE IS ACCEPTED** — tried twice; dropping *"last"* thinned the opener, aiming at *a place* cost famous pins (38 → 29). A row on every opener arm, never a target (user, S176). **Do not re-open.**
 - **A LEAK IS RELATIVE TO THE RUNG THE PLAYER HAS RESOLVED** — naming the country in a TOWN-rung clue gives away nothing, so do not count a unit at or below the current rung (user, S121).
-- **THE STRIP IS GONE FROM THE DEFAULT — THE MASK COVERS INSTEAD** (user, S125): excision made mush, fed the damage back as the register, left visible residue on the player's screen AND still let a handed name carry the answer through. **Four rules closed at once**; they fire again only if `maskAnswerTerms` is turned off, and their evidence is in [`lessons.md`](docs/notes/lessons.md) (S102/S103/S106/S107/S120/S121/S122 → S125).
+- **The default masks answer terms (`maskAnswerTerms`); it does not strip them** (user, S125): excision made mush, fed the damage back as the register, left visible residue on the player's screen and still let a handed name carry the answer through. If the mask is ever turned off, the strip rules in [`lessons.md`](docs/notes/lessons.md) (S102/S103/S106/S107/S120/S121/S122 → S125) apply again.
 - **DO NOT CHANGE ON ONE FINDING** (user, S106) — a user request and a structural count are not findings; build it, test it, leave it OFF, pre-register the read.
 - **The COST half of a decision can ship on one well-exercised run; the BENEFIT half cannot** (S106).
 - **A CONTROL REBUILT BESIDE ITS SUBJECT DRIFTS — DERIVE IT** — the default gained three rails and its hand-built control gained none, silently (S111 → S125).
@@ -146,25 +154,7 @@ read it whole before changing any prompt, rail, gate or fetch; its `paths:` load
 - **A CONSTANT JUSTIFIED BY A SYMMETRY MUST COMPUTE THE SYMMETRY** — the landmark disc claimed the bullseye's radius and hardcoded 25 km (S109 → S123).
 - **A COUNT THAT IS FLAT ACROSS EVERY SESSION IS THE ARCHITECTURE, NOT A REGRESSION** — 652 of 654, S102→S123 (S124).
 - **A MESSAGE GENERATED BEFORE THE STATE IT DESCRIBES IS BLIND TO IT** — the verdict was written before `spentAfter`, so all 155 games invited another guess (S124).
-*On the code:*
-- **A CONSTANT TUNED AGAINST ONE FRONT-END'S RENDER IS WRONG ON THE OTHER** — the 12-px flag needs iOS's blur to cover anything; Android had the width and none of it and shipped a legible flag (S126 → S128).
-- **A CAMERA BOX FROM RAW `min`/`max` CANNOT CROSS THE ANTIMERIDIAN** — a 2,200 km miss framed as 544° (S125).
-- **STORE STRUCTURED DATA STRUCTURALLY** — terms joined and split on `", "` corrupt `Washington, D.C.`, the one anchor the field exists for; a join is a display format (S127).
-- **A VERDICT MUST SEPARATE THE RUNG FROM THE DISTANCE** — a wrong country is wrong at any distance, and a positive distance phrase beside it gets read as the verdict: *"Oh, you're right"* (S123).
-- **A WIN LINE MUST NOT CLAIM MORE PRECISION THAN THE WIN HAD** — four wins at 14–18 km were told *"exactly where I went"* (S123).
-- **AN HTML ENTITY IS TEXT TO THE MODEL** — `10&nbsp;km` was fed, copied and served; decode at the fetch (S123).
-- **A FALLBACK PROMOTED TO THE ONLY PATH INHERITS THE PRIMARY'S GUARANTEES** — the page's stock verdict lines skipped S123's ladder-first, which lived in the model's prompt: *"So warm!"* for a wrong country (S143).
-- **A proxy that holds by a timing accident stops when you fix the timing** (S98).
-- **Making a stub real can open a hole its SPEED was hiding** (S97).
-- **A structure safe because only one case exists stops being safe at the second** (S99).
-- **A check scoped to the wrong set reports red on a healthy build** (S99, twice).
-- **AN IMAGE CHANNEL FAILS INVISIBLY** — no text counter has anything to scan; `?width=` or an empty bubble (S108).
-- **A UI LABEL BUILT FROM A RUNG'S `name` PRINTS THE ANSWER** — the question lives on the KIND (`RungKind.huntingQuestion`, S114).
-- **A SECOND HAND-WRITTEN COPY IS A SECOND CHANCE TO PICK THE WRONG FIELD** — shared projection, not a per-platform one (S114).
-- **A DROPPED GUARD IS A PORT DEFECT WITH NOTHING LEFT TO COMPILE** — read the source for its REASONS, not its behaviour (S111→S115).
-- **AN ENUMERATED LIST OF SURFACES IS ONLY AS GOOD AS WHAT WAS PUT ON IT** — a mechanic in an argument list is not a view (S115).
-- **DEAD-CODE ELIMINATION IS NOT A LEAK CHECK** — Kotlin/Wasm kept all 44 top-level `const val String`s whether referenced or not; grep the BUNDLE, and keep the method out of the page's module by structure (S137).
-**Do not re-litigate — ONE list, and this is it.**
+**Do not re-litigate — ONE list: this file plus *On the code* in [`code-rules.md`](.claude/rules/code-rules.md), which loads when code is touched.**
 
 *Design axioms:* **ONLY USE A RULE OR LIMITATION IF WE NEED IT** — absence is the default and a rail must be earned on THIS model's evidence; Apple uncapped is correct behaviour, not a gap ([[feedback-rails-must-be-earned]], user S120) · **derive, don't hand** (user, S85) — the player working the answer out of a named
 thing **is** the game; exposure is an accepted cost, mush is the enemy · the guess is a **map pin +
@@ -182,38 +172,36 @@ separable and both matter: **fresh per pass** is what stops the sample being fit
 
 *Settled parameters and mechanics* — **the closed questions, unloaded to [`settled.md`](docs/notes/settled.md)** (S125): the opener prompt's naming and voice, `ITINERARY_ATTEMPTS`/`VERDICT_ATTEMPTS`/`CLUE_GENERATIONS_MAX`, the dedup boundary, the framing and image rules, the pin lift. **Read it before changing one of them.**
 
-**Carried, unresolved — [`carried.md`](docs/notes/carried.md)** — the Bonsai arm and the clue side,
-**parked since the bench stopped** (S134); check it when the blind read flags a defect, since most are already named there.
+## Where things live
 
-## Parked, settled, and the doc index
+Read the one you need on demand; never carry them all.
 
-**How this file is kept small and the `@`-import convention live in
-[`session-close.md`](docs/notes/session-close.md), the checklist in `/close-session`** — every instruction
-in them fires once, at the end of a session, so carrying them in every context window was itself the problem (S106).
+- **[`lessons.md`](docs/notes/lessons.md)** — the EVIDENCE behind every standing rule.
+- **[`tools.md`](docs/notes/tools.md)** — what every tool answers and what it is WRONG about.
+- **[`reading-results.md`](docs/notes/reading-results.md)** — **read when a batch lands**, before writing a
+  conclusion: what "good" means, the user's four axes, and what the counters provably cannot see.
+- **[`methodology-principles.md`](docs/notes/methodology-principles.md)** — the evaluation-hygiene set
+  (#5 single metrics, #14 scorer ≠ extractable, #25 the knowledge-stratified guesser spread).
+- **[`arc-map.md`](docs/dev-logs/arc-map.md)** — one row per session; find *which* session answers a
+  question, then read that session file. `wend-devlog.md` is long-form capture, not an index.
+- **[`session-close.md`](docs/notes/session-close.md)** — how this file stays small and the `@`-import
+  convention; the checklist is `/close-session`. Both fire once, at the close (S106).
+- **Plans:** [`docs/plans/README.md`](docs/plans/README.md) is the index; closed kickoffs are in
+  `docs/plans/archive/` (S134). Live: [`web-game-and-site`](docs/plans/web-game-and-site.md) (S131→) and
+  [`web-generator-kmp`](docs/plans/web-generator-kmp.md) (S136→). The old road (run store + backfill,
+  agentic A/B, Track-B) is **parked** in [`session-roadmap`](docs/plans/session-roadmap.md) and re-opens only
+  if the demo's read says an app is worth building.
+- **Carried and parked — [`carried.md`](docs/notes/carried.md)** (S120/S134): the Bonsai arm and the clue
+  side; check it when the blind read flags a defect, since most are already named there. Not needed at a
+  session start. **The one item with a rule attached:** the guesser-eval is **explicit
+  request only** ([[feedback-guesser-eval-explicit]]).
+- **Device records:** `tools/pull_records.sh` pulls THEN clears, as one step — **never run the bare `rm` on
+  `game-sessions/`** ([[feedback-clear-device-records-after-pull]]); it destroyed a live batch once. A hook
+  enforces it.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
 @docs/plans/session-183-kickoff.md
-
-**Tools — the index moved to [`tools.md`](docs/notes/tools.md)** (S115): what each tool ANSWERS and
-what each is WRONG about are one lookup, and a lookup table does not need to be auto-loaded — S106's
-own reasoning for moving [`plans/README.md`](docs/plans/README.md), applied to the second one.
-**One entry stays here, because it is a warning you need BEFORE you act, not before you believe a
-number:** `tools/pull_records.sh` pulls the device's records THEN clears, as one step — **never run
-the bare `rm` on `game-sessions/`** ([[feedback-clear-device-records-after-pull]]); it destroyed a
-live batch once.
-
-**The live plans are [`web-game-and-site`](docs/plans/web-game-and-site.md)** (S131→) **and [`web-generator-kmp`](docs/plans/web-generator-kmp.md)** (S136→, the generator and web target). The old road — run
-store + backfill, agentic A/B, Track-B — is **parked** in [`session-roadmap`](docs/plans/session-roadmap.md)
-and re-opens only if the demo's read says an app is worth building.
-
-**Plans — the index moved to [`docs/plans/README.md`](docs/plans/README.md)** (S106): it is a lookup
-table, and a lookup table does not need to be auto-loaded. The live docs are the `@`-import above and
-the plan; closed session kickoffs are in `docs/plans/archive/` (S134).
-
-**Parked, not blocking — [`carried.md`](docs/notes/carried.md)** (S120), needed when someone asks *what
-is parked*, never at a session start. **The one item with a rule attached:** the guesser-eval is
-**explicit request only** ([[feedback-guesser-eval-explicit]]).
 
 ## The conceit (load-bearing)
 
@@ -225,25 +213,17 @@ Pip *really goes*. Never "imagined", "dreamed", or "in my head". One mode: Pip's
 
 ## Workflow
 
-- **Every tuning pass draws FRESH random anchors** ([[feedback-fresh-anchors-each-pass]], S77). Never
-  iterate scaffolds against a fixed set — that fits the sample, not the problem. Host tool:
-  `~/StudioProjects/quant-spike/draw_anchors.py` (drawn, never picked). **Fixes must be general, never
-  tailored to what one place did.** Before tuning on a metric, check its between-draw variance against
-  its between-scaffold variance — S77 measured ~20pp vs 0–3pp for opener naming, i.e. that metric
-  cannot discriminate scaffolds at n=10. And before building a fix for an observed failure, check how
-  often it actually occurs on unseen data.
+- **Every tuning pass draws FRESH random anchors** ([[feedback-fresh-anchors-each-pass]], S77) with
+  `~/StudioProjects/quant-spike/draw_anchors.py` (drawn, never picked); fixes are general, never tailored to
+  one place. Before tuning on a metric, check its between-draw variance against its between-scaffold
+  variance (S77: ~20pp vs 0–3pp), and how often the failure occurs on unseen data.
 - **At session close, the user runs `/close-session`:** three things and only three, then swap this file's
   *Current state* and its `@`-import. The `@`-import convention, the context budget and the prune taxonomy
   are in **[`session-close.md`](docs/notes/session-close.md)** — read it at the close, not before.
 - When corrected, ask: "should this go in CLAUDE.md?" Update before continuing if yes.
 - Plan mode for risky changes (LLM wrapper, `expect/actual`, multi-file refactors). Just do it for
   small/clear scope.
-- /clear between unrelated tasks. Subagents for codebase exploration when context fills.
 - Adversarial review (fresh subagent vs diff + plan) before claiming non-trivial work done.
-
-## Verification
-
-Every meaningful task ends with something runnable: build passes, tests pass, screenshot matches, or a documented sample (e.g., postcards captured verbatim in the dev log). "Looks done" is not enough. **`.claude/hooks/` blocks a commit of Kotlin with no newer, passing test report; `tools/test_totals.py` prints the suite totals, so quote it and do not add by hand.**
 
 ## The three routes, and what loads with each (user, S120)
 
@@ -260,16 +240,5 @@ That is what keeps the standing rules **methodology** — measured: **137 of 144
 
 **Each route has its own DEFAULT arm** (user, S162): `armRailsFor(route, name)` — Apple = `APPLE_DEFAULT`, Bonsai = `ArmRails.DEFAULT`.
 A finding moves into a route's default only on that model's evidence; a new model gets a new arm, tailored from these lessons and
-re-earned ([`lessons.md`](docs/notes/lessons.md), S162).
-
-**True across routes:** Bonsai is GPU-first on Adreno OpenCL, and **`-PwendOpencl` failure is SILENT**
-(a bundled `libOpenCL.so` shadows the vendor driver ⇒ CPU at ~1/3 speed) — **read the reported backend
-on a device run, never infer it** (S75). **LiteRT-LM and MediaPipe are gone** (S80) — never reach for
-`tasks-genai` or `litertlm-android`. `AppleNarrator` is a **Swift class conforming to the exported
-`PlaceNarrator`**; the `expect/actual` set is `Log`, `foldDiacritics`, `currentDeviceInfo`,
-`deviceUsesMiles`, `getPlatform`, and that is the whole list (S111) — **since S140 a new one in `shared` owes
-Android, iOS and JVM actuals; `deviceUsesMiles` lives in `game-rules`, which owes js as well.**
-
-## Code style
-
-(populate as patterns emerge — don't pre-emptively guess)
+re-earned ([`lessons.md`](docs/notes/lessons.md), S162). **What is true across routes** (OpenCL's silent
+failure, the `expect/actual` set) is in [`code-rules.md`](.claude/rules/code-rules.md).

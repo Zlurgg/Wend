@@ -4,8 +4,17 @@
       {
         "matcher": "Bash",
         "hooks": [
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/tests_fresh.py\"" },
-          { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_commands.py\"" }
+          {
+            "type": "command",
+            "if": "Bash(git *commit*)",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/tests_fresh.py\"",
+            "onFailure": "block"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard_commands.py\"",
+            "onFailure": "block"
+          }
         ]
       }
     ]
