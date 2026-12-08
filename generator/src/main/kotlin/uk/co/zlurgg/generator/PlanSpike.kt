@@ -24,6 +24,9 @@ import uk.co.zlurgg.game.plannerUserPrompt
 import uk.co.zlurgg.game.plannerWeatherText
 import uk.co.zlurgg.game.plannerWhereText
 import uk.co.zlurgg.game.HARNESS_FAULT
+import uk.co.zlurgg.game.RESEARCH_CAP
+import uk.co.zlurgg.game.researchPlannedStops
+import uk.co.zlurgg.game.researchTown
 import uk.co.zlurgg.harness.OpenMeteoClient
 import uk.co.zlurgg.harness.ReverseGeocoder
 
@@ -34,7 +37,12 @@ import uk.co.zlurgg.harness.ReverseGeocoder
  * then the locality at [PLANNER_WHERE_ZOOM]), `weather()` from [OpenMeteoClient] in words, the date from the forecast's local time, and the
  * decoder from the `agentic-day` arm. The only thing it varies is the user line: three stops, or the open count.
  *
- * `wend-gen plan-spike --fm-writer <bin> --points <points.json> --out <plans.jsonl>`
+ * `wend-gen plan-spike --fm-writer <bin> --points <points.json> --out <plans.jsonl>
+ *    [--prompts three,open] [--research] [--credit-ceiling <credits>]`
+ *
+ * S183 — `--research` runs the `agentic-day-research` arm's research pass after each plan, through the game's own
+ * [researchPlannedStops] (same prompts, town, seeds, debris filter and cap; never a copy), and the sessions ride in the
+ * same record line as `record.research`. It needs `--credit-ceiling`, which stops the run as a HARNESS FAULT.
  */
 
 /** One point to plan at: a drawn anchor (its article's coordinate, as the game uses it) or a drawn land pin. */
@@ -58,22 +66,49 @@ private const val COURTESY_MS = 1_100L
 
 private val SpikeJson = Json { encodeDefaults = true }
 
+private const val PLAN_SPIKE_USAGE = "usage: wend-gen plan-spike --fm-writer <bin> --points <points.json> --out <plans.jsonl>" +
+    " [--prompts three,open] [--research] [--credit-ceiling <credits>]"
+
+/** The flags `plan-spike` takes: `--research` is the one without a value. Null on anything malformed or unknown. */
+internal fun parseSpikeFlags(args: List<String>): Map<String, String?>? {
+    val valued = setOf("--fm-writer", "--points", "--out", "--prompts", "--credit-ceiling")
+    val flags = mutableMapOf<String, String?>()
+    var i = 0
+    while (i < args.size) {
+        val a = args[i]
+        when (a) {
+            "--research" -> { flags[a] = null; i += 1 }
+            in valued -> { flags[a] = args.getOrNull(i + 1) ?: return null; i += 2 }
+            else -> return null
+        }
+    }
+    return flags
+}
+
 internal fun planSpikeMain(args: List<String>): Int {
-    val flags = args.chunked(2).associate { it[0] to it.getOrNull(1) }
+    val flags = parseSpikeFlags(args) ?: run { System.err.println(PLAN_SPIKE_USAGE); return 2 }
     val bin = flags["--fm-writer"]?.let(::File)
     val points = flags["--points"]?.let(::File)
     val out = flags["--out"]?.let(::File)
-    if (bin == null || points == null || out == null) {
-        System.err.println("usage: wend-gen plan-spike --fm-writer <bin> --points <points.json> --out <plans.jsonl>")
-        return 2
+    if (bin == null || points == null || out == null) { System.err.println(PLAN_SPIKE_USAGE); return 2 }
+    val prompts = (flags["--prompts"] ?: "three,open").split(",").map { it.trim() }
+    if (prompts.isEmpty() || prompts.any { it !in setOf("three", "open") }) {
+        System.err.println("plan-spike: --prompts takes three and/or open, got ${flags["--prompts"]}"); return 2
     }
+    val research = "--research" in flags
+    val ceiling = flags["--credit-ceiling"]?.let { it.toIntOrNull()?.takeIf { v -> v > 0 } ?: run {
+        System.err.println("plan-spike: --credit-ceiling must be a positive count, got $it"); return 2
+    } }
+    if (research && ceiling == null) { System.err.println("plan-spike: --research needs --credit-ceiling"); return 2 }
     if (out.exists()) { System.err.println("plan-spike: refused — $out exists"); return 2 }
     if (System.getenv("TAVILY_API_KEY").isNullOrBlank()) {
         System.err.println("plan-spike: refused — TAVILY_API_KEY is not set (source ~/.zshrc)"); return 2
     }
     val list = readPoints(points.readText())
-    val rails = armRailsFor(ModelRoute.APPLE, "agentic-day")!!
-    val narrator = FmWriterNarrator(bin, rails)
+    // The research arm's rails when researching: the arm whose pass this is (its decoder is pass 1's, S182).
+    val rails = armRailsFor(ModelRoute.APPLE, if (research) "agentic-day-research" else "agentic-day")!!
+    val narrator = FmWriterNarrator(bin, rails, ceiling)
+    if (research) println("research: one session per stop, web_search + fetch, cap $RESEARCH_CAP; credit ceiling $ceiling")
     val geocoder = ReverseGeocoder()
     val meteo = OpenMeteoClient()
     var credits = 0
@@ -88,7 +123,9 @@ internal fun planSpikeMain(args: List<String>): Int {
             val live = meteo.fetch(p.lat, p.lng)
             val whereText = plannerWhereText(locality, coarse?.label)
             println("${p.label} [${p.kind}${p.band?.let { ", $it" }.orEmpty()}]: where -> $whereText · date ${live?.localDate}")
-            for (seed in SPIKE_SEEDS) for (prompt in listOf("three", "open")) {
+            // The game's research town (S182): the locality, else the scored label.
+            val town = researchTown(locality, coarse?.label)
+            for (seed in SPIKE_SEEDS) for (prompt in prompts) {
                 val user = if (prompt == "three") plannerUserPrompt(p.lat, p.lng, live?.localDate)
                 else plannerOpenUserPrompt(p.lat, p.lng, live?.localDate)
                 val request = PlannerRequest(
@@ -96,11 +133,20 @@ internal fun planSpikeMain(args: List<String>): Int {
                     weatherText = plannerWeatherText(live), user = user, seed = seed,
                     stops = if (prompt == "three") PLANNER_STOPS_THREE else PLANNER_STOPS_OPEN,
                 )
-                val record = agenticRecord(request, narrator.plan(request))
-                credits += record.searchCredits
+                val planned = agenticRecord(request, narrator.plan(request))
+                // As the game: research only a plan that came back, and nothing after a harness fault.
+                val record = if (research && !planned.plan.isNullOrEmpty() && planned.error == null) {
+                    researchPlannedStops(planned, town, narrator, onSession = { k, session ->
+                        println(
+                            "    research ${k + 1}: ${session.request.stop} — ${session.calls.size} call(s), " +
+                                "${session.searchCredits} cr, " + (session.error ?: "${session.fedNotes?.length ?: 0} chars fed"),
+                        )
+                    })
+                } else planned
+                credits += record.searchCredits + record.researchCredits
                 val line = buildJsonObject {
                     put("label", p.label); put("kind", p.kind); put("band", p.band); put("lat", p.lat); put("lng", p.lng)
-                    put("prompt", prompt); put("seed", seed)
+                    put("prompt", prompt); put("seed", seed); put("research_town", if (research) town else null)
                     put("geo_label", coarse?.label); put("geo_country_code", coarse?.countryCode); put("locality", locality)
                     put("record", SpikeJson.encodeToJsonElement(AgenticRecord.serializer(), record))
                 }
@@ -110,12 +156,13 @@ internal fun planSpikeMain(args: List<String>): Int {
                         (record.plan?.joinToString(" · ") { it.name } ?: "NO PLAN — ${record.error}"),
                 )
                 // A key or quota failure is a HARNESS FAULT: it ends the run, never reads as the model failing (§1b).
+                // The line above is written first, so the sessions run before the fault are kept.
                 if (record.error?.startsWith(HARNESS_FAULT) == true) {
                     System.err.println("plan-spike: stopped — ${record.error}"); return@runBlocking 1
                 }
             }
         }
-        println("credits: $credits")
+        println("credits: $credits (meter ${narrator.creditsSpent})")
         narrator.close()
         0
     }

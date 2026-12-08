@@ -4717,29 +4717,20 @@ class GameSession(
     private suspend fun researchTheDay(record: AgenticRecord, town: String?): AgenticRecord {
         val researcher = stopResearcher
             ?: throw PlannerFailure(record.copy(error = "$HARNESS_FAULT — no stop researcher wired"))
-        val sessions = mutableListOf<StopResearch>()
-        record.plan.orEmpty().forEachIndexed { k, stop ->
-            _state.update { it.copy(loadingDetail = "Pip is reading up on ${k + 1} of ${record.plan!!.size}…") }
-            val request = ResearchRequest(
-                stop = stop.name,
-                // No town at all (neither a locality nor a label): the stop is researched on its name alone, and the
-                // record says so in its user line.
-                town = town ?: "the area",
-                // Derived from pass 1's seed, so a seeded arm researches the same way on a re-run (S113 → S157).
-                seed = record.request.seed + 1 + k,
-            )
-            val session = stopResearch(request, researcher.research(request))
-            Log.i(
-                TAG,
-                "Research ${k + 1}: ${stop.name} — ${session.calls.size} call(s), ${session.searchCredits} credit(s), " +
-                    (session.error ?: "${session.fedNotes?.length ?: 0} chars fed") +
-                    (if (session.inventedInNotes.isNotEmpty()) " — invented-in-notes ${session.inventedInNotes}" else ""),
-            )
-            sessions += session
-            // Every session run so far rides on the failure, so its calls and credits are kept (S182 review).
-            if (session.harnessFault) throw PlannerFailure(record.copy(error = session.error).withResearch(sessions))
-        }
-        return record.withResearch(sessions)
+        val researched = researchPlannedStops(
+            record, town, researcher,
+            onStop = { k, n -> _state.update { it.copy(loadingDetail = "Pip is reading up on ${k + 1} of $n…") } },
+            onSession = { k, session ->
+                Log.i(
+                    TAG,
+                    "Research ${k + 1}: ${session.request.stop} — ${session.calls.size} call(s), ${session.searchCredits} credit(s), " +
+                        (session.error ?: "${session.fedNotes?.length ?: 0} chars fed") +
+                        (if (session.inventedInNotes.isNotEmpty()) " — invented-in-notes ${session.inventedInNotes}" else ""),
+                )
+            },
+        )
+        if (researched.research.lastOrNull()?.harnessFault == true) throw PlannerFailure(researched)
+        return researched
     }
 
     /**

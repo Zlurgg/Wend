@@ -247,6 +247,42 @@ fun stopResearch(request: ResearchRequest, outcome: ResearchOutcome): StopResear
     )
 }
 
+/**
+ * S182/S183 — **the research pass over a plan** (`agentic-day-probe` §1d Q2): one fresh session per planned stop, in
+ * sequence (never fanned out, §1f), each told the stop and the town. A refused or failed session leaves its stop unnoted
+ * and the pass goes on; a HARNESS FAULT (key, quota, 429, the credit ceiling) ends the pass there, and the returned record
+ * carries every session run so far with the fault as its error. One function for the game and `plan-spike` (S183: the
+ * wiring is part of the experiment, S111), so the spike researches exactly as the arm does.
+ *
+ * [town] null ⇒ the stop is researched on its name alone (*"the area"*), and the record's user line says so.
+ * [onStop] runs before each session (the game's loading line); [onSession] after each (the logs).
+ */
+suspend fun researchPlannedStops(
+    record: AgenticRecord,
+    town: String?,
+    researcher: StopResearcher,
+    onStop: (index: Int, total: Int) -> Unit = { _, _ -> },
+    onSession: (index: Int, session: StopResearch) -> Unit = { _, _ -> },
+): AgenticRecord {
+    val plan = record.plan.orEmpty()
+    val sessions = mutableListOf<StopResearch>()
+    plan.forEachIndexed { k, stop ->
+        onStop(k, plan.size)
+        val request = ResearchRequest(
+            stop = stop.name,
+            town = town ?: "the area",
+            // Derived from pass 1's seed, so a seeded arm researches the same way on a re-run (S113 → S157).
+            seed = record.request.seed + 1 + k,
+        )
+        val session = stopResearch(request, researcher.research(request))
+        onSession(k, session)
+        sessions += session
+        // Every session run so far rides on the failure, so its calls and credits are kept (S182 review).
+        if (session.harnessFault) return record.copy(error = session.error).withResearch(sessions)
+    }
+    return record.withResearch(sessions)
+}
+
 /** Lower-case words a name can carry between its capitalised ones: *Museum of Fine Arts*, *Casa de la Música*. */
 private val NAME_CONNECTORS = setOf("of", "the", "de", "del", "della", "la", "le", "les", "du", "des", "di", "da", "do", "dos", "van", "von", "der", "den", "y", "e", "and", "&", "al", "el", "on", "upon")
 

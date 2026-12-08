@@ -424,6 +424,51 @@ class AgenticDayTest {
         assertFalse(capped.stopClearedByResearch)
     }
 
+    // ── S183: one research loop for the game and plan-spike ──────────────────────────────────────
+    private fun plannedRecord(seed: Int, vararg stops: String) = AgenticRecord(
+        request = PlannerRequest(1.0, 2.0, null, null, null, user = "", seed = seed),
+        calls = emptyList(),
+        plan = stops.map { PlannedStop(it, "go") },
+    )
+
+    @Test
+    fun `the research loop asks every stop in order with the town and seeds off pass 1`() = runTest {
+        val asked = mutableListOf<ResearchRequest>()
+        val r = researchPlannedStops(plannedRecord(100, "Fort Henry", "Market Square"), "Kingston", { req ->
+            asked += req; rOut("${req.stop} has a gift shop.", "${req.stop} gift shop page.").copy(searchCredits = 1)
+        })
+        assertEquals(listOf("Fort Henry", "Market Square"), asked.map { it.stop })
+        assertEquals(listOf(101, 102), asked.map { it.seed })
+        assertTrue(asked.all { it.town == "Kingston" })
+        assertEquals(2, r.research.size)
+        assertEquals(2, r.researchCredits)
+        assertNull(r.error)
+    }
+
+    @Test
+    fun `no town researches the area and a harness fault stops the loop keeping what ran`() = runTest {
+        val asked = mutableListOf<ResearchRequest>()
+        val r = researchPlannedStops(plannedRecord(1, "A Place", "B Place", "C Place"), null, { req ->
+            asked += req
+            if (asked.size == 2) rOut(null, error = "$HARNESS_FAULT — the batch's credit ceiling (5) is spent (5)") else rOut("Fine notes here.", "x")
+        })
+        assertEquals("the area", asked.first().town)
+        assertEquals(2, asked.size, "the third stop is never asked")
+        assertEquals(2, r.research.size)
+        assertTrue(r.research.last().harnessFault)
+        assertTrue(r.error!!.startsWith(HARNESS_FAULT))
+    }
+
+    @Test
+    fun `a refused session leaves its stop unnoted and the loop goes on`() = runTest {
+        val r = researchPlannedStops(plannedRecord(1, "A Place", "B Place"), "Town", { req ->
+            if (req.stop == "A Place") rOut(null, error = "REFUSED — guardrail violation") else rOut("Fine notes here.", "x")
+        })
+        assertEquals(2, r.research.size)
+        assertEquals(1, r.unnoted)
+        assertNull(r.error)
+    }
+
     @Test
     fun `proper names join across connectors drop a leading article and skip a lone sentence opener`() {
         assertEquals(
