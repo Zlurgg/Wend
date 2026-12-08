@@ -39,6 +39,7 @@ kickoff marked NEXT is how this index went stale twice.
 
 | doc | what it holds |
 |---|---|
+| [`planner-feasibility`](planner-feasibility.md) | **2026-12-08 (S183, user).** Is there an app beside the game: a time-aware, doable day out from a pin, on device. The bar flips (invented stops fail), Tavily cannot ship (MapKit is the lead), "doable" is checkable by code. Re-opens after S185. |
 | [`session-roadmap`](session-roadmap.md) | the old main line (run store + backfill, its measured sizes and cadence decisions), the closed exploration branch, the bench/app break. **History, not order** (S134 banner). |
 | [`android-on-device-fork`](android-on-device-fork.md) | S125: why the Android platform model is untestable on an emulator, and the Device Streaming route to a real Pixel 9. |
 | [`track-b-clean-build`](track-b-clean-build.md) | the product build seeded by the bench; E2B-framed, re-based S75/S78, **not re-read since**. |
