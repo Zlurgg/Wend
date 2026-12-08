@@ -12,8 +12,9 @@
    records written beside the plans. Reuse the arm's functions, never a copy (*the wiring is part of the experiment*).
 2. **§1h step 2, the hit counter per call, serialised:** empty / failed / fed a stop, per search and fetch, and a hit rate per plan and per
    research session. **Run it over S181's records first and validate it on known answers both ways** before any number is quoted.
-3. **§1h step 1, the activity score per pin:** Wikipedia articles near the pin (the game's own API, its courtesy delay), serialised. OSM only
-   from a local grid or a handful of pins, never an Overpass sweep.
+3. ~~**§1h step 1, the activity score per pin.**~~ **Dropped (user, S183):** its only reader was the coverage heatmap on free land pins,
+   and the probe answers one IF: same anchor, the agentic opener from the place name alone vs main's Apple opener. Clues and free pins wait
+   on that answer.
 
 ## Spike B (plan + notes, no writer; §1d Q6.2)
 

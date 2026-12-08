@@ -210,10 +210,10 @@ scored against where Pip went, pregenerated at no spend. Reviewed against that, 
 |---|---|---|
 | S181 | build the land-pin drawer + the open-count request; **spike A, pass 1 only:** 4 drawn anchors + 4 land pins × 2 seeds × {3-stop, open} = 32 plans; read Q1's rows, stop count, rural behaviour, the `where()` count | ~45 |
 | S182 | build: research sessions, replay of pass 1, batch credit ceiling, stop count from A | 0 |
-| S183 | build the §1h counters (hit per call, activity score per pin) + `plan-spike` research; **spike B, plan + notes:** fresh anchors; gate = food named and right town, no laundering | ~50 |
+| S183 | build the §1h hit counter (the activity score dropped, user S183) + `plan-spike` research; **spike B, plan + notes:** fresh anchors; gate = food named and right town, no laundering | ~50 |
 | S184 | **paired n=12** (control · agentic · agentic + research on replayed plans) + the blind read | ~100 |
-| S185 | the answer rule (where Pip went) + **coverage probe**, plan + research; its map is hit rate × activity score (§1h) | ~100 (January if short) |
-| S186 | clues from research | — |
+| S185 | ~~the answer rule + coverage probe~~ **parked until S184 answers the IF (user, S183)** | — |
+| S186 | ~~clues from research~~ **parked: clues sync to the agentic data later (user, S183)** | — |
 
 Each build and run is split by the session-separation rule; reads can share a session with their run. **The user decides any merge.**
 
@@ -265,8 +265,13 @@ failed of 149 (59%), plus 64 capped. **Blind spot:** a long descriptive stop (*L
 appears whole, so the page that fed it reads unused: 5 lookups held every word of a stop and not the phrase. Kept, because it is the
 provenance rule and the two counters must agree.
 
+**Scope (user, S183): the probe answers one IF.** Same anchor: the agentic opener, built from the place name alone (no Wikipedia
+feed), against the current Apple opener on main (`APPLE_DEFAULT`). **Clues** sync to the agentic data later (a third pass or extras), and
+**free land pins / the coverage probe** wait on the IF, so steps 1, 3 and 4 below are parked; step 2 (the hit counter) stays because it
+measures wasted credits inside the comparison itself.
+
 **The build, in order (each step a row before it is a gate, *no change on one finding*):**
-1. **An activity score per pin, at 0 credits** (S183): Wikipedia articles near the pin (the API the game already uses), and optionally
+1. ~~**An activity score per pin, at 0 credits** (S183):~~ **Dropped (user, S183):** see *scope* below. Was: Wikipedia articles near the pin (the API the game already uses), and optionally
    OSM places to do, see, eat or buy within a few km. Serialised on every record. **OSM goes through a downloaded density grid looked up
    locally, or a handful of pins at a time.** A bulk sweep through Overpass breaks its usage policy (S115: the 42-URL 429 was the sweep's own footprint).
 2. **A hit counter per call, serialised** (S183): empty / failed / fed a stop, per search and fetch, and a hit rate per record (plan and
@@ -277,6 +282,66 @@ provenance rule and the two counters must agree.
 4. **A draw filter on the score, OFF until 3 earns it:** pins below the cut are skipped before a credit is spent and *counted*, not hidden.
    A filter, not a curated list ([[feedback-dont-curate-anchors]]: reject only if there is nothing to do). Guard it both ways: a cut
    that skips the hamlets research *can* serve is the row it could buy its win with.
+
+
+### 1i. S183: spike B pre-registration (plan + research, no writer) — **NOT RUN (user, S183)**
+
+> **Parked before the draw (user, S183):** *"what I want is to see if we can actually get some openers created in this manner; we've not even
+> seen the plans."* S183 instead runs a **look**: 4 fresh anchors through the whole `agentic-day-research` arm (plan, research, writer), then
+> the control on the same anchors, read by eye with the user. No gate, no rate. The rows below stay as a checklist for what to look at.
+
+
+**The question:** does the research pass make pass 1's day better *as material for an opener*: does it turn the generic or invented stop
+(the food stop: 0 of 8 named at S181) into a named, real, right-town place, **without laundering** and without feeding noise? It is a gate
+for S184: whether the paired n=12 carries a third row (agentic + research) or only control vs agentic.
+
+**The run.**
+- **Draw:** 4 fresh anchors, `draw_anchors.py --n 4` (seed from the clock, recorded); drawn, never picked; never reused (S184 draws its own).
+  Points are the anchors' coordinates, `kind: anchor`.
+- **Command:** `wend-gen plan-spike --fm-writer <bin> --points points.json --out plans.jsonl --prompts three --research --credit-ceiling 80`.
+  4 anchors × seeds {778422, 143342} × three-stop = **8 plans, 24 research sessions**. `fm-writer` built from the same commit.
+- **Credits:** expected ~45–60 (pass 1 ~1.2 a plan at S181; research unmeasured live, guessed 1.3–2 a session). **Ceiling 80**: the session
+  that crosses it runs to its end, at most 8 searches more. 84 of 1,000 used in December.
+- **Records stay in the ignored `docs/test-results/session-183/spike-b/`** (they hold Tavily results). The read commits rows and counts,
+  never fetched text.
+
+**Instrument first (deterministic, before any by-eye row):** `wend-gen hit-count` (pass 1 and research hit rates), and from the record:
+`unnoted`, `invented_in_notes`, `uncleared`, research `error`s by kind, `research_credits`, calls past the cap per session. **A HARNESS
+FAULT ends the run and is reported as one**, never as the model.
+
+**Per-stop read, by eye (one reader, me; the user spot-checks every laundering case and any stop I mark uncertain).** For each of the 24
+stops, twice: on the **plan alone**, then on **plan + fed notes**:
+- **real & right town** (fetched or recalled: recalled is not a defect, S165/S171) · **real, wrong town** · **invented** · **generic** (a
+  category, not a place: *Local Diner*, *Restaurants in Pest*);
+- the **food stop**: named real place in the right town, yes / no.
+
+**The gate (primary row):** of the plan's food stops that are **generic or invented**, the share whose **fed notes** name a real,
+right-town place to eat or drink at that stop. **Passes at ≥ half.** If fewer than 3 food stops are generic or invented in the plan, the
+gate reads **untested** (the plans got better on their own), not passed.
+
+**Vetoes (each fixed now; any one fired ⇒ the research row does not go into S184 as built):**
+1. **Laundering ≥ 2 in the batch** (S180, Q3): a stop cleared only by its own research, where the clearing passage is a same-name place
+   elsewhere or a page about something else. Every research-only clearing is read.
+2. **Invented or wrong-town names in fed notes ≥ 3 sessions** (guard on *more notes*): `invented_in_notes` is the shortlist; the verdict is
+   by eye, and a recalled-real right-town name is not a defect.
+3. **Unnoted ≥ 8 of 24** (a third: guard on *fewer notes*): refused, failed, or all debris. Research that feeds nothing cannot be the reason
+   an opener got better.
+
+**Rows (counted and reported, not gates):**
+- **No-find notes fed as findings:** fed notes whose content is *"Unable to find…"* / *"I could not find…"* or similar (S182's smoke test),
+  which pass 2 would read as *"You found out: Unable to find…"*. **≥ 2 ⇒ the user decides a fix before S184** (built OFF, its own row).
+- **Research refusals** by kind (guardrail / model refusal / locale), against S184's games-lost veto (≥ 3 of 12): guardrail exposure triples.
+- **Thin notes:** fed notes of one sentence or less.
+- **Re-planning:** notes that steer to a different place *instead of* the stop (research describes only, §1d (a)).
+- **Hit rate per research session** vs pass 1's 67% (S181, §1h correction): the first live measurement, no bar.
+- **Credits per plan, pass 1 + research:** the feasibility row (§1f: ~100 games a month on the free tier at ~8–10 a game).
+- **Calls past the cap** per session (the cap is text, not a stop: 1 of 64 S181 plans ran 63 past it).
+
+**What each outcome does:**
+- **Gate passes, no veto:** S184 runs three rows (control · agentic · agentic + research on replayed plans).
+- **Gate fails or untested, no veto:** S184 runs control vs agentic; research is recorded as a result (negative, or not needed) and stays
+  OFF.
+- **A veto fires:** the same, and the veto's row names what research would need before it is tried again.
 
 ---
 
