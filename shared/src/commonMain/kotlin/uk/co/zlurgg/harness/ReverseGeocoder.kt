@@ -44,6 +44,29 @@ class ReverseGeocoder(
      * frame once the player has landed the country. It is one extra lookup **per game**, not per
      * guess — the country never changes mid-game.
      */
+    /**
+     * S183 — Nominatim's FORWARD search, one result: the planned-stop distance row (`wend-gen stop-distance`). Null when
+     * nothing matched; a failed request throws, so the caller can tell *not found* from *not asked*. [near] bounds the search to a
+     * box of ±[boxDeg] degrees around a point (Nominatim's `viewbox` + `bounded=1`).
+     */
+    suspend fun search(q: String, near: Pair<Double, Double>? = null, boxDeg: Double = 0.5): PlaceHit? {
+        val body = client.get("https://nominatim.openstreetmap.org/search") {
+            url {
+                parameters.append("format", "jsonv2")
+                parameters.append("q", q)
+                parameters.append("limit", "1")
+                parameters.append("accept-language", "en")
+                near?.let { (la, ln) ->
+                    parameters.append("viewbox", "${ln - boxDeg},${la + boxDeg},${ln + boxDeg},${la - boxDeg}")
+                    parameters.append("bounded", "1")
+                }
+            }
+            headers { append(HttpHeaders.UserAgent, UA) }
+        }.bodyAsText()
+        val hit = JSON.decodeFromString<List<NominatimSearchResp>>(body).firstOrNull() ?: return null
+        return PlaceHit(hit.displayName ?: q, hit.lat.toDouble(), hit.lon.toDouble())
+    }
+
     suspend fun lookup(lat: Double, lng: Double, zoom: Int = REGION_ZOOM): GeoLookup? {
         val body = client.get(api) {
             url {
@@ -114,6 +137,16 @@ class ReverseGeocoder(
         private val JSON = Json { ignoreUnknownKeys = true }
     }
 }
+
+/** S183 — one forward-search result. */
+data class PlaceHit(val name: String, val lat: Double, val lng: Double)
+
+@Serializable
+private data class NominatimSearchResp(
+    val lat: String,
+    val lon: String,
+    @kotlinx.serialization.SerialName("display_name") val displayName: String? = null,
+)
 
 @Serializable
 private data class ReverseResp(

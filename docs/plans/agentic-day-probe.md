@@ -343,6 +343,45 @@ gate reads **untested** (the plans got better on their own), not passed.
   OFF.
 - **A veto fires:** the same, and the veto's row names what research would need before it is tried again.
 
+
+### 1j. S183: the look, what it fixed, and where this goes if it works
+
+**The look** (`docs/test-results/session-183/look-1/`, ignored): 4 fresh anchors (Cologne, Boston/South End, Port Angeles,
+Chicago/Near West Side) through `agentic-day-research`, then the control on the same anchors. Read by eye with the user, no gate.
+- **Run 1 (20 credits):** Boston and Chicago planned 200–300 km out (Clarksburg State Park, Springfield): the zoom-10 town lookup
+  timed out and `where()` silently fell back to the state. 3 of 12 stops were the town itself (*Cologne*, *Port Angeles*, *Chicago*),
+  which research turned into the guidebook list.
+- **Fixed (`9600c4d`):** the lookup is retried once, then the game is lost as `WHERE LOOKUP FAILED`; pass 1 asks for *"three places to
+  go there"* and `Stop.name` says *"not the town or city itself"* (user: Pip visits a location and tells you about the day there).
+- **Run 2 (19 credits):** every plan in the right city, 0 of 12 stops the town; research turned the generic *Cologne Brewery* into
+  Früh am Dom. **Openers can be built this way.** They read as famous-sights days (easier to guess) where main's are neighbourhood
+  listings: the difference S184 measures.
+- **Fixed after run 2:** a list number (*"2."*) is no longer a sentence end in `rungSentences` (Millennium Park's notes were fed as
+  *"…October. 2."*; corpus diff 20 of 15,691 descriptions moved, 4 dangling list numbers gone, 0 new fragments); weekdays and months are
+  not names in `properNames` (*Monday-Sunday*, *Fridays* were "invented in notes").
+- **Carried as S184 rows, not fixed (one instance each):** the writer took Pip on the ferry to Victoria (research on *Olympic National
+  Park* answered about Port Angeles; if it recurs, research's line becomes *"…at {stop}"*); Chicago planned no food stop.
+- **Carried, user (S183): street addresses in research notes** (*"Domkloster 4, 50667 Köln"*). Not recited in the look. **Act only if a
+  batch shows an opener reciting one**: then a debris rule for address sentences, beside phone / clock time / price.
+
+**The distance row (`wend-gen stop-distance`, built S183): is the plan physically plausible?** Each planned stop through Nominatim's
+search (*"{stop}, {where}"*, then the name alone within ±0.5° of the pin), counted only when the hit's own name matches the stop's;
+then km from the pin and each leg. **A row, never a gate** (S171: recognisable beats a realistic route). On the look: run 1's
+Clarksburg 170 km and Springfield 285 km; run 2 everything ≤ 5.3 km. **Blind to:** beats the writer adds (Victoria), unresolved ≠
+invented (OSM misses businesses; 4 of 12 in run 2), and a big area resolving to whatever shares its name (*Olympic National Park
+Maintenance Yard*).
+
+**Later: a MapKit viability check** (detail in [`planner-feasibility`](planner-feasibility.md) §3–§4). MapKit local search to confirm a
+stop exists, MapKit directions for leg times, opening hours if MapKit exposes them (unverified). **Not a deal breaker for the agentic
+arm** (user, S183): the game does not need a doable day.
+
+**Where it goes if the agentic arm works (user, S183): drop Wikipedia from the agentic game entirely.** The anchor stops being a
+Wikipedia article: map pins come some other way, so the same town can give more days out in different parts of it. More places, more
+days, a better game. That is what the free-pin and coverage work (§1h steps 1, 3–4, parked) becomes once the IF is answered.
+
+**Tavily credits, December:** 105 of 1,000 used (the account's own count, read 2026-12-08), 895 left. Our running tally from the logs
+(84 + 20 + 19 = 123) over-counts; the account's figure is the one that binds.
+
 ---
 
 ## 2. The spikes (S177) — evidence, n small, read as shapes not rates

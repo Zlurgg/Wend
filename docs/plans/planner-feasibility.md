@@ -78,3 +78,6 @@ a build, and what counts as "don't bother yet".
 - [`agentic-day-probe`](agentic-day-probe.md) §1d (provenance, laundering), §1h (hit rate, activity score).
 - S184's paired n=12: does planning-by-tool beat the fed default at all.
 - S185's coverage probe: where in the world the tools find enough to plan a day (hit rate × activity).
+- **S183 additions:** `wend-gen stop-distance` (the *exists* and *near* rows at Nominatim precision, built as a game row:
+  [`agentic-day-probe`](agentic-day-probe.md) §1j). The user's game-side reason for the same MapKit check: if the agentic arm works,
+  Wikipedia leaves the agentic game entirely and map pins come another way, so one town can give several days out in different parts.

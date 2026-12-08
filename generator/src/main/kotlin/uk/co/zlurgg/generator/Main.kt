@@ -277,6 +277,8 @@ fun main(args: Array<String>) {
     if (args.firstOrNull() == "plan-spike") exitProcess(planSpikeMain(args.drop(1)))
     // S183 — the §1h hit counter over records already written.
     if (args.firstOrNull() == "hit-count") exitProcess(hitCountMain(args.drop(1)))
+    // S183 — the planned stops' distances (a row, never a gate).
+    if (args.firstOrNull() == "stop-distance") exitProcess(stopDistanceMain(args.drop(1)))
     val options = parseOptions(args).getOrElse {
         System.err.println("wend-gen: ${it.message}\n$USAGE")
         exitProcess(EXIT_REFUSED)

@@ -976,6 +976,14 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   through the game's own `researchPlannedStops`, sessions in `record.research`; it needs `--credit-ceiling`, which stops the run as a HARNESS FAULT.
   The ceiling is checked before each call, so the session that crosses it runs to its end: set it with headroom.
 
+### `wend-gen stop-distance DIR...` — is the planned day physically plausible (S183)
+- **Answers:** per agentic game: each planned stop through Nominatim's search (*"{stop}, {where}"*, then the name alone inside ±0.5° of
+  the pin), km from the pin and each leg between matched stops; writes `stop-distances.json` beside the records. A row, never a gate.
+- **Wrong about:** a hit counts only when its own name matches the stop's (one inside the other, folded), so a generic or invented
+  name is *mismatched*, not resolved (the look: *Port Angeles Cafe* → *Angeles Taproom*). Unresolved ≠ invented: OSM misses many
+  businesses. A big area resolves to whatever shares its name. It checks the plan, not the opener: a beat the writer adds is not a stop.
+  One request per stop or two, at 1.1 s: keep it to batches, never a sweep.
+
 ### `wend-gen hit-count F.jsonl... [--calls]` — the §1h hit counter over records already written (S183)
 - **Answers:** per plan and split by town given / no town: paid searches that fed a stop, and every lookup sent as fed / unused / empty /
   failed, plus capped. Recomputed with the game's `planHits` (so pre-S183 records count the same); research from each session's stored `hits`.
