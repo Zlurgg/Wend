@@ -9,7 +9,7 @@
 > a game). Run 1 found a harness defect (a timed-out town lookup fell back to the state: Boston and Chicago planned 170–285 km out) and a
 > prompt gap (3 of 12 stops were the town itself); both fixed, run 2 had every plan in the right city and 0 towns as stops. Then a list-number
 > splitter fix, a calendar-word fix, and `wend-gen stop-distance`. **39 credits; Tavily's account reads 105 of 1,000 for December.**
-> Commits `4b02b6b` `f0da2c8` `b40a962` `4438d84` `9600c4d` `ac6f58f` `e35a316` + this close, not pushed.
+> Commits `4b02b6b` `f0da2c8` `b40a962` `4438d84` `9600c4d` `ac6f58f` `e35a316` + this close (`e4a55f3`), pushed to `origin/agentic-day`.
 >
 > **Tests** (`tools/test_totals.py`; shared, generator, androidApp and game-rules' Android-host ran this session; game-rules' Native, JVM
 > and js have no report on disk this session and game-rules was untouched):
