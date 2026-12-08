@@ -59,6 +59,22 @@ class StopCapCorpusRead {
                     }
                 }
             }
+        // S183 — the agentic arm's texts go through the same cap: each stop's raw passage and each research session's notes.
+        root.walkTopDown()
+            .filter { it.name.startsWith("game-") && it.extension == "json" }
+            .forEach { f ->
+                val rec = runCatching { json.parseToJsonElement(f.readText()) as? JsonObject }.getOrNull() ?: return@forEach
+                val agentic = (rec["opener_cell"] as? JsonObject)?.get("agentic") as? JsonObject ?: return@forEach
+                val where = "${f.parentFile.relativeTo(root).path}|${rec["anchor_label"]?.jsonPrimitive?.contentOrNull() ?: "?"}"
+                (agentic["stops"] as? JsonArray)?.forEach { s ->
+                    ((s as? JsonObject)?.get("raw_passage") as? JsonPrimitive)?.contentOrNull()?.takeIf { it.isNotBlank() }
+                        ?.let { rows.getOrPut(it) { Row("AGENTIC_PASSAGE", mutableSetOf()) }.seen += where }
+                }
+                (agentic["research"] as? JsonArray)?.forEach { r ->
+                    ((r as? JsonObject)?.get("notes_raw") as? JsonPrimitive)?.contentOrNull()?.takeIf { it.isNotBlank() }
+                        ?.let { rows.getOrPut(it) { Row("RESEARCH_NOTES", mutableSetOf()) }.seen += where }
+                }
+            }
         val doc = buildJsonArray {
             for ((raw, row) in rows) add(buildJsonObject {
                 put("raw", raw)

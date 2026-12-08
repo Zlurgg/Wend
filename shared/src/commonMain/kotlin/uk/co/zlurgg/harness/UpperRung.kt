@@ -875,6 +875,13 @@ internal fun rungSentences(text: String): List<RungSentence> {
             i++
             continue
         }
+        // S183 — a list number is not a sentence end: research notes came back as *"including: 1. Crown Fountain… 2. Taking
+        // selfies…"*, the bare `2.` was a sentence, and the cap fed *"…October. 2."* and lost the rest. One or two digits
+        // standing alone (after the start, a space or a colon) with a space and a letter after the dot; `in 1989. The` still ends.
+        if (c == '.' && isListNumberDot(text, i)) {
+            i++
+            continue
+        }
         if (c == '.' || c == '!' || c == '?') {
             var j = i
             while (j < text.length && (text[j] == '.' || text[j] == '!' || text[j] == '?')) j++
@@ -909,6 +916,19 @@ internal fun rungSentences(text: String): List<RungSentence> {
         if (token.isNotEmpty()) out += RungSentence(token, text.length - token.length until text.length)
     }
     return out
+}
+
+/** S183 — whether the dot at [i] closes a list number: `1.`/`12.` alone, then whitespace and a letter or quote. */
+private fun isListNumberDot(text: String, i: Int): Boolean {
+    var d = i - 1
+    while (d >= 0 && text[d] in '0'..'9') d--
+    val digits = i - 1 - d
+    if (digits !in 1..2) return false
+    if (d >= 0 && !(text[d].isWhitespace() || text[d] == ':')) return false
+    var a = i + 1
+    if (a >= text.length || !text[a].isWhitespace()) return false
+    while (a < text.length && text[a].isWhitespace()) a++
+    return a < text.length && (text[a].isLetter() || text[a] in "'\"\u2018\u201C")
 }
 
 /**

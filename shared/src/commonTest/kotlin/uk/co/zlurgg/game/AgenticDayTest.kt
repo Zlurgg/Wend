@@ -592,6 +592,17 @@ class AgenticDayTest {
     }
 
     @Test
+    fun `a calendar word is not a name and a numbered note is fed past its second item`() {
+        assertEquals(listOf("Boston Public Market"), properNames("A tour at Boston Public Market runs Fridays. Open Monday-Sunday in May."))
+        val notes = "Millennium Park offers a variety of activities including: 1. Crown Fountain for splashing around from May to " +
+            "October. 2. Taking selfies with 'The Bean' (Cloud Gate). 3. Relaxing in Lurie Garden. 4. Walking, jogging, or cycling on " +
+            "designated paths. 5. Visiting the Jay Pritzker Pavilion for concerts. 6. Enjoying the park's wide green spaces."
+        val fed = stopResearch(ResearchRequest(stop = "Millennium Park", town = "Chicago", seed = 1), rOut(notes, "x")).fedNotes!!
+        assertFalse(fed.endsWith("2."), fed)
+        assertTrue(fed.contains("Cloud Gate"), fed)
+    }
+
+    @Test
     fun `proper names join across connectors drop a leading article and skip a lone sentence opener`() {
         assertEquals(
             listOf("Museum of Fine Arts", "Rideau Canal", "Casa de la Música"),

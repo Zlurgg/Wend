@@ -448,7 +448,9 @@ internal fun properNames(text: String): List<String> {
             i++
         }
     }
-    fun cap(t: Tok) = t.word.first().isUpperCase()
+    // S183 — a calendar word is not a name: the look's invented-in-notes read *Monday-Sunday* and *Fridays*. It does not
+    // start or extend a run, so *Open Monday-Sunday* leaves a lone sentence opener, which is skipped below.
+    fun cap(t: Tok) = t.word.first().isUpperCase() && !t.word.split('-').all { it.lowercase().removeSuffix("s") in CALENDAR_WORDS }
     val out = mutableListOf<String>()
     var k = 0
     while (k < toks.size) {
@@ -472,6 +474,12 @@ internal fun properNames(text: String): List<String> {
     }
     return out
 }
+
+/** S183 — weekdays and months, singular: [properNames] drops a name made only of these (plurals by a trailing *s*). */
+private val CALENDAR_WORDS = setOf(
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december",
+)
 
 /** One tool call, verbatim as `fm-writer` recorded it. `arguments` is canonical (sorted-key) JSON text. */
 @Serializable

@@ -20,10 +20,11 @@ class RungSentencesDifferential {
     /**
      * The exact pattern from `UpperRung.kt` before S111 replaced it, plus S157's decimal point
      * (`\d\.(?=\d)`, ahead of `[^.!?]` so it is tried first at a digit, exactly as the abbreviations are),
-     * and its degree sign: no single-letter abbreviation straight after `°` (`(?<!°)`).
+     * and its degree sign: no single-letter abbreviation straight after `°` (`(?<!°)`), and S183's list number: one or two
+     * digits standing alone (start, space or colon before), a dot, then whitespace and a letter or quote.
      */
     private val oracle = Regex(
-        """(?:(?<!°)\b[A-Za-z]\.|\b(?:St|Mt|Ft|Dr|Ave|Rd|Blvd|Jr|Sr|No|approx|etc|vs)\.|\d\.(?=\d)|[^.!?])*[.!?]+|\S+$"""
+        """(?:(?<!°)\b[A-Za-z]\.|\b(?:St|Mt|Ft|Dr|Ave|Rd|Blvd|Jr|Sr|No|approx|etc|vs)\.|\d\.(?=\d)|(?<![^\s:])\d{1,2}\.(?=\s+[\p{L}'"\u2018\u201C])|[^.!?])*[.!?]+|\S+$"""
     )
 
     private fun expect(text: String) = oracle.findAll(text).map { it.value to it.range }.toList()
@@ -62,6 +63,13 @@ class RungSentencesDifferential {
             "Hot at 30 °St. Ives. Then.",
             "Up 30°Mt. Fuji and down. Done.",
             "about 3.50 and up",
+            // S183 — list numbers.
+            "Activities including: 1. Crown Fountain from May to October. 2. Taking selfies. 3. Lurie Garden.",
+            "1. First item. 2. Second item.",
+            "Room 12. The hall. Room 123. The annex.",
+            "Floors 1.5 and 2. Then up.",
+            "Steps: 1.Walk 2. 'Look' 3. 7",
+            "In 1989. The parish. Ended 9.",
         ).forEach(::check)
     }
 
