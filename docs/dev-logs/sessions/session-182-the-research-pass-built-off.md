@@ -25,7 +25,7 @@
 > ```
 > The last change after this run was Swift only (the `tools: "research"` guard), checked on the binary.
 >
-> Next: [`session-183-kickoff`](../../plans/session-183-kickoff.md): **the §1h counters, `plan-spike` research, spike B.**
+> Next: [`session-183-kickoff`](../../plans/archive/session-183-kickoff.md): **the §1h counters, `plan-spike` research, spike B.**
 
 ## The user's words
 

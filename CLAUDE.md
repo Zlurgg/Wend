@@ -37,14 +37,16 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S182, 2026-12)
+## Current state (S183, 2026-12)
 
-**S182 — the research pass, built OFF** (branch `agentic-day`, `c84c637`). `tools/test_totals.py`: **1001 tests** (29 `androidApp` + 972 Android-host),
-**957 on Native**, **955 JVM**, **30 `generator`**, **129 js** (S165; game-rules untouched). Session:
-[`session-182`](docs/dev-logs/sessions/session-182-the-research-pass-built-off.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1d, §1h.
+**S183 — the look: agentic openers exist** (branch `agentic-day`). `tools/test_totals.py`: **1015 tests** (29 `androidApp` + 986 Android-host),
+**842 Native**, **840 JVM** (shared only; game-rules untouched), **35 `generator`**. Session:
+[`session-183`](docs/dev-logs/sessions/session-183-the-look.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1j.
 
-- **Built, 0 credits:** `fm-writer`'s echoed `research` task; arm `agentic-day-research`; `--replay-plans` (misses, plan and fed text checked); `--credit-ceiling`; Tavily 429 ⇒ harness fault. Review: 7 defects behind green tests, fixed.
-- **Hit rate (user):** S181 ~73% of paid searches fed a stop (84% with the town, 67% without). §1h: counters → heatmap in the coverage probe → a draw filter only once earned. 84 of 1,000 credits used.
+- **Scope (user):** one IF — same anchor, the agentic opener from the place name alone vs main's Apple opener. Clues and free pins wait.
+- **The look (4 anchors):** openers build (~5 credits a game), famous-sights days vs main's neighbourhood ones. Fixed: a timed-out town
+  lookup fell back to the state (now retried, then a lost game); the town planned as a stop. Built: hit counter (S181 → 67%), `stop-distance`.
+- **Tavily:** 105 of 1,000 used in December (the account's count).
 
 **Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
@@ -53,9 +55,9 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S183) — THE HIT COUNTERS, `plan-spike` RESEARCH, SPIKE B
+## Next session brief (S184) — THE PAIRED n=12
 
-**It is the `@`-import below and it is already loaded — [`session-183-kickoff`](docs/plans/session-183-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-184-kickoff`](docs/plans/session-184-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -200,7 +202,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-183-kickoff.md
+@docs/plans/session-184-kickoff.md
 
 ## The conceit (load-bearing)
 

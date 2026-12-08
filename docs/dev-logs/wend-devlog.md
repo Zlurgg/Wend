@@ -4034,3 +4034,34 @@ answer. About three in four paid searches fed something into the plan, and the g
 84%; without, 67%. The research pass always names the town. The bigger idea is a heatmap: score every dot on the map for how much there is
 there, for free, before spending anything, then plot how often research actually finds a day against that score. Where the curve falls off is
 where the game stops drawing pins. It goes in as counters first, a map second, and a filter only once the map has earned it.
+
+## Session 183 — can it actually do it?
+
+The plan for the day was all instruments: a counter for wasted searches, a score for how busy a place is, then a careful spike with a
+pre-registered gate. The user cut through it twice. First the scope: the only question is whether the model, given a place's name and the
+open web, can plan a day out and write Pip's opener from it, on the same places the current game uses. Clues can follow later; random
+pins on the map can wait. Then the method: stop pre-registering and just look. *"We've not even seen the plans."*
+
+So we looked. Four places came out of the draw: Cologne, Boston's South End, Port Angeles, Chicago's Near West Side. Two of the four days
+were in the wrong place, and neither was the model's fault. The lookup that tells the planner which town it is in had timed out, and the
+game had quietly fallen back to the state's name. Told to plan a day in Illinois, the model planned one in Springfield, three hundred
+kilometres from Chicago, and the opener walked Pip around Lincoln's home. Asking the same lookup by hand a minute later answered *Chicago*
+at once. The other thing the first plans showed was the town itself as a stop: "Cologne", then a café, then a brewery. The user put it
+plainly: Pip is visiting a place and telling you about the day there; the place isn't a stop.
+
+Both fixed, the same four places again: every day in the right city, no towns as stops. Cologne's generic "Cologne Brewery" came back from
+research as Früh am Dom, blue-jacketed waiters and all, which is exactly the job research was built for. The openers read well. They are
+also noticeably more famous than the game's current ones: the cathedral, the Tea Party ships, the Bean, where the Wikipedia-fed game finds
+a neighbourhood market and a brewhouse round the corner. Easier games, probably. Whether that is better or worse is what the next session's
+side-by-side is for. One opener ended with Pip taking the ferry to Victoria, in another country, because research on a national park came
+back about the town and its ferry. One instance, so it's counted, not fixed.
+
+The counter built earlier in the day had its own lesson. Last session's headline was that searches with the town named fed the plan 84% of
+the time, against 67% without. Run properly, a chunk of that was searches "feeding" a stop that was just the town's own name. Corrected,
+it's 68 against 66: the town barely matters. And a distance check, bolted on at the end so the record can say how far each planned stop is
+from the pin, caught both of the morning's wrong-place days, and then caught itself: its fallback search cheerfully matched the invented
+"Port Angeles Cafe" to a real taproom down the road. A check that launders is no check, so it now counts only a match on the name.
+
+The user also floated the bigger idea that this could be a real app, a day planner for wherever you're standing. It went into a planning
+doc and onto the shelf until the probe answers. But it gave a second reason to care about the open web: if the agentic version works, the
+game can drop Wikipedia entirely, and one town could give several different days out.
