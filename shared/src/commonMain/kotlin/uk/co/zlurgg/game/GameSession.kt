@@ -4656,8 +4656,19 @@ class GameSession(
         _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
         val label = lookupAnswerPoint(coord.lat, coord.lng, ReverseGeocoder.REGION_ZOOM)?.label
         delay(NOMINATIM_COURTESY_MS)
-        val locality = lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM)?.locality
         val localDate = ctx.live?.localDate
+        // S183 — a null lookup is a FAILED one (a resolved pin with no town returns a lookup whose locality is null). Asked once
+        // more after the courtesy delay; failing twice loses the game, named, instead of planning from the region's name.
+        val whereLookup = lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM)
+            ?: run { delay(NOMINATIM_COURTESY_MS); lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM) }
+            ?: throw PlannerFailure(
+                AgenticRecord(
+                    request = PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = 0),
+                    calls = emptyList(),
+                    error = "$WHERE_LOOKUP_FAILED — ${anchor.label} at zoom $PLANNER_WHERE_ZOOM, twice",
+                ),
+            )
+        val locality = whereLookup.locality
         val recorded = planReplay?.let { replay ->
             replay(anchor.label) ?: throw PlannerFailure(
                 AgenticRecord(

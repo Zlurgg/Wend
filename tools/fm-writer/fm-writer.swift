@@ -599,7 +599,8 @@ struct WhereTool: Tool {
 }
 
 @Generable struct Stop {
-    @Guide(description: "the place's name") var name: String
+    // S183 (user): a place to go there, never the town itself.
+    @Guide(description: "the name of a place to go there, not the town or city itself") var name: String
     @Guide(description: "what to do there, from what you found") var what: String
 }
 

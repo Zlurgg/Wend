@@ -45,11 +45,11 @@ class AgenticDayTest {
     fun `the planner prompt is the plan's sentence with the place's own date`() {
         assertEquals(
             "Plan me a day out at 43.26, -2.93 for today, Wednesday 2 December 2026: " +
-                "three stops, one of them somewhere to eat or drink.",
+                "three places to go there, one of them somewhere to eat or drink.",
             plannerUserPrompt(43.26, -2.93, "2026-12-02"),
         )
         assertEquals(
-            "Plan me a day out at 1.5, 2.5 for today: three stops, one of them somewhere to eat or drink.",
+            "Plan me a day out at 1.5, 2.5 for today: three places to go there, one of them somewhere to eat or drink.",
             plannerUserPrompt(1.5, 2.5, null),
         )
     }
@@ -742,6 +742,23 @@ class AgenticDayTest {
         assertTrue(a.failures.single().error.startsWith(NO_RECORDED_PLAN))
     }
 
+    @Test
+    fun `a town lookup that fails once is asked again and the day is planned with the town`() = runTest {
+        val planner = FakePlanner()
+        val a = play(this, armRailsNamed("agentic-day")!!, planner, whereFails = 1)
+        assertTrue(a.failures.isEmpty(), a.failures.toString())
+        assertEquals("Kingston, Ontario, Canada", planner.requests.single().whereText)
+    }
+
+    @Test
+    fun `a town lookup that fails twice loses the game named and never plans from the region`() = runTest {
+        val planner = FakePlanner()
+        val a = play(this, armRailsNamed("agentic-day")!!, planner, whereFails = 2)
+        assertEquals(Phase.BATCH_DONE, a.session.state.value.phase)
+        assertTrue(a.failures.single().error.startsWith(WHERE_LOOKUP_FAILED), a.failures.toString())
+        assertTrue(planner.requests.isEmpty(), "no plan from a failed lookup")
+    }
+
     private class FakeResearcher(
         private val refuse: String? = null,
         private val fault: String? = null,
@@ -834,7 +851,9 @@ class AgenticDayTest {
         blankOpener: Boolean = false,
         researcher: StopResearcher? = null,
         planReplay: ((String) -> AgenticRecord?)? = null,
+        whereFails: Int = 0,
     ): Played {
+        var whereFailed = 0
         val json = mutableListOf<String>()
         val blobs = mutableMapOf<String, String>()
         val sink = object : RecordSink {
@@ -863,6 +882,8 @@ class AgenticDayTest {
                 override suspend fun pick(avoidLabel: String?) = Anchor("Kingston", 44.23, -76.48, 1.0)
             },
             reverseGeocode = { _, _, zoom ->
+                // S183 — the first [whereFails] lookups at the planner's zoom time out, as Nominatim's did in the look.
+                if (zoom == PLANNER_WHERE_ZOOM && whereFailed < whereFails) { whereFailed++; error("Request timeout has expired") }
                 // S181 — the town only at the planner's zoom: zoom 8 matches the county and names no town.
                 if (zoom == PLANNER_WHERE_ZOOM) GeoLookup("Ontario, Canada", "ca", "Ontario", locality = "Kingston")
                 else GeoLookup("Ontario, Canada", "ca", "Ontario")

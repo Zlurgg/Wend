@@ -67,10 +67,16 @@ internal const val PLANNER_CAP_TEXT = "No more lookups today. Plan the day from 
 /** The tools whose output is research. `where` and `weather` hand back the harness's own text, so they prove nothing. */
 private val RESEARCH_TOOLS = setOf("web_search", "fetch", "search", "read", "nearby")
 
-/** Pass 1's user message: *"Plan me a day out at {lat}, {lng} for today, {weekday} {date}: …"* (plan §1, verbatim). */
+/**
+ * Pass 1's user message: *"Plan me a day out at {lat}, {lng} for today, {weekday} {date}: …"* (plan §1).
+ *
+ * S183 (user): *"the place itself shouldn't be a stop: Pip is visiting a location and telling you about their day there."* The
+ * look's plans put the town in as stop 1 at 3 of 4 anchors (*Cologne*, *Port Angeles*, *Chicago*); research then turned it into the
+ * guidebook list. *"three stops"* became *"three places to go there"*, beside `fm-writer`'s `Stop.name` guide.
+ */
 fun plannerUserPrompt(lat: Double, lng: Double, localDate: String?): String {
     val day = formatLongDate(localDate)?.let { " for today, $it" } ?: " for today"
-    return "Plan me a day out at $lat, $lng$day: three stops, one of them somewhere to eat or drink."
+    return "Plan me a day out at $lat, $lng$day: three places to go there, one of them somewhere to eat or drink."
 }
 
 /**
@@ -587,6 +593,13 @@ const val HARNESS_FAULT = "HARNESS FAULT"
 
 /** S182 — a replayed pass 1 with no record for its anchor: a lost game, counted (the paired batch lost it too). */
 const val NO_RECORDED_PLAN = "NO RECORDED PLAN"
+
+/**
+ * S183 — the town lookup `where()` and research are told failed twice (a Nominatim timeout): a lost game, counted. The look's
+ * Boston and Chicago games fell back to the state name silently and planned 200–300 km away; a plan from a failed lookup is a
+ * broken input, never a model result.
+ */
+const val WHERE_LOOKUP_FAILED = "WHERE LOOKUP FAILED"
 
 /** S182 — a replayed pass 1 that did not reproduce the recorded plan: a lost game, never a different plan read as paired. */
 const val REPLAY_MISMATCH = "REPLAY MISMATCH"
