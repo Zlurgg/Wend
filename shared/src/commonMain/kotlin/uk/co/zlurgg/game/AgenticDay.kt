@@ -216,10 +216,127 @@ data class StopResearch(
     @SerialName("stop_cleared_by_research") val stopClearedByResearch: Boolean = false,
     @SerialName("noted_names") val notedNames: List<String> = emptyList(),
     @SerialName("invented_in_notes") val inventedInNotes: List<String> = emptyList(),
+    /** S183 — the hit counter (§1h step 2); null on a record written before S183. */
+    val hits: HitCount? = null,
 ) {
     /** Refused, failed, or nothing left once the debris went: fed as before, with no notes, and COUNTED (Q2). */
     val unnoted: Boolean get() = fedNotes.isNullOrBlank()
     val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
+}
+
+/**
+ * S183 — **what one lookup bought** (`agentic-day-probe` §1h step 2). Only lookups are classed (`web_search`, `fetch` and
+ * the older tool names in [RESEARCH_TOOLS]); `where` and `weather` are not, and get null.
+ * - [CAPPED]: answered with the cap text, never sent (no credit, a context's worth of tokens).
+ * - [FAILED]: the tool failed (HTTP error, not a web address, not text, the search or lookup failed, a replay miss, a fault).
+ * - [EMPTY]: it ran and returned nothing (*"Nothing found."*, no readable text, a whitespace-only page, no such title/section).
+ * - [FED]: it returned content and that content fed what the record went on to use (a plan stop or research notes).
+ * - [UNUSED]: it returned content and nothing it fed was used.
+ */
+@Serializable
+enum class LookupHit {
+    @SerialName("fed") FED,
+    @SerialName("unused") UNUSED,
+    @SerialName("empty") EMPTY,
+    @SerialName("failed") FAILED,
+    @SerialName("capped") CAPPED,
+}
+
+/** `fm-writer`'s lookup texts that returned nothing (the tool ran). */
+private val LOOKUP_EMPTY = listOf(
+    "Nothing found.", "The page had no readable text.", "No page by that title.", "No section called that.", "That section is empty.",
+)
+
+/** `fm-writer`'s lookup texts that failed (the tool did not run to a result). [FETCH_FAILURES]'s fetch texts are failures too. */
+private val LOOKUP_FAILED = listOf(
+    "The search failed.", "The lookup failed.", "No answer for that lookup.", HARNESS_FAULT, "TOOL CALL ERROR",
+    "That is not a web address.", "The page could not be fetched", "That page is not text.",
+)
+
+/** S183 — one call's class, or null when it is not a lookup. [fed] says whether a content-bearing output was used. */
+fun lookupHit(call: PlannerToolCall, fed: (String) -> Boolean): LookupHit? {
+    if (call.name !in RESEARCH_TOOLS) return null
+    val out = call.output
+    return when {
+        call.capped == true || out == PLANNER_CAP_TEXT -> LookupHit.CAPPED
+        LOOKUP_FAILED.any { out.startsWith(it) } -> LookupHit.FAILED
+        out.isBlank() || LOOKUP_EMPTY.any { out.startsWith(it) } -> LookupHit.EMPTY
+        fed(out) -> LookupHit.FED
+        else -> LookupHit.UNUSED
+    }
+}
+
+/**
+ * S183 — **the hit counter for one record** (a pass 1, or one research session), serialised (§1h step 2). [perCall] is
+ * aligned with the record's `calls` (null = not a lookup). [hitRate] is fed over the lookups that were SENT (capped ones
+ * never were); [paidHitRate] is fed over the searches that spent a credit, the S182 baseline's denominator. Null rates =
+ * nothing to divide by, never zero.
+ */
+@Serializable
+data class HitCount(
+    val fed: Int = 0,
+    val unused: Int = 0,
+    val empty: Int = 0,
+    val failed: Int = 0,
+    val capped: Int = 0,
+    @SerialName("paid_searches") val paidSearches: Int = 0,
+    @SerialName("paid_searches_fed") val paidSearchesFed: Int = 0,
+    @SerialName("per_call") val perCall: List<LookupHit?> = emptyList(),
+) {
+    val sent: Int get() = fed + unused + empty + failed
+    @SerialName("hit_rate") val hitRate: Double? = if (sent == 0) null else fed.toDouble() / sent
+    @SerialName("paid_hit_rate") val paidHitRate: Double? = if (paidSearches == 0) null else paidSearchesFed.toDouble() / paidSearches
+
+    /** Summed over records (the research pass of one plan); [perCall] does not carry across records. */
+    operator fun plus(o: HitCount) = HitCount(
+        fed + o.fed, unused + o.unused, empty + o.empty, failed + o.failed, capped + o.capped,
+        paidSearches + o.paidSearches, paidSearchesFed + o.paidSearchesFed,
+    )
+}
+
+/** S183 — [HitCount] over [calls]; [fed] is the record's own test of a content-bearing output. */
+fun hitCount(calls: List<PlannerToolCall>, fed: (String) -> Boolean): HitCount {
+    val per = calls.map { lookupHit(it, fed) }
+    val paid = calls.indices.filter { calls[it].name == "web_search" && (calls[it].credits ?: 0) > 0 }
+    return HitCount(
+        fed = per.count { it == LookupHit.FED },
+        unused = per.count { it == LookupHit.UNUSED },
+        empty = per.count { it == LookupHit.EMPTY },
+        failed = per.count { it == LookupHit.FAILED },
+        capped = per.count { it == LookupHit.CAPPED },
+        paidSearches = paid.size,
+        paidSearchesFed = paid.count { per[it] == LookupHit.FED },
+        perCall = per,
+    )
+}
+
+/**
+ * S183 — pass 1's test: the output names a planned stop (the provenance rule, §4, and the S182 baseline's proxy), not
+ * counting a stop [whereText] already names. `where()` handed that name, and every page about the area carries it: on
+ * S181's records 9 of 97 fed lookups were fed only by such a stop (*Anhui* planned at an Anhui pin, *Liepāja* at
+ * Liepāja). A lost plan used nothing, so every content-bearing lookup it made is [LookupHit.UNUSED].
+ *
+ * **Blind spot, measured on S181:** a long descriptive stop (*Levantine meze at Syrian Arab Friendship Club*) never
+ * appears whole, so the page that fed it reads UNUSED (5 lookups had every word of a stop and not the phrase). Kept:
+ * it is the provenance rule, so the two counters agree.
+ */
+fun planHits(calls: List<PlannerToolCall>, plan: List<PlannedStop>?, whereText: String?): HitCount {
+    val found = plan.orEmpty().filterNot { whereText != null && namesIn(whereText, it.name) }
+    return hitCount(calls) { out -> found.any { namesIn(out, it.name) } }
+}
+
+/**
+ * S183 — a research session's test: the notes were fed (not unnoted) and the output names the stop or a name the FED
+ * notes use ([fedNotedNames], leaving out the stop and the town: a name only in a dropped debris sentence fed nothing).
+ * The stop does not count when [town] already names it (a stop called *Liepāja* researched in Liepāja), as in
+ * [planHits]. Unnoted ⇒ nothing was fed, so every content-bearing
+ * lookup is [LookupHit.UNUSED].
+ */
+fun researchHits(calls: List<PlannerToolCall>, stop: String, town: String, fedNotedNames: List<String>, fedNotes: String?): HitCount {
+    val stopCounts = !namesIn(town, stop)
+    return hitCount(calls) { out ->
+        !fedNotes.isNullOrBlank() && ((stopCounts && namesIn(out, stop)) || fedNotedNames.any { namesIn(out, it) })
+    }
 }
 
 /** S182 — the record for one research session, from the outcome alone (pure, so the tests pin it). */
@@ -229,6 +346,7 @@ fun stopResearch(request: ResearchRequest, outcome: ResearchOutcome): StopResear
     val outputs = outcome.calls.filter { it.name in RESEARCH_TOOLS && it.output != PLANNER_CAP_TEXT }.map { it.output }
     val handed = "${request.stop} ${request.town}"
     val named = notes?.let(::properNames).orEmpty().filterNot { namesIn(handed, it) }.distinct()
+    val fedNotes = kept.takeIf { it.isNotBlank() }?.let(::capStopDescription)
     return StopResearch(
         request = request,
         calls = outcome.calls,
@@ -239,11 +357,15 @@ fun stopResearch(request: ResearchRequest, outcome: ResearchOutcome): StopResear
         contextSize = outcome.contextSize,
         replayMisses = outcome.replayMisses,
         durationMs = outcome.durationMs,
-        fedNotes = kept.takeIf { it.isNotBlank() }?.let(::capStopDescription),
+        fedNotes = fedNotes,
         droppedSentences = dropped,
         stopClearedByResearch = outputs.any { namesIn(it, request.stop) },
         notedNames = named,
         inventedInNotes = named.filterNot { n -> outputs.any { namesIn(it, n) } },
+        hits = researchHits(
+            outcome.calls, request.stop, request.town,
+            fedNotes?.let(::properNames).orEmpty().filterNot { namesIn(handed, it) }.distinct(), fedNotes,
+        ),
     )
 }
 
@@ -436,6 +558,10 @@ data class AgenticRecord(
     @SerialName("research_credits") val researchCredits: Int = 0,
     /** S182 — pass 1 was replayed from this arm's paired record; false on a live pass 1. */
     @SerialName("replayed_plan") val replayedPlan: Boolean = false,
+    /** S183 — pass 1's hit counter (§1h step 2); null on a record written before S183. */
+    val hits: HitCount? = null,
+    /** S183 — the research sessions' hit counters summed; null without research. */
+    @SerialName("research_hits") val researchHits: HitCount? = null,
 ) {
     /** A search key or quota failure: the batch stops, and the game is never read as the model failing (§1b). */
     val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
@@ -452,6 +578,7 @@ data class AgenticRecord(
         inventedInNotes = sessions.sumOf { it.inventedInNotes.size },
         uncleared = stops.withIndex().count { (k, s) -> !s.provenanced && sessions.getOrNull(k)?.stopClearedByResearch != true },
         researchCredits = sessions.sumOf { it.searchCredits },
+        researchHits = sessions.mapNotNull { it.hits }.takeIf { it.isNotEmpty() }?.reduce { a, b -> a + b },
     )
 }
 
@@ -484,6 +611,7 @@ fun agenticRecord(request: PlannerRequest, outcome: PlannerOutcome): AgenticReco
         stops = stops,
         unprovenanced = stops.count { !it.provenanced },
         clueReserve = clueReserve(outcome.calls, stops),
+        hits = planHits(outcome.calls, outcome.stops, request.whereText),
     )
 }
 

@@ -248,6 +248,23 @@ instrument): a search counts as *fed a stop* if a planned stop's name appears in
 - **The miss tracks the town, not the planet.** Research always gets the town, so it should sit nearer the 84% row. No research-pass data
   yet: S183's spike is the first.
 
+**S183 correction: the counter built, run over the same 64 plans (`wend-gen hit-count`).** The table above over-counts twice:
+- **One "paid" search was capped** (Sturbridge, answered with the cap text, 0 credits): 74 → **73** paid.
+- **9 of 97 fed lookups (5 of 54 paid) were fed only by a stop `where()` had already named:** *Anhui* at an Anhui pin, *Liepāja*,
+  *Zsámbék*, *Nicosia* at Nicosia. Every page about the area names it. The counter excludes a stop the where-text names, as research
+  excludes its handed stop and town.
+
+| pins | paid searches | fed a stop (counter) |
+|---|---|---|
+| town given | 25 | 17 (68%) |
+| no town | 48 | 32 (66%) |
+| all | 73 | 49 (67%) |
+
+**The town gap was mostly the artefact** (84 vs 67 → 68 vs 66). Over every lookup sent (fetches too): 88 fed, 45 unused, 2 empty, 14
+failed of 149 (59%), plus 64 capped. **Blind spot:** a long descriptive stop (*Levantine meze at Syrian Arab Friendship Club*) never
+appears whole, so the page that fed it reads unused: 5 lookups held every word of a stop and not the phrase. Kept, because it is the
+provenance rule and the two counters must agree.
+
 **The build, in order (each step a row before it is a gate, *no change on one finding*):**
 1. **An activity score per pin, at 0 credits** (S183): Wikipedia articles near the pin (the API the game already uses), and optionally
    OSM places to do, see, eat or buy within a few km. Serialised on every record. **OSM goes through a downloaded density grid looked up

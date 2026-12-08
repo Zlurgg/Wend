@@ -972,3 +972,17 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
 - **Wrong about:** the seeds are fixed (S178's), not the arm's `stableSeedFor`. It calls the geocoder directly, so a Nominatim error ends the run
   where the game would plan with a null `where()`. **Build `fm-writer` from the same commit**: a stale binary ignores `stops`, and since S181 that
   is a HARNESS FAULT via the schema echo.
+- **S183 flags:** `--prompts three` (default `three,open`); `--research` runs the `agentic-day-research` arm's research pass after each plan
+  through the game's own `researchPlannedStops`, sessions in `record.research`; it needs `--credit-ceiling`, which stops the run as a HARNESS FAULT.
+  The ceiling is checked before each call, so the session that crosses it runs to its end: set it with headroom.
+
+### `wend-gen hit-count F.jsonl... [--calls]` — the §1h hit counter over records already written (S183)
+- **Answers:** per plan and split by town given / no town: paid searches that fed a stop, and every lookup sent as fed / unused / empty /
+  failed, plus capped. Recomputed with the game's `planHits` (so pre-S183 records count the same); research from each session's stored `hits`.
+  `--calls` prints every lookup's class beside its output's first line, for a read on known answers.
+- **Wrong about:** *fed* is the provenance rule: a stop's name appearing whole. A long descriptive stop (*X at Y*) never does, so the page
+  that fed it reads unused (5 lookups on S181). A stop `where()` already named feeds nothing (9 of 97 on S181 fed only that way). *Fed*
+  means the name appeared, not that the page's content reached the writer.
+  **A replayed call carries no credits**, so a `--replay-plans` record has no paid searches and no `paid_hit_rate`: compare
+  arms on `hit_rate`, or on the live records. A replay miss and a harness fault count as *failed*, inside `sent`. Pre-S183 research
+  records carry no `hits`, so `hit-count` prints no research row for them.

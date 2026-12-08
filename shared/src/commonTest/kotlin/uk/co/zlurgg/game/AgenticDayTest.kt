@@ -1,6 +1,8 @@
 package uk.co.zlurgg.game
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -467,6 +469,126 @@ class AgenticDayTest {
         assertEquals(2, r.research.size)
         assertEquals(1, r.unnoted)
         assertNull(r.error)
+    }
+
+    // ── S183: the hit counter (§1h step 2) ───────────────────────────────────────────────────────
+    private fun ws(out: String, credits: Int? = 1) = PlannerToolCall("web_search", """{"query":"q"}""", out, credits = credits)
+    private fun fx(out: String) = PlannerToolCall("fetch", """{"url":"https://example.com"}""", out)
+
+    @Test
+    fun `every lookup lands in one class and where and weather are not lookups`() {
+        val calls = listOf(
+            where,
+            ws("- Fort Henry\n  https://x\n  Fort Henry is a fort."),         // fed
+            ws("- Kingston Penitentiary\n  https://y\n  A prison tour."),    // unused
+            ws("Nothing found."),                                               // empty (Tavily still charged)
+            fx("The page could not be fetched (HTTP 404)."),                   // failed
+            fx("\r\n \r\n"),                                                    // empty: whitespace only
+            fx(PLANNER_CAP_TEXT),                                               // capped
+            ws(PLANNER_CAP_TEXT, credits = null),                               // capped, never paid
+        )
+        val h = planHits(calls, listOf(PlannedStop("Fort Henry", "see it")), "Kingston, Ontario, Canada")
+        assertEquals(
+            listOf(null, LookupHit.FED, LookupHit.UNUSED, LookupHit.EMPTY, LookupHit.FAILED, LookupHit.EMPTY, LookupHit.CAPPED, LookupHit.CAPPED),
+            h.perCall,
+        )
+        assertEquals(5, h.sent)
+        assertEquals(0.2, h.hitRate)
+        assertEquals(3, h.paidSearches, "a capped search spent nothing, so it is not paid")
+        assertEquals(1, h.paidSearchesFed)
+    }
+
+    @Test
+    fun `a harness fault and a replay miss are failures and an empty section is empty`() {
+        val calls = listOf(
+            ws("$HARNESS_FAULT — search HTTP 429", credits = null),
+            fx("No answer for that lookup."),
+            PlannerToolCall("read", "{}", "That section is empty."),
+        )
+        assertEquals(
+            listOf<LookupHit?>(LookupHit.FAILED, LookupHit.FAILED, LookupHit.EMPTY),
+            planHits(calls, listOf(PlannedStop("Fort Henry", "go")), null).perCall,
+        )
+    }
+
+    @Test
+    fun `a name only in a dropped debris sentence feeds nothing`() {
+        val r = stopResearch(
+            ResearchRequest(stop = "Menza", town = "Budapest", seed = 1),
+            ResearchOutcome(
+                "Menza serves goulash in a retro room. Call Gerbeaud on +36 1 234 5678.",
+                null,
+                listOf(ws("- Gerbeaud\n  https://y\n  Gerbeaud is a café."), ws("- Menza\n  https://x\n  Menza serves goulash.")),
+            ),
+        )
+        assertEquals(listOf("Call Gerbeaud on +36 1 234 5678."), r.droppedSentences)
+        assertEquals(listOf<LookupHit?>(LookupHit.UNUSED, LookupHit.FED), r.hits!!.perCall)
+    }
+
+    @Test
+    fun `a record written before the counter decodes with no hits and no research has no research hits`() {
+        val rec = agenticRecord(
+            PlannerRequest(1.0, 2.0, null, null, null, user = "", seed = 1),
+            PlannerOutcome(listOf(PlannedStop("Fort Henry", "go")), null, emptyList()),
+        )
+        val old = Json.parseToJsonElement(BatchJson.encodeToString(AgenticRecord.serializer(), rec)).jsonObject
+            .let { kotlinx.serialization.json.JsonObject(it - "hits" - "research_hits") }
+        val back = BatchJson.decodeFromJsonElement(AgenticRecord.serializer(), old)
+        assertNull(back.hits)
+        assertNull(rec.researchHits)
+        assertNull(rec.withResearch(emptyList()).researchHits)
+    }
+
+    @Test
+    fun `a stop where already named feeds nothing and a found one does`() {
+        val calls = listOf(ws("- Liepāja\n  https://x\n  Liepāja is a city with a beach."))
+        val plan = listOf(PlannedStop("Liepāja", "walk"), PlannedStop("Karosta Prison", "tour"))
+        assertEquals(LookupHit.UNUSED, planHits(calls, plan, "Liepaja, Latvia").perCall.single(), "diacritics fold: Liepaja names Liepāja")
+        assertEquals(LookupHit.FED, planHits(calls, plan, "Latvia").perCall.single(), "found, not handed, when where named only the country")
+        assertEquals(LookupHit.FED, planHits(calls, plan, null).perCall.single())
+    }
+
+    @Test
+    fun `a lost plan used nothing and an empty record has no rate`() {
+        val h = planHits(listOf(ws("- Fort Henry\n  https://x\n  A fort.")), null, null)
+        assertEquals(listOf<LookupHit?>(LookupHit.UNUSED), h.perCall)
+        assertEquals(0.0, h.hitRate)
+        val none = planHits(listOf(where), listOf(PlannedStop("Fort Henry", "go")), null)
+        assertNull(none.hitRate, "nothing sent is no rate, never zero")
+        assertNull(none.paidHitRate)
+    }
+
+    @Test
+    fun `research is fed by the stop or a noted name and an unnoted session used nothing`() {
+        val calls = listOf(
+            ws("- Menza\n  https://x\n  Menza serves goulash."),
+            ws("- Gerbeaud\n  https://y\n  Gerbeaud is a café."),
+            ws("- Budapest\n  https://z\n  Budapest is a city."),
+        )
+        val noted = researchHits(calls, "Menza", "Budapest", listOf("Gerbeaud"), "Menza serves goulash; Gerbeaud is near.")
+        assertEquals(listOf<LookupHit?>(LookupHit.FED, LookupHit.FED, LookupHit.UNUSED), noted.perCall)
+        val unnoted = researchHits(calls, "Menza", "Budapest", listOf("Gerbeaud"), null)
+        assertEquals(List<LookupHit?>(3) { LookupHit.UNUSED }, unnoted.perCall)
+        val townStop = researchHits(calls.takeLast(1), "Budapest", "Budapest", emptyList(), "Budapest has baths.")
+        assertEquals(listOf<LookupHit?>(LookupHit.UNUSED), townStop.perCall, "a stop the town already names is handed")
+    }
+
+    @Test
+    fun `the counters are serialised on the record and summed over research`() = runTest {
+        val rec = agenticRecord(
+            PlannerRequest(1.0, 2.0, null, "Kingston, Ontario, Canada", null, user = "", seed = 1),
+            PlannerOutcome(listOf(PlannedStop("Fort Henry", "go")), null, listOf(ws("- Fort Henry\n  https://x\n  A fort."))),
+        )
+        assertEquals(1, rec.hits!!.fed)
+        val researched = researchPlannedStops(rec, "Kingston", { req ->
+            rOut("${req.stop} has drills.", "${req.stop} drills page.").copy(calls = listOf(ws("- ${req.stop}\n  https://x\n  drills")))
+        })
+        assertEquals(1, researched.researchHits!!.fed)
+        val json = Json.parseToJsonElement(BatchJson.encodeToString(AgenticRecord.serializer(), researched)).jsonObject
+        val hits = json["hits"]!!.jsonObject
+        assertEquals("1.0", hits["hit_rate"]!!.jsonPrimitive.content)
+        assertEquals("[\"fed\"]", hits["per_call"].toString())
+        assertEquals("1", json["research_hits"]!!.jsonObject["fed"]!!.jsonPrimitive.content)
     }
 
     @Test
