@@ -5,7 +5,7 @@
 >
 > **Done:** the kickoff's run, steps 1–4, on a fresh draw of 12; three blind reads (one by the user, three by fresh subagents); the
 > wrong-town veto defined by the user; the three vetoes diagnosed. **No code changed.** **46 credits** (14 agentic + 32 research); the
-> Tavily account was not read this session. Commits `a4f268e` `9407a63` `8e9cc91` + this close.
+> Tavily account was not read this session. Commits `a4f268e` `9407a63` `8e9cc91` + this close (`1e49beb`), pushed to `origin/agentic-day`.
 >
 > **Tests:** none ran (no code). `tools/test_totals.py`, every suite dated S183:
 > ```
