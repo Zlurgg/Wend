@@ -27,7 +27,7 @@
 > `androidApp` and `game-rules` last ran at 12:37 / 11:58, before the afternoon's shared changes (the splitter, `properNames`, the
 > geocoder's `search`); neither depends on them in a way their suites test. Native 842 / JVM 840 are `shared` only this time.
 >
-> Next: [`session-184-kickoff`](../../plans/session-184-kickoff.md): **the paired n=12.**
+> Next: [`session-184-kickoff`](../../plans/archive/session-184-kickoff.md): **the paired n=12.**
 
 ## The user's words
 

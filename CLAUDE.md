@@ -37,16 +37,17 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S183, 2026-12)
+## Current state (S184, 2026-12)
 
-**S183 — the look: agentic openers exist** (branch `agentic-day`). `tools/test_totals.py`: **1015 tests** (29 `androidApp` + 986 Android-host),
-**842 Native**, **840 JVM** (shared only; game-rules untouched), **35 `generator`**. Session:
-[`session-183`](docs/dev-logs/sessions/session-183-the-look.md). Plan: [`agentic-day-probe`](docs/plans/agentic-day-probe.md) §1j.
+**S184 — the paired read: the prose ties, the plan reaches** (branch `agentic-day`). No code; `tools/test_totals.py` still S183's: **1015 tests**
+(29 `androidApp` + 986 Android-host), **842 Native**, **840 JVM**, **35 `generator`**. Session:
+[`session-184`](docs/dev-logs/sessions/session-184-the-paired-read.md).
 
-- **Scope (user):** one IF — same anchor, the agentic opener from the place name alone vs main's Apple opener. Clues and free pins wait.
-- **The look (4 anchors):** openers build (~5 credits a game), famous-sights days vs main's neighbourhood ones. Fixed: a timed-out town
-  lookup fell back to the state (now retried, then a lost game); the town planned as a stop. Built: hit counter (S181 → 67%), `stop-distance`.
-- **Tavily:** 105 of 1,000 used in December (the account's count).
+- **The one IF (n=12, control held):** research adds nothing visible (read 1, 5–3–2 / 5–4–1). Agentic vs main: a prose split (user: not
+  definite), **3 of 12 agentic openers carry a wrong-town beat, main 0.** The comparison is how the day is fed, not the prose (user).
+- **Why:** the planner has no sense of distance (coordinates + `where()` only) — an input limit, not knowledge. **Wrong town defined (user):**
+  a named destination far enough that pinning it misses the anchor; a neighbour is flavour.
+- **Tavily:** 46 credits this session; the account not read (105 of 1,000 at S183).
 
 **Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
@@ -55,9 +56,9 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S184) — THE PAIRED n=12
+## Next session brief (S185) — MAPKIT AS STEP 0
 
-**It is the `@`-import below and it is already loaded — [`session-184-kickoff`](docs/plans/session-184-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-185-kickoff`](docs/plans/session-185-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -71,6 +72,7 @@ read it whole before changing any prompt, rail, gate or fetch; its `paths:` load
 - **A pre-registered check nobody can compute is not a check** — run it on the batch that showed the problem, and read the output (S98/S101).
 - **A baseline is a measurement**, so get it wrong *before* the batch (S98).
 - **A test is blind along every axis it does not measure** (S96b).
+- **A blind read leaks through any stage the arms share** — a replayed plan made the pair obvious and main the odd one out; split the read by the variable (S184).
 - **A threshold separating a corpus by each item's worst case does not separate every case** (S96b).
 - **When an architecture changes what gets counted, the denominator moves silently** (S98, twice since).
 - **When a harness corrects for a constraint, check which axis the read depends on** (S95).
@@ -202,7 +204,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-184-kickoff.md
+@docs/plans/session-185-kickoff.md
 
 ## The conceit (load-bearing)
 

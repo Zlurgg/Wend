@@ -983,6 +983,8 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   name is *mismatched*, not resolved (the look: *Port Angeles Cafe* → *Angeles Taproom*). Unresolved ≠ invented: OSM misses many
   businesses. A big area resolves to whatever shares its name. It checks the plan, not the opener: a beat the writer adds is not a stop.
   One request per stop or two, at 1.1 s: keep it to batches, never a sweep.
+  **S184: the name match accepts a business named after a place** — *Provins* (85 km out) resolved to the Paris shop *À la ville de
+  Provins*, 2.2 km. A far stop can read near; check a resolved town-named stop by eye.
 
 ### `wend-gen hit-count F.jsonl... [--calls]` — the §1h hit counter over records already written (S183)
 - **Answers:** per plan and split by town given / no town: paid searches that fed a stop, and every lookup sent as fed / unused / empty /
@@ -994,3 +996,6 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   **A replayed call carries no credits**, so a `--replay-plans` record has no paid searches and no `paid_hit_rate`: compare
   arms on `hit_rate`, or on the live records. A replay miss and a harness fault count as *failed*, inside `sent`. Pre-S183 research
   records carry no `hits`, so `hit-count` prints no research row for them.
+  **S184: it reads `plan-spike` JSONL only** — a game record (`game-*.json`, pretty-printed) throws at line 1. Wrap each record's
+  `opener_cell.agentic` as `{"record": …, "locality": …, "label": …}` per line; with no `locality` every plan lands in *no town*, so
+  only the totals mean anything.

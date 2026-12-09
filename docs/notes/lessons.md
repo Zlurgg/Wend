@@ -2816,3 +2816,11 @@ corollary: when the arm moves a COUNT, guard the count from both sides (here: a 
 **Also measured, not a rule:** the instrument's zoom was a silent input. S178's smoke test asked Nominatim at zoom 10 (the town); S179's arm
 moved to the game's zoom 8 (the county), and nothing compared them. 3 of 4 anchors lost their town and planned the region's famous city.
 *A control row must separate the arm's variable from a drifting input* (S113) — the input drifted between the spike and the build.
+
+**A blind read leaks through any stage the arms share (S184).** Three arms on one anchor (main, agentic, agentic + research with
+`--replay-plans`) were shown as a shuffled set of three. Research replays pass 1's plan, so the two agentic openers named the same stops and
+main was the odd one out: the user identified it on Paris from the stops alone. The fix tried next (two parts of pairs) leaked the other way:
+the same agentic text appeared in both parts, so text seen twice was agentic. **Split the read by the variable:** read 1 compared the two arms
+that differ only in research (truly blind; the shared plan is the control), read 2 the winner vs main, where the plan IS the variable and
+being identifiable by it is unavoidable, so the read is framed as which day makes the better game. The general form: before shuffling, list
+what each arm shares with each other arm; anything shared by a subset is a label.

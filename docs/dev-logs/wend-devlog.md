@@ -4065,3 +4065,39 @@ from the pin, caught both of the morning's wrong-place days, and then caught its
 The user also floated the bigger idea that this could be a real app, a day planner for wherever you're standing. It went into a planning
 doc and onto the shelf until the probe answers. But it gave a second reason to care about the open web: if the agentic version works, the
 game can drop Wikipedia entirely, and one town could give several different days out.
+
+## Session 184 — about as good, and further away
+
+The question was a single one: give the planner nothing but where it is, let it search the web and plan its own day, hand that to the
+same writer the game already uses, and see whether the openers hold up against the game's own, which are built from Wikipedia articles
+about things near the pin. Twelve fresh places, from Yerevan to a silver town in Chihuahua. The plain agentic version, a version with an
+extra research step per stop, and the game's current design, all fed the same weather and the same pins, so that the plan was the only
+thing that moved.
+
+The research step went first, and quietly. With the same three stops and an extra paragraph of findings about each, two independent readers
+couldn't reliably tell which opener had it: five to three, five to four, the rest ties. Three search credits a game and two lost games for
+something nobody can see. It goes on the shelf.
+
+Then agentic against the game. The user read them and called it split. The readers leaned to the game's version, but once you took out the
+three where Pip's day wandered off, it was five to four. The prose was about even, which is what you'd expect: it's the same writer. The
+user put the real point plainly: we know how well this model writes, so what we're actually comparing is how the day gets fed to it. The
+Wikipedia version takes the nearest articles first and stays local. The agentic one finds the famous things, and the famous things are
+sometimes eighty kilometres away.
+
+That raised a question nobody had pinned down: what counts as the wrong place? The two readers disagreed about exactly those stops. The user's
+answer: the opener isn't a real itinerary, it's a flavour of the area for someone to guess from, so whether you could actually do the day
+doesn't matter. What matters is whether a stop would pull your pin away. Provins, from Paris, would: anyone who recognises it pins Provins.
+Zihuatanejo, ten minutes from Ixtapa, wouldn't.
+
+Reading the three failures back through the planner's own calls showed none of them was the model not knowing where things are. In Paris
+the address lookup said "Ile-de-France", the model put the region in its search, and got guides to the whole region. In Fortaleza, Frommers
+itself says the city's main attractions are the beaches outside it, and named the two it picked. And at Bromo, a pin in a national park
+came back as just "East Java": the planner never knew it was at the volcano and planned a tour of the province. It has no way to see where
+anything it finds actually is.
+
+So the user didn't want to call it yet. The next idea is to give the planner what the Wikipedia version gets for free: Apple's own map data,
+places around the pin and how far each is from you and from each other, and let the model plan a day from that, with Pip writing it up
+afterwards as now. First job next session: find out whether MapKit can do that from where the generator runs, and what it costs.
+
+Along the way the blind test itself needed fixing twice. Showing all three openers together gave the game away, because the two agentic ones
+share a plan and the odd one out was obviously the game's. Splitting it into two separate questions, one variable each, was the fix.
