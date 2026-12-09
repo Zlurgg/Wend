@@ -81,3 +81,25 @@ a build, and what counts as "don't bother yet".
 - **S183 additions:** `wend-gen stop-distance` (the *exists* and *near* rows at Nominatim precision, built as a game row:
   [`agentic-day-probe`](agentic-day-probe.md) §1j). The user's game-side reason for the same MapKit check: if the agentic arm works,
   Wikipedia leaves the agentic game entirely and map pins come another way, so one town can give several days out in different parts.
+
+## 7. A day sized by time, not a stop count (user, S184; an ideal, not the working setup)
+
+**The idea:** the planner fills *x* hours, not *n* stops. Each stop takes its own time and the legs between them take theirs; stops
+are added or dropped until the day fits. Today the cap is text (*"three stops"*), not a stop.
+
+**What we have to infer it (S184 desk read, not measured):**
+- **Leg times: mostly.** `stop-distance` already gives km per leg for resolved stops; km × a mode speed is a crude time, MapKit
+  directions a real one (§3, unverified). **The hole:** unresolved stops (4 of 12 in S183 run 2, mostly businesses OSM lacks) leave
+  legs with no time, and they cluster on food stops.
+- **Time at a stop: not in any data we fetch.** The model would estimate it by kind of stop (a semantic call, so the model's:
+  [[feedback-ai-driven-choices]]); the arithmetic stays in code ([[e2b-voice-not-referee]]). Research text may carry *"allow two
+  hours"*, but the S179 debris rule drops clock-time sentences, so it is probably filtered out.
+- **Opening hours:** OSM `opening_hours` on some resolved stops; MapKit unverified (§3).
+
+**What it changes:** the planner becomes a loop: pick, estimate each visit, sum visits + legs in code, add or drop, repeat. One or
+two more passes and more lookups per day. **For the game it buys nothing** (S171 recognisable beats realistic; S183 the game does not
+need a doable day); for a planner it is the core feature, and it is §4's **legs fit** row made generative.
+
+**The cheapest first check (0 credits, no generation):** over S183's records count (1) legs with both ends resolved, (2) research
+notes that mention a visit length before the debris filter, (3) resolved stops with OSM `opening_hours`. That says whether the data is
+there before anyone builds the loop. Not run; belongs to this plan's session, not S184.
