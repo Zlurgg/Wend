@@ -23,7 +23,8 @@ then main's writer) make openers as good as main's Apple design? Clues, free lan
 
 - **The user's blind read decides**: opener pairs (main vs agentic, and agentic vs agentic + research), shuffled, labels hidden.
 - **Rows beside it (counted, not gates):** games lost (and why: `WHERE LOOKUP FAILED`, refusals, replay mismatches); a beat in the wrong
-  town or country (Victoria, S183) — the one veto the user has named; plans with no food stop; towns as stops (should be 0); laundering
+  town or country (Victoria, S183) — the one veto the user has named; **defined (user, S184): a separately named destination far
+  enough away that pinning it misses the anchor (Provins from Paris); a neighbour inside the area is flavour (Zihuatanejo from Ixtapa)**; plans with no food stop; towns as stops (should be 0); laundering
   by eye (an invented stop written as real); *"Unable to find…"* notes fed as findings; a street address recited in an opener (the user's
   trigger for a debris rule); hit rate (`hit_rate`: a replayed pass 1 carries no credits); stop distances (unresolved ≠ invented).
 
