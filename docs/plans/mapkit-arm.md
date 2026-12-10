@@ -63,3 +63,31 @@ from the web; slots `see1, see4, eat2`. Bromo widened its sights (5 km → 15 km
 **The first run found web markup reaching pass 2** (`# Au Vieux Paris d'Arcole Share ##`, `#Malang #IndonesiaTravel`): stripped at the
 fetch (marks and hashtags only, words kept; an entity is text to the model, S123). The planner copied the list's *"(park)"* into a stop name
 once (*Taman Ranu Pani (park)*); the containment match took it, and pass 2 is fed MapKit's own name.
+
+## The batch (S186; records in the ignored `docs/test-results/session-186/paired/`)
+
+Fresh n=12 drawn by the arm's run: Great Barrier Island · Sandwich (MA) · Derby · Putnok · Buffalo · Swakopmund · Salzburg · Ho Chi Minh City ·
+Cheshire (MA) · Provincetown · Tel Aviv · Penticton. Code = `6e4357a` (the records say `0e412cf`: they ran on the uncommitted tree, saved as
+`code-at-batch.diff`, identical to the commit). Main on the copied anchors; `itinerary-context.json` byte-identical (`cmp`).
+
+| row | MapKit arm | main | bar | verdict |
+|---|---|---|---|---|
+| **Wrong-town vetoes** | **0/12** (both readers; furthest stop 4.2 km) | **3/12** (Opus firm: Baradla Cave, Lammerklamm, Dune 7; Sonnet: Baradla, Lammerklamm, Okanagan Game Farm) | ≤ 1/12 | **pass** |
+| Games lost | 0/12 | 0/12 | ≤ 1/12 | pass |
+| Food stop | an eat-list stop 12/12 | — | not below main | pass |
+| Figure in the opener | 1/12 (Penticton, a street address from a web snippet) | 1/12 | not above main | pass (level) |
+| Cost | 26 credits (web fallback), pass 1 2–3 s | 0 | counted | — |
+| Position | 28 of 36 stops from `see1`, `see2`, `eat1`; none below `see5` | — | row | **the S163/S169 prediction, strongly** |
+| Detail source | Wikipedia 10 · web 19 · none 7 | — | row | the web carries most of it |
+| Opener words (median) | 94 | 118 | — | — |
+
+**Blind reads (pairs, fresh subagents, key unseen):** Sonnet **arm 9 · main 2 · tie 1**; Opus **arm 9 · main 3**; they agree on 9 of 12. Both
+put every wrong-town flag on main: main reached 15–50 km past the town for a bigger attraction. Main's 0/12 at S184 and 3/12 here is a draw
+property of its near-pins, not a regression. **The user's read: pending.** n=12 steers.
+
+**The arm's defects are all in the web fallback** (the Wikipedia path fed clean text every time):
+- a street address fed and recited (*"218 Martin Street"*, Penticton: the debris rule has no address case);
+- a wrong-branch page: Falafel Hakosem's whole fed text was *"in Bnei Brak, Israel."* (an Apple Maps page for another listing);
+- page chrome fed as text: *"Popular Links Alerts …"* (Ikeda Garden), *"BŐVEBBEN/ÉPÜLET OLDAL"* and a snippet that repeats the stop's name (Putnok);
+- 7 of 36 stops undetailed, fed by name and plan line alone.
+Carried, not fixed: one batch, and the read is done.
