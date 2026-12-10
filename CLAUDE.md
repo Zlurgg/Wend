@@ -37,17 +37,17 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S185, 2026-12)
+## Current state (S186, 2026-12)
 
-**S185 — MapKit as step 0: free, bounded, and too much to look up** (branch `agentic-day`). No game code (added `tools/mapkit-probe/`);
-`tools/test_totals.py` still S183's: **1015 tests** (29 `androidApp` + 986 Android-host), **842 Native**, **840 JVM**, **35 `generator`**.
-Session: [`session-185`](docs/dev-logs/sessions/session-185-mapkit-step-0.md); output: [`mapkit-step0`](docs/plans/mapkit-step0.md).
+**S186 — the MapKit arm: built OFF, paired, and it wins on a list it mostly reads from the top** (branch `agentic-day`, `6e4357a` `efa8e57`).
+`tools/test_totals.py`: **1032 tests** (29 `androidApp` + 1003 Android-host), **859 Native**, **857 JVM**, **38 `generator`** (androidApp and
+game-rules not re-run, untouched). Session: [`session-186`](docs/dev-logs/sessions/session-186-the-mapkit-arm.md); output: [`mapkit-arm`](docs/plans/mapkit-arm.md).
 
-- **MapKit works from a bare CLI, free, ~50 calls/min per executable:** region-bounded `MKLocalSearch` gives the famous places first;
-  no hours, transit ETA only in places. **Licensing parked (user): see if it works first.**
-- **Spike (S184's planner + the list):** wrong town 3/12 → **0 of 7**, but **5 of 12 lost to the window** (the text cap doesn't stop lookups).
-- **The arm's shape (user):** plan from the list with no tools; the harness fetches the detail. Three stops stay.
-- **Tavily:** 52 credits this session; the account not read (105 of 1,000 at S183, +46 S184).
+- **`agentic-mapkit`:** a MapKit list → pass 1 with no tools → the harness fetches each stop's detail (Wikipedia joined by coordinates, else
+  the web) → main's writer. **Paired n=12: wrong town 0/12 (main 3/12), 0 lost, blind reads 9 of 12 to the arm** (two subagents; the user's open).
+- **Not yet attributable:** 28 of 36 stops were `see1`/`see2`/`eat1`; every defect came via the web fallback; MapKit can't feed the web game
+  (licensing, user).
+- **Tavily:** 35 credits this session; the account not read.
 
 **Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
@@ -56,9 +56,9 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S186) — BUILD THE MAPKIT ARM OFF
+## Next session brief (S187) — PULL THE MAPKIT WIN APART
 
-**It is the `@`-import below and it is already loaded — [`session-186-kickoff`](docs/plans/session-186-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-187-kickoff`](docs/plans/session-187-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -204,7 +204,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-186-kickoff.md
+@docs/plans/session-187-kickoff.md
 
 ## The conceit (load-bearing)
 

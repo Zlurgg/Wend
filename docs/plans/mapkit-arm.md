@@ -1,6 +1,6 @@
 # The MapKit arm, built OFF (S186, branch `agentic-day`)
 
-> Kickoff: [`session-186-kickoff`](session-186-kickoff.md). The shape is the user's (S185, [`mapkit-step0`](mapkit-step0.md)): **the model
+> Kickoff: [`session-186-kickoff`](archive/session-186-kickoff.md). The shape is the user's (S185, [`mapkit-step0`](mapkit-step0.md)): **the model
 > plans from the list, the harness fetches the detail.** Arm `agentic-mapkit` = the S175 bench control + `agenticDay` + `agenticList`.
 > Code: `shared/.../game/ListDay.kt`, `tools/fm-writer` (`harness` requests, `tools: "none"`). **Built, tested, OFF; the user decides any merge.**
 

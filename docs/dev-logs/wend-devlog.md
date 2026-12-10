@@ -4131,3 +4131,31 @@ The user asked whether three stops was the problem. It isn't; the days that came
 asking one small model to both choose and research. So the next shape splits it: the model plans the day from the map's list alone, which is
 short and fits easily, and the program then fetches the detail for the three places it chose. The model chooses, the code fetches. That gets
 built next.
+
+## Session 186 — three stops off the top of the list
+
+The shape was decided last session: the model chooses, the code fetches. This session built it. The map hands over a list of real places
+near the pin with how far away each is; the model, with no way to look anything up, picks three, one of them somewhere to eat; then the
+program fetches a description of each from Wikipedia, or from the web if Wikipedia has nothing, and the same writer as always turns them into
+Pip's day. The distances stay with the planner. Pip never sees a number.
+
+Joining the map to Wikipedia was the first surprise. Apple calls the cathedral "Notre-Dame Cathedral"; Wikipedia calls it "Notre-Dame de
+Paris". Match on names and you miss the most famous building in the city. What the two agree on is where it is, so the program searches
+Wikipedia for the name and takes the first article that sits within a kilometre of the map's own pin for that place. A kilometre, because a
+restaurant called Au Vieux Paris searched its way to a garden on the other side of the Seine, three kilometres off.
+
+Then twelve fresh places, the new way and the current way side by side, the same weather and the same everything else. The new way played
+all twelve and never once sent Pip to the wrong town; the current way did it three times, reaching for something famous a few dozen
+kilometres out: a cave over the border from a small Hungarian town, a gorge forty minutes from Salzburg, a sand dune by the next port down
+from Swakopmund. Two separate readers, each shown the pairs with no labels, preferred the new way nine times out of twelve.
+
+It's a good result and it's not yet an explanation. Twenty-eight of the thirty-six stops were the map's top two sights and its top
+restaurant, so the planning step may be doing almost nothing a line of code wouldn't. The days are compact because the map only looks five
+kilometres out, not because anyone planned a route. Every flaw the readers found came in through the web searches, not Wikipedia: a street
+address recited word for word, a falafel shop described as being in the wrong city because the search found another branch, a council
+website's menu read out as if it were prose. And Apple's terms mean a website can't be built on its map data anyway.
+
+So the next question is sharper than "does it work": which part of it works? Next session runs four versions on one fresh set of places: the
+map with the model planning, the map with code simply taking the top three, the game's own open data cut to the same small radius and the
+same three stops, and the game as it is. If the open-data version holds up, the map was never the point, and the licensing problem
+disappears with it.

@@ -32,6 +32,7 @@ or building the web game live in CLAUDE.md. **The tuning-only memories** (11 fac
 - **A shared regex must clear three bars** — syntax, semantics, and the engine at production length; only the third needs a production-sized input (S111).
 - **A context-window error does not say which side filled it** — the elapsed time separates a length pre-check from a runaway (S112).
 - **A cap that answers in text is not a cap** — it tells the model to stop and does not stop it; handed 16 named places, the planner made 85 calls on one anchor and lost 5 of 12 to the window. Bound the session by its inputs (no tools), or end it (S185).
+- **Join two place sources by coordinates, not by name** — MapKit's *Notre-Dame Cathedral* is Wikipedia's *Notre-Dame de Paris* (0.0 km); a name join misses the most famous stop, and too wide a radius feeds a neighbour (*Au Vieux Paris* → *Jardin de Tivoli*, 2.9 km): bound the distance tight and keep a name word as a check (S186).
 - **A cost row that sums only the winner cannot see a retry** — the row existed to measure exactly that (S112).
 - **A threshold merging a tic with a runaway measures neither** — split the game-costing row out and read it as a shortlist (S113).
 - **A gate that cannot be satisfied serves its own reject** — the thin clue is the naming bar's fallback, shipped when the retry cannot beat it (S126).

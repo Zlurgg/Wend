@@ -2833,3 +2833,16 @@ Fortaleza 56, Mexico City 53, Poblet 23, and those five filled the 8,192-token w
 only while the input happened to give few targets. **A limit the model is asked to respect is an instruction, and an instruction is a
 lever, not a bound** (cf. *a request string is not the instrument*, S181). The fix taken (user): pass 1 gets the list and no tools, so the
 window holds only what the harness put in it.
+
+## S186 — join two place sources by coordinates, not by name ([`session-186`](../dev-logs/sessions/session-186-the-mapkit-arm.md))
+
+**Join two place sources by coordinates, not by name (S186).** The MapKit arm needed each planned stop's Wikipedia article. MapKit names the
+cathedral *Notre-Dame Cathedral*; the article is *Notre-Dame de Paris*, and no title within 2 km of it contains MapKit's name or is contained
+by it, so a name join would have fed the city's most famous stop nothing. Probed live on the S184 Paris list: a Wikipedia search on the
+MapKit name, keeping the first result whose coordinates sit near the stop's MapKit coordinates, found Notre-Dame, Tour Saint-Jacques and the
+Institut du monde arabe at 0–0.5 km. The same search for the restaurant *Au Vieux Paris* returned *Jardin de Tivoli, Paris* 2.9 km away, so a
+3 km bound would have fed a garden as a lunch stop; 1 km keeps the first three and drops it. The adversarial review then found the residual
+case geometry cannot see: a café beside a landmark shares the landmark's coordinates, so a hit must also share a word of the stop's own name
+(not a category word, and since the smoke run not a town word: *Paris* is in every *"…, Paris"* title). On the batch the Wikipedia path fed
+10 of 36 stops and none was flagged by either reader. The general form: two sources agree on where a thing is more reliably than on what it
+is called; bound the join tight and keep a name word as the check.

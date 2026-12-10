@@ -19,7 +19,7 @@
 > Native 842 · JVM 840 · generator 35 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-186-kickoff`](../../plans/session-186-kickoff.md): **build the MapKit arm OFF: plan from the list, harness fetches the detail.**
+> Next: [`session-186-kickoff`](../../plans/archive/session-186-kickoff.md): **build the MapKit arm OFF: plan from the list, harness fetches the detail.**
 
 ## Step 0 (raw in the ignored `docs/test-results/session-185/mapkit/`)
 

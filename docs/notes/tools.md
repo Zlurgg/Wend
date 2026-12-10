@@ -725,6 +725,13 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   chars): a list of short names outside a heading is dropped, and some sites refuse one client and serve another (Britannica: curl 403,
   URLSession 200). **The key is only in an interactive profile:** this harness's shell needs `source ~/.zshrc` before a web run, or every
   game ends `HARNESS FAULT — TAVILY_API_KEY not set` (by design: never text to the model).
+- **S186 — a `harness` request makes ONE recorded fetch and no generation** (the MapKit arm): `mapkit_reverse`, `mapkit_search` (region-bounded),
+  `wiki_search` (search results with coordinates + intro), `web_search` (Tavily); the answer is a call record like a planner tool call. Pass 1
+  takes `"tools": "none"`. **Wrong about:** MapKit throttles per EXECUTABLE (~50/min, S185), and only `placemarkNotFound` is "no results":
+  any other MapKit error is a HARNESS FAULT, so an offline host stops the batch rather than planning from an empty list. A binary older than
+  S186 answers a harness line as a bad writer request; the generator reads that as a fault. Coordinates in `arguments` print at full double
+  precision (`48.853000000000002`), cosmetic. **Web snippets carry Markdown marks, hashtags, site chrome and addresses**: the Kotlin side
+  strips marks and hashtags only, so chrome and addresses still reach the feed (S186 carried).
 
 ### `wend-gen` (`generator/`) — the host generator, Apple writing (S139)
 - **Answers:** a batch of whole games from the real `buildGameSession` wiring on the `DEFAULT` arm.
