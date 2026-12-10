@@ -1108,7 +1108,8 @@ fun buildItineraryUserMessage(
         // listing's line exactly as the control renders one; the plan rides beneath it as a sub-line.
         plannedStops.forEach {
             appendLine("- ${renderListingLine(it.listing)}")
-            appendLine("    · $PLANNED_WHAT_PREFIX_FEED${it.what}")
+            // S186 — a blank plan feeds no plan line (the MapKit arm drops a `what` whose every sentence carried a figure).
+            if (it.what.isNotBlank()) appendLine("    · $PLANNED_WHAT_PREFIX_FEED${it.what}")
             it.foundOut?.let { notes -> appendLine("    · ${uk.co.zlurgg.game.FOUND_OUT_PREFIX}$notes") }
         }
     }

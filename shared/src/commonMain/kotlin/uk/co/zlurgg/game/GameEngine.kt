@@ -70,6 +70,8 @@ fun buildGameSession(
     stopResearcher: StopResearcher? = null,
     /** S182 — pass 1 replayed from a paired batch's records, by anchor label; null plans live. */
     planReplay: ((String) -> AgenticRecord?)? = null,
+    /** S186 — the MapKit arm's fetches ([ArmRails.agenticList]); null everywhere else. */
+    placeHarness: PlaceHarness? = null,
 ): GameSession {
     val wikivoyage = WikivoyageClient()
     // S112 — the menu ceiling is an arm's knob, defaulting to `DEFAULT_MAX_MENU_LINES`. It is passed
@@ -111,6 +113,7 @@ fun buildGameSession(
         dayPlanner = dayPlanner,
         stopResearcher = stopResearcher,
         planReplay = planReplay,
+        placeHarness = placeHarness,
     )
 }
 
@@ -504,6 +507,9 @@ fun armRailsNamed(name: String?): ArmRails? = when (name?.lowercase()) {
     // S182 — the research pass on the agentic arm, derived from it so the two differ by the switch alone (S111 → S125).
     // Built, tested, OFF. Paired with `agentic-day` by replaying that batch's pass 1 (`wend-gen --replay-plans`).
     "agentic-day-research" -> appleBenchControl().copy(agenticDay = true, agenticResearch = true)
+    // S186 — the MapKit arm: the control with pass 1 planning from a MapKit list, no tools, and the harness fetching the
+    // stops' detail. Derived from the control so pass 2 cannot drift (S111 → S125). Built, tested, OFF.
+    "agentic-mapkit" -> appleBenchControl().copy(agenticDay = true, agenticList = true)
     // S176 — the stock-close arms: `APPLE_DEFAULT`, bench-seeded (so they pair with the control above), with only the
     // close changed. Derived from the default so they cannot drift from what the app plays (S111 → S125).
     // Built, tested, OFF (`docs/plans/session-176-stock-close.md`).

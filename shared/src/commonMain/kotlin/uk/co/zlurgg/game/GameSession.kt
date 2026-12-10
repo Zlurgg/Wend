@@ -1103,6 +1103,8 @@ class GameSession(
      * through the planner so the research arm runs on the no-research arm's exact plan. Null plans live.
      */
     private val planReplay: ((String) -> AgenticRecord?)? = null,
+    /** S186 — the MapKit arm's fetches ([ArmRails.agenticList], `ListDay.kt`); null on every other arm. */
+    private val placeHarness: PlaceHarness? = null,
 ) {
     /**
      * S128 — **the arm this session is actually running**, for a front-end that wants to say so.
@@ -4295,7 +4297,12 @@ class GameSession(
         // pin split and the angle (chosen from what the GAME fetched, so the task line matches the control's). From here
         // only the feed changes: pass 1's stops replace the menu and the pins, and every gate below judges what pass 2
         // was fed. The clue stage keeps the game's own menu and pins ([OpenerInfo] below is unchanged).
-        val agentic = if (armRails.agenticDay) planTheDay(anchor, coord, ctx) else null
+        val agentic = when {
+            !armRails.agenticDay -> null
+            // S186 — the MapKit arm: the list, pass 1 with no tools, the stops' detail (`ListDay.kt`).
+            armRails.agenticList -> planFromTheList(anchor, coord, ctx)
+            else -> planTheDay(anchor, coord, ctx)
+        }
         lastAgentic = agentic
         val plannedStops = agentic?.fedStops()
         val fedMenu = plannedStops?.map { it.listing } ?: stops
@@ -4718,6 +4725,31 @@ class GameSession(
         if (record.plan.isNullOrEmpty()) throw PlannerFailure(record)
         if (!armRails.agenticResearch) return record
         return researchTheDay(record, researchTown(locality, label))
+    }
+
+    /**
+     * S186 — **the MapKit arm's pass 1** (`ListDay.kt`): the list from the jittered pin, pass 1 with no tools, then each stop's
+     * detail. Seeded as [planTheDay] seeds, so a re-run of the anchor plans the same way. No research, no replay.
+     */
+    private suspend fun planFromTheList(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
+        _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
+        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.label) else Random.nextInt(0, 900_000)
+        val localDate = ctx.live?.localDate
+        fun lost(error: String) = PlannerFailure(
+            AgenticRecord(PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = seed), emptyList(), error = error),
+        )
+        val harness = placeHarness ?: throw lost("$HARNESS_FAULT — no place harness wired")
+        val planner = dayPlanner ?: throw lost("$HARNESS_FAULT — no day planner wired")
+        if (planReplay != null) throw lost("$HARNESS_FAULT — the MapKit arm has no plan replay")
+        val record = planFromList(coord.lat, coord.lng, localDate, seed, harness, planner)
+        val l = record.list
+        Log.i(
+            TAG,
+            "List plan for ${anchor.label}: ${l?.sights?.size} sights + ${l?.eats?.size} eats" +
+                (if (l?.widened.isNullOrEmpty()) "" else " (widened ${l?.widened})") + " → " +
+                (l?.stops?.joinToString(" · ") { "${it.name} [${it.slot?.let { s -> "${s.block}${s.position}" } ?: "OFF-LIST"}, ${it.source ?: "no detail"}]" }),
+        )
+        return record
     }
 
     /**

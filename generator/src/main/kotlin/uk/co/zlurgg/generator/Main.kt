@@ -69,6 +69,8 @@ internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     require(agentic || ceiling == null) { "--credit-ceiling is only for an agentic arm" }
     val replay = flags["--replay-plans"]?.let(::File)
     require(replay == null || agentic) { "--replay-plans is only for an agentic arm" }
+    // S186 — the MapKit arm plans with no tools, so there is no pass-1 transcript to replay.
+    require(replay == null || !armRailsFor(ModelRoute.APPLE, arm)!!.agenticList) { "--replay-plans is not for the MapKit arm" }
     // Paired means the same anchors: a replay on a fresh draw would find no record for any of them.
     require(replay == null || anchors != null) { "--replay-plans needs --anchors (the paired batch's list)" }
     Options(
@@ -210,7 +212,9 @@ private fun generate(options: Options): Int {
     }
     println("writer: ${narrator.modelName} — ${narrator.backend}")
     println("arm: ${options.arm ?: "default"}")
-    if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer); credit ceiling ${options.creditCeiling}")
+    if (rails.agenticDay && rails.agenticList) {
+        println("planner: MapKit list (10 sights + 6 eats), tools none; detail Wikipedia then web; credit ceiling ${options.creditCeiling}")
+    } else if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer); credit ceiling ${options.creditCeiling}")
     if (rails.agenticResearch) println("research: one session per stop, web_search + fetch, cap 8")
     if (plans != null) println("pass 1: REPLAYED from ${options.replayPlans} (${plans.size} recorded plans)")
     println("git_commit: $commit")
@@ -221,6 +225,7 @@ private fun generate(options: Options): Int {
         dayPlanner = narrator.takeIf { rails.agenticDay },
         stopResearcher = narrator.takeIf { rails.agenticDay && rails.agenticResearch },
         planReplay = plans?.let { p -> { label: String -> p[label] } },
+        placeHarness = narrator.takeIf { rails.agenticDay && rails.agenticList },
     )
 
     if (options.anchors != null) {

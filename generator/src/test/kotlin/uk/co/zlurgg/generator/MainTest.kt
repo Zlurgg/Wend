@@ -62,6 +62,13 @@ class MainTest {
         assertTrue(parseOptions(base + arrayOf("--anchors", "a.json", "--replay-plans", "recs")).isFailure)
     }
 
+    @Test
+    fun `the MapKit arm takes a ceiling and refuses a plan replay`() {
+        val mapkit = base + arrayOf("--anchors", "a.json", "--arm", "agentic-mapkit", "--credit-ceiling", "30")
+        assertEquals(30, parseOptions(mapkit).getOrThrow().creditCeiling)
+        assertTrue(parseOptions(mapkit + arrayOf("--replay-plans", "recs")).isFailure, "no tools, no transcript to replay")
+    }
+
     private fun gameRecord(label: String, agentic: Boolean = true) =
         """{"anchor_label":"$label","opener_cell":{"agentic":""" +
             (if (agentic) """{"request":{"lat":1.0,"lng":2.0,"local_date":null,"where_text":"W","weather_text":null,"user":"u","seed":7},""" +

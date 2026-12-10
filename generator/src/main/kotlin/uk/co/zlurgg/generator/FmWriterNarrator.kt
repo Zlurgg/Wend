@@ -20,6 +20,9 @@ import kotlinx.serialization.json.put
 import uk.co.zlurgg.game.ArmRails
 import uk.co.zlurgg.game.DayPlanner
 import uk.co.zlurgg.game.HARNESS_FAULT
+import uk.co.zlurgg.game.HarnessOutcome
+import uk.co.zlurgg.game.HarnessRequest
+import uk.co.zlurgg.game.PlaceHarness
 import uk.co.zlurgg.game.PlannedStop
 import uk.co.zlurgg.game.PlannerOutcome
 import uk.co.zlurgg.game.PlannerRequest
@@ -52,7 +55,7 @@ class FmWriterNarrator(
      * (1 of 64 S181 plans ran 64 calls past it), so the overrun is not bounded by the cap. Set the ceiling with headroom.
      */
     creditCeiling: Int? = null,
-) : PlaceNarrator, DayPlanner, StopResearcher {
+) : PlaceNarrator, DayPlanner, StopResearcher, PlaceHarness {
 
     private val meter = CreditMeter(creditCeiling)
 
@@ -137,6 +140,18 @@ class FmWriterNarrator(
         return outcome
     }
 
+    /**
+     * S186 — **one harness call** (the MapKit arm, `ListDay.kt`): a fetch with no generation. A `web_search` checks the batch's
+     * credit ceiling first, as pass 1 and research do; MapKit and Wikipedia spend none.
+     */
+    override suspend fun call(request: HarnessRequest): HarnessOutcome {
+        if (request.call == "web_search") {
+            meter.fault()?.let { return HarnessOutcome(PlannerToolCall(request.call, "{}", ""), it) }
+        }
+        val req = buildJsonObject { put("harness", PlannerJson.encodeToJsonElement(HarnessRequest.serializer(), request)) }
+        return harnessOutcome(call(req)).also { o -> meter.add(o.call.credits ?: 0) }
+    }
+
     private suspend fun generate(system: String, user: String, seed: Int, maxTokens: Int): NarratorResult =
         call(request(system, user, seed, maxTokens)).let { resp ->
             val ms = resp["duration_ms"]!!.jsonPrimitive.long
@@ -151,7 +166,19 @@ class FmWriterNarrator(
     fun close() { toWriter.close(); process.waitFor() }
 }
 
-private val PlannerJson = Json { ignoreUnknownKeys = true }
+private val PlannerJson = Json { ignoreUnknownKeys = true; explicitNulls = false }
+
+/**
+ * S186 — an `fm-writer` harness response as a [HarnessOutcome]: the call verbatim, and its HARNESS FAULT (`error`) if any. A
+ * response with no `harness` object came from a binary older than S186, which read the line as a bad writer request: a
+ * HARNESS FAULT, so the batch stops rather than planning from an empty list.
+ */
+internal fun harnessOutcome(resp: JsonObject): HarnessOutcome {
+    val error = (resp["error"] as? kotlinx.serialization.json.JsonPrimitive)?.contentOrNull
+    val h = resp["harness"] as? JsonObject
+        ?: return HarnessOutcome(PlannerToolCall("?", "{}", ""), "$HARNESS_FAULT — fm-writer answered no harness call (${error ?: "a binary older than S186"})")
+    return HarnessOutcome(PlannerJson.decodeFromJsonElement(PlannerToolCall.serializer(), h), error)
+}
 
 /**
  * S182 — the batch's search-credit ceiling as a meter: [fault] is checked BEFORE each planner or research call, so once

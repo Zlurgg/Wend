@@ -576,6 +576,8 @@ data class AgenticRecord(
     val hits: HitCount? = null,
     /** S183 — the research sessions' hit counters summed; null without research. */
     @SerialName("research_hits") val researchHits: HitCount? = null,
+    /** S186 — the MapKit arm's list, its calls and each stop's detail ([ArmRails.agenticList]); null on every other arm. */
+    val list: ListRecord? = null,
 ) {
     /** A search key or quota failure: the batch stops, and the game is never read as the model failing (§1b). */
     val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
@@ -733,7 +735,7 @@ internal fun fromNamingSentence(text: String, name: String): String {
 }
 
 /** The text in sentences: [rungSentences]' terminated spans, plus an unterminated tail kept WHOLE (a cut snippet). */
-private fun sentencesOf(text: String): List<String> {
+internal fun sentencesOf(text: String): List<String> {
     // [rungSentences] returns only the LAST WORD of an unterminated tail (its `\S+$` quirk), so the terminated spans are
     // taken from it and the tail is cut from the text here. S179 review: a snippet cut with "…" fed `fort.museum…`, and
     // an unpunctuated list item fed only its last word, another town's name.

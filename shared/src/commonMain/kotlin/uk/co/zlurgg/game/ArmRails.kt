@@ -514,6 +514,12 @@ data class ArmRails(
      * without [agenticDay]; needs a [StopResearcher] wired into the session. Built, tested, left OFF.
      */
     @SerialName("agentic_research") val agenticResearch: Boolean = false,
+    /**
+     * S186 — **the MapKit arm** (`session-186-kickoff`, `ListDay.kt`): pass 1 plans from a MapKit list with no tools, and the
+     * harness fetches each chosen stop's detail (Wikipedia near the stop, then the web). Inert without [agenticDay]; needs a
+     * [PlaceHarness] wired into the session. Built, tested, left OFF.
+     */
+    @SerialName("agentic_list") val agenticList: Boolean = false,
 ) {
     /**
      * The tokens that make this arm DIFFERENT from a plain run of its opener rail — the switches and
@@ -553,6 +559,7 @@ data class ArmRails(
             if (feedOrder) add("feedorder")
             if (agenticDay) add("agentic")
             if (agenticDay && agenticResearch) add("research")
+            if (agenticDay && agenticList) add("mapkit")
         }
 
     /**

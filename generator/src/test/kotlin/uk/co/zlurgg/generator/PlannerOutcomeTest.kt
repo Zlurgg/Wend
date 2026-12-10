@@ -134,4 +134,30 @@ class PlannerOutcomeTest {
             assertTrue(o.error!!.startsWith(HARNESS_FAULT), o.error)
         }
     }
+
+    // ── S186: harness calls ──────────────────────────────────────────────────────────────────────
+
+    @Test
+    fun `a harness response is the call verbatim and its fault`() {
+        val ok = harnessOutcome(
+            Json.parseToJsonElement(
+                """{"id":null,"harness":{"name":"mapkit_search","arguments":"{\"query\":\"restaurant\"}","output":"{\"items\":[]}","ms":300},"duration_ms":300}""",
+            ).jsonObject,
+        )
+        assertEquals(PlannerToolCall("mapkit_search", """{"query":"restaurant"}""", """{"items":[]}""", ms = 300), ok.call)
+        assertNull(ok.fault)
+        val throttled = harnessOutcome(
+            Json.parseToJsonElement(
+                """{"harness":{"name":"mapkit_search","arguments":"{}","output":""},"error":"HARNESS FAULT — MapKit throttled (search): x","duration_ms":1}""",
+            ).jsonObject,
+        )
+        assertEquals("HARNESS FAULT — MapKit throttled (search): x", throttled.fault)
+    }
+
+    @Test
+    fun `a binary older than S186 answers no harness call and that is a harness fault`() {
+        val old = harnessOutcome(Json.parseToJsonElement("""{"id":null,"error":"BAD REQUEST — not a request object","duration_ms":0}""").jsonObject)
+        assertTrue(old.fault!!.startsWith(HARNESS_FAULT), old.fault)
+        assertTrue(old.fault!!.contains("BAD REQUEST"))
+    }
 }

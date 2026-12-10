@@ -1,5 +1,6 @@
 import Foundation
 import FoundationModels
+import MapKit
 
 /// S137 — F5 of `web-generator-kmp`: **Apple's writer as a host process.** The JVM generator's writer
 /// seam is `(system, user, seed) → text`; this is the Apple side of it.
@@ -485,6 +486,43 @@ struct HarnessFault: Error, CustomStringConvertible { let description: String }
 
 let TAVILY_KEY = ProcessInfo.processInfo.environment["TAVILY_API_KEY"]
 
+/// S186 — one Tavily search, shared by `WebSearchTool` and the harness's `web_search` call (the MapKit arm's detail
+/// fallback). Returns the text the tool hands back, the credits spent, and a HARNESS FAULT (key, quota, auth, 429) when
+/// there is one: never text the model reads.
+func tavilySearch(_ query: String, snippetChars: Int) async -> (text: String, credits: Int?, fault: String?) {
+    guard let key = TAVILY_KEY, !key.isEmpty else { return ("HARNESS FAULT — no search key", nil, "TAVILY_API_KEY not set") }
+    var r = URLRequest(url: URL(string: "https://api.tavily.com/search")!)
+    r.httpMethod = "POST"; r.timeoutInterval = 30
+    r.setValue("application/json", forHTTPHeaderField: "Content-Type")
+    r.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
+    r.setValue(PLANNER_UA, forHTTPHeaderField: "User-Agent")
+    // Basic depth only (1 credit); never `advanced` or `auto_parameters`, which can spend 2.
+    let body: [String: Any] = ["query": query, "search_depth": "basic", "max_results": 5,
+                               "include_answer": false, "include_raw_content": false, "include_usage": true]
+    r.httpBody = try? JSONSerialization.data(withJSONObject: body)
+    guard let (d, resp) = try? await URLSession.shared.data(for: r) else {
+        return ("The search failed. Try again or try something else.", nil, nil)
+    }
+    let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
+    // S182 — 429 joins them (plan §1f): Tavily's rate limit is the harness's, never text the model reads.
+    if [401, 403, 429, 432, 433].contains(code) {
+        return ("HARNESS FAULT — search HTTP \(code)", nil, "search HTTP \(code): \(String(decoding: d.prefix(300), as: UTF8.self))")
+    }
+    guard code == 200, let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else {
+        return ("The search failed. Try again or try something else.", nil, nil)
+    }
+    let credits = (j["usage"] as? [String: Any])?["credits"] as? Int
+    let hits = (j["results"] as? [[String: Any]]) ?? []
+    if hits.isEmpty { return ("Nothing found.", credits, nil) }
+    let lines = hits.map { h -> String in
+        let snip = plainText((h["content"] as? String) ?? "")
+            .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+        let cut = snip.count > snippetChars ? String(snip.prefix(snippetChars)) + "…" : snip
+        return "- \(h["title"] as? String ?? "?")\n  \(h["url"] as? String ?? "")\n  \(cut)"
+    }
+    return (lines.joined(separator: "\n"), credits, nil)
+}
+
 struct WebSearchTool: Tool {
     let name = "web_search"
     let description = "Searches the web. Returns up to 5 results, each with its title, address and a short snippet."
@@ -493,40 +531,9 @@ struct WebSearchTool: Tool {
     let snippetChars: Int
     func call(arguments: Arguments) async throws -> String {
         let out = await rec.runCounted(name, argsJSON(arguments)) {
-            guard let key = TAVILY_KEY, !key.isEmpty else {
-                rec.setFault("TAVILY_API_KEY not set"); return ("HARNESS FAULT — no search key", nil)
-            }
-            var r = URLRequest(url: URL(string: "https://api.tavily.com/search")!)
-            r.httpMethod = "POST"; r.timeoutInterval = 30
-            r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            r.setValue("Bearer \(key)", forHTTPHeaderField: "Authorization")
-            r.setValue(PLANNER_UA, forHTTPHeaderField: "User-Agent")
-            // Basic depth only (1 credit); never `advanced` or `auto_parameters`, which can spend 2.
-            let body: [String: Any] = ["query": arguments.query, "search_depth": "basic", "max_results": 5,
-                                       "include_answer": false, "include_raw_content": false, "include_usage": true]
-            r.httpBody = try? JSONSerialization.data(withJSONObject: body)
-            guard let (d, resp) = try? await URLSession.shared.data(for: r) else {
-                return ("The search failed. Try again or try something else.", nil)
-            }
-            let code = (resp as? HTTPURLResponse)?.statusCode ?? 0
-            // S182 — 429 joins them (plan §1f): Tavily's rate limit is the harness's, never text the model reads.
-            if [401, 403, 429, 432, 433].contains(code) {
-                rec.setFault("search HTTP \(code): \(String(decoding: d.prefix(300), as: UTF8.self))")
-                return ("HARNESS FAULT — search HTTP \(code)", nil)
-            }
-            guard code == 200, let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else {
-                return ("The search failed. Try again or try something else.", nil)
-            }
-            let credits = (j["usage"] as? [String: Any])?["credits"] as? Int
-            let hits = (j["results"] as? [[String: Any]]) ?? []
-            if hits.isEmpty { return ("Nothing found.", credits) }
-            let lines = hits.map { h -> String in
-                let snip = plainText((h["content"] as? String) ?? "")
-                    .replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
-                let cut = snip.count > snippetChars ? String(snip.prefix(snippetChars)) + "…" : snip
-                return "- \(h["title"] as? String ?? "?")\n  \(h["url"] as? String ?? "")\n  \(cut)"
-            }
-            return (lines.joined(separator: "\n"), credits)
+            let (text, credits, fault) = await tavilySearch(arguments.query, snippetChars: snippetChars)
+            if let f = fault { rec.setFault(f) }
+            return (text, credits)
         }
         if let f = rec.fault { throw HarnessFault(description: f) }
         return out
@@ -653,6 +660,10 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     case "web":
         tools = [WebSearchTool(rec: rec, snippetChars: p.snippet_chars ?? 300), FetchTool(rec: rec, chars: p.read_chars),
                  WhereTool(rec: rec, text: p.where_text), WeatherTool(rec: rec, text: p.weather_text)]
+    // S186 — the MapKit arm's pass 1: the list is in the user line, and there is nothing to look up (a cap that answers
+    // in text is not a cap, S185).
+    case "none":
+        tools = []
     case "wiki":
         tools = [SearchTool(rec: rec),
                  p.read_sections == true ? SectionReadTool(rec: rec, chars: p.read_chars) as any Tool : ReadTool(rec: rec, chars: p.read_chars),
@@ -686,6 +697,136 @@ func plan(_ r: Request, _ p: PlannerConfig, _ opts: GenerationOptions, _ t0: Dat
     }
 }
 
+// MARK: - S186 — HARNESS calls: one fetch, recorded, no model (the MapKit arm, `session-186-kickoff`)
+
+/// A request with `harness` makes ONE call and no generation: the MapKit arm's pre-fetch (reverse geocode, region-bounded
+/// search) and its per-stop detail (Wikipedia near the stop, then the web). The caller (Kotlin) decides which calls to make
+/// and owns every number; this side only fetches. The answer is a call record shaped like a planner tool call, so the
+/// game keeps it verbatim. A MapKit throttle or a search-key failure is a HARNESS FAULT, never text to the model.
+///   {"id":…, "harness": {"call": "mapkit_reverse" | "mapkit_search" | "wiki_search" | "web_search",
+///                        "lat":…, "lng":…, "radius_m":…, "query":"…", "limit":…, "snippet_chars":…}}
+///   → {"id":…, "harness": {"name":…, "arguments":"<sorted-key JSON>", "output":"…", "ms":…, "credits":…}, "error": "HARNESS FAULT — …"?}
+struct HarnessEnvelope: Decodable {
+    let id: String?
+    let harness: HarnessCall?
+}
+
+struct HarnessCall: Decodable {
+    let call: String
+    let lat: Double?
+    let lng: Double?
+    let radius_m: Double?
+    let query: String?
+    let limit: Int?
+    let snippet_chars: Int?
+}
+
+struct HarnessResponse: Encodable {
+    let id: String?
+    let harness: ToolCall
+    var error: String? = nil
+    let duration_ms: Int64
+}
+
+func canonical(_ d: [String: Any]) -> String {
+    String(decoding: try! JSONSerialization.data(withJSONObject: d, options: [.sortedKeys, .withoutEscapingSlashes]), as: UTF8.self)
+}
+
+/// MapKit's throttle (S185: 50 calls a rolling minute per executable) arrives as `MKError.loadingThrottled` or as
+/// `GEOErrorDomain` −3; either is the harness's limit, never an empty result.
+func isThrottle(_ e: Error) -> Bool {
+    let n = e as NSError
+    if n.domain == MKError.errorDomain, n.code == Int(MKError.Code.loadingThrottled.rawValue) { return true }
+    return n.domain == "GEOErrorDomain" && n.code == -3
+}
+
+/// A MapKit item as data: the caller computes every distance and direction from the coordinates.
+/// S186 review — MapKit's "nothing here" (`placemarkNotFound`) is an empty answer; every other error (offline, a server
+/// failure) is the harness's, so it is a HARNESS FAULT and never an empty list the model plans around.
+func isNoResult(_ e: Error) -> Bool {
+    let n = e as NSError
+    return n.domain == MKError.errorDomain && n.code == Int(MKError.Code.placemarkNotFound.rawValue)
+}
+
+func mapItemJSON(_ m: MKMapItem) -> [String: Any] {
+    let c = m.location.coordinate
+    return ["name": m.name ?? "", "category": m.pointOfInterestCategory?.rawValue.replacingOccurrences(of: "MKPOICategory", with: "") ?? "",
+            "lat": c.latitude, "lng": c.longitude, "city": m.addressRepresentations?.cityWithContext ?? ""]
+}
+
+func harness(_ id: String?, _ h: HarnessCall) async -> HarnessResponse {
+    let t0 = Date()
+    func ms() -> Int64 { Int64(Date().timeIntervalSince(t0) * 1000) }
+    var args: [String: Any] = [:]
+    for (k, v) in [("lat", h.lat as Any?), ("lng", h.lng), ("radius_m", h.radius_m), ("query", h.query),
+                   ("limit", h.limit), ("snippet_chars", h.snippet_chars)] { if let v { args[k] = v } }
+    let arguments = canonical(args)
+    func done(_ output: String, credits: Int? = nil, fault: String? = nil) -> HarnessResponse {
+        FileHandle.standardError.write(Data("  > harness \(h.call)\(arguments)\(fault.map { " FAULT \($0)" } ?? "") — \(output.count) chars\n".utf8))
+        return HarnessResponse(id: id, harness: ToolCall(name: h.call, arguments: arguments, output: output, ms: ms(), credits: credits),
+                               error: fault.map { "HARNESS FAULT — \($0)" }, duration_ms: ms())
+    }
+    switch h.call {
+    case "mapkit_reverse":
+        guard let lat = h.lat, let lng = h.lng,
+              let req = MKReverseGeocodingRequest(location: CLLocation(latitude: lat, longitude: lng)) else {
+            return done("", fault: "mapkit_reverse needs lat and lng")
+        }
+        do {
+            guard let m = try await req.mapItems.first else { return done("{}") }
+            return done(canonical(["name": m.name ?? "", "short": m.address?.shortAddress ?? "", "full": m.address?.fullAddress ?? "",
+                                   "city": m.addressRepresentations?.cityWithContext ?? ""]))
+        } catch {
+            if isThrottle(error) { return done("", fault: "MapKit throttled (reverse): \(error)") }
+            if !isNoResult(error) { return done("", fault: "MapKit reverse failed: \(error)") }
+            return done(canonical(["error": "\(error)"]))
+        }
+    case "mapkit_search":
+        guard let lat = h.lat, let lng = h.lng, let r = h.radius_m, let q = h.query else {
+            return done("", fault: "mapkit_search needs lat, lng, radius_m and query")
+        }
+        let req = MKLocalSearch.Request()
+        req.naturalLanguageQuery = q
+        req.region = MKCoordinateRegion(center: CLLocationCoordinate2D(latitude: lat, longitude: lng), latitudinalMeters: r * 2, longitudinalMeters: r * 2)
+        // S185: `.required` is what bounds the results to the region (S184's wrong towns cannot come back).
+        req.regionPriority = .required
+        do {
+            let resp = try await MKLocalSearch(request: req).start()
+            return done(canonical(["items": resp.mapItems.map(mapItemJSON)]))
+        } catch {
+            if isThrottle(error) { return done("", fault: "MapKit throttled (search): \(error)") }
+            if !isNoResult(error) { return done("", fault: "MapKit search failed: \(error)") }
+            // No results is MKError.placemarkNotFound: an empty list, recorded with its error, never a fault.
+            return done(canonical(["items": [Any](), "error": "\(error)"]))
+        }
+    case "wiki_search":
+        // S186 — the stop's Wikipedia article: a search on its name, each result with its coordinates and lead section
+        // (what main's near-pins feed: exintro + explaintext). The CALLER picks the result, by distance from the stop's
+        // own MapKit coordinates: MapKit says "Notre-Dame Cathedral", the article is "Notre-Dame de Paris".
+        guard let q = h.query, let limit = h.limit else { return done("", fault: "wiki_search needs query and limit") }
+        guard let j = await getJSON(wikiAPI("wikipedia", ["action": "query", "generator": "search", "gsrsearch": q, "gsrlimit": "\(limit)",
+                                                           "prop": "coordinates|extracts", "colimit": "max", "exintro": "1",
+                                                           "explaintext": "1", "exlimit": "max", "redirects": "1"])) else {
+            return done(canonical(["error": "the lookup failed"]))
+        }
+        let pages = ((j["query"] as? [String: Any])?["pages"] as? [[String: Any]]) ?? []
+        let rows: [[String: Any]] = pages.sorted { ($0["index"] as? Int ?? 0) < ($1["index"] as? Int ?? 0) }.map { p in
+            var row: [String: Any] = ["index": p["index"] as? Int ?? 0, "title": p["title"] as? String ?? "",
+                                      "extract": (p["extract"] as? String ?? "").replacingOccurrences(of: "\\s+", with: " ", options: .regularExpression)
+                                          .trimmingCharacters(in: .whitespaces)]
+            if let c = (p["coordinates"] as? [[String: Any]])?.first { row["lat"] = c["lat"]; row["lng"] = c["lon"] }
+            return row
+        }
+        return done(canonical(["pages": rows]))
+    case "web_search":
+        guard let q = h.query, let chars = h.snippet_chars else { return done("", fault: "web_search needs query and snippet_chars") }
+        let (text, credits, fault) = await tavilySearch(q, snippetChars: chars)
+        return done(text, credits: credits, fault: fault)
+    default:
+        return done("", fault: "unknown harness call '\(h.call)'")
+    }
+}
+
 func emit<T: Encodable>(_ v: T) {
     let enc = JSONEncoder()
     enc.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
@@ -713,6 +854,10 @@ struct FMWriter {
         FileHandle.standardError.write(Data("fm-writer: ready — macOS \(os)\n".utf8))
         while let line = readLine(strippingNewline: true) {
             if line.trimmingCharacters(in: .whitespaces).isEmpty { continue }
+            // S186 — a harness call makes one fetch and no generation.
+            if let env = try? JSONDecoder().decode(HarnessEnvelope.self, from: Data(line.utf8)), let h = env.harness {
+                emit(await harness(env.id, h)); continue
+            }
             guard let req = try? JSONDecoder().decode(Request.self, from: Data(line.utf8)) else {
                 emit(Response(id: nil, error: "BAD REQUEST — not a request object", duration_ms: 0)); continue
             }
