@@ -5,7 +5,7 @@
 >
 > **Done:** the MapKit arm built OFF (`agentic-mapkit`, code `6e4357a`); an adversarial review (four fixes); a two-anchor smoke run twice;
 > the pre-registered paired n=12 against main; two blind subagent reads; the S187 kickoff (`efa8e57`). **35 Tavily credits** (smoke 3 + 3,
-> batch 26, the probe 0); the account not read. Not pushed.
+> batch 26, the probe 0); the account not read. Pushed (`cabc379`).
 >
 > **Tests:** `tools/test_totals.py` (shared, generator ran this session; `androidApp` and `game-rules` did not, untouched):
 > ```
