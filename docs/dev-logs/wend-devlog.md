@@ -4101,3 +4101,33 @@ afterwards as now. First job next session: find out whether MapKit can do that f
 
 Along the way the blind test itself needed fixing twice. Showing all three openers together gave the game away, because the two agentic ones
 share a plan and the odd one out was obviously the game's. Splitting it into two separate questions, one variable each, was the fix.
+
+## Session 185 — the map knows where things are
+
+Last session ended on a diagnosis: when the planner sent Pip somewhere eighty kilometres off, it wasn't because it didn't know the area, it
+was because it had no way to see where anything was. It got a pair of coordinates and a region name and searched the web from there. The
+idea for this session was to hand it what a phone already has: Apple's map data, the places around the pin and how far each one is.
+
+The first question was whether that's even possible from where the generator runs, a little command-line program on a Mac, not an app. It
+is, with no key, no account and no setup. Ask for "things to do" inside five kilometres of the pin and you get back what a guidebook would
+lead with: Notre-Dame and Sainte-Chapelle in Paris, the Templo Mayor beside Mexico City's Zócalo, Pancho Villa's museum in Parral. And
+because the search is fenced to the area you give it, nothing from the next province can come back. The national park at Bromo needed a
+wider fence, fifteen kilometres, and then it found the crater and the sunrise viewpoint. Asked to name the pin, the map said "Bromo Tengger
+Semeru National Park", where the old lookup had said "East Java". The other way of asking for places, by category near a point, was useless:
+it lists whatever is closest, which in a city means an ATM and a translation agency.
+
+The costs were mostly good news. It's free. It throttles at about fifty requests a minute per program, and a game needs three or four. It
+doesn't know opening hours, it only gives public transport times in some countries, and in Armenia it gives no directions at all. And
+Apple's terms limit storing its map data, which matters for a website built from it. The user's call on that was the right one for an
+investigation: see if it works before worrying about who owns it.
+
+So we tried it: the same planner from last session, the same twelve places, the same random seeds, with the map's list added to its
+request. Where it came back with a plan, every stop was on the list and within about a kilometre. No wrong towns at all, against three of
+twelve before. But five of the twelve never came back. Handed sixteen named places, the model set about looking each one up on the web, and
+kept going: the limit on lookups only tells it to stop, it doesn't stop it. At Dunedin it made eighty-five calls, mostly fetching the same
+page over and over, until its memory for the conversation was full and the game was lost.
+
+The user asked whether three stops was the problem. It isn't; the days that came back were exactly what a day out should be. The problem is
+asking one small model to both choose and research. So the next shape splits it: the model plans the day from the map's list alone, which is
+short and fits easily, and the program then fetches the detail for the three places it chose. The model chooses, the code fetches. That gets
+built next.

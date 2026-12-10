@@ -39,6 +39,7 @@ kickoff marked NEXT is how this index went stale twice.
 
 | doc | what it holds |
 |---|---|
+| [`mapkit-step0`](mapkit-step0.md) | **2026-12-09 (S185).** MapKit as the place source: runs from a bare CLI, free, ~50 calls/min per executable, region-bounded search with the famous places first; no hours, transit ETA only in some regions, licensing open for the public demo. Yes for the bench arm. |
 | [`planner-feasibility`](planner-feasibility.md) | **2026-12-08 (S183, user).** Is there an app beside the game: a time-aware, doable day out from a pin, on device. The bar flips (invented stops fail), Tavily cannot ship (MapKit is the lead), "doable" is checkable by code. Re-opens after S185. |
 | [`session-roadmap`](session-roadmap.md) | the old main line (run store + backfill, its measured sizes and cadence decisions), the closed exploration branch, the bench/app break. **History, not order** (S134 banner). |
 | [`android-on-device-fork`](android-on-device-fork.md) | S125: why the Android platform model is untestable on an emulator, and the Device Streaming route to a real Pixel 9. |

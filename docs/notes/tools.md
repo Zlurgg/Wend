@@ -999,3 +999,14 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   **S184: it reads `plan-spike` JSONL only** — a game record (`game-*.json`, pretty-printed) throws at line 1. Wrap each record's
   `opener_cell.agentic` as `{"record": …, "locality": …, "label": …}` per line; with no `locality` every plan lands in *no town*, so
   only the totals mean anything.
+
+### `tools/mapkit-probe/` — what MapKit returns near a pin, and its throttle (S185)
+- **Build:** `swiftc -O -parse-as-library tools/mapkit-probe/mkprobe.swift -o <out>/mkprobe` (likewise `burst`, `recover`). No bundle,
+  entitlement or key. `mkprobe <label> <lat> <lng> [radius_m]` prints JSONL: reverse geocode, points of interest (filtered and all),
+  `MKLocalSearch` "things to do" and "restaurant", walk/drive/transit ETAs between the first two hits, a transit route.
+  `burst <anchors.tsv> <n>` fires n searches back to back; `recover` bursts to the throttle and times the recovery.
+- **Wrong about:** km and direction are from the PIN, computed here (Haversine), not MapKit's; `MKLocalSearch` caps at 25 per query, in
+  MapKit's relevance order. **The throttle is keyed on the executable:** after `burst` is throttled, `mkprobe` still runs clean, so a
+  probe under one binary name says nothing about another's budget, and a back-to-back run of the same binary inherits the last one's
+  refusals. About 50 calls a minute, rolling; undocumented by Apple, so re-measure on an OS update.
+

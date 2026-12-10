@@ -2824,3 +2824,12 @@ the same agentic text appeared in both parts, so text seen twice was agentic. **
 that differ only in research (truly blind; the shared plan is the control), read 2 the winner vs main, where the plan IS the variable and
 being identifiable by it is unavoidable, so the read is framed as which day makes the better game. The general form: before shuffling, list
 what each arm shares with each other arm; anything shared by a subset is a label.
+
+**A cap that answers in text is not a cap (S185).** `fm-writer`'s planner tools never throw (a throw fails the whole `respond`, S177 §2a), so
+the cap of 8 is a sentence: *"No more lookups today. Plan the day from what you have found."* S183 carried *"the cap is text"* as harmless,
+and with S184's input it was: the planner had little to chase and stopped on its own. S185 appended a MapKit list of 16 named places to the
+same request, same seeds, and the model looked up each one: Dunedin 85 calls (one page re-fetched ~70 times past the cap), Bromo 39,
+Fortaleza 56, Mexico City 53, Poblet 23, and those five filled the 8,192-token window and were lost (S184's pass 1 lost 0). The cap held
+only while the input happened to give few targets. **A limit the model is asked to respect is an instruction, and an instruction is a
+lever, not a bound** (cf. *a request string is not the instrument*, S181). The fix taken (user): pass 1 gets the list and no tools, so the
+window holds only what the harness put in it.
