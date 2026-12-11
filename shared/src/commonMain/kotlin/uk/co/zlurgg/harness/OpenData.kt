@@ -148,7 +148,11 @@ fun foodPlaces(elements: List<OsmElement>, lat: Double, lng: Double): List<FoodP
         .distinctBy { it.osmId to it.name }
         .sortedWith(compareBy<FoodPlace> { it.km }.thenBy { it.osmId })
 
-/** The arm's Overpass client: the food and settlement queries can take a minute in a big city, past the default 30 s. */
+/**
+ * The arm's Overpass client: the food and settlement queries can take a minute in a big city, past the default 30 s; and
+ * the public server answers *"at capacity"* (502) asking for exponential backoff (S187: the draw's first pin, three times
+ * in 9 s), so six attempts 5 → 80 s apart. A 429 that outlasts them is still the HARNESS FAULT that stops the batch.
+ */
 fun openDataOverpassClient(): OverpassClient = OverpassClient(
     HttpClient {
         install(ContentNegotiation) { json(Json { ignoreUnknownKeys = true; isLenient = true }) }
@@ -158,4 +162,6 @@ fun openDataOverpassClient(): OverpassClient = OverpassClient(
             socketTimeoutMillis = 120_000
         }
     },
+    attempts = 6,
+    backoffMs = { k -> 5_000L shl (k - 1) },
 )

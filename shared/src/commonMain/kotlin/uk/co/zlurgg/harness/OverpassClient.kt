@@ -139,6 +139,9 @@ class OverpassClient(
             socketTimeoutMillis = 30_000
         }
     },
+    /** S187 — attempts per query, and the wait before attempt k (k ≥ 1). The default is every prior caller's 3 at 3 s / 6 s. */
+    private val attempts: Int = 3,
+    private val backoffMs: (Int) -> Long = { k -> 3_000L * k },
 ) : AutoCloseable {
 
     data class Result(val query: String, val rawBody: String, val elements: List<OsmElement>)
@@ -171,14 +174,14 @@ class OverpassClient(
         var lastError: Throwable? = null
         // 3 attempts with backoff (0s, 3s, 6s). Overpass-api.de occasionally returns 504
         // when busy; transient retries clear it most of the time.
-        repeat(3) { attempt ->
+        repeat(attempts) { attempt ->
             try {
                 val (body, elements) = queryEndpoint(OVERPASS_ENDPOINT, query)
                 return Result(query, body, elements)
             } catch (t: Throwable) {
-                Log.w("Overpass", "attempt ${attempt + 1} failed: ${t.message}")
+                Log.w("Overpass", "attempt ${attempt + 1} failed: ${t.message?.take(80)}")
                 lastError = t
-                if (attempt < 2) delay(3_000L * (attempt + 1))
+                if (attempt < attempts - 1) delay(backoffMs(attempt + 1))
             }
         }
         throw IllegalStateException(

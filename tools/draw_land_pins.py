@@ -24,6 +24,7 @@ import os
 import random
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -65,10 +66,18 @@ def on_land(lat, lng, polys):
 
 
 def reverse(lat, lng, zoom):
-    time.sleep(COURTESY_S)
     q = urllib.parse.urlencode({"format": "jsonv2", "lat": lat, "lon": lng, "zoom": zoom, "accept-language": "en"})
     req = urllib.request.Request(f"https://nominatim.openstreetmap.org/reverse?{q}", headers={"User-Agent": UA})
-    return json.load(urllib.request.urlopen(req, timeout=15))
+    # S187 — a read TIMEOUT is retried (twice, 10 s apart): two draws in a row died on one and lost the partial. An HTTP error
+    # (a 429 above all) still raises: it is the harness's footprint, never something to retry through (S115).
+    for attempt in range(3):
+        time.sleep(COURTESY_S if attempt == 0 else 10)
+        try:
+            return json.load(urllib.request.urlopen(req, timeout=15))
+        except (TimeoutError, OSError) as e:
+            if isinstance(e, urllib.error.HTTPError) or attempt == 2:
+                raise
+            print(f"  timeout at {lat}, {lng} zoom {zoom}; retrying", file=sys.stderr)
 
 
 def resolved(resp):
