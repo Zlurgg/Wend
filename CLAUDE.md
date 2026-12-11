@@ -56,7 +56,7 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S187) — PULL THE MAPKIT WIN APART
+## Next session brief (S187) — THE MAPKIT LESSONS ON OPEN DATA, OFF THE WIKI (re-scoped by the user)
 
 **It is the `@`-import below and it is already loaded — [`session-187-kickoff`](docs/plans/session-187-kickoff.md).
 Do not restate it here.**

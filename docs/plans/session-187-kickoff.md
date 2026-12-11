@@ -1,69 +1,80 @@
-# S187 kickoff: pull the MapKit win apart: source, narrowing, or the planner? (branch `agentic-day`)
+# S187 kickoff: take the MapKit lessons to open data, and off the wiki (branch `agentic-day`)
 
-> Last session: S186 built the MapKit arm OFF and ran it paired with main ([`mapkit-arm`](mapkit-arm.md), code `6e4357a`). Records in the
-> ignored `docs/test-results/session-186/paired/`. **The user decides any merge.**
+> **Re-scoped by the user in S187's opening, before any build.** The four-arm split (A MapKit / B no planner / C tight wiki / main) is
+> dropped: it refines a question on the wiki's home ground, where agentic has not beaten main on stories (S184: about as good, readers leaned
+> main; S186: won on wrong town, but the user's partial read went to main 3 of 4). **The branch question is unchanged: does the agentic,
+> travel-researched day earn its place and make better games than the wiki alone?** Its likeliest place is where the wiki cannot go, so this
+> session tests it there. **The user decides any merge.**
 
-## Where S186 left it
+## What S186 taught that carries without MapKit
 
-- **The arm passed its pre-registered bar on a fresh n=12:** wrong-town vetoes **0/12** (main 3/12: Baradla Cave, Lammerklamm, Dune 7);
-  0 games lost; a figure in the opener 1/12 each; a food stop 12/12; 26 credits, pass 1 2–3 s.
-- **Blind reads (two fresh subagents, pairs, key unseen):** arm **9**, main 2 (1 tie) / main 3; they agree on 9 of 12. **The user's own
-  read of `blind-read.md` is still open**; do it before the new batch if it is going to count.
-- **But the batch moved three things at once:** the **source** (MapKit, 5 km, Apple's ranking), the **narrowing** (3 stops reach the writer,
-  against main's ~20), and the **detail** (a description fetched for those 3). **Position:** 28 of 36 stops were `see1`, `see2` or `eat1`,
-  so pass 1 may be adding nothing a line of code would not (S163/S169/S177).
-- **Every arm defect came through the web fallback** (19 of 36 descriptions): a recited street address (Penticton), a page for another
-  branch (*"in Bnei Brak"*, Tel Aviv), site menus fed as text. The Wikipedia path (10 of 36) was clean; 7 stops had no detail.
-- **Licensing (user, S186):** MapKit's terms bar storing the data and derived datasets, and the web game publishes stored stories. So MapKit
-  cannot be the web game's source; at play time in an iOS app it is the intended use.
+1. **A bounded list kills wrong town.** The planner has no sense of distance (S184); give it a list inside a tight radius, not an open search.
+2. **The harness fetches the detail, not the model** (S185 lost 5 of 12 to the window when the model looked things up).
+3. **Wikipedia joined by coordinates was clean; every defect came through the web fallback** (S186).
+4. **The planner mostly picked from the top** (28 of 36 stops `see1`/`see2`/`eat1`), so test position against the planner, not assume either.
+
+MapKit stays as the iOS arm's play-time candidate (verdict §e.6) and the S186 reference. **Nothing from it is used here.**
 
 ## The question
 
-**Which part of the win survives without MapKit, and does the planner earn its call?**
+**On any pin on land, can an open-data agentic day make a good game, and where it can be paired with main, is it better than the wiki?**
 
-## The batch: one fresh n=12, four arms, paired on one frozen context
+## The arm: `agentic-open` (built OFF, 0 credits)
 
-| arm | source | who picks the 3 | detail |
+- **List (open data only):** main's own near-pins, Wikidata's per-category query ranked by sitelinks with an enwiki article required
+  (`NearPin.kt`, so fame and detail come together), cut to the tight radius; plus **food from OSM** via `OverpassClient` (named `amenity`
+  restaurant/café/pub etc.). **OSM food has no fame order**, so the food slot is where a planner could earn its call.
+- **Pick:** two variants from one factory (S111), identical but for the picker: **`-planner`** (S186's pass 1, no tools) and **`-position`**
+  (code: two sights from the top of the ranked list + one food stop by a pre-registered rule).
+- **Detail:** Wikipedia only (the near-pin's own article), **no web**; a stop with no article is fed by name.
+- **Writer:** main's pass 2, unchanged, fed as the agentic arm feeds its stops. Clues: the game's own.
+- **`where()`** and the forecast as the agentic arm has them.
+
+## Decide before the build (each one goes in the pre-registration)
+
+1. **The answer on a free pin.** S181's townless pin planned the region's centre 150–250 km out. Proposed: reverse-geocode the pin to its
+   **nearest settlement**, centre the list on it, and make that settlement the answer; no settlement within a set distance ⇒ the pin is
+   **rejected and counted** (that is coverage data, not a failure to hide).
+2. **The radius.** S186 used 5 km; near-pins run at 15 km (`NEAR_PIN_RADIUS_KM`). Pick one for the list and say why (the veto: a stop far
+   enough that pinning it misses the answer).
+3. **The food rule for `-position`** (OSM has no ranking): e.g. nearest named place, or first with a `cuisine` tag. Written down before the draw.
+4. **The population band.** `draw_land_pins.py`'s band reads Nominatim's admin keys and was wrong 2 of 4 by eye (S181). Use the settlement's
+   own OSM `place=` (city / town / village / hamlet) instead, and record it per pin.
+5. **Overpass and WDQS courtesy:** n=24 pins at a few queries each is small; serial, logged, a 429 is a HARNESS FAULT (S115).
+
+## The batch: two halves, drawn, never picked
+
+| half | pins | arms | answers |
 |---|---|---|---|
-| **A** `agentic-mapkit` (S186, unchanged) | MapKit | pass 1, no tools | Wikipedia → web |
-| **B** no planner | the same MapKit list | code: `see1`, `see2`, `eat1` | as A |
-| **C** open data | main's own Wikivoyage listings + near-pins, cut to the same tight radius | code: main's own order, two sights + one eat | main's own descriptions |
-| **main** (`seeded-default-…-nofigure`) | as today | the writer | as today |
+| **Paired** | n=12 fresh anchors (`draw_anchors.py`), the arm run at the article's coordinate | `-planner`, `-position`, main | **better than the wiki?** |
+| **Coverage** | n=12 fresh land pins (`draw_land_pins.py`), no Wikivoyage article needed | `-planner`, `-position` | **can it make a game where the wiki cannot?** |
 
-- **A ≈ B ⇒** the planner adds nothing but cost; the two-pass style has not earned its place.
-- **C ≈ A ⇒** the win is *tight and narrowed*, MapKit is not needed, and the licensing question goes away (all of C's data is open).
-- **C well below A ⇒** MapKit's ranking is the part that matters: an iOS-only answer, and the web game needs another open source
-  (OSM via the harness's `OverpassClient` is the candidate).
-
-## The build (before the batch)
-
-1. **B:** the MapKit arm with pass 1 replaced by the position pick; the same list, detail and feed code (one factory, S111). B's slots
-   are fixed by construction; A's are recorded as at S186.
-2. **C:** main's fetch, then a cut to the radius (listings with no coordinates: decide and pre-register whether they are dropped or kept)
-   and a position pick of two sights + one eat from main's own order. No MapKit, no web. Fed as the agentic arm feeds its stops.
-3. **Decide the web fallback before the batch** and pre-register it: keep it as at S186 (so A matches its read), or make A and B
-   Wikipedia-only with a miss fed by name. **Either way A and B must match on detail**, so the only thing between them is the picker.
-4. **Read [`tuning-rules`](../notes/tuning-rules.md) whole** before touching a feed. A new arm is built OFF.
+Pin variety (the queued item) is answered by the coverage half for free: every game is a new point.
 
 ## Pre-register (before the batch)
 
-- **Primary:** wrong-town vetoes on each arm (≤ 1/12), and the **pairwise blind preference** A vs B and C vs A.
-- **Guards:** games lost; a figure in the opener; a food stop; recognisable stops; cost per game.
-- **Rows:** the position slots of A's plans; detail source mix; undetailed stops; opener words.
-- **Readers:** the user's, plus fresh blind subagents (vary the model). **Split by the variable** (S184): A vs B and C vs A as separate pair
-  reads, never a set of four (stops shared between A and B would leak the pair).
-- **n=12 steers.**
+- **Reader rubric, story first (user, S187):** *a well-written, interesting story that gives the player a foothold to guess.* **Wrong town is
+  its own veto row**, never folded into the preference: S186's reader wins on 10 and 12 were the veto, not the writing.
+- **Primary, paired half:** blind preference **`-planner` vs main** (story rubric) and wrong-town vetoes per arm (≤ 1/12 on the arm).
+- **Primary, coverage half:** playable rate (a game made, right town, a story the reader would play), against an absolute bar since main
+  cannot run there; by population band.
+- **Planner earns its call:** blind preference **`-planner` vs `-position`**, as its own pair read in each half (S184: split by the variable,
+  never a set of three). The food slot's picks recorded separately.
+- **Guards:** games lost; rejected pins (with reason); a figure in the opener; a food stop; list size per pin (thin story ⇐ thin data?); cost
+  per game (should be 0 credits).
+- **Rows:** slots picked by `-planner`; undetailed stops; opener words; settlement band; km from answer per stop.
+- **Readers:** the user's, plus fresh blind subagents on **two different models** with the story rubric.
+- **n=12 per half steers.**
+
+## Build order
+
+1. Read [`tuning-rules`](../notes/tuning-rules.md) whole before touching a feed.
+2. Settle decisions 1–5 above with the user; write them into [`mapkit-arm`](mapkit-arm.md)'s successor plan doc (`agentic-open.md`).
+3. Build `agentic-open` OFF with both pickers from one factory; tests for the list cut, the food rule, the settlement answer and rejection.
+4. A 2-pin smoke run (one anchor, one land pin) and read it before the draw.
+5. Draw, run, read.
 
 ## Not this session
 
-Travel times or a doable day (user, S186: recognisable beats realistic; the 5 km box already makes the days compact; parked with
-`planner-feasibility`). Clues. Research. Free land pins. Opening hours. The guesser-eval (explicit request only). Anything from MapKit
-reaching the public site.
-
-## Queued after S187: pin variety (user, S187, its own session)
-
-**The pin is the same point every game** (`AnchorPicker.kt:85`, `jitterRadiusKm = 0.0` since S16), so a 5 km search at it returns the same
-list, and a position pick plays the same day for an anchor every time. S187 runs one game per anchor and cannot see this. The follow-up:
-keep the anchor as the answer, move the search centre within the town per game, and measure stop overlap across 2–3 pins per anchor
-against wrong-town drift. Priors: the parked district slice (`android-showcase-poc`), S181's `draw_land_pins.py` (a townless pin planned
-the region's centre), S16's single-headline collapse (St Ives). Shape it after S187 says which source survives.
+The four-arm MapKit split. MapKit anywhere. Web search or Tavily. Travel times or a doable day (parked with `planner-feasibility`). Clues
+from research. Opening hours. The guesser-eval (explicit request only).
