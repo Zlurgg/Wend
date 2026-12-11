@@ -21,12 +21,12 @@ MapKit stays as the iOS arm's play-time candidate (verdict §e.6) and the S186 r
 
 ## The arm: `agentic-open` (built OFF)
 
-- **List (open data only):** main's own near-pins, Wikidata's per-category query ranked by sitelinks with an enwiki article required
-  (`NearPin.kt`, so fame and detail come together), cut to the tight radius; plus **food from OSM** via `OverpassClient` (named `amenity`
-  restaurant/café/pub etc.). **OSM food has no fame order**, so the food slot is where a planner could earn its call.
-- **Pick:** two variants from one factory (S111), identical but for the picker: **`-planner`** (S186's pass 1, no tools) and **`-position`**
-  (code: two sights from the top of the ranked list + one food stop by a pre-registered rule).
-- **Detail:** Wikipedia only (the near-pin's own article), **no web**; a stop with no article is fed by name.
+- **Sights list (open data):** main's own near-pins, Wikidata's per-category query ranked by sitelinks with an enwiki article required
+  (`NearPin.kt`, so fame and detail come together), within 5 km of the answer settlement.
+- **Pick sights:** two variants from one factory (S111), identical but for the picker: **`-planner`** (S186's pass 1, no tools) and
+  **`-position`** (code: the top two of the ranked list).
+- **Sights detail:** Wikipedia only (the near-pin's own article), no web; a stop with no article is fed by name.
+- **Food:** one research session, its pick bounded by a named OSM food place inside 5 km (decision 3); shared by both variants.
 - **Writer:** main's pass 2, unchanged, fed as the agentic arm feeds its stops. Clues: the game's own.
 - **`where()`** and the forecast as the agentic arm has them.
 
@@ -56,7 +56,7 @@ Pin variety (the queued item) is answered by the coverage half for free: every g
 - **Primary, coverage half:** playable rate (a game made, right town, a story the reader would play), against an absolute bar since main
   cannot run there; by population band.
 - **Planner earns its call:** blind preference **`-planner` vs `-position`**, as its own pair read in each half (S184: split by the variable,
-  never a set of three). The food slot's picks recorded separately.
+  never a set of three).
 - **Guards:** games lost; rejected pins (with reason); a figure in the opener; a food stop; list size per pin (thin story ⇐ thin data?); cost
   per game (credits: the food research only).
 - **Rows:** slots picked by `-planner`; undetailed stops; opener words; settlement band; km from answer per stop.
@@ -66,10 +66,10 @@ Pin variety (the queued item) is answered by the coverage half for free: every g
 ## Build order
 
 1. Read [`tuning-rules`](../notes/tuning-rules.md) whole before touching a feed.
-2. Settle decisions 1–5 above with the user; write them into [`mapkit-arm`](mapkit-arm.md)'s successor plan doc (`agentic-open.md`).
-3. Build `agentic-open` OFF with both pickers from one factory; tests for the list cut, the food rule, the settlement answer and rejection.
+2. ~~Settle decisions 1–5~~ done: [`agentic-open`](agentic-open.md).
+3. Build `agentic-open` OFF with both pickers from one factory; tests for the 5 km cut, the OSM name join, the food fallback, the settlement answer and rejection.
 4. A 2-pin smoke run (one anchor, one land pin) and read it before the draw.
-5. Draw, run, read.
+5. Read the Tavily balance; draw, run, read.
 
 ## Not this session
 
