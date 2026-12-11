@@ -74,7 +74,7 @@ data class OpenFood(
     val research: StopResearch? = null,
     /** The food stop the day is fed; null only on [FoodStatus.NONE]. */
     val place: FoodPlace? = null,
-    /** The phrase that joined the notes to [place]: its whole name, or one name word (`word:` prefixed). */
+    /** The phrase that joined the notes to [place]: its whole name, or a name the notes use (`phrase:` prefixed). */
     @SerialName("matched_by") val matchedBy: String? = null,
     @SerialName("fed_text") val fedText: String? = null,
     @SerialName("dropped_sentences") val droppedSentences: List<String> = emptyList(),
@@ -166,29 +166,36 @@ internal fun phraseAt(text: String, phrase: String): Int {
     }
 }
 
-/** A food join: the place, the phrase that joined it, and where the notes first said it. */
+/** A food join: the place, the phrase that joined it, and where the notes first said it. [byWord]: by a name the notes use. */
 data class FoodMatch(val place: FoodPlace, val phrase: String, val byWord: Boolean, val at: Int)
 
+/** [short] inside [long] as a whole phrase, carrying at least half its words (S186's list-match rule). */
+private fun insideName(short: String, long: String): Boolean {
+    fun words(x: String) = x.trim().split(Regex("""\s+""")).size
+    return namesIn(long, short) && words(short) * 2 >= words(long)
+}
+
 /**
- * Decision 3's join — **the OSM food place the notes name first.** A whole name (any of OSM's names for it) beats a word;
- * a word is four letters or more and is neither a food-kind word nor a word of the town (S186: *Au Vieux Paris* shares
- * *Paris* with everything). Ties: the nearer place, then the lower OSM id. Null ⇒ the research's pick is rejected.
+ * Decision 3's join — **the OSM food place the notes name first.** Its whole name (any of OSM's names for it, never one
+ * made only of kind words) in the notes; else a name the notes use ([properNames]) inside the OSM name or the OSM name
+ * inside it, carrying at least half the longer one's words, and not a town or country word. A single shared word never
+ * joins (S187 smoke: *The Book Shop* joined *Balance Vegetarian Shop and Tea Room* on "Shop"). Ties: the nearer place,
+ * then the lower OSM id. Null ⇒ the research's pick is rejected.
  */
 fun matchFood(notes: String, places: List<FoodPlace>, townWords: List<String>): FoodMatch? {
-    val town = townWords.flatMap { it.split(Regex("""[\s,]+""")) }.map { it.lowercase() }.toSet()
     fun best(ms: List<FoodMatch>) = ms.minWithOrNull(compareBy<FoodMatch> { it.at }.thenBy { it.place.km }.thenBy { it.place.osmId })
     val whole = places.mapNotNull { p ->
         p.names.filterNot(::onlyKindWords).mapNotNull { n -> phraseAt(notes, n).takeIf { it >= 0 }?.let { FoodMatch(p, n, false, it) } }.minByOrNull { it.at }
     }
     best(whole)?.let { return it }
-    val words = places.mapNotNull { p ->
-        p.names.flatMap { n -> n.split(Regex("""[\s,()&/'’\-]+""")) }.map { it.trim('.') }
-            .filter { it.length >= 4 && it.lowercase() !in FOOD_KIND_WORDS && it.lowercase() !in town }
-            .distinct()
-            .mapNotNull { w -> phraseAt(notes, w).takeIf { it >= 0 }?.let { FoodMatch(p, w, true, it) } }
+    val used = properNames(notes).distinct()
+        .filterNot { n -> onlyKindWords(n) || townWords.any { t -> namesIn(t, n) } }
+    val phrases = places.mapNotNull { p ->
+        used.filter { n -> p.names.any { o -> !onlyKindWords(o) && (insideName(n, o) || insideName(o, n)) } }
+            .mapNotNull { n -> phraseAt(notes, n).takeIf { it >= 0 }?.let { FoodMatch(p, n, true, it) } }
             .minByOrNull { it.at }
     }
-    return best(words)
+    return best(phrases)
 }
 
 /** Decision 3 whole, from the research and the OSM elements (pure, so the tests pin every status). */
@@ -203,7 +210,7 @@ fun openFood(research: StopResearch?, elements: List<OsmElement>, lat: Double, l
     val (fed, dropped) = fedDetail(notes, match.phrase)
     return OpenFood(
         FoodStatus.MATCHED, research, match.place,
-        matchedBy = if (match.byWord) "word:${match.phrase}" else match.phrase,
+        matchedBy = if (match.byWord) "phrase:${match.phrase}" else match.phrase,
         fedText = fed, droppedSentences = dropped, osmCount = places.size,
     ) to places
 }

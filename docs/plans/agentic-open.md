@@ -83,6 +83,18 @@ and Apple has refused a prompt it reads as another locale (S127). **Settlements 
 (`name:*-Latn*`) after `name:en` / `int_name` and before the local `name`; never one of ours. Overpass also answered *"at capacity"* (502)
 three times on one pin: `settle-pins` stopped and wrote nothing, as built.
 
+## Smoke (S187: Penticton from S186's batch + S181's Anhui pin; both variants, `-position` paired with `--pair-with`)
+
+- **Pairing holds:** `-position` replayed the open data (`replayed: true`, 0 credits) and was fed byte-identical stops, so the seeded opener
+  was identical: where the two plans coincide the pair is a literal tie.
+- **A false food join (fixed):** the notes named *The Book Shop* and *Poplar Grove Winery*; the word rule joined OSM's *Balance Vegetarian
+  **Shop** and Tea Room* on "Shop", and the day was fed a café its notes never mention. **A single shared word no longer joins:** the whole
+  OSM name, or a name the notes use inside it (or it inside that name) carrying half the longer one's words (S186's list-match rule).
+- **Penticton's sights list was 2** (one per category, and only two categories had an article inside 5 km), so the planner had no choice:
+  it planned `see1, see2, eat1`, exactly `-position`. Main fed 10–21 items at the same anchor (S186).
+- **The Anhui pin made no game:** no sight with an article and no named OSM food place inside 5 km of 溪沸 (counted as a failed game, not a
+  fault). Research answered a Chinese-script town in Chinese names (溪头村, 羊汤). 2 credits in all.
+
 ## The batch
 
 | half | pins | arms | answers |

@@ -125,10 +125,17 @@ class OpenDayTest {
         val m = matchFood("Try Pan Chancho for bread, but locals love Chez Piggy.", places, listOf("Kingston"))!!
         assertEquals("Pan Chancho", m.place.name, "the first named, not the nearest")
         assertFalse(m.byWord)
-        val w = matchFood("Head to Piggy's courtyard for the duck.", places, listOf("Kingston"))!!
+        val w = matchFood("The duck is best at Piggy in the old stable.", places, listOf("Kingston"))!!
         assertEquals("Chez Piggy", w.place.name)
         assertEquals("Piggy", w.phrase)
         assertTrue(w.byWord)
+    }
+
+    @Test
+    fun `one shared word never joins`() {
+        val places = listOf(FoodPlace("Balance Vegetarian Shop and Tea Room", "cafe", 49.49, -119.59, 0.3, 1))
+        val notes = "I found The Book Shop, a well-loved local spot in Penticton, Canada. The restaurant at Poplar Grove Winery is recommended."
+        assertNull(matchFood(notes, places, listOf("Penticton", "Canada")), "the S187 smoke's false join")
     }
 
     @Test
