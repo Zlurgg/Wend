@@ -33,6 +33,8 @@ or building the web game live in CLAUDE.md. **The tuning-only memories** (11 fac
 - **A context-window error does not say which side filled it** — the elapsed time separates a length pre-check from a runaway (S112).
 - **A cap that answers in text is not a cap** — it tells the model to stop and does not stop it; handed 16 named places, the planner made 85 calls on one anchor and lost 5 of 12 to the window. Bound the session by its inputs (no tools), or end it (S185).
 - **Join two place sources by coordinates, not by name** — MapKit's *Notre-Dame Cathedral* is Wikipedia's *Notre-Dame de Paris* (0.0 km); a name join misses the most famous stop, and too wide a radius feeds a neighbour (*Au Vieux Paris* → *Jardin de Tivoli*, 2.9 km): bound the distance tight and keep a name word as a check (S186).
+- **A name join cannot tell a place called *City* from the city** — OSM food places named *City*, *Central* and *The Mission* joined notes about "the city", "central market" and Mission Valley: 3 of 6 joins false; a name drawn from ordinary words needs a second key (S187).
+- **An empty list is an instruction to invent** — handed 0 sights, the no-tools planner made up two stops every time (*Local Museum*, *Arctic Circle Viewpoint*, ~250 km off: the arm's one wrong-town veto); refuse or widen the source, never plan on nothing (S187).
 - **A cost row that sums only the winner cannot see a retry** — the row existed to measure exactly that (S112).
 - **A threshold merging a tic with a runaway measures neither** — split the game-costing row out and read it as a shortlist (S113).
 - **A gate that cannot be satisfied serves its own reject** — the thin clue is the naming bar's fallback, shipped when the retry cannot beat it (S126).

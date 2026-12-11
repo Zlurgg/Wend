@@ -1,6 +1,6 @@
 # `agentic-open`: the MapKit lessons on open data, off the wiki (S187)
 
-> Decided with the user in S187's opening, before any build. Kickoff: [`session-187-kickoff`](session-187-kickoff.md). Predecessor:
+> Decided with the user in S187's opening, before any build. Kickoff: [`session-187-kickoff`](archive/session-187-kickoff.md). Predecessor:
 > [`mapkit-arm`](mapkit-arm.md). **The branch question is unchanged:** does the agentic, travel-researched day earn its place and make
 > better games than the wiki alone? This arm tests it where the wiki cannot go: any pin on land. **Built OFF; the user decides any merge.**
 

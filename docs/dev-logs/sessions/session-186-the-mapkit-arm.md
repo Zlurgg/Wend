@@ -20,7 +20,7 @@
 > Native 859 · JVM 857 · generator 38 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-187-kickoff`](../../plans/session-187-kickoff.md): **pull the win apart: source, narrowing, or the planner?**
+> Next: [`session-187-kickoff`](../../plans/archive/session-187-kickoff.md): **pull the win apart: source, narrowing, or the planner?**
 
 ## The build
 

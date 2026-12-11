@@ -4159,3 +4159,30 @@ So the next question is sharper than "does it work": which part of it works? Nex
 map with the model planning, the map with code simply taking the top three, the game's own open data cut to the same small radius and the
 same three stops, and the game as it is. If the open-data version holds up, the map was never the point, and the licensing problem
 disappears with it.
+
+## Session 187 — nothing within five kilometres
+
+The map had won, last time, and the trouble was that nobody could tell why, and Apple's licence means its map can't feed the website anyway.
+So this session took the lessons and left the map behind: a short list of real things near the place, the model planning from the list
+with no way to look anything up, the program fetching the detail. The list came from open data instead: Wikidata's famous things with a
+Wikipedia article, inside five kilometres. For lunch, one quick web search for a well-loved local place, checked against OpenStreetMap's
+restaurants and cafés so that it really was in town. And because open data doesn't need a travel guide to have written about a place, it
+could go anywhere: drop a pin on any land, find the nearest village, and play.
+
+It went to twelve places the travel guide knows and twelve random points on land. Against the game as it is, on the places both could do,
+two separate readers preferred the old way eight and nine times out of eleven. Five kilometres of Wikidata is thin, even in a city: San
+Diego's Old Town had nothing, Saariselkä nothing, a Hungarian steel town nothing. And handed nothing, the planner did what a model does: it
+made places up. One of them was an Arctic Circle viewpoint two hundred and fifty kilometres south of the town it was supposedly in.
+
+The random points were worse. Most land is a long way from anything with a Wikipedia article. Of twelve pins, nine villages had nothing
+famous and no named café within five kilometres, and the three that did made days nobody would want to play: a hamlet's kebab shop, a
+park that doesn't exist, a museum that doesn't either.
+
+Lunch was its own small lesson. Ask a search for a well-loved place to eat in Dzika Wola and it finds one in Gdańsk; in a Sudanese village,
+one in Khartoum; in Saariselkä it finds a real café, which was nice. The check against the map caught the strays, but it had its own blind
+spot. São Paulo has a bar called City, Sarajevo a restaurant called Central and San Diego one called The Mission, so notes that mentioned
+"the city", "the central market" and "Mission Valley" each matched a restaurant the search had never heard of. A real local pick turned up
+three times in eleven.
+
+So the answer, for now: where the travel guide goes, the travel guide is better, and where it doesn't go, there isn't much of anything.
+The wiki was never the narrow part.

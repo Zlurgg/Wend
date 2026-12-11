@@ -2846,3 +2846,21 @@ case geometry cannot see: a café beside a landmark shares the landmark's coordi
 (not a category word, and since the smoke run not a town word: *Paris* is in every *"…, Paris"* title). On the batch the Wikipedia path fed
 10 of 36 stops and none was flagged by either reader. The general form: two sources agree on where a thing is more reliably than on what it
 is called; bound the join tight and keep a name word as the check.
+
+## S187 — two rules from the open-data arm ([`session-187`](../dev-logs/sessions/session-187-open-data-off-the-wiki.md))
+
+**A name join cannot tell a place called *City* from the city (S187).** The open arm's food stop joined one research session's notes to a
+named OSM food place inside 5 km. The smoke caught a one-word join (*The Book Shop* → *Balance Vegetarian Shop and Tea Room*) and the rule
+was tightened to a whole name or a proper-name phrase; the batch caught a café named *a* on the article. Read by eye after the batch, **3 of
+the 6 remaining joins were still false**: OSM places literally named *City* (São Paulo; the notes named Mocotó and "the city"), *Central*
+(Sarajevo; "central market") and *The Mission* (San Diego; "Mission Valley"). Each passed every structural test, because the name *is* the
+whole OSM name and it *is* in the notes. A word-level instrument cannot tell a proper name built from ordinary words from the words. The
+general form: a join on names needs a second key (coordinates, a distinguishing token, the notes' own place name) whenever the source
+can hold names that are also prose; and the join is an instrument, so read its output by eye before quoting its rate.
+
+**An empty list is an instruction to invent (S187).** The planner had no tools and the list as its only source. On the three paired pins
+whose list held 0 sights (San Diego Old Town, Saariselkä, Ózd) and the coverage games (0, 0, 1 sights), it planned two named stops anyway,
+every time: *Old Town San Diego State Historic Park*, *Balboa Park*, *Ózd Thermal Baths*, *Local Museum*, *Dzika Wola Park*, *Arctic Circle
+Viewpoint*, the last ~250 km from Saariselkä and the arm's one wrong-town veto. `-position`, given the same empty list, wrote *"at the
+second stop… the third place"*. Neither picker can make a day out of nothing; asked to plan three stops, the model fills the slots. The
+bounded list (S186's lesson 1) only bounds when it is not empty: refuse the pin, or widen the source, before the planner is called.
