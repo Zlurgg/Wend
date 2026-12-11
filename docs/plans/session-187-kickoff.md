@@ -19,7 +19,7 @@ MapKit stays as the iOS arm's play-time candidate (verdict §e.6) and the S186 r
 
 **On any pin on land, can an open-data agentic day make a good game, and where it can be paired with main, is it better than the wiki?**
 
-## The arm: `agentic-open` (built OFF, 0 credits)
+## The arm: `agentic-open` (built OFF)
 
 - **List (open data only):** main's own near-pins, Wikidata's per-category query ranked by sitelinks with an enwiki article required
   (`NearPin.kt`, so fame and detail come together), cut to the tight radius; plus **food from OSM** via `OverpassClient` (named `amenity`
@@ -30,17 +30,14 @@ MapKit stays as the iOS arm's play-time candidate (verdict §e.6) and the S186 r
 - **Writer:** main's pass 2, unchanged, fed as the agentic arm feeds its stops. Clues: the game's own.
 - **`where()`** and the forecast as the agentic arm has them.
 
-## Decide before the build (each one goes in the pre-registration)
+## Decided (user, S187): the full set is in [`agentic-open`](agentic-open.md)
 
-1. **The answer on a free pin.** S181's townless pin planned the region's centre 150–250 km out. Proposed: reverse-geocode the pin to its
-   **nearest settlement**, centre the list on it, and make that settlement the answer; no settlement within a set distance ⇒ the pin is
-   **rejected and counted** (that is coverage data, not a failure to hide).
-2. **The radius.** S186 used 5 km; near-pins run at 15 km (`NEAR_PIN_RADIUS_KM`). Pick one for the list and say why (the veto: a stop far
-   enough that pinning it misses the answer).
-3. **The food rule for `-position`** (OSM has no ranking): e.g. nearest named place, or first with a `cuisine` tag. Written down before the draw.
-4. **The population band.** `draw_land_pins.py`'s band reads Nominatim's admin keys and was wrong 2 of 4 by eye (S181). Use the settlement's
-   own OSM `place=` (city / town / village / hamlet) instead, and record it per pin.
-5. **Overpass and WDQS courtesy:** n=24 pins at a few queries each is small; serial, logged, a 429 is a HARNESS FAULT (S115).
+1. **Answer = the pin's nearest settlement**; none within reach ⇒ rejected and counted.
+2. **Radius 5 km.**
+3. **Food by research, bounded by OSM:** one food research session per game; its pick must match a named OSM food place inside 5 km, else
+   rejected and the nearest named one fed by name; **shared by both variants**. This supersedes "no web" and "0 credits" for the food stop.
+4. **Band = the settlement's OSM `place=`.**
+5. **Serial requests, 429 = HARNESS FAULT, Tavily ceiling 120; read the balance before the draw.**
 
 ## The batch: two halves, drawn, never picked
 
@@ -61,7 +58,7 @@ Pin variety (the queued item) is answered by the coverage half for free: every g
 - **Planner earns its call:** blind preference **`-planner` vs `-position`**, as its own pair read in each half (S184: split by the variable,
   never a set of three). The food slot's picks recorded separately.
 - **Guards:** games lost; rejected pins (with reason); a figure in the opener; a food stop; list size per pin (thin story ⇐ thin data?); cost
-  per game (should be 0 credits).
+  per game (credits: the food research only).
 - **Rows:** slots picked by `-planner`; undetailed stops; opener words; settlement band; km from answer per stop.
 - **Readers:** the user's, plus fresh blind subagents on **two different models** with the story rubric.
 - **n=12 per half steers.**
@@ -76,5 +73,5 @@ Pin variety (the queued item) is answered by the coverage half for free: every g
 
 ## Not this session
 
-The four-arm MapKit split. MapKit anywhere. Web search or Tavily. Travel times or a doable day (parked with `planner-feasibility`). Clues
+The four-arm MapKit split. MapKit anywhere. Web search beyond the food stop. Travel times or a doable day (parked with `planner-feasibility`). Clues
 from research. Opening hours. The guesser-eval (explicit request only).
