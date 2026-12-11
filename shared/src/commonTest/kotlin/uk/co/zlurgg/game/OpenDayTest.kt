@@ -152,6 +152,7 @@ class OpenDayTest {
     fun `a name made only of kind words never joins and a name only in a debris sentence does not join`() {
         val places = listOf(FoodPlace("Pub", "pub", 44.231, -76.48, 0.1, 1), FoodPlace("Chez Piggy", "restaurant", 44.231, -76.48, 0.2, 2))
         assertNull(matchFood("We went to the pub after.", places, emptyList()))
+        assertNull(matchFood("It is a good place to eat.", listOf(FoodPlace("a", "cafe", 19.43, -99.13, 0.1, 9)), emptyList()), "the S187 batch's Mexico City join")
         val (food, _) = openFood(research("Dinner is easy here. Call Chez Piggy on +1 613 549 7673 to book."), FOOD, 44.23, -76.48, listOf("Kingston"))
         assertEquals(FoodStatus.REJECTED, food.status, "the only naming sentence was debris")
     }

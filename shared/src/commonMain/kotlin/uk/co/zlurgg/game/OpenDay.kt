@@ -146,8 +146,11 @@ private val FOOD_KIND_WORDS = setOf(
     "pub", "bar", "inn", "the", "and",
 )
 
-/** S187 review — a name made only of kind words (*Pub*, *The Bar*, *Pizza*) names no place: it never joins, whole or not. */
-private fun onlyKindWords(name: String): Boolean =
+/**
+ * S187 review — a name made only of kind words (*Pub*, *The Bar*, *Pizza*) names no place: it never joins, whole or not.
+ * S187 batch — nor does one under four letters: an OSM café named *a* joined Mexico City's notes on the article "a".
+ */
+private fun onlyKindWords(name: String): Boolean = name.count { it.isLetter() } < 4 ||
     name.split(Regex("""[\s,()&/'’\-]+""")).filter { it.isNotBlank() }.all { it.lowercase().trim('.') in FOOD_KIND_WORDS }
 
 /** Where [phrase] first appears in [text] as a whole phrase, folding as [namesIn] does; -1 when it does not. */
