@@ -59,3 +59,11 @@
 Travel times or a doable day (user, S186: recognisable beats realistic; the 5 km box already makes the days compact; parked with
 `planner-feasibility`). Clues. Research. Free land pins. Opening hours. The guesser-eval (explicit request only). Anything from MapKit
 reaching the public site.
+
+## Queued after S187: pin variety (user, S187, its own session)
+
+**The pin is the same point every game** (`AnchorPicker.kt:85`, `jitterRadiusKm = 0.0` since S16), so a 5 km search at it returns the same
+list, and a position pick plays the same day for an anchor every time. S187 runs one game per anchor and cannot see this. The follow-up:
+keep the anchor as the answer, move the search centre within the town per game, and measure stop overlap across 2–3 pins per anchor
+against wrong-town drift. Priors: the parked district slice (`android-showcase-poc`), S181's `draw_land_pins.py` (a townless pin planned
+the region's centre), S16's single-headline collapse (St Ives). Shape it after S187 says which source survives.
