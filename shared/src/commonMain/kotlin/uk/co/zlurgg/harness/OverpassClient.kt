@@ -34,6 +34,11 @@ data class Anchor(
     // pull already knows + validated its exact title, so it sets this and resolution skips the fuzzy
     // `list=search` (which would waste a call AND risk resolving a different article than validated).
     val resolvedTitle: String? = null,
+    /**
+     * S187 — a coverage pin's settlement (`agentic-open` decisions 1 and 6): set, the anchor IS that settlement, and the game
+     * is off the wiki end to end — its menu is the arm's open data and Wikivoyage is never resolved. Null on every other anchor.
+     */
+    val open: OpenPin? = null,
 )
 
 object UkAnchors {
@@ -155,6 +160,14 @@ class OverpassClient(
             );
             out center tags 60;
         """.trimIndent()
+        return query(query)
+    }
+
+    /**
+     * S187 — any Overpass QL, with the same retries: the `agentic-open` arm's settlement and food queries (`OpenData.kt`).
+     * The arm's courtesy rule is one query per pin, serial (decision 5); retries here are the transport's, never a second query.
+     */
+    suspend fun query(query: String): Result {
         var lastError: Throwable? = null
         // 3 attempts with backoff (0s, 3s, 6s). Overpass-api.de occasionally returns 504
         // when busy; transient retries clear it most of the time.

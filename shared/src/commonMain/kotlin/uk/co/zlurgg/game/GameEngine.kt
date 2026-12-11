@@ -20,6 +20,13 @@ import uk.co.zlurgg.harness.WikidataClient
 import uk.co.zlurgg.harness.WikitextCache
 import uk.co.zlurgg.harness.WikivoyageClient
 import uk.co.zlurgg.harness.WikivoyagePrimaryFetcher
+import uk.co.zlurgg.harness.PIN_CATEGORIES
+import uk.co.zlurgg.harness.NearPinFetcher
+import uk.co.zlurgg.harness.OPEN_RADIUS_KM
+import uk.co.zlurgg.harness.OsmElement
+import uk.co.zlurgg.harness.OverpassClient
+import uk.co.zlurgg.harness.foodQuery
+import uk.co.zlurgg.harness.openDataOverpassClient
 import uk.co.zlurgg.narrator.PlaceNarrator
 
 /**
@@ -72,6 +79,8 @@ fun buildGameSession(
     planReplay: ((String) -> AgenticRecord?)? = null,
     /** S186 — the MapKit arm's fetches ([ArmRails.agenticList]); null everywhere else. */
     placeHarness: PlaceHarness? = null,
+    /** S187 — the `agentic-open` arm's fetches; null builds main's own (near-pins at 5 km, one Overpass food query) when the arm is on. */
+    openData: OpenDataFetch? = null,
 ): GameSession {
     val wikivoyage = WikivoyageClient()
     // S112 — the menu ceiling is an arm's knob, defaulting to `DEFAULT_MAX_MENU_LINES`. It is passed
@@ -114,7 +123,24 @@ fun buildGameSession(
         stopResearcher = stopResearcher,
         planReplay = planReplay,
         placeHarness = placeHarness,
+        openData = openData ?: if (armRails.agenticDay && armRails.agenticOpen) LiveOpenDataFetch() else null,
     )
+}
+
+/**
+ * S187 — the `agentic-open` arm's fetches, live: **main's own near-pin fetcher** at 5 km (the same categories, ranking and
+ * intro fetch, so fame and detail come together), and one Overpass food query per pin. Wikidata as main runs it; Overpass serial.
+ */
+class LiveOpenDataFetch(
+    private val pins: NearPinFetcher = NearPinFetcher(radiusKm = OPEN_RADIUS_KM.toInt()),
+    private val overpass: OverpassClient = openDataOverpassClient(),
+) : OpenDataFetch {
+    override suspend fun sights(anchorLabel: String, lat: Double, lng: Double): SightsFetch {
+        var dropped = emptyList<String>()
+        val got = pins.fetch(anchorLabel, lat, lng) { dropped = it }
+        return SightsFetch(got, dropped, PIN_CATEGORIES.size)
+    }
+    override suspend fun food(lat: Double, lng: Double): List<OsmElement> = overpass.query(foodQuery(lat, lng)).elements
 }
 
 /**
@@ -240,6 +266,9 @@ private fun appleBenchControl(): ArmRails =
         deterministicSeed = true,
         openerRail = OpenerRail.V11_NO_SHORT_NOTE_JOINED_PAST_TRIM_ON_WAY_ONE_FIGURE_NO_FIGURE,
     )
+
+/** S187 — the `agentic-open` arm, one value so its two pickers derive from it. */
+private fun openArm(picker: OpenPicker): ArmRails = appleBenchControl().copy(agenticDay = true, agenticOpen = true, openPicker = picker)
 
 /** S164 — the planned-day trial's current best (S163), one value so its subjects derive from it. */
 private fun distancePlanArm(): ArmRails =
@@ -510,6 +539,10 @@ fun armRailsNamed(name: String?): ArmRails? = when (name?.lowercase()) {
     // S186 — the MapKit arm: the control with pass 1 planning from a MapKit list, no tools, and the harness fetching the
     // stops' detail. Derived from the control so pass 2 cannot drift (S111 → S125). Built, tested, OFF.
     "agentic-mapkit" -> appleBenchControl().copy(agenticDay = true, agenticList = true)
+    // S187 — the `agentic-open` variants: the control with the sights from main's near-pins at 5 km, food by research bounded
+    // by OSM, and one picker each. Both from one value, so they differ by the picker alone (S111 → S125). Built, tested, OFF.
+    "agentic-open-planner" -> openArm(OpenPicker.PLANNER)
+    "agentic-open-position" -> openArm(OpenPicker.POSITION)
     // S176 — the stock-close arms: `APPLE_DEFAULT`, bench-seeded (so they pair with the control above), with only the
     // close changed. Derived from the default so they cannot drift from what the app plays (S111 → S125).
     // Built, tested, OFF (`docs/plans/session-176-stock-close.md`).

@@ -187,9 +187,9 @@ internal fun listItems(output: String, pinLat: Double, pinLng: Double): List<Lis
     }
 }
 
-/** `- Name (category), 1.2 km east`, the spike's line; no category, no brackets. */
+/** `- Name (category), 1.2 km east`, the spike's line; no category, no brackets; no direction (S187: no coordinates), none. */
 internal fun listLine(item: ListItem): String =
-    "- ${item.name}${item.category?.let { " ($it)" }.orEmpty()}, ${oneDecimal(item.km)} km ${item.direction}"
+    "- ${item.name}${item.category?.let { " ($it)" }.orEmpty()}, ${oneDecimal(item.km)} km${if (item.direction.isEmpty()) "" else " ${item.direction}"}"
 
 /**
  * What the place is called, from the reverse geocode: MapKit's city-with-context (*"Paris, France"*), else the place's own

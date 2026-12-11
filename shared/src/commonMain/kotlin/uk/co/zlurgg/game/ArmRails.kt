@@ -520,6 +520,16 @@ data class ArmRails(
      * [PlaceHarness] wired into the session. Built, tested, left OFF.
      */
     @SerialName("agentic_list") val agenticList: Boolean = false,
+    /**
+     * S187 — **the `agentic-open` arm** (`docs/plans/agentic-open.md`, `OpenDay.kt`): the sights are main's near-pins at
+     * 5 km, food is one research session bounded by OSM, and [openPicker] picks the day; pass 2 is main's writer. On a
+     * coverage pin ([uk.co.zlurgg.harness.Anchor.open]) the game's menu is the same open data and Wikivoyage is never
+     * resolved (decision 6). Inert without [agenticDay]; needs an [OpenDataFetch] and a [StopResearcher] wired into the
+     * session. Built, tested, left OFF.
+     */
+    @SerialName("agentic_open") val agenticOpen: Boolean = false,
+    /** S187 — the `agentic-open` variant's picker; null on every other arm. */
+    @SerialName("open_picker") val openPicker: OpenPicker? = null,
 ) {
     /**
      * The tokens that make this arm DIFFERENT from a plain run of its opener rail — the switches and
@@ -560,6 +570,7 @@ data class ArmRails(
             if (agenticDay) add("agentic")
             if (agenticDay && agenticResearch) add("research")
             if (agenticDay && agenticList) add("mapkit")
+            if (agenticDay && agenticOpen) add("open-${openPicker?.name?.lowercase() ?: "?"}")
         }
 
     /**

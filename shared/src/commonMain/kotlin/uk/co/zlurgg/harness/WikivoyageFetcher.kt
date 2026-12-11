@@ -88,6 +88,9 @@ class WikivoyagePrimaryFetcher(
     // jitterIdx is unused — there is no jitter in the place-unit model. The anchor's base
     // coordinate is reported as the cell coord (clue cells + the recorder still want one).
     override suspend fun invoke(anchor: Anchor, jitterIdx: Int): MenuFetch {
+        // S187 — a coverage pin is off the wiki end to end (`agentic-open` decision 6): its menu is the arm's open data,
+        // and a label search here would answer with another place's article. The game never asks; this refuses if it does.
+        if (anchor.open != null) return MenuFetch.Failure("'${anchor.label}' is a coverage pin: no Wikivoyage menu", query = null, attempts = 1)
         val resolved = try {
             resolveArticle(anchor)
         } catch (t: Throwable) {
@@ -232,6 +235,18 @@ class WikivoyagePrimaryFetcher(
         } else {
             emptyList()
         }
+        // S187 — a coverage pin never resolves an article (`agentic-open` decision 6): the country, language and demonyms
+        // come off the settlement's own Wikidata item through the same resolver, else the country OSM placed the pin in.
+        anchor.open?.let { open ->
+            val place = open.wikidata?.let { q ->
+                try {
+                    placeContextOfItem(q)
+                } catch (t: Throwable) {
+                    Log.w(TAG, "PlaceContext fetch failed for coverage pin '${anchor.label}' ($q)", t); null
+                }
+            }?.takeIf { it.country != null } ?: PlaceContext(open.country, null)
+            return ItineraryContext(place, null, live, if (stripKnownNames) pins.map { it.redactedFor(listOf(anchor.label)) } else pins)
+        }
         val resolved = try {
             resolveArticle(anchor)
         } catch (t: Throwable) {
@@ -312,6 +327,11 @@ class WikivoyagePrimaryFetcher(
 
     private suspend fun resolvePlaceContext(title: String): PlaceContext {
         val placeQ = client.pageWikidataId(title) ?: return PlaceContext(null, null)
+        return placeContextOfItem(placeQ)
+    }
+
+    /** The place context off a Wikidata item: [resolvePlaceContext]'s body, split at S187 so a coverage pin's QID reads it. */
+    private suspend fun placeContextOfItem(placeQ: String): PlaceContext {
         // S81 — the town's own native label (P1705) is a leak-rail input, and it is worth reading even
         // when the country lookup below fails, so it is fetched off the place item first.
         val nativeLabel = wikidata.textClaims(placeQ, "P1705").firstOrNull()

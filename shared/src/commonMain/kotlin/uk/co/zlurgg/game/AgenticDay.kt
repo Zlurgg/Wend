@@ -578,6 +578,8 @@ data class AgenticRecord(
     @SerialName("research_hits") val researchHits: HitCount? = null,
     /** S186 — the MapKit arm's list, its calls and each stop's detail ([ArmRails.agenticList]); null on every other arm. */
     val list: ListRecord? = null,
+    /** S187 — the `agentic-open` arm's shared data, its pick and each stop's detail ([ArmRails.agenticOpen]); null elsewhere. */
+    val open: OpenRecord? = null,
 ) {
     /** A search key or quota failure: the batch stops, and the game is never read as the model failing (§1b). */
     val harnessFault: Boolean get() = error?.startsWith(HARNESS_FAULT) == true
@@ -678,7 +680,7 @@ internal fun passages(calls: List<PlannerToolCall>): List<Passage> {
 }
 
 /** Curly quotes and dash variants as their plain forms: `St Peter’s` on a page is `St Peter's` in a plan (S179 review). */
-private fun punctuationFold(s: String): String = s
+internal fun punctuationFold(s: String): String = s
     .replace('\u2019', '\'').replace('\u2018', '\'').replace('\u02BC', '\'')
     .replace('\u2013', '-').replace('\u2014', '-').replace('\u2011', '-')
 

@@ -25,7 +25,7 @@ import uk.co.zlurgg.harness.BatchJson
 
 private const val USAGE =
     "usage: wend-gen --writer apple --fm-writer <binary> --n <count> --out <dir> [--anchors <ab-anchors.json>] [--arm <name>]" +
-        " [--credit-ceiling <credits>] [--replay-plans <records dir>]"
+        " [--credit-ceiling <credits>] [--replay-plans <records dir>] [--pair-with <batch dir>]"
 private const val ANCHORS_FILE = "ab-anchors.json"
 /** `GameSession`'s place-matched replay file (`FROZEN_CONTEXT_FILE` there); S182's replay copies the paired batch's. */
 internal const val FROZEN_CONTEXT_FILE = "itinerary-context.json"
@@ -45,13 +45,15 @@ internal data class Options(
     val creditCeiling: Int? = null,
     /** S182 — a paired agentic batch's records, whose pass 1 this batch replays per anchor. */
     val replayPlans: File? = null,
+    /** S187 — a batch whose frozen fetch this arm is fed (`itinerary-context.json`, and `open-day.json` when it has one). */
+    val pairWith: File? = null,
 )
 
 /** The options, or the reason they are unusable. `--n` may only be left out when `--anchors` replaces the draw. */
 internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     require(args.size % 2 == 0) { "every flag takes a value" }
     val flags = args.toList().chunked(2).associate { (flag, value) -> flag to value }
-    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm", "--credit-ceiling", "--replay-plans")
+    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm", "--credit-ceiling", "--replay-plans", "--pair-with")
     require(unknown.isEmpty()) { "unknown flag: ${unknown.joinToString()}" }
     require(flags["--writer"] == "apple") { "--writer accepts only apple, got ${flags["--writer"]}" }
     val n = flags["--n"]?.let { requireNotNull(it.toIntOrNull()?.takeIf { v -> v > 0 }) { "--n must be a positive count, got $it" } }
@@ -71,6 +73,11 @@ internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     require(replay == null || agentic) { "--replay-plans is only for an agentic arm" }
     // S186 — the MapKit arm plans with no tools, so there is no pass-1 transcript to replay.
     require(replay == null || !armRailsFor(ModelRoute.APPLE, arm)!!.agenticList) { "--replay-plans is not for the MapKit arm" }
+    // S187 — the open arm pairs its variants through open-day.json, never through a pass-1 replay.
+    require(replay == null || !armRailsFor(ModelRoute.APPLE, arm)!!.agenticOpen) { "--replay-plans is not for the agentic-open arm" }
+    val pairWith = flags["--pair-with"]?.let(::File)
+    require(pairWith == null || anchors != null) { "--pair-with needs --anchors (the paired batch's list)" }
+    require(pairWith == null || replay == null) { "--pair-with and --replay-plans both copy the frozen context: use one" }
     // Paired means the same anchors: a replay on a fresh draw would find no record for any of them.
     require(replay == null || anchors != null) { "--replay-plans needs --anchors (the paired batch's list)" }
     Options(
@@ -81,7 +88,28 @@ internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
         arm = arm,
         creditCeiling = ceiling,
         replayPlans = replay,
+        pairWith = pairWith,
     )
+}
+
+/** S187 — the blobs `--pair-with` copies: the frozen context always, the open arm's shared data when the batch has it. */
+internal const val OPEN_DAY_BLOB = "open-day.json"
+
+/**
+ * S187 — **pair this arm on [dir]'s frozen fetch** (S186 did it by hand with `cp`, and the review found the open arm's
+ * second variant would have re-fetched and re-researched everything). The batch's anchor list must be [anchors] byte for
+ * byte; then `itinerary-context.json`, and `open-day.json` when present, are copied into [out]. Null on success.
+ */
+internal fun pairWithBatch(dir: File, anchors: File, out: File): String? {
+    val list = File(dir, ANCHORS_FILE)
+    if (!list.isFile || list.readText() != anchors.readText()) return "--pair-with $dir: its $ANCHORS_FILE is not --anchors"
+    pairFrozenContext(dir, out)?.let { return it }
+    val open = File(dir, OPEN_DAY_BLOB)
+    if (!open.isFile) return null
+    val held = File(out, OPEN_DAY_BLOB)
+    if (held.exists()) return if (held.readText() == open.readText()) null else "$out already holds a different $OPEN_DAY_BLOB"
+    open.copyTo(held)
+    return null
 }
 
 /**
@@ -206,13 +234,19 @@ private fun generate(options: Options): Int {
     options.replayPlans?.let { dir ->
         pairFrozenContext(dir, options.out)?.let { System.err.println("wend-gen: refused — $it"); return EXIT_REFUSED }
     }
+    options.pairWith?.let { dir ->
+        pairWithBatch(dir, options.anchors!!, options.out)?.let { System.err.println("wend-gen: refused — $it"); return EXIT_REFUSED }
+        println("paired with $dir: frozen context${if (File(dir, OPEN_DAY_BLOB).isFile) " + open-day data" else ""} copied")
+    }
     val narrator = runCatching { FmWriterNarrator(options.fmWriter, rails, options.creditCeiling) }.getOrElse {
         System.err.println("wend-gen: refused — fm-writer at ${options.fmWriter}: ${it.message}")
         return EXIT_REFUSED
     }
     println("writer: ${narrator.modelName} — ${narrator.backend}")
     println("arm: ${options.arm ?: "default"}")
-    if (rails.agenticDay && rails.agenticList) {
+    if (rails.agenticDay && rails.agenticOpen) {
+        println("planner: agentic-open, picker ${rails.openPicker?.name?.lowercase()}; sights near-pins at 5 km; food research bounded by OSM; credit ceiling ${options.creditCeiling}")
+    } else if (rails.agenticDay && rails.agenticList) {
         println("planner: MapKit list (10 sights + 6 eats), tools none; detail Wikipedia then web; credit ceiling ${options.creditCeiling}")
     } else if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer); credit ceiling ${options.creditCeiling}")
     if (rails.agenticResearch) println("research: one session per stop, web_search + fetch, cap 8")
@@ -223,7 +257,8 @@ private fun generate(options: Options): Int {
     fun session() = buildGameSession(
         narrator = narrator, appScope = defaultAppScope(), recorder = sink, gitCommit = commit, armRails = rails,
         dayPlanner = narrator.takeIf { rails.agenticDay },
-        stopResearcher = narrator.takeIf { rails.agenticDay && rails.agenticResearch },
+        // S187 — the open arm's food research runs through the same research session.
+        stopResearcher = narrator.takeIf { rails.agenticDay && (rails.agenticResearch || rails.agenticOpen) },
         planReplay = plans?.let { p -> { label: String -> p[label] } },
         placeHarness = narrator.takeIf { rails.agenticDay && rails.agenticList },
     )
@@ -284,6 +319,8 @@ fun main(args: Array<String>) {
     if (args.firstOrNull() == "hit-count") exitProcess(hitCountMain(args.drop(1)))
     // S183 — the planned stops' distances (a row, never a gate).
     if (args.firstOrNull() == "stop-distance") exitProcess(stopDistanceMain(args.drop(1)))
+    // S187 — the coverage half's answers: land pins to their nearest settlements (`agentic-open` decision 1).
+    if (args.firstOrNull() == "settle-pins") exitProcess(settlePinsMain(args.drop(1)))
     val options = parseOptions(args).getOrElse {
         System.err.println("wend-gen: ${it.message}\n$USAGE")
         exitProcess(EXIT_REFUSED)

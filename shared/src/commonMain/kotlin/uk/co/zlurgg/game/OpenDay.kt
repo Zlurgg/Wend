@@ -1,0 +1,340 @@
+package uk.co.zlurgg.game
+
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
+import uk.co.zlurgg.harness.Anchor
+import uk.co.zlurgg.harness.FoodPlace
+import uk.co.zlurgg.harness.Listing
+import uk.co.zlurgg.harness.NearPin
+import uk.co.zlurgg.harness.OPEN_RADIUS_KM
+import uk.co.zlurgg.harness.OsmElement
+import uk.co.zlurgg.harness.WikiSection
+import uk.co.zlurgg.harness.foodPlaces
+import uk.co.zlurgg.platform.foldDiacritics
+
+/*
+ * S187 — **the `agentic-open` arm** (`docs/plans/agentic-open.md`): S186's lessons on open data, off the wiki. Built OFF
+ * behind [ArmRails.agenticOpen], on top of [ArmRails.agenticDay].
+ *
+ * 1. **The sights list**: main's own near-pins (Wikidata per category, sitelinks-ranked, an enwiki article required), at
+ *    [OPEN_RADIUS_KM] from the centre: the anchor's coordinate, which on a coverage pin IS the settlement (decision 1).
+ * 2. **Food, by research bounded by OSM** (decision 3): one research session; its pick must be a named OSM food place
+ *    inside the radius, joined on a name word, else rejected and the nearest named place fed by name.
+ * 3. **Pick**: two variants from ONE function (S111), identical but for the picker ([OpenPicker]).
+ * 4. **Detail by the harness**: a sight's own Wikipedia intro (it came with the near-pin), the food stop's research notes.
+ * 5. **Pass 2 is main's writer, unchanged**, fed the stops as the agentic arm feeds them, with **no plan line on either
+ *    variant** (the planner's `what` is recorded, not fed), so the pair differs only in which stops and in what order.
+ *
+ * Steps 1 and 2 are [OpenDayData]: fetched once per pin by the first variant and replayed by the second from
+ * [OPEN_DAY_FILE], so both are fed the same list and the same food (matched on one axis is not matched, S112).
+ */
+
+/** The batch blob the shared open data is frozen in, beside `itinerary-context.json`. */
+const val OPEN_DAY_FILE = "open-day.json"
+
+/** Which picker an `agentic-open` variant runs (kickoff: two variants from one factory). */
+@Serializable
+enum class OpenPicker {
+    /** S186's pass 1, no tools, over the sights list with the food pick as the one place to eat. */
+    @SerialName("planner") PLANNER,
+
+    /** Code: the list read as fed, top down: `see1, see2, eat1` (`see1..3` when there is no food stop). */
+    @SerialName("position") POSITION,
+}
+
+/** The research session's `stop` for the food search: it names no place, so nothing is handed to the notes. */
+const val OPEN_FOOD_STOP = "somewhere to eat"
+
+/** Decision 3's line, verbatim (the S172 bar: a named local place and a local dish). */
+fun openFoodUserPrompt(town: String): String =
+    "You're eating in $town today. Find a well-loved local place and what to order there."
+
+/** The coverage menu's food lines: the nearest named places, after the sights (decision 6). */
+const val OPEN_MENU_FOOD = 6
+
+/** What the food join decided (decision 3), as the record and the rows read it. */
+@Serializable
+enum class FoodStatus {
+    /** The research named an OSM food place inside the radius: fed its notes from the sentence naming it. */
+    @SerialName("matched") MATCHED,
+
+    /** The research named none: rejected and counted, the nearest named place fed by name. */
+    @SerialName("rejected") REJECTED,
+
+    /** The research returned no notes (refused, failed, all debris): the nearest named place fed by name. */
+    @SerialName("no_notes") NO_NOTES,
+
+    /** No named OSM food place inside the radius: the day has no food stop. */
+    @SerialName("none") NONE,
+}
+
+@Serializable
+data class OpenFood(
+    val status: FoodStatus,
+    val research: StopResearch? = null,
+    /** The food stop the day is fed; null only on [FoodStatus.NONE]. */
+    val place: FoodPlace? = null,
+    /** The phrase that joined the notes to [place]: its whole name, or one name word (`word:` prefixed). */
+    @SerialName("matched_by") val matchedBy: String? = null,
+    @SerialName("fed_text") val fedText: String? = null,
+    @SerialName("dropped_sentences") val droppedSentences: List<String> = emptyList(),
+    /** Named OSM food places inside the radius (the list-size guard). */
+    @SerialName("osm_count") val osmCount: Int = 0,
+)
+
+/** The shared half of an `agentic-open` day: fetched once per pin, frozen, replayed by the other variant. */
+@Serializable
+data class OpenDayData(
+    @SerialName("centre_lat") val centreLat: Double,
+    @SerialName("centre_lng") val centreLng: Double,
+    /** The town research and the planner are told. */
+    val town: String,
+    val country: String? = null,
+    /** The near-pins within [OPEN_RADIUS_KM], sitelinks-ranked, as fetched (the list-size guard). */
+    val sights: List<NearPin>,
+    /** The nearest named food places, for a coverage pin's menu (decision 6). */
+    @SerialName("food_nearest") val foodNearest: List<FoodPlace> = emptyList(),
+    val food: OpenFood,
+    /** S187 review — sights categories the query service dropped (timeout or error): the list is thinner by these, counted. */
+    @SerialName("sights_dropped") val sightsDropped: List<String> = emptyList(),
+)
+
+/** What the sights fetch returned: the pins, and the categories dropped out of how many were asked. */
+data class SightsFetch(val pins: List<NearPin>, val dropped: List<String> = emptyList(), val categories: Int = 8)
+
+/** Everything the `agentic-open` arm did, on the agentic record. */
+@Serializable
+data class OpenRecord(
+    val picker: OpenPicker,
+    val data: OpenDayData,
+    /** True when [data] was replayed from [OPEN_DAY_FILE] (the second variant on a pin). */
+    val replayed: Boolean = false,
+    val stops: List<StopDetail> = emptyList(),
+    /** Sights the list offered, after the 5 km cut. */
+    @SerialName("list_size") val listSize: Int = 0,
+    @SerialName("off_list") val offList: Int = 0,
+    /** Stops fed by name alone (no intro, no notes). */
+    val undetailed: Int = 0,
+    @SerialName("food_in_day") val foodInDay: Boolean = false,
+)
+
+/** The open data's two fetches, wherever they run. The game's is `GameEngine`'s; tests use a fake. */
+interface OpenDataFetch {
+    /** Main's near-pins at [OPEN_RADIUS_KM]: an empty list is a real answer; a failure throws. */
+    suspend fun sights(anchorLabel: String, lat: Double, lng: Double): SightsFetch
+
+    /** The food query's elements (`foodQuery`): a failure throws, and the arm reads it as a HARNESS FAULT. */
+    suspend fun food(lat: Double, lng: Double): List<OsmElement>
+}
+
+/** The town as research and the planner are told it: a disambiguating parenthetical as a comma (`Sandwich, Massachusetts`). */
+fun openTown(anchor: Anchor): String {
+    val m = Regex("""^(.*?)\s*\(([^)]*)\)\s*$""").find(anchor.label) ?: return anchor.label.trim()
+    return "${m.groupValues[1].trim()}, ${m.groupValues[2].trim()}"
+}
+
+/** The sights within the radius (decision 2): the query's disc, cut again here so a wider fetch can never feed past it. */
+fun withinOpenRadius(pins: List<NearPin>, lat: Double, lng: Double): List<NearPin> = pins.filter { p ->
+    val km = if (p.lat != null && p.lng != null) haversineKm(lat, lng, p.lat, p.lng) else p.km
+    km <= OPEN_RADIUS_KM
+}
+
+/** Food words that name a kind of place, not this place: never a join word on their own (decision 3). */
+private val FOOD_KIND_WORDS = setOf(
+    "restaurant", "restaurante", "ristorante", "cafe", "café", "coffee", "bakery", "food", "fast", "court", "cream", "house",
+    "kitchen", "grill", "bistro", "pizza", "pizzeria", "tavern", "taverna", "diner", "burger", "burgers", "snack", "snacks",
+    "pub", "bar", "inn", "the", "and",
+)
+
+/** S187 review — a name made only of kind words (*Pub*, *The Bar*, *Pizza*) names no place: it never joins, whole or not. */
+private fun onlyKindWords(name: String): Boolean =
+    name.split(Regex("""[\s,()&/'’\-]+""")).filter { it.isNotBlank() }.all { it.lowercase().trim('.') in FOOD_KIND_WORDS }
+
+/** Where [phrase] first appears in [text] as a whole phrase, folding as [namesIn] does; -1 when it does not. */
+internal fun phraseAt(text: String, phrase: String): Int {
+    val n = punctuationFold(foldDiacritics(phrase).lowercase()).trim()
+    if (n.isEmpty()) return -1
+    val t = punctuationFold(foldDiacritics(text).lowercase())
+    var from = 0
+    while (true) {
+        val at = t.indexOf(n, from)
+        if (at < 0) return -1
+        val before = t.getOrNull(at - 1)
+        val after = t.getOrNull(at + n.length)
+        if ((before == null || !before.isLetterOrDigit()) && (after == null || !after.isLetterOrDigit())) return at
+        from = at + 1
+    }
+}
+
+/** A food join: the place, the phrase that joined it, and where the notes first said it. */
+data class FoodMatch(val place: FoodPlace, val phrase: String, val byWord: Boolean, val at: Int)
+
+/**
+ * Decision 3's join — **the OSM food place the notes name first.** A whole name (any of OSM's names for it) beats a word;
+ * a word is four letters or more and is neither a food-kind word nor a word of the town (S186: *Au Vieux Paris* shares
+ * *Paris* with everything). Ties: the nearer place, then the lower OSM id. Null ⇒ the research's pick is rejected.
+ */
+fun matchFood(notes: String, places: List<FoodPlace>, townWords: List<String>): FoodMatch? {
+    val town = townWords.flatMap { it.split(Regex("""[\s,]+""")) }.map { it.lowercase() }.toSet()
+    fun best(ms: List<FoodMatch>) = ms.minWithOrNull(compareBy<FoodMatch> { it.at }.thenBy { it.place.km }.thenBy { it.place.osmId })
+    val whole = places.mapNotNull { p ->
+        p.names.filterNot(::onlyKindWords).mapNotNull { n -> phraseAt(notes, n).takeIf { it >= 0 }?.let { FoodMatch(p, n, false, it) } }.minByOrNull { it.at }
+    }
+    best(whole)?.let { return it }
+    val words = places.mapNotNull { p ->
+        p.names.flatMap { n -> n.split(Regex("""[\s,()&/'’\-]+""")) }.map { it.trim('.') }
+            .filter { it.length >= 4 && it.lowercase() !in FOOD_KIND_WORDS && it.lowercase() !in town }
+            .distinct()
+            .mapNotNull { w -> phraseAt(notes, w).takeIf { it >= 0 }?.let { FoodMatch(p, w, true, it) } }
+            .minByOrNull { it.at }
+    }
+    return best(words)
+}
+
+/** Decision 3 whole, from the research and the OSM elements (pure, so the tests pin every status). */
+fun openFood(research: StopResearch?, elements: List<OsmElement>, lat: Double, lng: Double, townWords: List<String>): Pair<OpenFood, List<FoodPlace>> {
+    val places = foodPlaces(elements, lat, lng)
+    if (places.isEmpty()) return OpenFood(FoodStatus.NONE, research, osmCount = 0) to places
+    // S187 review — joined on the notes AFTER the debris goes, so a name only in a dropped address sentence cannot join.
+    val notes = research?.notesRaw?.takeIf { research.fedNotes != null }?.let { dropListingDebris(it).first }?.takeIf { it.isNotBlank() }
+    if (notes == null) return OpenFood(FoodStatus.NO_NOTES, research, places.first(), osmCount = places.size) to places
+    val match = matchFood(notes, places, townWords)
+        ?: return OpenFood(FoodStatus.REJECTED, research, places.first(), osmCount = places.size) to places
+    val (fed, dropped) = fedDetail(notes, match.phrase)
+    return OpenFood(
+        FoodStatus.MATCHED, research, match.place,
+        matchedBy = if (match.byWord) "word:${match.phrase}" else match.phrase,
+        fedText = fed, droppedSentences = dropped, osmCount = places.size,
+    ) to places
+}
+
+/**
+ * The shared half, fetched: the sights, the food research, then the food query; serial (decision 5). A failed sights
+ * fetch, a failed food query, or a research HARNESS FAULT throws [PlannerFailure] carrying the fault, which stops the batch.
+ */
+suspend fun fetchOpenDay(
+    anchor: Anchor,
+    country: String?,
+    fetch: OpenDataFetch,
+    researcher: StopResearcher,
+    seed: Int,
+    fault: (String) -> PlannerFailure,
+): OpenDayData {
+    val lat = anchor.lat
+    val lng = anchor.lng
+    val town = openTown(anchor)
+    val fetched = runCatching { fetch.sights(anchor.label, lat, lng) }
+        .getOrElse { throw fault("$HARNESS_FAULT — sights fetch failed: ${it.message}") }
+    // S187 review — a category the query service dropped is not an empty category: counted, and all of them dropped is an
+    // outage, never a town with nothing to see (decision 5).
+    if (fetched.dropped.size >= fetched.categories) throw fault("$HARNESS_FAULT — every sights category dropped: ${fetched.dropped}")
+    val sights = withinOpenRadius(fetched.pins, lat, lng)
+    // S187 review — research is told the country too: a bare *Springfield* searches the world.
+    val researchTown = listOfNotNull(town, country?.takeUnless { namesIn(town, it) }).joinToString(", ")
+    val request = ResearchRequest(stop = OPEN_FOOD_STOP, town = researchTown, user = openFoodUserPrompt(researchTown), seed = seed)
+    val research = stopResearch(request, researcher.research(request))
+    if (research.harnessFault) throw fault(research.error ?: HARNESS_FAULT)
+    val elements = runCatching { fetch.food(lat, lng) }
+        .getOrElse { throw fault("$HARNESS_FAULT — food query failed: ${it.message}") }
+    val (food, places) = openFood(research, elements, lat, lng, listOfNotNull(town, country))
+    return OpenDayData(lat, lng, town, country, sights, places.take(OPEN_MENU_FOOD), food, sightsDropped = fetched.dropped)
+}
+
+/** A coverage pin's menu (decision 6): the sights as listings, their intro the description, then the nearest food by name. */
+fun openMenu(data: OpenDayData, maxLines: Int): List<Listing> =
+    (data.sights.map { Listing(it.label, WikiSection.SEE, it.description, lat = it.lat, lng = it.lng, wikidata = it.qid) } +
+        data.foodNearest.map { Listing(it.name, WikiSection.EAT, "", lat = it.lat, lng = it.lng) })
+        .take(maxLines)
+
+/** A sight as the planner's list line: name, category, km and direction from the centre (Kotlin owns every number). */
+internal fun sightItem(p: NearPin, lat: Double, lng: Double): ListItem = if (p.lat != null && p.lng != null) {
+    ListItem(p.label, p.category, p.lat, p.lng, null, haversineKm(lat, lng, p.lat, p.lng), compassWord(bearingDegrees(lat, lng, p.lat, p.lng)))
+} else {
+    ListItem(p.label, p.category, lat, lng, null, p.km, "")
+}
+
+internal fun foodItem(f: FoodPlace, lat: Double, lng: Double): ListItem =
+    ListItem(f.name, categoryWords(f.kind.replace('_', ' ')), f.lat, f.lng, null, f.km, compassWord(bearingDegrees(lat, lng, f.lat, f.lng)))
+
+/** Where the planner is told it is: the town and the country. */
+internal fun openWhere(data: OpenDayData): String = listOfNotNull(data.town, data.country?.takeUnless { namesIn(data.town, it) }).joinToString(", ")
+
+/**
+ * S187 — **the `agentic-open` day, whole, for either picker.** One function, so the two variants cannot drift (S111): the
+ * shared [data] in, the picker's stops out, each with its detail. Throws [PlannerFailure] on a planner that returned no
+ * plan (a lost game, counted) and on an empty list.
+ */
+suspend fun planOpenDay(
+    data: OpenDayData,
+    picker: OpenPicker,
+    localDate: String?,
+    seed: Int,
+    planner: DayPlanner?,
+    replayed: Boolean,
+): AgenticRecord {
+    val lat = data.centreLat
+    val lng = data.centreLng
+    val sights = data.sights.map { sightItem(it, lat, lng) }
+    val eats = listOfNotNull(data.food.place?.let { foodItem(it, lat, lng) })
+    val where = openWhere(data)
+    val request = PlannerRequest(
+        lat = lat, lng = lng, localDate = localDate, whereText = where, weatherText = null,
+        system = if (picker == OpenPicker.PLANNER) LIST_PLANNER_SYSTEM else "",
+        user = if (picker == OpenPicker.PLANNER) listUserPrompt(lat, lng, localDate, where, sights, eats) else "",
+        seed = seed, tools = LIST_TOOLS, cap = 0,
+    )
+    var record = OpenRecord(picker, data, replayed, listSize = sights.size)
+    fun lost(error: String, base: AgenticRecord? = null) =
+        PlannerFailure((base ?: AgenticRecord(request, emptyList())).copy(error = error, open = record))
+    if (sights.isEmpty() && eats.isEmpty()) throw lost("NO LIST — no sight with an article and no named food place within ${OPEN_RADIUS_KM.toInt()} km")
+
+    // ① The pick: the planner's plan, or the list read top down.
+    val base: AgenticRecord
+    val picked: List<Pair<PlannedStop, Pair<ListSlot, ListItem>?>>
+    when (picker) {
+        OpenPicker.PLANNER -> {
+            val p = planner ?: throw lost("$HARNESS_FAULT — no day planner wired")
+            val outcome = p.plan(request)
+            base = AgenticRecord(
+                request = request, calls = outcome.calls, plan = outcome.stops, planRaw = outcome.rawText, error = outcome.error,
+                transcriptTokens = outcome.transcriptTokens, contextSize = outcome.contextSize, durationMs = outcome.durationMs,
+            )
+            if (outcome.stops.isNullOrEmpty()) throw lost(outcome.error ?: "planner returned no plan", base)
+            picked = outcome.stops.map { it to matchToList(it.name, sights, eats) }
+        }
+        OpenPicker.POSITION -> {
+            val slots = sights.take(if (eats.isEmpty()) 3 else 2).mapIndexed { k, it -> ListSlot(SLOT_SIGHTS, k + 1) to it } +
+                eats.map { ListSlot(SLOT_EATS, 1) to it }
+            base = AgenticRecord(request = request, calls = emptyList(), plan = slots.map { PlannedStop(it.second.name, "") })
+            picked = slots.map { PlannedStop(it.second.name, "") to it }
+        }
+    }
+
+    // ② Each stop's detail: a sight's own intro, the food stop's notes; a stop with neither is fed by name.
+    val details = picked.map { (stop, match) ->
+        val (slot, item) = match ?: (null to null)
+        var d = StopDetail(stop.name, stop.what, fedWhat = null, whatDropped = emptyList(), slot = slot, item = item)
+        if (slot?.block == SLOT_SIGHTS) {
+            val pin = data.sights[slot.position - 1]
+            val (fed, dropped) = if (pin.description.isBlank()) null to emptyList() else fedDetail(pin.description, pin.label)
+            if (fed != null) d = d.copy(source = "wikipedia", sourceTitle = pin.title, rawText = pin.description, fedText = fed, droppedSentences = dropped)
+        } else if (slot?.block == SLOT_EATS && data.food.fedText != null) {
+            d = d.copy(source = "research", sourceTitle = data.food.matchedBy, rawText = data.food.research?.notesRaw, fedText = data.food.fedText, droppedSentences = data.food.droppedSentences)
+        }
+        d
+    }
+    record = record.copy(
+        stops = details,
+        offList = details.count { it.slot == null },
+        undetailed = details.count { it.source == null },
+        foodInDay = details.any { it.slot?.block == SLOT_EATS },
+    )
+    // No plan line on either variant: `what` is recorded on the plan, and fed as nothing.
+    val stops = details.map {
+        StopProvenance(
+            name = it.item?.name ?: it.name, what = "", provenanced = it.slot != null,
+            sourceTool = it.source, rawPassage = it.rawText, fedText = it.fedText, droppedSentences = it.droppedSentences,
+        )
+    }
+    return base.copy(stops = stops, unprovenanced = details.count { it.slot == null }, open = record)
+}

@@ -38,6 +38,51 @@
    parallel, per pin). A 429 is a HARNESS FAULT (S115). **Tavily ceiling 120 credits** (estimate ~2–3 a session × 24 pins ≈ 50–75); **read
    the account balance before the draw** (not read at S186).
 
+6. **A coverage pin's game is off the wiki end to end (user, S187, at the build).** The game's menu came from a Wikivoyage
+   article, and a pin with none would have label-searched the settlement and fallen back to the *nearest* article by coordinates:
+   another place's menu, country context and town-rung clues, unseen by a story read. So on a coverage pin:
+   - **the menu is the arm's own open data**: the 5 km sights (as listings, the article intro as the description) and the nearest
+     named OSM food places, under the game's menu ceiling; **Wikivoyage is never resolved**;
+   - **country context from the settlement's Wikidata item** (OSM's `wikidata=` tag) through main's own resolver, so the leak rails
+     get the country, language and demonyms; with no tag, the country alone from OSM (`is_in`, `admin_level=2`);
+   - the clues are the game's own machinery over that menu and the game's own near-pins; **played, not read** (the reads are the story);
+   - **the paired half is unchanged**: main's Wikivoyage menu, shared by all three arms, so the pair stays matched.
+
+## The build's own calls (S187, recorded before the batch)
+
+- **The settlement (decision 1):** the nearest OSM `place=city|town|village|hamlet` node with a `name`, within a **reach of 20 km** of
+  the drawn pin, by one Overpass query per pin (the same query reads the country). None ⇒ rejected, counted. A `wend-gen
+  settle-pins` step turns `draw_land_pins.py`'s points into the batch's anchor list, so the answer is fixed before any arm runs.
+- **The pickers feed the same shape:** stop name + its text, **no plan line on either** (the planner's `what` is recorded, not fed),
+  so `-planner` vs `-position` differs only in which stops and in what order. `-position` reads the list as fed: `see1, see2, eat`.
+  The planner is S186's pass-1 line over the sights list, with the food pick as the only *"Somewhere to eat"* line.
+- **Shared and frozen across the variants:** the sights list, the OSM food list and the food research are fetched by the first arm
+  and replayed from `open-day.json` by the second (matched on one axis is not matched, S112); so food research runs once per pin.
+- **The food join:** the first OSM food place (inside 5 km) the notes name, by a shared name word of four letters or more that is not
+  a category or town word (S186's rule). Fed: the notes from the sentence naming it, debris dropped, at the listing cap.
+- **Main's near-pins for the clues are unchanged** (15 km); only the arm's sights list is cut to 5 km.
+
+## Review (fresh subagent on the diff + this doc, S187, before the smoke)
+
+No blocker in the arm's logic (slots, the one factory, main unchanged by `?loc`, no Wikivoyage path for a coverage pin). Acted on five:
+1. **The variants were not paired**: nothing copied `open-day.json` into the second variant's `--out`, so `-position` would have re-fetched
+   and re-researched. **`wend-gen --pair-with <batch dir>`** now copies `itinerary-context.json` and `open-day.json`, refusing a batch whose
+   `ab-anchors.json` is not `--anchors` byte for byte. The record says `replayed: true` on the second variant: checkable.
+2. **A WDQS outage read as an empty town**: the near-pin fetch drops a failed category silently. Dropped categories are now recorded
+   (`sights_dropped`), and all eight dropped is a HARNESS FAULT.
+3. **Research had no country**: a bare *Springfield* searches the world. The food line is told *"{town}, {country}"* (both halves).
+4. **Food-join false positives**: a name made only of kind words (*Pub*, *Pizza*) never joins; the country is a town word; the join reads
+   the notes after the debris goes, so a name only in a dropped address sentence cannot join.
+5. **Two pins on one settlement collide** (the freeze is keyed by label): `settle-pins` rejects the second, counted.
+
+**Carried:** the planner line still says *"one of them somewhere to eat or drink"* when a pin has no food place; the coverage menu can lose
+its food lines under the ceiling when a pin has 8 sights (8 + 6 < 18, so not today).
+
+**Smoke finding (settle-pins, live):** S181's Anhui pin settled on *溪沸*: no `name:en`, so the label and the research line would be Chinese,
+and Apple has refused a prompt it reads as another locale (S127). **Settlements and food places take OSM's own romanisation**
+(`name:*-Latn*`) after `name:en` / `int_name` and before the local `name`; never one of ours. Overpass also answered *"at capacity"* (502)
+three times on one pin: `settle-pins` stopped and wrote nothing, as built.
+
 ## The batch
 
 | half | pins | arms | answers |

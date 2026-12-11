@@ -86,6 +86,12 @@ data class NearPin(
      * the town name); a pin with no intro at all never gets this far. See [NearPinFetcher.fetch].
      */
     val description: String = "",
+    /**
+     * S187 — the item's own coordinates (`?loc`, already bound by the query; selecting it moves no row), for the
+     * `agentic-open` planner's direction word. Null on a pin recorded before S187.
+     */
+    val lat: Double? = null,
+    val lng: Double? = null,
 )
 
 // ── The categories ────────────────────────────────────────────────────────────
@@ -359,11 +365,18 @@ class NearPinFetcher(
     private val radiusKm: Int = NEAR_PIN_RADIUS_KM,
 ) : AutoCloseable {
 
-    suspend fun fetch(anchorLabel: String, lat: Double, lng: Double): List<NearPin> = coroutineScope {
+    suspend fun fetch(
+        anchorLabel: String,
+        lat: Double,
+        lng: Double,
+        /** S187 — told each DROPPED category's name after the fetch (the open arm counts them); main passes nothing. */
+        onDropped: (List<String>) -> Unit = {},
+    ): List<NearPin> = coroutineScope {
         val tokens = answerTokens(anchorLabel)
+        val dropped = BooleanArray(PIN_CATEGORIES.size)
 
         // ① EVERY CATEGORY AT ONCE. The wall clock is the slowest query, not the sum.
-        val results = PIN_CATEGORIES.map { (name, root) ->
+        val results = PIN_CATEGORIES.mapIndexed { k, (name, root) ->
             async {
                 // A dead category is DROPPED — one empty slot out of eight, not a dead anchor. It is
                 // still logged distinctly from a genuine empty result, because S88 lost Yangon its
@@ -380,6 +393,7 @@ class NearPinFetcher(
                 }
                 if (rows == null) {
                     Log.w(TAG, "Category '$name' dropped for '$anchorLabel' (timeout or error)")
+                    dropped[k] = true
                     return@async null
                 }
                 // The first acceptable row. `LIMIT 2` exists so a rejected top row has a spare, not
@@ -389,9 +403,10 @@ class NearPinFetcher(
                     // and that string would be fed to the model as a place Pip went — a fresh draw
                     // produced `Q125335943` as Mangshi's top pin.
                     !QID_LABEL.matches(row.label) && !namesTheAnswer(row.label, tokens)
-                }?.let { NearPin(it.qid, name, it.label, it.title, it.sitelinks, it.km) }
+                }?.let { NearPin(it.qid, name, it.label, it.title, it.sitelinks, it.km, lat = it.lat, lng = it.lng) }
             }
         }.awaitAll()
+        onDropped(PIN_CATEGORIES.filterIndexed { k, _ -> dropped[k] }.map { it.first })
 
         // ② RANK, and dedupe. A place can legitimately win two slots — Semarang's Port of Tanjung
         // Emas won both "body of water" and "tourist attraction" in the S88 run and was fed twice,
@@ -442,6 +457,8 @@ internal data class PinRow(
     val sitelinks: Int,
     val km: Double,
     val title: String,
+    val lat: Double? = null,
+    val lng: Double? = null,
 )
 
 // ── Wikidata Query Service (SPARQL, keyless) ──────────────────────────────────
@@ -484,7 +501,7 @@ class WikidataQueryClient(
      */
     internal suspend fun byCategory(root: String, lat: Double, lng: Double, radiusKm: Int): List<PinRow> {
         val query = """
-            SELECT ?item ?itemLabel ?sl ?dist ?article WHERE {
+            SELECT ?item ?itemLabel ?sl ?dist ?article ?loc WHERE {
               ?item wdt:P31/wdt:P279* wd:$root .
               SERVICE wikibase:around {
                 ?item wdt:P625 ?loc .
@@ -506,6 +523,8 @@ class WikidataQueryClient(
                 sitelinks = row.str("sl")?.toIntOrNull() ?: 0,
                 km = ((row.str("dist")?.toDoubleOrNull() ?: 0.0) * 10).roundToInt() / 10.0,
                 title = row.str("article")?.let(::titleFromArticleUrl) ?: return@mapNotNull null,
+                lat = row.str("loc")?.let(::wktPoint)?.second,
+                lng = row.str("loc")?.let(::wktPoint)?.first,
             )
         }
     }
@@ -539,6 +558,12 @@ class WikidataQueryClient(
     }
 
     override fun close() = client.close()
+}
+
+/** `Point(2.29 48.85)` → (lng, lat); null on anything else (a globe-qualified or malformed literal). */
+internal fun wktPoint(wkt: String): Pair<Double, Double>? {
+    val m = Regex("""Point\(\s*(-?[\d.]+)\s+(-?[\d.]+)\s*\)""").find(wkt) ?: return null
+    return (m.groupValues[1].toDoubleOrNull() ?: return null) to (m.groupValues[2].toDoubleOrNull() ?: return null)
 }
 
 private fun JsonObject.str(name: String): String? =

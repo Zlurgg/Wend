@@ -1105,6 +1105,8 @@ class GameSession(
     private val planReplay: ((String) -> AgenticRecord?)? = null,
     /** S186 — the MapKit arm's fetches ([ArmRails.agenticList], `ListDay.kt`); null on every other arm. */
     private val placeHarness: PlaceHarness? = null,
+    /** S187 — the `agentic-open` arm's sights and food fetches ([ArmRails.agenticOpen], `OpenDay.kt`); null on every other arm. */
+    private val openData: OpenDataFetch? = null,
 ) {
     /**
      * S128 — **the arm this session is actually running**, for a front-end that wants to say so.
@@ -1223,6 +1225,15 @@ class GameSession(
      * neighbourhood, which is load-bearing for the conceit — Pip really went, today.
      */
     private var frozenContext: MutableMap<String, ItineraryContext>? = null
+
+    /**
+     * S187 — the `agentic-open` arm's shared data ([OpenDayData]) frozen beside [frozenContext], so the second variant on a
+     * pin is fed the first's list, food and food research ([OPEN_DAY_FILE]). Null outside a replay over a fixed list.
+     */
+    private var frozenOpenDay: MutableMap<String, OpenDayData>? = null
+
+    /** S187 — this run's own open data, by anchor: the coverage menu and the arm read one fetch, never two. */
+    private val openDayThisRun = mutableMapOf<String, OpenDayData>()
 
     fun startNewGame() {
         cancelInFlight()
@@ -3134,6 +3145,8 @@ class GameSession(
         // `fixed != null` rather than a new flag, because a replay over a captured anchor list is by
         // definition the thing trying to hold its inputs still.
         frozenContext = null
+        frozenOpenDay = null
+        openDayThisRun.clear()
         if (fixed != null) beginFrozenContext()
         openerJob = appScope.launch {
             var recorded = 0
@@ -3297,6 +3310,8 @@ class GameSession(
         // The same switch [runBatch] throws: frozen over a handed list, live otherwise — and reset
         // either way, so a replay earlier in the process cannot freeze a fresh draw.
         frozenContext = null
+        frozenOpenDay = null
+        openDayThisRun.clear()
         if (fixed != null) beginFrozenContext()
         openerJob = appScope.launch {
             var played = 0
@@ -4031,6 +4046,10 @@ class GameSession(
             }.getOrNull()
         }
         frozenContext = existing?.toMutableMap() ?: mutableMapOf()
+        // S187 — the open data freezes with the context: same switch, same lifetime.
+        frozenOpenDay = recorder?.readBlob(OPEN_DAY_FILE)?.let { blob ->
+            runCatching { BatchJson.decodeFromString(MapSerializer(String.serializer(), OpenDayData.serializer()), blob) }.getOrNull()
+        }?.toMutableMap() ?: mutableMapOf()
         Log.i(
             TAG,
             "Place-matched replay: ${frozenContext?.size ?: 0} anchor(s) of frozen context loaded from $FROZEN_CONTEXT_FILE",
@@ -4209,7 +4228,8 @@ class GameSession(
         rotationIndex: Int = 0,
     ): Pair<OpenerInfo, OpenerCell> {
         _state.update { it.copy(loadingDetail = "Pip is asking around…") }
-        val fetch = menuFetchSource(anchor, 0)
+        // S187 — a coverage pin's menu is the arm's open data (`agentic-open` decision 6); Wikivoyage is never resolved.
+        val fetch = if (anchor.open != null) openMenuFetch(anchor) else menuFetchSource(anchor, 0)
         if (fetch !is MenuFetch.Success) {
             throw OpenerFailure(
                 errorKindFor(if (fetch is MenuFetch.AnchorExhausted) "anchor_exhausted" else "menu_fetch"),
@@ -4299,6 +4319,8 @@ class GameSession(
         // was fed. The clue stage keeps the game's own menu and pins ([OpenerInfo] below is unchanged).
         val agentic = when {
             !armRails.agenticDay -> null
+            // S187 — the open-data arm: near-pins at 5 km, food by research bounded by OSM, one picker (`OpenDay.kt`).
+            armRails.agenticOpen -> planOpenTheDay(anchor, ctx)
             // S186 — the MapKit arm: the list, pass 1 with no tools, the stops' detail (`ListDay.kt`).
             armRails.agenticList -> planFromTheList(anchor, coord, ctx)
             else -> planTheDay(anchor, coord, ctx)
@@ -4751,6 +4773,65 @@ class GameSession(
         )
         return record
     }
+
+    /**
+     * S187 — **the `agentic-open` arm's day** (`OpenDay.kt`): the shared open data (fetched, or replayed from [OPEN_DAY_FILE]),
+     * then the variant's picker. Centred on the anchor's own coordinate, never the jitter: on a coverage pin that IS the
+     * settlement (decision 1), and in the paired half it is the article's, as main's answer is.
+     */
+    private suspend fun planOpenTheDay(anchor: Anchor, ctx: ItineraryContext): AgenticRecord {
+        _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
+        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.label) else Random.nextInt(0, 900_000)
+        val picker = armRails.openPicker
+            ?: throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no picker")
+        if (planReplay != null) throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no plan replay")
+        val (data, replayed) = openDayFor(anchor, ctx.placeContext.country)
+        val record = planOpenDay(data, picker, ctx.live?.localDate, seed, dayPlanner, replayed)
+        val o = record.open
+        Log.i(
+            TAG,
+            "Open day for ${anchor.label} [${picker.name.lowercase()}${if (replayed) ", replayed" else ""}]: " +
+                "${data.sights.size} sights, food ${data.food.status.name.lowercase()} (${data.food.osmCount} OSM) → " +
+                (o?.stops?.joinToString(" · ") { "${it.item?.name ?: it.name} [${it.slot?.let { s -> "${s.block}${s.position}" } ?: "OFF-LIST"}, ${it.source ?: "by name"}]" }),
+        )
+        return record
+    }
+
+    /** S187 — the coverage pin's menu (decision 6): the arm's open data as listings. Only the open arm can serve one. */
+    private suspend fun openMenuFetch(anchor: Anchor): MenuFetch {
+        if (!(armRails.agenticDay && armRails.agenticOpen)) {
+            return MenuFetch.Failure("'${anchor.label}' is a coverage pin and this arm has no open data", query = null, attempts = 1)
+        }
+        val (data, _) = openDayFor(anchor, anchor.open?.country)
+        val menu = openMenu(data, armRails.maxMenuLines)
+        if (menu.isEmpty()) return MenuFetch.Failure("No open data within 5 km of '${anchor.label}'", query = "open:${anchor.label}", attempts = 1)
+        return MenuFetch.Success(1, JitteredCoord(anchor.lat, anchor.lng), "open:${anchor.label}", "", menu.size, menu)
+    }
+
+    /**
+     * S187 — the shared open data for [anchor]: this run's own fetch, else the frozen one ([OPEN_DAY_FILE], replayed = true),
+     * else fetched now (sights, the food research, the food query; serial) and frozen for the next variant.
+     */
+    private suspend fun openDayFor(anchor: Anchor, country: String?): Pair<OpenDayData, Boolean> {
+        openDayThisRun[anchor.label]?.let { return it to false }
+        frozenOpenDay?.get(anchor.label)?.let { return it to true }
+        val fetch = openData ?: throw openFault(anchor, "$HARNESS_FAULT — no open data fetch wired")
+        val researcher = stopResearcher ?: throw openFault(anchor, "$HARNESS_FAULT — no stop researcher wired")
+        _state.update { it.copy(loadingDetail = "Pip is finding somewhere to eat…") }
+        val data = fetchOpenDay(anchor, anchor.open?.country ?: country, fetch, researcher, stableSeedFor(anchor.label) + 1) {
+            openFault(anchor, it)
+        }
+        openDayThisRun[anchor.label] = data
+        frozenOpenDay?.let { frozen ->
+            frozen[anchor.label] = data
+            recorder?.writeBlob(OPEN_DAY_FILE, BatchJson.encodeToString(MapSerializer(String.serializer(), OpenDayData.serializer()), frozen))
+        }
+        return data to false
+    }
+
+    private fun openFault(anchor: Anchor, error: String) = PlannerFailure(
+        AgenticRecord(PlannerRequest(anchor.lat, anchor.lng, null, null, null, user = "", seed = 0, tools = LIST_TOOLS, cap = 0), emptyList(), error = error),
+    )
 
     /**
      * S182 — **the research pass** (`agentic-day-probe` §1d Q2): one fresh session per planned stop, in sequence (never
