@@ -83,7 +83,11 @@ Cheshire (MA) · Provincetown · Tel Aviv · Penticton. Code = `6e4357a` (the re
 
 **Blind reads (pairs, fresh subagents, key unseen):** Sonnet **arm 9 · main 2 · tie 1**; Opus **arm 9 · main 3**; they agree on 9 of 12. Both
 put every wrong-town flag on main: main reached 15–50 km past the town for a bigger attraction. Main's 0/12 at S184 and 3/12 here is a draw
-property of its near-pins, not a regression. **The user's read: pending.** n=12 steers.
+property of its near-pins, not a regression. **The user's read (S187, partial, 4 of 12, blind):** main on
+8, 10 and 12, the arm on 11 (*"Y is just a list"*); the readers gave all three of the user's main picks to the arm. The user read for
+identifiability and detail (12: main's quad biking is distinctive; 10: main's *"a lot of detail"*), where both readers' 10 and 12 turned on
+a wrong-town veto (Lammerklamm, Dune 7). The user leaves the verdict to the read; **the goal is well-written, interesting stories** — so a
+reader rubric should score that, with wrong town as its own veto row, not folded into the preference. n=12 steers.
 
 **The arm's defects are all in the web fallback** (the Wikipedia path fed clean text every time):
 - a street address fed and recited (*"218 Martin Street"*, Penticton: the debris rule has no address case);
