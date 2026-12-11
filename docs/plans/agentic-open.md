@@ -126,3 +126,46 @@ Pin variety is answered by the coverage half: every game is a new point.
    the food fallback.
 3. Smoke: one anchor + one land pin, read before the draw.
 4. Read the Tavily balance; draw; run; read.
+
+## The batch (S187; records in the ignored `docs/test-results/session-187/`, rows by its `open_rows.py`)
+
+**Coverage half** (`ea1178f`): `draw_land_pins.py` seed **717442950**, 20 land pins (69 drawn, 47 water, 2 unresolved); `settle-pins`
+settled **12 of 20** (8 with no named settlement within 20 km), exactly n=12, nothing cut. **3 of 12 made a game** (Улу, Dzika Wola,
+Münchweiler: three hamlets); the other 9 had no sight with an article and no named OSM food place inside 5 km. Lists: 0, 0 and 1 sights.
+The planner filled the empty lists with **invented off-list stops** (*Local Museum*, *Dzika Wola Park*, *Münchweiler Park*); `-position`
+wrote *"At the second stop… I reached the third place"* off a one-stop day. **Food research: 0 of 3 joined** (Gdańsk for Dzika Wola,
+Khartoum for Al Ghurayd, Crimea for Улу, generic filler, one refusal, answers in Russian), so every food stop was the nearest OSM place by
+name. **Readers: playable 0 of 3, both.** Credits 13 (research ran on all 12 pins before the menu knew 9 had nothing).
+
+**Paired half:** main 12/12 (`ea1178f`). The open arms first stopped at game 6 on an Overpass 504 that outlasted six attempts (a HARNESS
+FAULT, as built; `paired/*-stopped`) and showed a false join on an OSM café named *a* (Mexico City); fixed (`efde99c`: no join under four
+letters, eight attempts) and **both open arms re-run whole** on main's frozen context, open data fetched fresh. `-planner` **11/12**
+(North West River: no list), `-position` **10/12** (also Sarajevo: Apple guardrail). Credits 13.
+
+| row | `-planner` | main | bar | verdict |
+|---|---|---|---|---|
+| **Blind preference, story rubric** (11 pairs) | Sonnet **2**, Opus **1** | Sonnet **8**, Opus **9** | — | **main**; readers agree on 10 of 11; 1 tie (Mexico City) |
+| **Wrong town** | 1 (Opus firm, Sonnet borderline: *Arctic Circle Viewpoint*, Saariselkä, ~250 km; a planner-invented off-list stop) | 0 firm; 2 borderline (Los Vaqueros ~20 km; the Fluvià, scenery) | ≤ 1/12 | at the bar; **not better than main** |
+| Games lost | 1 (no list) | 0 | ≤ 1/12 | pass |
+| Figure in the opener | 1 (Ózd) | 1 (Saariselkä) | not above main | level |
+| List size (sights inside 5 km) | 0 ×3, 2 ×4, 3 ×2, 4, 5 | — | row | **thin**: main fed 10–21 items at S186 |
+| Off-list (invented) stops | 6, on the 3 empty lists | — | row | the planner invents when it has nothing |
+| Food: research joined / rejected | 6 / 5, and **3 of the 6 false** (OSM names *City*, *Central*, *The Mission* on "the city", "central market", "Mission Valley") | — | row | **a real research pick 3 of 11** (Lido, Huippu, Café Vlissinghe) |
+| Opener words (median) | 86 | 115 | — | — |
+
+**The planner's call:** it had a choice on 4 pins; on São Paulo and Mexico City it planned exactly `see1, see2, eat1` (identical openers
+to `-position`), on Riga it swapped the two sights, Sarajevo has no pair (`-position` lost it). **One readable pair: the planner plans from
+the top** (S163/S169, again). Not read; nothing to read.
+
+**What it answers (n=12 steers):**
+1. **Better than the wiki? No.** Where the wiki is, its menu beat open data on the story, 8–9 of 11, and the arm bought no wrong-town
+   win (S186's 0 vs 3 came with MapKit's list; this list is 0–5 sights, and the arm's one veto came from a stop the planner made up).
+2. **A game where the wiki cannot go? Not from this data.** 3 of 12 land pins made a game and none was playable: a uniform pin on land is
+   mostly a hamlet with no Wikidata sight and no named food place inside 5 km.
+3. **Food by research bounded by OSM does not work as built:** research rarely names a food place in the town, and a name join over OSM
+   has generic names (*City*, *Central*) a word-level instrument cannot tell from prose. Three joins and three false ones.
+4. **The planner adds nothing on a list:** top-down where it has a choice, invention where it has none.
+
+**Carried:** the user's own blind read (`read/paired-pairs.md`, key in `keys/`); the join's generic-name false positives (a row, not
+fixed: the arm is not going forward on this evidence); research before the list check (cost on empty pins).
+
