@@ -235,6 +235,14 @@ counters.
 ran on one. Whatever else Track-B inherits, **a record field that names hardware must be able to say
 "simulator".**
 
+**6. MAPKIT IS A CANDIDATE PLACE SOURCE FOR THE iOS ARM — AT PLAY TIME ONLY** (user, S187). Not a model
+fact, but iOS-only, so it lives here. Its terms bar storing the data or deriving datasets from it, so
+it can never feed the web game (stored, published stories); fetched live in an iOS app it is the
+intended use. Evidence: [`mapkit-step0`](../plans/mapkit-step0.md) (S185: free, ~50 calls/min,
+famous-first region search) and [`mapkit-arm`](../plans/mapkit-arm.md) (S186: wrong town 0/12 vs main
+3/12). S187 tests which part of that win needs MapKit at all — **check its result before re-opening this
+when work returns to the iOS arm.**
+
 ---
 
 ## THE ONE-PARAGRAPH ANSWER
