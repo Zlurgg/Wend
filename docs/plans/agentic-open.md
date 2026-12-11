@@ -111,6 +111,8 @@ Pin variety is answered by the coverage half: every game is a new point.
 - **Primary, paired:** blind preference `-planner` vs main; wrong-town vetoes per arm (≤ 1/12 on the arm).
 - **Primary, coverage:** playable rate (a game made, the right town, a story the reader would play), against that absolute bar, by band.
 - **The planner's call:** blind preference `-planner` vs `-position`, its own pair read in each half (S184: split by the variable).
+  **Read only where the planner had a choice (user, S187, after the smoke):** 3+ sights with a food stop, 4+ without. Elsewhere the two
+  plans are the same list read top down, so the pair is a tie by construction: reported as such, never read; list size per pin is the row.
 - **Guards:** games lost; rejected pins and why; a figure in the opener; a food stop; list size per pin; credits per game.
 - **Rows:** `-planner`'s slots; undetailed sights; food: research matched / rejected / fallback, and whether a dish was named; recited
   addresses; opener words; band; km from the answer per stop.
