@@ -147,6 +147,53 @@ $G --writer apple --fm-writer $FM --anchors $R/ab-anchors.json --out $R/open-pin
 
 Then the rows above, with records keyed on `anchor_label` + `opener_cell.pin_centre.k`.
 
+### Step 1, read (S189; `docs/test-results/session-189/`, reader `pin_rows.py`)
+
+`vary-pins --n 12 --k 3 --seed 81308118` (fresh): 36 rows, **0 fallbacks**. `fm-writer` 26B131 before and after, built from
+`3357197`. Tavily **277** of 1,000 before the draw; **13** credits spent (the open control's food; its pair replayed, 0).
+**143 of 144 games**: one control row lost, Hiroshima, `REFUSED — guardrail violation` (the moved arm's three Hiroshima rows played).
+
+**Control check (open arm):** 28 of 36 moved rows had the control's sights list, and all 28 openers came back **byte-identical**.
+The centre moved the sights on **8 rows** (Asunción, Koror, La Macarena, Lausanne, Santa Fe); every difference is on those.
+
+| row | `main` | `main-pin` | `open` | `open-pin` |
+|---|---|---|---|---|
+| **stop overlap** (median per anchor, mean pairwise Jaccard of named stops) | 0.38 | **0.25** (lower on 10 of 12) | 1.00 | 0.72 (lower on 4, tied 8) |
+| on sights/pins alone | 0.50 | 0.61 | 1.00 | 0.83 |
+| named stops / opener, median (sum) | 4 (136, n=35) | 3 (126) | 2 (66) | 2 (65) |
+| named, paired by row | — | **fewer on 15, more on 7**, same 13 | — | fewer 3, more 2 |
+| near-pins / sights named; their sitelinks median | 42; 7 | 47; 7 | 34; 11 | 33; 9 |
+| wrong-town anchors | 1 (Edelény) | 1 (Edelény) | 0 | 0 |
+| lists under 2 sights / empty | — | — | 21 / 15 | 23 / 13 |
+| off-list stops; games lost | 0; **1** | 0; 0 | 0; 0 | 0; 0 |
+| **blind story, Sonnet** (main: 12 pairs at k=1; open: its 8 moved rows) | **7** | 5 | 3 | 4 (1 tie) |
+| **blind story, Opus** | **9** | 3 | 4 | 3 (1 tie) |
+
+Readers agree on 10 of 12 main pairs (7 control, 3 moved: Edelény, Lausanne, Perpignan) and 7 of 8 open pairs.
+
+- **Main: the lever buys variety and the story pays for it.** The sampler alone already gives 0.38 across one pin's 3 games; the
+  moved centre takes it to 0.25. It reaches core listings the control never named (Asunción's Palacio de López and Casa de la
+  Independencia, Santa Fe's cathedral and Plaza, Perpignan's Loge de Mer). But both readers prefer the control (7–5, 9–3), the
+  named count falls (15 rows fewer, 7 more; not settled at this n, and pointing the wrong way), and the losses read as mush:
+  Hiroshima's moved games name *Costco* and *Round One* where the control names the Peace Bell and Shukkeien; nearest-first puts
+  a shop or a café at the head where the seeded order often had the landmark.
+- **Wrong town, the row it could buy its win with:** 1/12 on each arm, so the guard passes by count. But the count hides the
+  game. Edelény's article spans its district (listings to 30 km), so the control already names Szendrő and Derenk; it keeps
+  Edelény's own church and palace in every game. The moved arm's centres at 12.4 and 25.5 km build **the whole day** in
+  Rakacaszend and Szendrő. Elsewhere the moved arm's far names are fame-ranked near-pins at 11–21 km (Rock Islands, Mormont,
+  Cà Ty River, Glorieta Baldy): neighbours, flavour. The S188 prior holds: a far centre is a district article's edge.
+- **Open arm: nothing to win.** The centre moves the sights on 8 of 36 rows; the 5 km list is empty at every centre on four
+  anchors (Edelény, Karakol, Mui Ne, Vonyarcvashegy). Where it moved, the readers split (4–3, 3–4). La Macarena's moved rows
+  gained Caño Cristales (both readers, strong/clear); Asunción's lost its sights (both, clear/strong).
+- **The guardrail row is n=1:** the control lost a Hiroshima row and the moved arm (Peace Park off the head) lost none. Not a finding.
+
+**Verdict (n=12 steers):** the primary row passes and the story read goes the other way on both readers, with the mush guard
+leaning against. **Not a reason for n≈30.** Main's sameness is real but the sampler already varies a game more than the plan
+assumed (0.38, not near 1.0), and a centre-ordered feed trades the article's landmark head for whatever is nearest. Built OFF,
+it stays OFF. If variety is ever wanted again, the read points at the ordering, not the point: a centre that reorders *within*
+fame (or picks among the famous) rather than nearest-first, and a cap on the centre's km for district-sized articles. Neither is
+earned here; both are noted, not built.
+
 ## Not this plan
 
 Merging the branch (after this; the user decides). Wiring the centre into the app's own `AnchorPicker` (only if the read earns it).
