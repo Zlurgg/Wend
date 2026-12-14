@@ -133,6 +133,20 @@ measured, not assumed (S98).
 
 **n = 12 steers.** A win here is a reason to run n≈30, not to switch a default.
 
+**Run order (next session).** A fresh draw (`vary-pins`, new seed, never step 0's list), then the controls first and each
+moved arm paired on its control (`source ~/.zshrc` for `TAVILY_API_KEY`; read the Tavily balance before the draw):
+
+```
+G=generator/build/install/wend-gen/bin/wend-gen; R=docs/test-results/session-189; FM=<fm-writer binary, as S187>
+$G vary-pins --n 12 --k 3 --seed <drawn> --out $R/ab-anchors.json
+$G --writer apple --fm-writer $FM --anchors $R/ab-anchors.json --out $R/main      --arm seeded-default-joined-past-trim-onway-onefigure-nofigure
+$G --writer apple --fm-writer $FM --anchors $R/ab-anchors.json --out $R/main-pin  --arm pin-centre --pair-with $R/main
+$G --writer apple --fm-writer $FM --anchors $R/ab-anchors.json --out $R/open      --arm agentic-open-position --credit-ceiling <n>
+$G --writer apple --fm-writer $FM --anchors $R/ab-anchors.json --out $R/open-pin  --arm agentic-open-position-pin-centre --credit-ceiling <n> --pair-with $R/open
+```
+
+Then the rows above, with records keyed on `anchor_label` + `opener_cell.pin_centre.k`.
+
 ## Not this plan
 
 Merging the branch (after this; the user decides). Wiring the centre into the app's own `AnchorPicker` (only if the read earns it).
