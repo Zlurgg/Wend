@@ -6,7 +6,7 @@
 > **Done:** the S187 blind read reported to the user from the two subagent reads (the key left closed); the code read that reshaped
 > the kickoff's premise; three decisions from the user; `pinCentre` built OFF on main and `agentic-open -position`; `wend-gen vary-pins`
 > and `pin-probe`; an adversarial review (no blocker, three fixes); step 0 on a fresh n=12 × 3 centres (`b5f9306`); step 1's run order
-> (`bfdfb6c`). **No model ran; no credits.** Not pushed.
+> (`bfdfb6c`); the close (`a2e27e0`). **No model ran; no credits.** Pushed.
 >
 > **Tests** (`tools/test_totals.py`; shared, generator and androidApp ran this session, game-rules did not, untouched):
 > ```

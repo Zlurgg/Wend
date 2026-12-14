@@ -40,7 +40,7 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 ## Current state (S188, 2026-12)
 
 **S188 — pin variety built OFF, step 0 run without the model: a moved centre changes the head of main's feed and empties the open arm's**
-(branch `agentic-day`, `b5f9306` `bfdfb6c`, not pushed). `tools/test_totals.py`: **1074 tests** (29 `androidApp` + 1045 Android-host),
+(branch `agentic-day`, `b5f9306` `bfdfb6c` `a2e27e0`, pushed). `tools/test_totals.py`: **1074 tests** (29 `androidApp` + 1045 Android-host),
 **901 Native**, **899 JVM**, **43 `generator`** (game-rules not re-run, untouched). Session: [`session-188`](docs/dev-logs/sessions/session-188-pin-variety-step-0.md);
 output: [`pin-variety`](docs/plans/pin-variety.md).
 
