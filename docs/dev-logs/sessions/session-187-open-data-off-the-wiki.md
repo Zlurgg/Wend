@@ -22,7 +22,7 @@
 > Native 886 · JVM 884 · generator 41 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-188-kickoff`](../../plans/session-188-kickoff.md): **the user's call on the branch, then pin variety.**
+> Next: [`session-188-kickoff`](../../plans/archive/session-188-kickoff.md): **the user's call on the branch, then pin variety.**
 
 ## The user's calls (S187)
 

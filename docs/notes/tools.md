@@ -1007,6 +1007,22 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   `opener_cell.agentic` as `{"record": …, "locality": …, "label": …}` per line; with no `locality` every plan lands in *no town*, so
   only the totals mean anything.
 
+### `wend-gen vary-pins --n N --k K --seed S --out F` — an anchor list with K search centres per anchor (S188)
+- **Answers:** N fresh anchors drawn by the game's own random picker (a curated fallback is a HARNESS FAULT), each written as K rows
+  centred on distinct geotagged listings of its article (`pinCentresFor`), keyed `label#k`; prints each article's geotagged share and
+  each centre's km from the answer. Fewer than K geotagged ⇒ K **fallback** rows at the answer, counted.
+- **Wrong about:** no distance cap — a park or a city-county draws centres 14–30 km out (S188 step 0: El Malpais, Nonsan); read wrong town
+  against the km. The draw is per anchor from `seed xor label.hashCode()`, so a re-run reproduces it only on the same code: S188's
+  point-dedupe came after step 0's draw. Records share `anchor_label` three ways: any reader keys on `opener_cell.pin_centre.k` too.
+
+### `wend-gen pin-probe --anchors F --out F` — step 0: what each pin-variety arm is fed, no model (S188)
+- **Answers:** per anchor, main's menu fixed and centre-ordered (all lines and top 3), near-pins at the answer and each centre (15 km),
+  the open arm's 5 km sights at both; mean pairwise Jaccard across centres and against the fixed list; dropped categories and failed
+  fetches as `faults`.
+- **Wrong about:** the near-pins are the **raw** ranked list (the game dedupes them against the menu and holds the head back for the
+  clues), so their overlap is an upper bound on what the opener is fed. The open arm's food is not fetched; `-position` takes 2 sights
+  with a food place and 3 without, so both are reported. The fixed arms are 1.0 by construction, not measured.
+
 ### `tools/mapkit-probe/` — what MapKit returns near a pin, and its throttle (S185)
 - **Build:** `swiftc -O -parse-as-library tools/mapkit-probe/mkprobe.swift -o <out>/mkprobe` (likewise `burst`, `recover`). No bundle,
   entitlement or key. `mkprobe <label> <lat> <lng> [radius_m]` prints JSONL: reverse geocode, points of interest (filtered and all),

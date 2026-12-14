@@ -1,6 +1,6 @@
 # `pin-variety`: a moved search centre per game, on main and on `agentic-open` (S188)
 
-> Decided with the user in S188's opening, before any build. Kickoff: [`session-188-kickoff`](session-188-kickoff.md).
+> Decided with the user in S188's opening, before any build. Kickoff: [`session-188-kickoff`](archive/session-188-kickoff.md).
 > Branch `agentic-day` (user, S188: measured here, on both styles, before the branch's findings are written up and merged).
 > **Built OFF.** The question: **does moving the search centre within the town make an anchor's games differ, without buying it
 > with wrong town or mush?**

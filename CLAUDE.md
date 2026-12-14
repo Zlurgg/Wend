@@ -37,17 +37,12 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S187, 2026-12)
+## Current state (S188, 2026-12)
 
-**S187 — open data, off the wiki: built OFF, run on both halves, and it neither beats main nor plays where the wiki cannot** (branch
-`agentic-day`, `0845079`…`e6b7f11`, not pushed). `tools/test_totals.py`: **1059 tests** (29 `androidApp` + 1030 Android-host), **886 Native**,
-**884 JVM**, **41 `generator`** (game-rules not re-run, untouched). Session: [`session-187`](docs/dev-logs/sessions/session-187-open-data-off-the-wiki.md);
-output: [`agentic-open`](docs/plans/agentic-open.md).
-
-- **`agentic-open`:** Wikidata near-pins + OSM-bounded food research inside 5 km of the pin's nearest settlement, `-planner`/`-position`.
-  **Paired n=12: blind reads 8 and 9 of 11 to main; coverage n=12 land pins: 3 games, 0 playable.** Food research: a real pick 3 of 11.
-- **Open for the user:** their blind read (`docs/test-results/session-187/read/`), and the branch question. **The user decides any merge.**
-- **Tavily:** 39 credits this session; 242 of 1,000 read before the draw.
+**S188 — pin variety built OFF, step 0 run without the model: a moved centre changes the head of main's feed and empties the open arm's**
+(branch `agentic-day`, `b5f9306` `bfdfb6c`, not pushed). `tools/test_totals.py`: **1074 tests** (29 `androidApp` + 1045 Android-host),
+**901 Native**, **899 JVM**, **43 `generator`** (game-rules not re-run, untouched). Session: [`session-188`](docs/dev-logs/sessions/session-188-pin-variety-step-0.md);
+output: [`pin-variety`](docs/plans/pin-variety.md).
 
 **Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
@@ -56,9 +51,9 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S188) — THE BRANCH'S VERDICT (USER), THEN PIN VARIETY
+## Next session brief (S189) — PIN VARIETY, STEP 1: THE MODEL BATCH
 
-**It is the `@`-import below and it is already loaded — [`session-188-kickoff`](docs/plans/session-188-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-189-kickoff`](docs/plans/session-189-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -204,7 +199,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-188-kickoff.md
+@docs/plans/session-189-kickoff.md
 
 ## The conceit (load-bearing)
 

@@ -4186,3 +4186,24 @@ three times in eleven.
 
 So the answer, for now: where the travel guide goes, the travel guide is better, and where it doesn't go, there isn't much of anything.
 The wiki was never the narrow part.
+
+## Session 188 — the same day, every time
+
+The game has always put Pip at one exact point per place: the coordinate the travel guide gives for the town. Last session's idea was
+that this is why a town plays the same day every time, so move the point around inside the town and the day should change with it.
+
+Reading the code first turned that over. For the game as it ships, the point barely matters. The list of things Pip can do is the travel
+guide's own listings, and they come out in the same shuffled order every time, because a long run of experiments wanted a re-run to see
+exactly the same list. The famous landmarks nearby are picked by fame within fifteen kilometres, and moving the centre a kilometre or
+two doesn't change which castle is the most famous. Only the experimental branch's short list, everything famous inside five
+kilometres, really hangs off the point.
+
+So the change became: let the point decide the order. Pick one of the guide's own listings as the day's centre (a café, a bridge, a
+museum: always in town, always on land) and put the nearest of each kind first. The model plans from the top of its list, so the top
+is what matters. Dunedin, from three different centres, opens on the Town Hall, the cinema and a pharmacy; on the art gallery, the
+cinema and a second-hand bookshop; on a church, the swimming pool and a mall. Today it opens on the same three every time.
+
+Measured before writing a word of story: across three centres, the first three things Pip is handed overlap about a quarter as much as
+they do now, while most of the rest of the list stays. The experimental short list changes too, but it empties: in a third of the
+centres there's less than two things to see within five kilometres. Whether a different list makes a different day, and whether it
+costs the famous stops that make a place guessable, is next session's question, and the model's.
