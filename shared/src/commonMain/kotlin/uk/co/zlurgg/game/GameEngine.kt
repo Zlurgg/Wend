@@ -93,6 +93,7 @@ fun buildGameSession(
         menuFilter = armRails.menuFilter,
         // S122 — the mask arm feeds CLEAN and covers at the projection instead.
         stripKnownNames = !armRails.maskAnswerTerms,
+        orderFromCentre = menuOrdersFromCentre(armRails),
     )
     // S102 — the wikidata client is the rung's own typed leak terms. Without it the rail is
     // chain-only and blind to everything that resolves the unit without being one of its parents.
@@ -126,6 +127,9 @@ fun buildGameSession(
         openData = openData ?: if (armRails.agenticDay && armRails.agenticOpen) LiveOpenDataFetch() else null,
     )
 }
+
+/** S188 — main's lever only: the open arm's menu stays main's fixed one, so its pair isolates the sights (`pin-variety` 2). */
+internal fun menuOrdersFromCentre(rails: ArmRails): Boolean = rails.pinCentre && !(rails.agenticDay && rails.agenticOpen)
 
 /**
  * S187 — the `agentic-open` arm's fetches, live: **main's own near-pin fetcher** at 5 km (the same categories, ranking and
@@ -543,6 +547,10 @@ fun armRailsNamed(name: String?): ArmRails? = when (name?.lowercase()) {
     // by OSM, and one picker each. Both from one value, so they differ by the picker alone (S111 → S125). Built, tested, OFF.
     "agentic-open-planner" -> openArm(OpenPicker.PLANNER)
     "agentic-open-position" -> openArm(OpenPicker.POSITION)
+    // S188 — pin variety (`docs/plans/pin-variety.md`): each control above with the row's search centre on, and nothing
+    // else, so each pair differs by the switch alone (S111 → S125). Built, tested, OFF.
+    "pin-centre" -> appleBenchControl().copy(pinCentre = true)
+    "agentic-open-position-pin-centre" -> openArm(OpenPicker.POSITION).copy(pinCentre = true)
     // S176 — the stock-close arms: `APPLE_DEFAULT`, bench-seeded (so they pair with the control above), with only the
     // close changed. Derived from the default so they cannot drift from what the app plays (S111 → S125).
     // Built, tested, OFF (`docs/plans/session-176-stock-close.md`).

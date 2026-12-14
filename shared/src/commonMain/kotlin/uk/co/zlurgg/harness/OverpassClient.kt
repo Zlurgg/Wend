@@ -39,7 +39,34 @@ data class Anchor(
      * is off the wiki end to end — its menu is the arm's open data and Wikivoyage is never resolved. Null on every other anchor.
      */
     val open: OpenPin? = null,
-)
+    /**
+     * S188 — **this row's search centre** (`pin-variety`): one of the article's own geotagged listings, drawn before any arm
+     * runs (`wend-gen vary-pins`). The answer stays [lat]/[lng]; only an arm with `pinCentre` reads the centre. Null on
+     * every other anchor.
+     */
+    val centre: PinCentre? = null,
+) {
+    /**
+     * S188 — the row's own key: `label#k` on a centred row, else the label. Seeds key on it, so an anchor's rows differ by
+     * the sampler on every arm; the frozen weather and the open arm's food stay on the label, so the arms pair on them.
+     */
+    val rowKey: String get() = centre?.let { "$label#${it.k}" } ?: label
+}
+
+/** S188 — a row's search centre (`pin-variety` decision 3). [fallback]: too few geotagged listings, so the row plays the fixed pin. */
+@Serializable
+data class PinCentre(
+    val k: Int,
+    val lat: Double,
+    val lng: Double,
+    /** The listing drawn as the centre; on a fallback, why there is none. */
+    val listing: String,
+    @kotlinx.serialization.SerialName("km_from_answer") val kmFromAnswer: Double,
+    val fallback: Boolean = false,
+) {
+    /** The centre an arm searches from: null on a fallback, so the row plays exactly what the fixed pin plays. */
+    val searchFrom: PinCentre? get() = takeUnless { fallback }
+}
 
 object UkAnchors {
     // Seed list: mix of cities, national parks, places of interest.

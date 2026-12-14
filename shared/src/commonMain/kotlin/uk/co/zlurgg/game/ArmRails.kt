@@ -530,6 +530,13 @@ data class ArmRails(
     @SerialName("agentic_open") val agenticOpen: Boolean = false,
     /** S187 — the `agentic-open` variant's picker; null on every other arm. */
     @SerialName("open_picker") val openPicker: OpenPicker? = null,
+    /**
+     * S188 — **pin variety** (`docs/plans/pin-variety.md`): the row's search centre ([uk.co.zlurgg.harness.Anchor.centre])
+     * moves the day, never the answer. On main it orders each listing kind nearest-first from the centre and fetches the
+     * near-pins there; on the `agentic-open` arm it fetches the 5 km sights there and nothing else moves. Inert on a row
+     * with no centre. Built, tested, left OFF.
+     */
+    @SerialName("pin_centre") val pinCentre: Boolean = false,
 ) {
     /**
      * The tokens that make this arm DIFFERENT from a plain run of its opener rail — the switches and
@@ -571,6 +578,7 @@ data class ArmRails(
             if (agenticDay && agenticResearch) add("research")
             if (agenticDay && agenticList) add("mapkit")
             if (agenticDay && agenticOpen) add("open-${openPicker?.name?.lowercase() ?: "?"}")
+            if (pinCentre) add("pincentre")
         }
 
     /**

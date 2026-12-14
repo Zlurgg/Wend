@@ -120,6 +120,8 @@ data class OpenerCell(
      * prompt is [userMessage]; [menu] stays what the game fetched, and [pickedItems] is what pass 2 was fed.
      */
     val agentic: AgenticRecord? = null,
+    /** S188 — the row's search centre (`pin-variety`), recorded on every arm; `arm_rails.pin_centre` says whether it was used. */
+    @SerialName("pin_centre") val pinCentre: uk.co.zlurgg.harness.PinCentre? = null,
 )
 
 /**

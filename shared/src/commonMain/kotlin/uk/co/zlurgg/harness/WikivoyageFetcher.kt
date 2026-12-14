@@ -20,6 +20,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlin.math.roundToInt
 import kotlin.random.Random
+import uk.co.zlurgg.game.haversineKm
 
 /**
  * Session 28 — the activity-menu rework (docs/plans/activity-menu-distiller-rework.md). The
@@ -83,6 +84,9 @@ class WikivoyagePrimaryFetcher(
     private val liveFacts: OpenMeteoClient? = OpenMeteoClient(),
     // S88 — the near-pin fetch. Same nullable-for-tests shape as the two above.
     private val nearPin: NearPinFetcher? = NearPinFetcher(),
+    // S188 — pin variety (`ArmRails.pinCentre`, main's lever): order each kind nearest-first from the anchor's search centre.
+    // `false` is every prior number; on a row with no centre it changes nothing.
+    private val orderFromCentre: Boolean = false,
 ) : MenuFetchSource {
 
     // jitterIdx is unused — there is no jitter in the place-unit model. The anchor's base
@@ -123,7 +127,8 @@ class WikivoyagePrimaryFetcher(
         // anything depends on — and arguably a town SHOULD have the same notable places.
         val seed = title.hashCode()
         val listings = parseListings(wikitext)
-        val candidates = balanceListings(listings, Random(seed))
+        val from = anchor.centre?.searchFrom?.takeIf { orderFromCentre }
+        val candidates = balanceListings(listings, Random(seed), centre = from?.let { it.lat to it.lng })
         if (candidates.isEmpty()) {
             return MenuFetch.Failure("No usable listings in '$title'", query = "wikivoyage:$title", attempts = 1)
         }
@@ -1289,6 +1294,12 @@ internal fun balanceListings(
     rng: Random,
     eatDrinkCap: Int = EAT_DRINK_CAP,
     maxCandidates: Int = MAX_LISTING_CANDIDATES,
+    /**
+     * S188 — pin variety (`ArmRails.pinCentre`): with a centre, each kind is ordered nearest-first from it after the shuffle,
+     * and a listing with no coordinates follows in its shuffled order (the sort is stable). The round-robin, the Eat+Drink
+     * cap and the ceiling are untouched, so the kind mix holds and only which listings make the menu, and their order, move.
+     */
+    centre: Pair<Double, Double>? = null,
 ): List<Listing> {
     val seen = HashSet<String>()
     val byType = LinkedHashMap<WikiSection, MutableList<Listing>>()
@@ -1297,6 +1308,9 @@ internal fun balanceListings(
         byType.getOrPut(l.type) { mutableListOf() }.add(l)
     }
     byType.values.forEach { it.shuffle(rng) }
+    if (centre != null) byType.values.forEach { kind ->
+        kind.sortBy { l -> if (l.lat != null && l.lng != null) haversineKm(centre.first, centre.second, l.lat, l.lng) else Double.MAX_VALUE }
+    }
 
     val cursors = HashMap<WikiSection, Int>()
     val out = mutableListOf<Listing>()

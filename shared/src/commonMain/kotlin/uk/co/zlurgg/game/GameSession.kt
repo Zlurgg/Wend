@@ -19,6 +19,7 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import uk.co.zlurgg.harness.Anchor
+import uk.co.zlurgg.harness.FoodPlace
 import uk.co.zlurgg.harness.STOP_FURTHER_KM
 import uk.co.zlurgg.harness.BatchJson
 import uk.co.zlurgg.harness.AnchorPicker
@@ -4038,6 +4039,27 @@ class GameSession(
         return ctx
     }
 
+    /**
+     * S188 — **pin variety on main** (`pin-variety` decision 1): the near-pins fetched at the row's centre, through the same
+     * fetch (so the same categories, ranking and redaction), and nothing else of [ctx] moves: the weather and place are the
+     * answer's, frozen on the label, so a moved row pairs with its control. Not frozen itself: each row is played once per
+     * arm. Off, on a row with no centre, on a fallback row, and on the `agentic-open` arm (its sights move instead,
+     * decision 2), this returns [ctx] untouched. A failed fetch feeds no pins rather than the answer's.
+     */
+    private suspend fun withCentredPins(anchor: Anchor, ctx: ItineraryContext, withNearPin: Boolean): ItineraryContext {
+        val c = anchor.centre?.searchFrom ?: return ctx
+        if (!armRails.pinCentre || !withNearPin || (armRails.agenticDay && armRails.agenticOpen)) return ctx
+        val pins = try {
+            itineraryContext?.invoke(anchor.copy(lat = c.lat, lng = c.lng), true)?.nearPins
+        } catch (e: CancellationException) {
+            throw e
+        } catch (t: Throwable) {
+            Log.w(TAG, "Centred near-pin fetch failed for ${anchor.rowKey}", t); null
+        } ?: emptyList()
+        Log.i(TAG, "Pin centre for ${anchor.rowKey}: ${c.listing} (${c.kmFromAnswer} km) — ${pins.size} near-pin(s)")
+        return ctx.copy(nearPins = pins)
+    }
+
     /** Load the replay's frozen context, or start collecting it if this is the first arm. */
     private fun beginFrozenContext() {
         val existing = recorder?.readBlob(FROZEN_CONTEXT_FILE)?.let { blob ->
@@ -4250,7 +4272,8 @@ class GameSession(
         } ?: ItineraryContext(PlaceContext(null, null), null, null)
         // S112 — inside a place-matched replay the whole fetched context is whatever the FIRST arm
         // got, so the arms differ by the prompt alone. Outside one this returns `fetchedCtx` untouched.
-        val ctx = withFrozenContext(anchor, fetchedCtx)
+        // S188 — pin variety: main's near-pins come from the row's centre; the weather and place stay the frozen answer's.
+        val ctx = withCentredPins(anchor, withFrozenContext(anchor, fetchedCtx), withNearPin)
 
         _state.update { it.copy(loadingDetail = "Pip is writing about it…") }
         // S80 Phase 0 — the Bonsai-tuned v9 scaffold replaces the E2B GUESS_ITINERARY persona. The
@@ -4394,7 +4417,9 @@ class GameSession(
         // the difference between "one draw, one variable changed" and "two independent draws".
         //
         // Default OFF so the Bonsai arm keeps the seeds every prior number was measured under.
-        val seedBase = if (armRails.deterministicSeed) stableSeedFor(anchor.label)
+        // S188 — keyed on the ROW (`label#k` on a centred row, else the label: every prior seed unchanged), so an anchor's
+        // three rows differ by the sampler on every arm, and a moved row pairs with its control row by seed.
+        val seedBase = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey)
         else Random.nextInt(0, 900_000)
         val attempts = mutableListOf<OpenerAttempt>()
         var best: Pair<Int, String>? = null
@@ -4639,6 +4664,7 @@ class GameSession(
             // recorded beside the raw).
             loopTrimmedText = if (armRails.loopTrim && loopTrimmed != displayBase) shownText else null,
             agentic = agentic,
+            pinCentre = anchor.centre,
         )
         val info = OpenerInfo(
             // S94 — trim AFTER the emphasis strip (which removes trailing `***` break lines that
@@ -4714,7 +4740,7 @@ class GameSession(
             weatherText = plannerWeatherText(ctx.live),
             user = plannerUserPrompt(coord.lat, coord.lng, localDate),
             // The writer's own seed, so a seeded arm plans the same way on a re-run of the same anchor.
-            seed = if (armRails.deterministicSeed) stableSeedFor(anchor.label) else Random.nextInt(0, 900_000),
+            seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000),
         )
         val planner = dayPlanner ?: throw PlannerFailure(
             AgenticRecord(request = request, calls = emptyList(), error = "$HARNESS_FAULT — no day planner wired"),
@@ -4755,7 +4781,7 @@ class GameSession(
      */
     private suspend fun planFromTheList(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
         _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
-        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.label) else Random.nextInt(0, 900_000)
+        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
         val localDate = ctx.live?.localDate
         fun lost(error: String) = PlannerFailure(
             AgenticRecord(PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = seed), emptyList(), error = error),
@@ -4781,11 +4807,12 @@ class GameSession(
      */
     private suspend fun planOpenTheDay(anchor: Anchor, ctx: ItineraryContext): AgenticRecord {
         _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
-        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.label) else Random.nextInt(0, 900_000)
+        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
         val picker = armRails.openPicker
             ?: throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no picker")
         if (planReplay != null) throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no plan replay")
-        val (data, replayed) = openDayFor(anchor, ctx.placeContext.country)
+        val (shared, replayed) = openDayFor(anchor, ctx.placeContext.country)
+        val data = centredOpenDay(anchor, shared)
         val record = planOpenDay(data, picker, ctx.live?.localDate, seed, dayPlanner, replayed)
         val o = record.open
         Log.i(
@@ -4827,6 +4854,30 @@ class GameSession(
             recorder?.writeBlob(OPEN_DAY_FILE, BatchJson.encodeToString(MapSerializer(String.serializer(), OpenDayData.serializer()), frozen))
         }
         return data to false
+    }
+
+    /**
+     * S188 — **pin variety on the `agentic-open` arm** (`pin-variety` decision 2): the 5 km sights fetched at the row's
+     * centre and measured from it; the food (research and OSM) stays the shared day's, keyed on the label, so the moved arm
+     * pairs with its control on everything but the sights. Off, or on a row with no centre or a fallback, [shared] as is.
+     */
+    private suspend fun centredOpenDay(anchor: Anchor, shared: OpenDayData): OpenDayData {
+        val c = anchor.centre?.searchFrom ?: return shared
+        if (!armRails.pinCentre) return shared
+        val fetch = openData ?: throw openFault(anchor, "$HARNESS_FAULT — no open data fetch wired")
+        val got = runCatching { fetch.sights(anchor.label, c.lat, c.lng) }
+            .getOrElse { if (it is CancellationException) throw it; throw openFault(anchor, "$HARNESS_FAULT — sights fetch failed: ${it.message}") }
+        if (got.dropped.size >= got.categories) throw openFault(anchor, "$HARNESS_FAULT — every sights category dropped: ${got.dropped}")
+        val sights = withinOpenRadius(got.pins, c.lat, c.lng)
+        Log.i(TAG, "Pin centre for ${anchor.rowKey}: ${c.listing} (${c.kmFromAnswer} km) — ${sights.size} sight(s) within 5 km")
+        // S188 review — the shared food stays the answer's place, but its km is re-measured from the centre, so the list line
+        // gives distance and bearing from one point (the food can then sit past 5 km of the centre: a row, not a filter).
+        fun fromCentre(f: FoodPlace) = f.copy(km = haversineKm(c.lat, c.lng, f.lat, f.lng))
+        return shared.copy(
+            centreLat = c.lat, centreLng = c.lng, sights = sights, sightsDropped = got.dropped,
+            foodNearest = shared.foodNearest.map(::fromCentre),
+            food = shared.food.copy(place = shared.food.place?.let(::fromCentre)),
+        )
     }
 
     private fun openFault(anchor: Anchor, error: String) = PlannerFailure(

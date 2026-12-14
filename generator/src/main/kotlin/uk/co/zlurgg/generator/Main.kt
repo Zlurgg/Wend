@@ -321,6 +321,9 @@ fun main(args: Array<String>) {
     if (args.firstOrNull() == "stop-distance") exitProcess(stopDistanceMain(args.drop(1)))
     // S187 — the coverage half's answers: land pins to their nearest settlements (`agentic-open` decision 1).
     if (args.firstOrNull() == "settle-pins") exitProcess(settlePinsMain(args.drop(1)))
+    // S188 — pin variety: the centred anchor list, and step 0's no-model probe of what each arm would be fed.
+    if (args.firstOrNull() == "vary-pins") exitProcess(varyPinsMain(args.drop(1)))
+    if (args.firstOrNull() == "pin-probe") exitProcess(pinProbeMain(args.drop(1)))
     val options = parseOptions(args).getOrElse {
         System.err.println("wend-gen: ${it.message}\n$USAGE")
         exitProcess(EXIT_REFUSED)
