@@ -4248,3 +4248,15 @@ the new code and checks the whole day comes back the same. It does, and one chan
 What merging would change for the game people play: one small fix from weeks ago, a numbered list in a travel guide no longer ending a
 sentence at "2.", which touched about one description in eight hundred. Everything else stays switched off. The merge itself waits for
 the next session.
+
+## Session 191 — back through the door
+
+The experiment branch came home. Thirteen sessions of trying to let the model plan Pip's day from maps, the open web and open data
+were folded into the main line in one step, with every one of those experiments switched off, the same way the last branch came back.
+Nothing had to be reconciled: the main line had not moved while the branch was out, so the merge was a fast-forward, and the tests
+came back to the same counts they had on the branch.
+
+For the game people play, the only difference is the small fix from weeks earlier, where a numbered list in a travel guide no longer
+cuts a sentence short at "2.". What the main line gains is the door built last session: the map-search day and the open-data day sit
+behind it, ready to be switched on for a phone that can supply its own places. What comes next is not decided yet; for the first time
+in a while there is nothing queued.

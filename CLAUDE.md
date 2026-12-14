@@ -37,12 +37,11 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S190, 2026-12)
+## Current state (S191, 2026-12)
 
-**S190 — `agentic-seam` built: the web planner dropped, the surviving arms behind one `DayFeed`, byte-identical by differential**
-(branch `agentic-day`, `f600fb9` `4296fd9` `78d7709` `d0ce101`, not pushed, not merged). `tools/test_totals.py`: **1039 tests**
-(29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`** (game-rules untouched). Session:
-[`session-190`](docs/dev-logs/sessions/session-190-agentic-seam-built.md); plan: [`agentic-seam`](docs/plans/agentic-seam.md).
+**S191 — `agentic-day` fast-forwarded into `main` and pushed, its arms OFF** (`630a2ad` ff, `cb270ab`). `tools/test_totals.py` on
+`main`: **1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`** (game-rules untouched).
+Session: [`session-191`](docs/dev-logs/sessions/session-191-agentic-day-merged.md).
 
 **Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
@@ -51,9 +50,9 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S191) — THE FAST-FORWARD OF `AGENTIC-DAY`, THE USER'S CALL
+## Next session brief (S192) — WHAT NEXT ON `MAIN`, THE USER'S CALL
 
-**It is the `@`-import below and it is already loaded — [`session-191-kickoff`](docs/plans/session-191-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-192-kickoff`](docs/plans/session-192-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -199,7 +198,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-191-kickoff.md
+@docs/plans/session-192-kickoff.md
 
 ## The conceit (load-bearing)
 
