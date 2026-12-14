@@ -4230,3 +4230,21 @@ Apple's map search, from open map data, from a moved point. The answer is the sa
 list it's given and makes things up when the list is empty, so the day is only as good as the list. Only Apple's map search beat the
 travel guide, and it can't be used on the web. What's left is a merge: the experiments switched off and tucked behind one door, the dead
 ends removed, and the map-search idea kept for a phone app someday, with Android needing its own map source.
+
+## Session 190 — one door
+
+The experiments were done; this session put them away. Three of the ways we had let the model plan Pip's day came out entirely: planning
+from the open web, the extra research pass on each stop, and the open-data planner. The two left, Apple's map search and the open-data
+list read in order, now plug into the game through a single door. The game itself asks one question, "is there a day feed?", and for
+the game everyone plays the answer is no. The map-search idea is shaped so that an Android phone could supply its own list of places
+through the same door, without copying the rest.
+
+A refactor like this is meant to change nothing, so the bar was that nothing changed, byte for byte. Twelve days were written before
+the change and again after each half of it, on the same frozen inputs, and all twelve came back identical, every time, for the game as
+it is and for the open-data arm. The map-search game did not, and the reason was Apple's map, not the code: asked the same question an
+hour apart, it handed back a different restaurant. So instead of asking the map again, the test replays the map's recorded answers into
+the new code and checks the whole day comes back the same. It does, and one changed character makes it fail.
+
+What merging would change for the game people play: one small fix from weeks ago, a numbered list in a travel guide no longer ending a
+sentence at "2.", which touched about one description in eight hundred. Everything else stays switched off. The merge itself waits for
+the next session.

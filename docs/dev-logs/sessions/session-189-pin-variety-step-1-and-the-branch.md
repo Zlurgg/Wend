@@ -23,7 +23,7 @@
 > Native 901 · JVM 899 · generator 43 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-190-kickoff`](../../plans/session-190-kickoff.md): **build `agentic-seam` in a fresh session.**
+> Next: [`session-190-kickoff`](../../plans/archive/session-190-kickoff.md): **build `agentic-seam` in a fresh session.**
 
 ## The user's calls (S189)
 
