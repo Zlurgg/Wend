@@ -54,14 +54,18 @@ S183). Corpus diff at the time: 20 of 15,691 descriptions moved, 4 dangling list
 (`properNames`'s weekday fix included) is inside the agentic code. The near-pin query also returns each pin's coordinates (`?loc`);
 ranking unchanged.
 
-**The OFF arms and their code** (`shared/…/game`: `AgenticDay.kt`, `ListDay.kt`, `OpenDay.kt`; `harness`: `OpenData.kt`,
-`OverpassClient.kt`, `ReverseGeocoder.kt`, `PinVariety.kt`; wiring in `GameSession`/`GameEngine`/`WikivoyageFetcher`/`Prompts`):
-`agentic-day`, `agentic-day-research`, `agentic-mapkit`, `agentic-open-planner`/`-position`, `pin-centre`,
-`agentic-open-position-pin-centre`.
+**The OFF arms and their code, after S190** (`shared/…/game/agentic/`: `DayFeed.kt`, `AgenticDay.kt`, `ListDay.kt`, `OpenDay.kt`;
+`harness`: `OpenData.kt` (it carries the coverage pin's `OpenPin`, which `Anchor` holds, so it stays out of `agentic`),
+`OverpassClient.kt`, `ReverseGeocoder.kt`, `PinVariety.kt`): `agentic-mapkit`, `agentic-open-position`, `pin-centre`,
+`agentic-open-position-pin-centre`. **They meet main at one point:** `GameSession(dayFeed: DayFeed? = null)`, built by
+`dayFeedFor(rails, …)` in `buildGameSession`; null is main, and `GameSession` reads no `ArmRails.agentic*` flag. The two touchpoints
+outside it are main's own: `WikivoyageFetcher` refuses a coverage pin and orders from a centre when `pinCentre` is on
+(`menuOrdersFromCentre`, on the factory side in `GameEngine`).
 
 **Tools:** `fm-writer` gained pass 1 (tools: web / wiki / none), `research`, `replay`, and one-shot `harness` fetches (MapKit, wiki,
-web); `tools/mapkit-probe/`; `tools/draw_land_pins.py` (ocean mask, then Nominatim); `wend-gen` subcommands `plan-spike`,
-`stop-distance`, `hit-count`, `settle-pins`, `vary-pins`, `pin-probe`, plus `--pair-with` and `--credit-ceiling`.
+web); `tools/mapkit-probe/`; `tools/draw_land_pins.py` (ocean mask, then Nominatim); `wend-gen` subcommands `settle-pins`,
+`vary-pins`, `pin-probe`, plus `--pair-with` and `--credit-ceiling`. (`plan-spike`, `stop-distance`, `hit-count` and
+`--replay-plans` were dropped with the web planner at S190; `fm-writer`'s `web`/`wiki` sets and `replay` are kept, unused.)
 
 **Cost of the probe:** Tavily is the only billed input; the account read **290 of 1,000** after S189 (December). MapKit is free
 (~50 calls a minute per executable). Nothing else is billed.
@@ -74,5 +78,10 @@ web); `tools/mapkit-probe/`; `tools/draw_land_pins.py` (ocean mask, then Nominat
    alternative place source (unchosen). The planner-as-product question stays parked.
 4. **Drop before the merge:** the web planner (`agentic-day`, `agentic-day-research`) and `agentic-open-planner`.
 
-The work is planned in [`agentic-seam`](../plans/agentic-seam.md), built in a fresh session (S190). Pin variety stays OFF; if it comes
+The work is planned in [`agentic-seam`](../plans/agentic-seam.md) and **built at S190**: decision 4 dropped the three arms
+(`f600fb9`), decision 2 put the rest behind `DayFeed` (`4296fd9`), and decision 3's shape is the list arm's `PlaceSource` (`list`,
+`detail`): `MapKitPlaceSource` holds the MapKit specifics, so an Android source is a second implementation, not a fork. Exonerated
+by differential: 12 rows each of main and `agentic-open-position` on S189's frozen inputs, byte-identical after each step; the
+MapKit arm by replaying the pre-refactor smoke game's own recorded calls and plan (`ListDayReplay`), byte-identical, since the
+live smoke after moved with MapKit itself (`docs/test-results/session-190/`). Pin variety stays OFF; if it comes
 back, the read points at ordering within fame, not nearest-first, and a centre cap for district-sized articles. Neither is earned.

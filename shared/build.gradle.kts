@@ -113,6 +113,9 @@ tasks.withType<Test>().configureEach {
     // S137 — `HeadlessGameRead` (F4): one captured game through the real wiring, fake writer.
     System.getProperty("wendHeadless")?.let { systemProperty("wendHeadless", it) }
     inputs.property("wendHeadless", System.getProperty("wendHeadless") ?: "")
+    // S190 — `ListDayReplay`: a recorded MapKit game's own calls and plan, replayed through today's list arm.
+    System.getProperty("wendListReplay")?.let { systemProperty("wendListReplay", it) }
+    inputs.property("wendListReplay", System.getProperty("wendListReplay") ?: "")
     // S154 — `MaskWordsCorpusRead`: the word mask over every Apple mask-arm record.
     System.getProperty("wendMaskWords")?.let { systemProperty("wendMaskWords", it) }
     inputs.property("wendMaskWords", System.getProperty("wendMaskWords") ?: "")

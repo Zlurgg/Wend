@@ -733,6 +733,10 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   precision (`48.853000000000002`), cosmetic. **Web snippets carry Markdown marks, hashtags, site chrome and addresses**: the Kotlin side
   strips marks and hashtags only, so chrome and addresses still reach the feed (S186 carried).
 
+- **S190 — who calls what now:** the Kotlin side's only pass 1 is the MapKit arm's (`"tools": "none"`), its `harness` calls go through
+  `MapKitPlaceSource` (the `PlaceSource` behind `DayFeed`, `game/agentic/`), and `research` is the open arm's one food session.
+  `"tools": "web"`/`"wiki"` and the `replay` field (always `null`) are kept and unused (`agentic-seam`).
+
 ### `wend-gen` (`generator/`) — the host generator, Apple writing (S139)
 - **Answers:** a batch of whole games from the real `buildGameSession` wiring on the `DEFAULT` arm.
   `./gradlew :generator:installDist`, then `generator/build/install/wend-gen/bin/wend-gen --writer apple
@@ -755,6 +759,14 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   anything built from it must too. `FmWriterNarrator`'s opener cap is `String.length` (UTF-16), the app's is
   Swift `count` (graphemes) — a runaway cap, can differ by a token on emoji text. Skips silently ("skipped")
   without its flag, so the ungated jvmTest count is 780, not 779.
+
+### `ListDayReplay` (jvmTest, gated) — a recorded MapKit game through today's list arm (S190)
+- **Answers:** `./gradlew :shared:jvmTest --tests 'uk.co.zlurgg.game.agentic.ListDayReplay' -DwendListReplay=<game-*.json> --rerun -i`
+  answers each harness call in order with the record's own output (name and query checked) and pass 1 with the record's own plan,
+  then requires the pass-1 request, the list, each stop's detail and the fed stops back byte for byte. Validated both ways (S190):
+  the pre-refactor smoke game passes, and the same record with one `fed_text` byte changed fails.
+- **Wrong about:** it replays the record, so it proves the arm's computation, never the source: a MapKit answer that moved (S190:
+  the same `restaurant` search returned another place an hour later) is invisible to it. It skips silently without its flag.
 
 ### `tools/check_web_bundle.py` — does the web bundle hold any of the method (S140)
 - **Answers:** `tools/check_web_bundle.py web/build/dist/js/productionExecutable`, after
@@ -972,40 +984,11 @@ chain stopped. Use an array (`L=(a b c)`) or do file moves in Python with a comp
   township, **2 of 4 wrong by eye** (S181). The mask is coarse at coasts and counts lakes and Antarctica as land (Antarctica then fails the
   geocode). A 429/5xx raises and loses the partial draw.
 
-### `wend-gen plan-spike --fm-writer BIN --points F --out F.jsonl` — the agentic planner (pass 1) alone, no writer (S181)
-- **Answers:** for each point × seeds {778422, 143342} × {three, open}: the request `planTheDay` builds (the game's geocodes, `where()` at
-  `PLANNER_WHERE_ZOOM`, forecast in words, place-local date, `agentic-day` decoder) and the full `AgenticRecord`. Reader:
-  `docs/test-results/session-181/spike-a/read_spike.py` (stop counts, credits, calls, tokens, the `where()` count).
-- **Wrong about:** the seeds are fixed (S178's), not the arm's `stableSeedFor`. It calls the geocoder directly, so a Nominatim error ends the run
-  where the game would plan with a null `where()`. **Build `fm-writer` from the same commit**: a stale binary ignores `stops`, and since S181 that
-  is a HARNESS FAULT via the schema echo.
-- **S183 flags:** `--prompts three` (default `three,open`); `--research` runs the `agentic-day-research` arm's research pass after each plan
-  through the game's own `researchPlannedStops`, sessions in `record.research`; it needs `--credit-ceiling`, which stops the run as a HARNESS FAULT.
-  The ceiling is checked before each call, so the session that crosses it runs to its end: set it with headroom.
-
-### `wend-gen stop-distance DIR...` — is the planned day physically plausible (S183)
-- **Answers:** per agentic game: each planned stop through Nominatim's search (*"{stop}, {where}"*, then the name alone inside ±0.5° of
-  the pin), km from the pin and each leg between matched stops; writes `stop-distances.json` beside the records. A row, never a gate.
-- **Wrong about:** a hit counts only when its own name matches the stop's (one inside the other, folded), so a generic or invented
-  name is *mismatched*, not resolved (the look: *Port Angeles Cafe* → *Angeles Taproom*). Unresolved ≠ invented: OSM misses many
-  businesses. A big area resolves to whatever shares its name. It checks the plan, not the opener: a beat the writer adds is not a stop.
-  One request per stop or two, at 1.1 s: keep it to batches, never a sweep.
-  **S184: the name match accepts a business named after a place** — *Provins* (85 km out) resolved to the Paris shop *À la ville de
-  Provins*, 2.2 km. A far stop can read near; check a resolved town-named stop by eye.
-
-### `wend-gen hit-count F.jsonl... [--calls]` — the §1h hit counter over records already written (S183)
-- **Answers:** per plan and split by town given / no town: paid searches that fed a stop, and every lookup sent as fed / unused / empty /
-  failed, plus capped. Recomputed with the game's `planHits` (so pre-S183 records count the same); research from each session's stored `hits`.
-  `--calls` prints every lookup's class beside its output's first line, for a read on known answers.
-- **Wrong about:** *fed* is the provenance rule: a stop's name appearing whole. A long descriptive stop (*X at Y*) never does, so the page
-  that fed it reads unused (5 lookups on S181). A stop `where()` already named feeds nothing (9 of 97 on S181 fed only that way). *Fed*
-  means the name appeared, not that the page's content reached the writer.
-  **A replayed call carries no credits**, so a `--replay-plans` record has no paid searches and no `paid_hit_rate`: compare
-  arms on `hit_rate`, or on the live records. A replay miss and a harness fault count as *failed*, inside `sent`. Pre-S183 research
-  records carry no `hits`, so `hit-count` prints no research row for them.
-  **S184: it reads `plan-spike` JSONL only** — a game record (`game-*.json`, pretty-printed) throws at line 1. Wrap each record's
-  `opener_cell.agentic` as `{"record": …, "locality": …, "label": …}` per line; with no `locality` every plan lands in *no town*, so
-  only the totals mean anything.
+### Dropped at S190 (`agentic-seam`): `wend-gen plan-spike`, `stop-distance`, `hit-count` and `--replay-plans`
+- They measured the web planner (`agentic-day`, `agentic-day-research`), which S190 dropped with its arms; the code is in git history
+  before `f600fb9`, and their reads stand in S181–S184's session files. `stop-distance` could read a MapKit or open record but was only
+  ever run on planner batches (S183/S184). **`fm-writer`'s pass-1 tool sets (`web`, `wiki`) and its `research` task are kept** (the
+  S177–S184 instrument, outside the Kotlin): `research` is the open arm's food session, and **no arm calls `web` or `wiki` any more**.
 
 ### `wend-gen vary-pins --n N --k K --seed S --out F` — an anchor list with K search centres per anchor (S188)
 - **Answers:** N fresh anchors drawn by the game's own random picker (a curated fallback is a HARNESS FAULT), each written as K rows

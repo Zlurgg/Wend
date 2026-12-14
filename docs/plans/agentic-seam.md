@@ -3,6 +3,30 @@
 > Planned with the user at S189, after the branch write-up ([`agentic-day-findings`](../notes/agentic-day-findings.md)). **This
 > session plans; a fresh session builds** (user, S189). Branch `agentic-day`; main has nothing the branch lacks.
 
+## Built (S190)
+
+Steps 0–3 as below; commits `f600fb9` (step 1) and `4296fd9` (step 2), fixture and differential in `docs/test-results/session-190/`
+(gitignored, as every batch is). Where the build departed from this plan, and why:
+- **`harness/OpenData.kt` stays in `harness`.** It holds `OpenPin`, which `harness.Anchor.open` is typed by, and the settlement
+  lookup; moving it would point `harness` at `game.agentic`. The agentic package imports from it instead.
+- **The acceptance grep** returns, beside the record fields (`OpenerCell.agentic`, `BatchFailure.agentic`) and the batch end: the
+  package's three imports and comments naming the arms. No `ArmRails.agentic*` read is left in `GameSession`.
+- **`dayFeedFor` refuses `agenticDay` with neither `agenticList` nor `agenticOpen`** at build (an `error`), where the old `when` fell
+  to the web planner. No named arm reaches it (`DayFeedTest`).
+- **One message moved:** *"no place harness wired"* is now *"no place source wired"*. `PlaceHarness` stays as the name of the
+  transport `MapKitPlaceSource` fetches through (`fm-writer`'s `harness` request).
+- **The result:** `diff.py` on main and `agentic-open-position`, before vs after step 1 and before vs after step 2: **12 of 12
+  byte-identical each time** (opener, masked opener, fed `user_message`, system line, near-pins, `agentic` on shared keys; the
+  clues too), 0 search credits on the open arm. **The MapKit smoke after did not match the smoke before, and MapKit is why:** the
+  same `restaurant` search returned *Taberna Espanola* where it had returned *Bar Nacional*, so pass 1 was fed another list. A live
+  smoke cannot be byte-identical on a moving source, so the arm was exonerated by replay instead: `ListDayReplay` (jvmTest, gated)
+  answers each call with the before-record's own output and pass 1 with its own plan, and the new `MapKitPlaceSource` +
+  `planFromList` give the record back byte for byte (validated both ways: one fed byte changed fails it).
+- **Adversarial review** (a fresh agent on the diff and this plan): no contract break; five stale-doc nits, fixed (`78d7709`).
+- **The before-run is the fixture, not S189's records:** on the 12-row subset the angle rotation lands on different cells (the
+  `k=1` rows were games 0, 3, 6… of S189's 36), so 7 of 12 main rows differ from S189 in the task line's opening clause alone, and
+  every open row in `open.replayed` (true when the frozen blob is read). No other byte moved.
+
 ## Decisions (user, S189)
 
 1. **Merge as a fast-forward, every arm OFF.**

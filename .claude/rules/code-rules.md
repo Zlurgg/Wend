@@ -41,3 +41,7 @@ on a device run, never infer it** (S75). **LiteRT-LM and MediaPipe are gone** (S
 `PlaceNarrator`**; the `expect/actual` set is `Log`, `foldDiacritics`, `currentDeviceInfo`,
 `deviceUsesMiles`, `getPlatform`, and that is the whole list (S111) — **since S140 a new one in `shared` owes
 Android, iOS and JVM actuals; `deviceUsesMiles` lives in `game-rules`, which owes js as well.**
+
+**An agentic arm meets main at one point (S190, `agentic-seam`):** `GameSession(dayFeed: DayFeed?)`, built by `dayFeedFor(rails, …)`;
+null is main, and `GameSession` reads no `ArmRails.agentic*` flag. A new arm is a new `DayFeed`, and a platform's list source is a
+`PlaceSource` (`MapKitPlaceSource` on the host): a second platform implements it, never forks the arm.
