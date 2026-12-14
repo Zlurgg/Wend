@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 import uk.co.zlurgg.game.agentic.AgenticRecord
 import uk.co.zlurgg.game.agentic.OpenDataFetch
 import uk.co.zlurgg.game.agentic.OpenPicker
-import uk.co.zlurgg.game.agentic.PlaceHarness
+import uk.co.zlurgg.game.agentic.PlaceSource
 import uk.co.zlurgg.game.agentic.StopResearcher
 import uk.co.zlurgg.harness.DEFAULT_MAX_MENU_LINES
 import uk.co.zlurgg.harness.PinFraming
@@ -516,7 +516,7 @@ data class ArmRails(
     /**
      * S186 — **the MapKit arm** (`session-186-kickoff`, `ListDay.kt`): pass 1 plans from a MapKit list with no tools, and the
      * harness fetches each chosen stop's detail (Wikipedia near the stop, then the web). Inert without [agenticDay]; needs a
-     * [PlaceHarness] wired into the session. Built, tested, left OFF.
+     * [PlaceSource] wired into its feed (S190). Built, tested, left OFF.
      */
     @SerialName("agentic_list") val agenticList: Boolean = false,
     /**

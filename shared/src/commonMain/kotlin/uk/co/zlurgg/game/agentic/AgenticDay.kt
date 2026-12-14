@@ -11,13 +11,11 @@ import uk.co.zlurgg.harness.rungSentences
 import uk.co.zlurgg.platform.foldDiacritics
 
 /*
- * S179 — **the agentic day probe's arm, in the generator** (`docs/plans/agentic-day-probe.md` §1, §1b, §4; branch
- * `agentic-day`, built OFF behind [ArmRails.agenticDay]).
+ * S179 — **the agentic day's shared pieces** (`docs/plans/agentic-day-probe.md` §1, §4; built OFF behind [ArmRails.agenticDay]).
  *
- * Pass 1 (the planner) runs in `tools/fm-writer`: the model gets the pin, the date and four web tools and returns three
- * stops. This file is the Kotlin half: the request it is sent, what comes back, and the provenance check that decides
- * what pass 2 (Pip, `APPLE_DEFAULT`'s writer) is fed. **Nothing reaches pass 2's feed that pass 1 did not fetch**: each
- * stop's text is a passage from a tool output, and the planner's own `what` is fed as Pip's plan, never as a fact (§4).
+ * Pass 1 runs in `tools/fm-writer`; this file is the Kotlin half every feed shares: the request and outcome types, the record
+ * ([AgenticRecord]) pass 2 is fed from, the research session the open arm's food stop uses, and listing debris. S190: the web
+ * planner it was first written for (`agentic-day`) was dropped with its provenance and replay (`agentic-seam`).
  */
 
 /** Pass 1's one-line system prompt (plan §1, the S177/S178 instrument, verbatim). */

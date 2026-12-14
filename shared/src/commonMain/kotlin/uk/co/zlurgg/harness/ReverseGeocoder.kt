@@ -45,7 +45,7 @@ class ReverseGeocoder(
      * guess — the country never changes mid-game.
      */
     /**
-     * S183 — Nominatim's FORWARD search, one result: the planned-stop distance row (`wend-gen stop-distance`). Null when
+     * S183 — Nominatim's FORWARD search, one result: the planned-stop distance row (`wend-gen stop-distance`, dropped at S190). Null when
      * nothing matched; a failed request throws, so the caller can tell *not found* from *not asked*. [near] bounds the search to a
      * box of ±[boxDeg] degrees around a point (Nominatim's `viewbox` + `bounded=1`).
      */

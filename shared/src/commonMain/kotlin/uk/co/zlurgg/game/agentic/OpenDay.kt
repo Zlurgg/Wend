@@ -92,7 +92,7 @@ data class OpenFood(
     @SerialName("osm_count") val osmCount: Int = 0,
 )
 
-/** The shared half of an `agentic-open` day: fetched once per pin, frozen, replayed by the other variant. */
+/** The shared half of an `agentic-open` day: fetched once per pin, frozen, replayed by the next arm on the pin. */
 @Serializable
 data class OpenDayData(
     @SerialName("centre_lat") val centreLat: Double,
@@ -117,7 +117,7 @@ data class SightsFetch(val pins: List<NearPin>, val dropped: List<String> = empt
 data class OpenRecord(
     val picker: OpenPicker,
     val data: OpenDayData,
-    /** True when [data] was replayed from [OPEN_DAY_FILE] (the second variant on a pin). */
+    /** True when [data] was replayed from [OPEN_DAY_FILE] (a later arm on the same pin). */
     val replayed: Boolean = false,
     val stops: List<StopDetail> = emptyList(),
     /** Sights the list offered, after the 5 km cut. */
@@ -333,7 +333,7 @@ suspend fun planOpenDay(
         undetailed = details.count { it.source == null },
         foodInDay = details.any { it.slot?.block == SLOT_EATS },
     )
-    // No plan line on either variant: `what` is recorded on the plan, and fed as nothing.
+    // No plan line: `what` is recorded on the plan, and fed as nothing.
     val stops = details.map {
         StopProvenance(
             name = it.item?.name ?: it.name, what = "", provenanced = it.slot != null,
