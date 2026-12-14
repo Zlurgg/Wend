@@ -207,11 +207,11 @@ class OpenDayTest {
         assertEquals("Kingston", openTown(Anchor("Kingston", 0.0, 0.0, 0.0)))
     }
 
-    // ── the pickers, from one function ───────────────────────────────────────────────────────────
+    // ── the picker ───────────────────────────────────────────────────────────────────────────────
 
     @Test
     fun `position reads the list top down and calls no model`() = runTest {
-        val rec = planOpenDay(data(), OpenPicker.POSITION, "2026-12-11", 7, planner = null, replayed = false)
+        val rec = planOpenDay(data(), OpenPicker.POSITION, "2026-12-11", 7, replayed = false)
         val o = rec.open!!
         assertEquals(listOf("see1", "see2", "eat1"), o.stops.map { "${it.slot!!.block}${it.slot!!.position}" })
         assertEquals(listOf("wikipedia", "wikipedia", "research"), o.stops.map { it.source })
@@ -224,45 +224,27 @@ class OpenDayTest {
     @Test
     fun `position with no food stop takes the top three sights`() = runTest {
         val d = data().let { it.copy(food = OpenFood(FoodStatus.NONE)) }
-        val rec = planOpenDay(d, OpenPicker.POSITION, null, 7, null, false)
+        val rec = planOpenDay(d, OpenPicker.POSITION, null, 7, false)
         assertEquals(listOf("Fort Henry", "Bellevue House", "Murney Tower"), rec.stops.map { it.name })
         assertFalse(rec.open!!.foodInDay)
     }
 
     @Test
-    fun `the planner gets the sights and the one food pick with no tools and feeds no plan line`() = runTest {
-        val planner = OpenPlanner()
-        val rec = planOpenDay(data(), OpenPicker.PLANNER, "2026-12-11", 7, planner, false)
-        val req = planner.requests.single()
-        assertEquals(LIST_TOOLS, req.tools)
-        assertEquals(LIST_PLANNER_SYSTEM, req.system)
-        assertTrue(req.user.contains("(Kingston, Canada)"), req.user)
-        assertTrue(req.user.contains("- Fort Henry (tourist attraction), 1.6 km east"), req.user)
-        assertTrue(req.user.contains("$LIST_EATS_HEADING\n- Chez Piggy (restaurant), "), req.user)
-        assertFalse(req.user.contains("Tim Hortons"), "the food pick is the only place to eat")
-        val o = rec.open!!
-        assertEquals(listOf("see3", "eat1", "see1"), o.stops.map { "${it.slot!!.block}${it.slot!!.position}" })
-        assertEquals("Watch the guard.", rec.plan!!.last().what, "the plan keeps the planner's what")
-        assertTrue(rec.stops.all { it.what.isEmpty() }, "and nothing of it is fed")
-    }
-
-    @Test
-    fun `an empty list never reaches the model and no plan loses the game`() = runTest {
+    fun `an empty list never reaches the model and the lost game keeps its open record`() = runTest {
         val empty = data().copy(sights = emptyList(), food = OpenFood(FoodStatus.NONE))
-        val e = runCatching { planOpenDay(empty, OpenPicker.PLANNER, null, 7, OpenPlanner(), false) }.exceptionOrNull() as PlannerFailure
+        val e = runCatching { planOpenDay(empty, OpenPicker.POSITION, null, 7, false) }.exceptionOrNull() as PlannerFailure
         assertTrue(e.record.error!!.startsWith("NO LIST"))
-        val lost = runCatching { planOpenDay(data(), OpenPicker.PLANNER, null, 7, OpenPlanner(error = "refused"), false) }.exceptionOrNull() as PlannerFailure
-        assertEquals("refused", lost.record.error)
-        assertNotNull(lost.record.open)
+        assertNotNull(e.record.open)
     }
 
     @Test
-    fun `the two variants are one arm differing by the picker alone OFF everywhere else`() {
-        val p = armRailsNamed("agentic-open-planner")!!
+    fun `the open arm is the bench control plus its switches and is OFF everywhere else`() {
+        val control = armRailsNamed("seeded-default-joined-past-trim-onway-onefigure-nofigure")!!
         val q = armRailsNamed("agentic-open-position")!!
-        assertEquals(p, q.copy(openPicker = OpenPicker.PLANNER))
-        assertEquals(armRailsNamed("agentic-day"), p.copy(agenticOpen = false, openPicker = null))
-        assertTrue(p.label.endsWith(" agentic open-planner"), p.label)
+        assertEquals(control, q.copy(agenticDay = false, agenticOpen = false, openPicker = null))
+        assertEquals(OpenPicker.POSITION, q.openPicker)
+        assertTrue(q.label.endsWith(" agentic open-position"), q.label)
+        listOf("agentic-day", "agentic-day-research", "agentic-open-planner").forEach { assertNull(armRailsNamed(it), "S190: $it dropped") }
         listOf(ArmRails.APPLE_DEFAULT, ArmRails.DEFAULT, ArmRails.BASELINE, armRailsNamed("agentic-mapkit")!!).forEach { assertFalse(it.agenticOpen) }
     }
 
@@ -301,10 +283,10 @@ class OpenDayTest {
     }
 
     @Test
-    fun `the second variant replays the first's list food and research`() = runTest {
+    fun `a second arm on the pin replays the first's list food and research`() = runTest {
         val fetch = OpenFake()
         val researcher = FoodResearcher()
-        val first = play(this, armRailsNamed("agentic-open-planner")!!, fetch, researcher, anchors = listOf(COVERAGE))
+        val first = play(this, armRailsNamed("agentic-open-position")!!, fetch, researcher, anchors = listOf(COVERAGE))
         val second = play(this, armRailsNamed("agentic-open-position")!!, fetch, researcher, anchors = listOf(COVERAGE), blobs = first.blobs)
         assertEquals(1, researcher.calls, "food research runs once per pin")
         assertEquals(1, fetch.foodCalls)
@@ -323,7 +305,7 @@ class OpenDayTest {
 
     @Test
     fun `a coverage pin on an arm with no open data is a lost game never another place's menu`() = runTest {
-        val a = play(this, armRailsNamed("agentic-day")!!, OpenFake(), anchors = listOf(COVERAGE))
+        val a = play(this, armRailsNamed("agentic-mapkit")!!, OpenFake(), anchors = listOf(COVERAGE))
         assertTrue(a.records.isEmpty())
         assertTrue(a.failures.single().error.contains("coverage pin"))
     }
@@ -348,18 +330,6 @@ class OpenDayTest {
             calls++
             requests += request
             return ResearchOutcome(NOTES, null, listOf(PlannerToolCall("web_search", "{}", NOTES)))
-        }
-    }
-
-    private class OpenPlanner(private val error: String? = null) : DayPlanner {
-        val requests = mutableListOf<PlannerRequest>()
-        override suspend fun plan(request: PlannerRequest): PlannerOutcome {
-            requests += request
-            if (error != null) return PlannerOutcome(null, error, emptyList())
-            return PlannerOutcome(
-                listOf(PlannedStop("Murney Tower", "Climb it."), PlannedStop("Chez Piggy", "Lunch. It is 0.2 km away."), PlannedStop("Fort Henry", "Watch the guard.")),
-                null, emptyList(), rawText = "{}",
-            )
         }
     }
 
@@ -420,7 +390,6 @@ class OpenDayTest {
             },
             reverseGeocode = { _, _, _ -> GeoLookup("Ontario, Canada", "ca", "Ontario", locality = "Kingston") },
             armRails = rails,
-            dayPlanner = OpenPlanner(),
             stopResearcher = researcher,
             openData = fetch,
         )

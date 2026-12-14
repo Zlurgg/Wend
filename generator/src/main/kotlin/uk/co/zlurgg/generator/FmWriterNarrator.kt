@@ -114,7 +114,7 @@ class FmWriterNarrator(
             put("lat", request.lat); put("lng", request.lng); put("cap", request.cap)
             put("read_chars", request.readChars); put("snippet_chars", request.snippetChars)
             put("weather_text", request.weatherText); put("where_text", request.whereText)
-            put("tools", request.tools); put("stops", request.stops); put("replay", replayJson(request.replay))
+            put("tools", request.tools); put("stops", request.stops); put("replay", JsonNull)
         }
         meter.fault()?.let { return PlannerOutcome(stops = null, error = it, calls = emptyList()) }
         val resp = call(request(request.system, request.user, request.seed, request.maxTokens, planner))
@@ -131,7 +131,7 @@ class FmWriterNarrator(
         val planner = buildJsonObject {
             put("task", TASK_RESEARCH); put("lat", 0.0); put("lng", 0.0); put("cap", request.cap)
             put("read_chars", request.readChars); put("snippet_chars", request.snippetChars)
-            put("weather_text", JsonNull); put("where_text", JsonNull); put("replay", replayJson(request.replay))
+            put("weather_text", JsonNull); put("where_text", JsonNull); put("replay", JsonNull)
         }
         meter.fault()?.let { return ResearchOutcome(notes = null, error = it, calls = emptyList()) }
         val resp = call(request(request.system, request.user, request.seed, request.maxTokens, planner))
@@ -190,10 +190,6 @@ internal class CreditMeter(private val ceiling: Int?) {
     fun add(credits: Int) { spent += credits }
     fun fault(): String? = ceiling?.takeIf { spent >= it }?.let { "$HARNESS_FAULT — the batch's credit ceiling ($it) is spent ($spent)" }
 }
-
-/** S182 — a replay transcript as `fm-writer` takes it (its `ToolCall`), or JSON null for a live session. */
-internal fun replayJson(calls: List<PlannerToolCall>?) =
-    calls?.let { PlannerJson.encodeToJsonElement(ListSerializer(PlannerToolCall.serializer()), it) } ?: JsonNull
 
 /**
  * S182 — the binary must say which TASK it ran (S181's echo rule): a binary older than S182 drops `task` and plans a day,

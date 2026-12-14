@@ -25,9 +25,9 @@ import uk.co.zlurgg.harness.BatchJson
 
 private const val USAGE =
     "usage: wend-gen --writer apple --fm-writer <binary> --n <count> --out <dir> [--anchors <ab-anchors.json>] [--arm <name>]" +
-        " [--credit-ceiling <credits>] [--replay-plans <records dir>] [--pair-with <batch dir>]"
+        " [--credit-ceiling <credits>] [--pair-with <batch dir>]"
 private const val ANCHORS_FILE = "ab-anchors.json"
-/** `GameSession`'s place-matched replay file (`FROZEN_CONTEXT_FILE` there); S182's replay copies the paired batch's. */
+/** `GameSession`'s place-matched replay file (`FROZEN_CONTEXT_FILE` there); `--pair-with` copies the paired batch's. */
 internal const val FROZEN_CONTEXT_FILE = "itinerary-context.json"
 private const val MINUTES_PER_GAME = 5L
 
@@ -43,8 +43,6 @@ internal data class Options(
     val arm: String? = null,
     /** S182 — the batch's search-credit ceiling; required on an agentic arm, refused on any other. */
     val creditCeiling: Int? = null,
-    /** S182 — a paired agentic batch's records, whose pass 1 this batch replays per anchor. */
-    val replayPlans: File? = null,
     /** S187 — a batch whose frozen fetch this arm is fed (`itinerary-context.json`, and `open-day.json` when it has one). */
     val pairWith: File? = null,
 )
@@ -53,7 +51,7 @@ internal data class Options(
 internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     require(args.size % 2 == 0) { "every flag takes a value" }
     val flags = args.toList().chunked(2).associate { (flag, value) -> flag to value }
-    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm", "--credit-ceiling", "--replay-plans", "--pair-with")
+    val unknown = flags.keys - setOf("--writer", "--fm-writer", "--n", "--out", "--anchors", "--arm", "--credit-ceiling", "--pair-with")
     require(unknown.isEmpty()) { "unknown flag: ${unknown.joinToString()}" }
     require(flags["--writer"] == "apple") { "--writer accepts only apple, got ${flags["--writer"]}" }
     val n = flags["--n"]?.let { requireNotNull(it.toIntOrNull()?.takeIf { v -> v > 0 }) { "--n must be a positive count, got $it" } }
@@ -69,17 +67,8 @@ internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
     }
     require(!agentic || ceiling != null) { "--credit-ceiling is required on an agentic arm" }
     require(agentic || ceiling == null) { "--credit-ceiling is only for an agentic arm" }
-    val replay = flags["--replay-plans"]?.let(::File)
-    require(replay == null || agentic) { "--replay-plans is only for an agentic arm" }
-    // S186 — the MapKit arm plans with no tools, so there is no pass-1 transcript to replay.
-    require(replay == null || !armRailsFor(ModelRoute.APPLE, arm)!!.agenticList) { "--replay-plans is not for the MapKit arm" }
-    // S187 — the open arm pairs its variants through open-day.json, never through a pass-1 replay.
-    require(replay == null || !armRailsFor(ModelRoute.APPLE, arm)!!.agenticOpen) { "--replay-plans is not for the agentic-open arm" }
     val pairWith = flags["--pair-with"]?.let(::File)
     require(pairWith == null || anchors != null) { "--pair-with needs --anchors (the paired batch's list)" }
-    require(pairWith == null || replay == null) { "--pair-with and --replay-plans both copy the frozen context: use one" }
-    // Paired means the same anchors: a replay on a fresh draw would find no record for any of them.
-    require(replay == null || anchors != null) { "--replay-plans needs --anchors (the paired batch's list)" }
     Options(
         fmWriter = File(requireNotNull(flags["--fm-writer"]) { "--fm-writer is required" }),
         n = n,
@@ -87,7 +76,6 @@ internal fun parseOptions(args: Array<String>): Result<Options> = runCatching {
         anchors = anchors,
         arm = arm,
         creditCeiling = ceiling,
-        replayPlans = replay,
         pairWith = pairWith,
     )
 }
@@ -116,35 +104,14 @@ internal fun pairWithBatch(dir: File, anchors: File, out: File): String? {
  * S182 review — copy the paired batch's [FROZEN_CONTEXT_FILE] into [out], or the reason it cannot be. Null on success, and
  * on an [out] that already holds the same file (a re-run).
  */
-internal fun pairFrozenContext(replayDir: File, out: File): String? {
-    val frozen = File(replayDir, FROZEN_CONTEXT_FILE)
-    if (!frozen.isFile) return "--replay-plans $replayDir has no $FROZEN_CONTEXT_FILE to pair on"
+internal fun pairFrozenContext(pairDir: File, out: File): String? {
+    val frozen = File(pairDir, FROZEN_CONTEXT_FILE)
+    if (!frozen.isFile) return "--pair-with $pairDir has no $FROZEN_CONTEXT_FILE to pair on"
     val held = File(out, FROZEN_CONTEXT_FILE)
     if (held.exists()) return if (held.readText() == frozen.readText()) null else "$out already holds a different $FROZEN_CONTEXT_FILE"
     out.mkdirs()
     frozen.copyTo(held)
     return null
-}
-
-private val RecordJson = Json { ignoreUnknownKeys = true }
-
-/**
- * S182 — **the paired batch's pass 1, per anchor** (`agentic-day-probe` §1d Q4): `opener_cell.agentic` from each game record
- * in [dir]. A record with no agentic cell is refused (it is not an agentic batch), and so is an anchor recorded twice
- * (which plan would replay is then a guess). An anchor the paired batch lost has no record, and replays as NO RECORDED PLAN.
- */
-internal fun recordedPlans(recordTexts: List<String>): Map<String, AgenticRecord> {
-    val out = mutableMapOf<String, AgenticRecord>()
-    for (text in recordTexts) {
-        val o = Json.parseToJsonElement(text).jsonObject
-        val label = o["anchor_label"]!!.jsonPrimitive.content
-        val cell = o["opener_cell"] as? JsonObject
-        val agentic = cell?.get("agentic") as? JsonObject
-            ?: error("the record for $label has no opener_cell.agentic — not an agentic batch")
-        require(label !in out) { "$label is recorded twice" }
-        out[label] = RecordJson.decodeFromJsonElement(AgenticRecord.serializer(), agentic)
-    }
-    return out
 }
 
 /**
@@ -223,17 +190,6 @@ private fun generate(options: Options): Int {
         System.err.println("wend-gen: refused — the agentic arm needs TAVILY_API_KEY in the environment (source ~/.zshrc)")
         return EXIT_REFUSED
     }
-    val plans = options.replayPlans?.let { dir ->
-        runCatching { recordedPlans(dir.listFiles().orEmpty().filter(::isRecord).sortedBy { it.name }.map { it.readText() }) }
-            .getOrElse { System.err.println("wend-gen: refused — --replay-plans $dir: ${it.message}"); return EXIT_REFUSED }
-            .also { if (it.isEmpty()) { System.err.println("wend-gen: refused — --replay-plans $dir holds no game records"); return EXIT_REFUSED } }
-    }
-    // S182 review — the paired batch's FROZEN CONTEXT comes with its plans: the place-matched replay reads it from this
-    // run's own --out, so without it the research arm would fetch its weather, pins and date live while pass 1 replays the
-    // recorded ones, and the pair would measure drift (matched on one axis is not matched, S112).
-    options.replayPlans?.let { dir ->
-        pairFrozenContext(dir, options.out)?.let { System.err.println("wend-gen: refused — $it"); return EXIT_REFUSED }
-    }
     options.pairWith?.let { dir ->
         pairWithBatch(dir, options.anchors!!, options.out)?.let { System.err.println("wend-gen: refused — $it"); return EXIT_REFUSED }
         println("paired with $dir: frozen context${if (File(dir, OPEN_DAY_BLOB).isFile) " + open-day data" else ""} copied")
@@ -248,18 +204,15 @@ private fun generate(options: Options): Int {
         println("planner: agentic-open, picker ${rails.openPicker?.name?.lowercase()}; sights near-pins at 5 km; food research bounded by OSM; credit ceiling ${options.creditCeiling}")
     } else if (rails.agenticDay && rails.agenticList) {
         println("planner: MapKit list (10 sights + 6 eats), tools none; detail Wikipedia then web; credit ceiling ${options.creditCeiling}")
-    } else if (rails.agenticDay) println("planner: tools web, cap 8 (pass 1 through fm-writer); credit ceiling ${options.creditCeiling}")
-    if (rails.agenticResearch) println("research: one session per stop, web_search + fetch, cap 8")
-    if (plans != null) println("pass 1: REPLAYED from ${options.replayPlans} (${plans.size} recorded plans)")
+    }
     println("git_commit: $commit")
 
     val sink = FileRecordSink(options.out)
     fun session() = buildGameSession(
         narrator = narrator, appScope = defaultAppScope(), recorder = sink, gitCommit = commit, armRails = rails,
-        dayPlanner = narrator.takeIf { rails.agenticDay },
-        // S187 — the open arm's food research runs through the same research session.
-        stopResearcher = narrator.takeIf { rails.agenticDay && (rails.agenticResearch || rails.agenticOpen) },
-        planReplay = plans?.let { p -> { label: String -> p[label] } },
+        dayPlanner = narrator.takeIf { rails.agenticDay && rails.agenticList },
+        // S187 — the open arm's food research runs through the research session.
+        stopResearcher = narrator.takeIf { rails.agenticDay && rails.agenticOpen },
         placeHarness = narrator.takeIf { rails.agenticDay && rails.agenticList },
     )
 
@@ -313,12 +266,6 @@ private fun generate(options: Options): Int {
 }
 
 fun main(args: Array<String>) {
-    // S181 — spike A's pass-1-only runner (PlanSpike.kt), a subcommand so it shares the install.
-    if (args.firstOrNull() == "plan-spike") exitProcess(planSpikeMain(args.drop(1)))
-    // S183 — the §1h hit counter over records already written.
-    if (args.firstOrNull() == "hit-count") exitProcess(hitCountMain(args.drop(1)))
-    // S183 — the planned stops' distances (a row, never a gate).
-    if (args.firstOrNull() == "stop-distance") exitProcess(stopDistanceMain(args.drop(1)))
     // S187 — the coverage half's answers: land pins to their nearest settlements (`agentic-open` decision 1).
     if (args.firstOrNull() == "settle-pins") exitProcess(settlePinsMain(args.drop(1)))
     // S188 — pin variety: the centred anchor list, and step 0's no-model probe of what each arm would be fed.

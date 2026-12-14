@@ -1097,13 +1097,8 @@ class GameSession(
     private val armRails: ArmRails = ArmRails.BASELINE,
     /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay], `agentic-day-probe`); null on every other arm. */
     private val dayPlanner: DayPlanner? = null,
-    /** S182 — the research pass ([ArmRails.agenticResearch], `agentic-day-probe` §1d); null on every other arm. */
+    /** S182 — the `agentic-open` arm's food research ([ArmRails.agenticOpen], `OpenDay.kt`); null on every other arm. */
     private val stopResearcher: StopResearcher? = null,
-    /**
-     * S182 — **pass 1 from a paired record** (`agentic-day-probe` §1d Q4): the anchor's recorded [AgenticRecord], replayed
-     * through the planner so the research arm runs on the no-research arm's exact plan. Null plans live.
-     */
-    private val planReplay: ((String) -> AgenticRecord?)? = null,
     /** S186 — the MapKit arm's fetches ([ArmRails.agenticList], `ListDay.kt`); null on every other arm. */
     private val placeHarness: PlaceHarness? = null,
     /** S187 — the `agentic-open` arm's sights and food fetches ([ArmRails.agenticOpen], `OpenDay.kt`); null on every other arm. */
@@ -4346,7 +4341,9 @@ class GameSession(
             armRails.agenticOpen -> planOpenTheDay(anchor, ctx)
             // S186 — the MapKit arm: the list, pass 1 with no tools, the stops' detail (`ListDay.kt`).
             armRails.agenticList -> planFromTheList(anchor, coord, ctx)
-            else -> planTheDay(anchor, coord, ctx)
+            else -> throw PlannerFailure(
+                AgenticRecord(PlannerRequest(coord.lat, coord.lng, null, null, null, user = "", seed = 0), emptyList(), error = "$HARNESS_FAULT — an agentic arm with no feed"),
+            )
         }
         lastAgentic = agentic
         val plannedStops = agentic?.fedStops()
@@ -4702,82 +4699,8 @@ class GameSession(
     }
 
     /**
-     * S179 — **pass 1 of the agentic arm** (`agentic-day-probe` §1, §1b, §4). The pin is the game's jittered coordinate;
-     * `where()` answers with the game's OWN geocode (the answer lookup the ladder scores, plus the town at
-     * [PLANNER_WHERE_ZOOM], S181: the reveal's zoom 8 names the county), and `weather()` with this game's forecast in words. A game with no plan throws
-     * [PlannerFailure] carrying every call, so the batch failure keeps the query that tripped it.
-     */
-    private suspend fun planTheDay(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
-        _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
-        val label = lookupAnswerPoint(coord.lat, coord.lng, ReverseGeocoder.REGION_ZOOM)?.label
-        delay(NOMINATIM_COURTESY_MS)
-        val localDate = ctx.live?.localDate
-        // S183 — a null lookup is a FAILED one (a resolved pin with no town returns a lookup whose locality is null). Asked once
-        // more after the courtesy delay; failing twice loses the game, named, instead of planning from the region's name.
-        val whereLookup = lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM)
-            ?: run { delay(NOMINATIM_COURTESY_MS); lookupPoint(coord.lat, coord.lng, PLANNER_WHERE_ZOOM) }
-            ?: throw PlannerFailure(
-                AgenticRecord(
-                    request = PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = 0),
-                    calls = emptyList(),
-                    error = "$WHERE_LOOKUP_FAILED — ${anchor.label} at zoom $PLANNER_WHERE_ZOOM, twice",
-                ),
-            )
-        val locality = whereLookup.locality
-        val recorded = planReplay?.let { replay ->
-            replay(anchor.label) ?: throw PlannerFailure(
-                AgenticRecord(
-                    request = PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = 0),
-                    calls = emptyList(), error = "$NO_RECORDED_PLAN — ${anchor.label}",
-                ),
-            )
-        }
-        val request = recorded?.request?.copy(replay = recorded.calls) ?: PlannerRequest(
-            lat = coord.lat,
-            lng = coord.lng,
-            localDate = localDate,
-            whereText = plannerWhereText(locality, label),
-            weatherText = plannerWeatherText(ctx.live),
-            user = plannerUserPrompt(coord.lat, coord.lng, localDate),
-            // The writer's own seed, so a seeded arm plans the same way on a re-run of the same anchor.
-            seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000),
-        )
-        val planner = dayPlanner ?: throw PlannerFailure(
-            AgenticRecord(request = request, calls = emptyList(), error = "$HARNESS_FAULT — no day planner wired"),
-        )
-        var record = agenticRecord(request, planner.plan(request))
-        if (recorded != null) {
-            // The research arm reads only on the no-research arm's EXACT plan: a replay that does not reproduce it is a
-            // lost game, counted, never a different plan read as the same one.
-            record = record.copy(replayedPlan = true)
-            // The plan AND what pass 2 is fed (S182 review: a replay miss answers a lookup differently, which moves the
-            // passage a stop is fed while the names can still match): matched on one axis is not matched (S112).
-            val why = when {
-                record.error != null -> null
-                record.replayMisses > 0 -> "${record.replayMisses} lookup(s) had no recorded answer"
-                record.plan != recorded.plan -> "recorded ${recorded.plan?.map { it.name }}, replayed ${record.plan?.map { it.name }}"
-                record.stops != recorded.stops -> "the same plan fed different text"
-                else -> null
-            }
-            if (why != null) {
-                record = record.copy(error = "$REPLAY_MISMATCH — $why")
-                throw PlannerFailure(record)
-            }
-        }
-        Log.i(
-            TAG,
-            "Planner for ${anchor.label}: ${record.calls.size} call(s), ${record.searchCredits} credit(s), " +
-                (record.plan?.joinToString(" · ") { it.name } ?: "NO PLAN — ${record.error}") +
-                (if (record.unprovenanced > 0) " — ${record.unprovenanced} UNPROVENANCED" else ""),
-        )
-        if (record.plan.isNullOrEmpty()) throw PlannerFailure(record)
-        if (!armRails.agenticResearch) return record
-        return researchTheDay(record, researchTown(locality, label))
-    }
-
-    /**
      * S186 — **the MapKit arm's pass 1** (`ListDay.kt`): the list from the jittered pin, pass 1 with no tools, then each stop's
-     * detail. Seeded as [planTheDay] seeds, so a re-run of the anchor plans the same way. No research, no replay.
+     * detail. Seeded from the row, so a re-run of the anchor plans the same way.
      */
     private suspend fun planFromTheList(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
         _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
@@ -4788,7 +4711,6 @@ class GameSession(
         )
         val harness = placeHarness ?: throw lost("$HARNESS_FAULT — no place harness wired")
         val planner = dayPlanner ?: throw lost("$HARNESS_FAULT — no day planner wired")
-        if (planReplay != null) throw lost("$HARNESS_FAULT — the MapKit arm has no plan replay")
         val record = planFromList(coord.lat, coord.lng, localDate, seed, harness, planner)
         val l = record.list
         Log.i(
@@ -4810,10 +4732,9 @@ class GameSession(
         val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
         val picker = armRails.openPicker
             ?: throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no picker")
-        if (planReplay != null) throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no plan replay")
         val (shared, replayed) = openDayFor(anchor, ctx.placeContext.country)
         val data = centredOpenDay(anchor, shared)
-        val record = planOpenDay(data, picker, ctx.live?.localDate, seed, dayPlanner, replayed)
+        val record = planOpenDay(data, picker, ctx.live?.localDate, seed, replayed)
         val o = record.open
         Log.i(
             TAG,
@@ -4883,30 +4804,6 @@ class GameSession(
     private fun openFault(anchor: Anchor, error: String) = PlannerFailure(
         AgenticRecord(PlannerRequest(anchor.lat, anchor.lng, null, null, null, user = "", seed = 0, tools = LIST_TOOLS, cap = 0), emptyList(), error = error),
     )
-
-    /**
-     * S182 — **the research pass** (`agentic-day-probe` §1d Q2): one fresh session per planned stop, in sequence (never
-     * fanned out, §1f), each told the stop and the town. A refused or failed session leaves its stop unnoted and the game
-     * goes on; a HARNESS FAULT (key, quota, 429, the batch's credit ceiling) ends it as one, so the batch stops.
-     */
-    private suspend fun researchTheDay(record: AgenticRecord, town: String?): AgenticRecord {
-        val researcher = stopResearcher
-            ?: throw PlannerFailure(record.copy(error = "$HARNESS_FAULT — no stop researcher wired"))
-        val researched = researchPlannedStops(
-            record, town, researcher,
-            onStop = { k, n -> _state.update { it.copy(loadingDetail = "Pip is reading up on ${k + 1} of $n…") } },
-            onSession = { k, session ->
-                Log.i(
-                    TAG,
-                    "Research ${k + 1}: ${session.request.stop} — ${session.calls.size} call(s), ${session.searchCredits} credit(s), " +
-                        (session.error ?: "${session.fedNotes?.length ?: 0} chars fed") +
-                        (if (session.inventedInNotes.isNotEmpty()) " — invented-in-notes ${session.inventedInNotes}" else ""),
-                )
-            },
-        )
-        if (researched.research.lastOrNull()?.harnessFault == true) throw PlannerFailure(researched)
-        return researched
-    }
 
     /**
      * True when the itinerary gives the answer away: Pip naming the town, the country, its demonym,

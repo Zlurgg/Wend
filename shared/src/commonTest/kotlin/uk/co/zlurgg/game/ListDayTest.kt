@@ -28,6 +28,7 @@ import uk.co.zlurgg.harness.MenuFetchSource
 import uk.co.zlurgg.harness.NearPin
 import uk.co.zlurgg.harness.PlaceContext
 import uk.co.zlurgg.harness.PlannedFeedStop
+import uk.co.zlurgg.harness.SAW_AND_DID
 import uk.co.zlurgg.harness.WikiSection
 import uk.co.zlurgg.harness.buildItineraryUserMessage
 import uk.co.zlurgg.narrator.NarratorResult
@@ -253,12 +254,13 @@ class ListDayTest {
     // ── the arm and the session ──────────────────────────────────────────────────────────────────
 
     @Test
-    fun `the MapKit arm is the agentic arm plus one switch and is OFF everywhere else`() {
-        val agentic = armRailsNamed("agentic-day")!!
+    fun `the MapKit arm is the bench control plus its switches and is OFF everywhere else`() {
+        val control = armRailsNamed("seeded-default-joined-past-trim-onway-onefigure-nofigure")!!
         val arm = armRailsNamed("agentic-mapkit")!!
-        assertEquals(agentic, arm.copy(agenticList = false))
+        assertEquals(control, arm.copy(agenticDay = false, agenticList = false))
+        assertTrue(arm.deterministicSeed, "paired on the draw with its control (S113)")
         assertTrue(arm.label.endsWith(" agentic mapkit"), arm.label)
-        listOf(ArmRails.APPLE_DEFAULT, ArmRails.DEFAULT, ArmRails.BASELINE, agentic).forEach { assertFalse(it.agenticList) }
+        listOf(ArmRails.APPLE_DEFAULT, ArmRails.DEFAULT, ArmRails.BASELINE, control).forEach { assertFalse(it.agenticList || it.agenticDay) }
         assertFalse(armRailsFor(ModelRoute.APPLE, null)!!.agenticList)
     }
 
@@ -275,6 +277,31 @@ class ListDayTest {
         assertFalse(msg.contains("km"), "no distance reaches pass 2 (S173)")
         assertFalse(msg.contains("Market Square"), "the menu is replaced")
         assertFalse(msg.contains("Pump House"), "and the pins")
+    }
+
+    // S190 — ported from the dropped web planner's tests: what holds for any feed, held on this one.
+    @Test
+    fun `pass 2 matches the control on system seed angle and task and differs only in the feed`() = runTest {
+        val control = armRailsNamed("seeded-default-joined-past-trim-onway-onefigure-nofigure")!!
+        val cc = play(this, control, ListPlanner(), null).records.single().openerCell!!
+        val ac = play(this, armRailsNamed("agentic-mapkit")!!, ListPlanner(), FakeHarness()).records.single().openerCell!!
+        assertEquals(cc.systemInstruction, ac.systemInstruction)
+        assertEquals(cc.attempts.map { it.seed }, ac.attempts.map { it.seed })
+        assertEquals(cc.openerAngle, ac.openerAngle, "the angle comes from what the GAME fetched")
+        assertEquals(cc.userMessage!!.substringBefore(SAW_AND_DID), ac.userMessage!!.substringBefore(SAW_AND_DID))
+        val task = cc.userMessage!!.substringAfterLast("\n\n")
+        assertTrue(ac.userMessage!!.endsWith("\n\n$task"), "the task line is the control's")
+        assertEquals(listOf("Market Square", "Chez Piggy"), ac.menu.map { it.name }, "the menu field stays what the game fetched")
+        assertTrue(ac.nearPins.isEmpty(), "no pin was fed")
+        assertNull(cc.agentic)
+    }
+
+    @Test
+    fun `a game lost in pass 2 still records its plan and its message`() = runTest {
+        val a = play(this, armRailsNamed("agentic-mapkit")!!, ListPlanner(), FakeHarness(), blankOpener = true)
+        val failure = a.failures.single()
+        assertEquals(3, failure.agentic!!.list!!.stops.size, "the plan that fed the lost game (S179 review)")
+        assertTrue(failure.userMessage!!.contains("- Notre-Dame Cathedral — "), failure.userMessage)
     }
 
     @Test
@@ -338,10 +365,11 @@ class ListDayTest {
         }
     }
 
-    private class EchoNarrator : PlaceNarrator {
+    private class EchoNarrator(private val blank: Boolean = false) : PlaceNarrator {
         override val modelName = "fake"
         override val backend = "test"
         override suspend fun opener(system: String, user: String, seed: Int): NarratorResult {
+            if (blank) return NarratorResult("", 1, 1.0)
             val names = user.lineSequence().filter { it.startsWith("- ") }.map { it.removePrefix("- ").substringBefore(" — ") }.toList()
             return NarratorResult("I went to ${names.joinToString(" and then to ")}. It was a good day.", 1, 1.0)
         }
@@ -356,7 +384,7 @@ class ListDayTest {
             get() = blobs["batch-failures.json"]?.let { BatchJson.decodeFromString(ListSerializer(BatchFailure.serializer()), it) }.orEmpty()
     }
 
-    private fun play(scope: kotlinx.coroutines.test.TestScope, rails: ArmRails, planner: DayPlanner, harness: PlaceHarness?, games: Int = 1): Played {
+    private fun play(scope: kotlinx.coroutines.test.TestScope, rails: ArmRails, planner: DayPlanner, harness: PlaceHarness?, games: Int = 1, blankOpener: Boolean = false): Played {
         val json = mutableListOf<String>()
         val blobs = mutableMapOf<String, String>()
         val sink = object : RecordSink {
@@ -368,7 +396,7 @@ class ListDayTest {
         }
         val coord = JitteredCoord(44.23, -76.48)
         val session = GameSession(
-            narrator = EchoNarrator(),
+            narrator = EchoNarrator(blankOpener),
             menuFetchSource = object : MenuFetchSource {
                 override suspend fun invoke(anchor: Anchor, jitterIdx: Int): MenuFetch = MenuFetch.Success(
                     attempt = 1, coord = coord, query = "", rawExcerpt = "", elementCount = 2,

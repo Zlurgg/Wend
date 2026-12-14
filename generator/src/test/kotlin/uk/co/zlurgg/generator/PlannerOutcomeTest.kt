@@ -111,13 +111,6 @@ class PlannerOutcomeTest {
     }
 
     @Test
-    fun `a replay transcript is fm-writer's ToolCall shape and live is null`() {
-        assertEquals(JsonNull, replayJson(null))
-        val one = replayJson(listOf(PlannerToolCall("web_search", "{\"query\":\"q\"}", "out", i = 1, capped = true, credits = 1))).jsonArray.single().jsonObject
-        assertEquals(setOf("name", "arguments", "output", "i", "capped", "credits"), one.keys, "Swift's ToolCall field names; nulls left out")
-    }
-
-    @Test
     fun `the credit ceiling faults before the call once it is spent and not before`() {
         val m = CreditMeter(10)
         assertNull(m.fault())

@@ -502,18 +502,12 @@ data class ArmRails(
      */
     @SerialName("feed_order") val feedOrder: Boolean = false,
     /**
-     * S179 — **the agentic day probe** (`agentic-day-probe` §1, §4): pass 1, a planner given the pin, the date and web
-     * tools, picks three stops; pass 2 is this arm's own writer, fed those stops in place of the menu and pins. The
-     * fetch, the angle, the seed and every gate are the control's; only the feed blocks differ. Needs a [DayPlanner]
-     * wired into the session. `false` is every prior number and the shipping path. Built, tested, left OFF.
+     * S179 — **the agentic day** (`agentic-day-probe` §4): pass 2 is this arm's own writer, fed a day's stops in place of
+     * the menu and pins. The fetch, the angle, the seed and every gate are the control's; only the feed blocks differ. The
+     * master switch for [agenticList] and [agenticOpen], one of which picks the feed (S190: the web planner it first switched
+     * on was dropped). `false` is every prior number and the shipping path. Built, tested, left OFF.
      */
     @SerialName("agentic_day") val agenticDay: Boolean = false,
-    /**
-     * S182 — **the research pass** (`agentic-day-probe` §1d): after pass 1, one fresh research session per planned stop
-     * (`web_search` + `fetch`), its notes fed under the stop as *"You found out: …"*. It describes, never re-plans. Inert
-     * without [agenticDay]; needs a [StopResearcher] wired into the session. Built, tested, left OFF.
-     */
-    @SerialName("agentic_research") val agenticResearch: Boolean = false,
     /**
      * S186 — **the MapKit arm** (`session-186-kickoff`, `ListDay.kt`): pass 1 plans from a MapKit list with no tools, and the
      * harness fetches each chosen stop's detail (Wikipedia near the stop, then the web). Inert without [agenticDay]; needs a
@@ -575,7 +569,6 @@ data class ArmRails(
             if (pinsWithinReach) add("reach")
             if (feedOrder) add("feedorder")
             if (agenticDay) add("agentic")
-            if (agenticDay && agenticResearch) add("research")
             if (agenticDay && agenticList) add("mapkit")
             if (agenticDay && agenticOpen) add("open-${openPicker?.name?.lowercase() ?: "?"}")
             if (pinCentre) add("pincentre")

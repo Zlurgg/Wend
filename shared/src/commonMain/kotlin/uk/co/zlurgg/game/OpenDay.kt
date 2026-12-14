@@ -20,24 +20,20 @@ import uk.co.zlurgg.platform.foldDiacritics
  *    [OPEN_RADIUS_KM] from the centre: the anchor's coordinate, which on a coverage pin IS the settlement (decision 1).
  * 2. **Food, by research bounded by OSM** (decision 3): one research session; its pick must be a named OSM food place
  *    inside the radius, joined on a name word, else rejected and the nearest named place fed by name.
- * 3. **Pick**: two variants from ONE function (S111), identical but for the picker ([OpenPicker]).
+ * 3. **Pick**: by list position ([OpenPicker.POSITION]); S187's second picker, the tool-free planner, was dropped at S190.
  * 4. **Detail by the harness**: a sight's own Wikipedia intro (it came with the near-pin), the food stop's research notes.
- * 5. **Pass 2 is main's writer, unchanged**, fed the stops as the agentic arm feeds them, with **no plan line on either
- *    variant** (the planner's `what` is recorded, not fed), so the pair differs only in which stops and in what order.
+ * 5. **Pass 2 is main's writer, unchanged**, fed the stops as the agentic arm feeds them, with **no plan line**.
  *
- * Steps 1 and 2 are [OpenDayData]: fetched once per pin by the first variant and replayed by the second from
- * [OPEN_DAY_FILE], so both are fed the same list and the same food (matched on one axis is not matched, S112).
+ * Steps 1 and 2 are [OpenDayData]: fetched once per pin by the first arm and replayed by the next from [OPEN_DAY_FILE], so
+ * paired arms are fed the same list and the same food (matched on one axis is not matched, S112).
  */
 
 /** The batch blob the shared open data is frozen in, beside `itinerary-context.json`. */
 const val OPEN_DAY_FILE = "open-day.json"
 
-/** Which picker an `agentic-open` variant runs (kickoff: two variants from one factory). */
+/** Which picker an `agentic-open` arm runs. Recorded on every open record; POSITION is the one left (S190). */
 @Serializable
 enum class OpenPicker {
-    /** S186's pass 1, no tools, over the sights list with the food pick as the one place to eat. */
-    @SerialName("planner") PLANNER,
-
     /** Code: the list read as fed, top down: `see1, see2, eat1` (`see1..3` when there is no food stop). */
     @SerialName("position") POSITION,
 }
@@ -270,16 +266,14 @@ internal fun foodItem(f: FoodPlace, lat: Double, lng: Double): ListItem =
 internal fun openWhere(data: OpenDayData): String = listOfNotNull(data.town, data.country?.takeUnless { namesIn(data.town, it) }).joinToString(", ")
 
 /**
- * S187 — **the `agentic-open` day, whole, for either picker.** One function, so the two variants cannot drift (S111): the
- * shared [data] in, the picker's stops out, each with its detail. Throws [PlannerFailure] on a planner that returned no
- * plan (a lost game, counted) and on an empty list.
+ * S187 — **the `agentic-open` day, whole**: the shared [data] in, the picker's stops out, each with its detail. Throws
+ * [PlannerFailure] on an empty list (a lost game, counted).
  */
 suspend fun planOpenDay(
     data: OpenDayData,
     picker: OpenPicker,
     localDate: String?,
     seed: Int,
-    planner: DayPlanner?,
     replayed: Boolean,
 ): AgenticRecord {
     val lat = data.centreLat
@@ -289,8 +283,8 @@ suspend fun planOpenDay(
     val where = openWhere(data)
     val request = PlannerRequest(
         lat = lat, lng = lng, localDate = localDate, whereText = where, weatherText = null,
-        system = if (picker == OpenPicker.PLANNER) LIST_PLANNER_SYSTEM else "",
-        user = if (picker == OpenPicker.PLANNER) listUserPrompt(lat, lng, localDate, where, sights, eats) else "",
+        system = "",
+        user = "",
         seed = seed, tools = LIST_TOOLS, cap = 0,
     )
     var record = OpenRecord(picker, data, replayed, listSize = sights.size)
@@ -298,27 +292,13 @@ suspend fun planOpenDay(
         PlannerFailure((base ?: AgenticRecord(request, emptyList())).copy(error = error, open = record))
     if (sights.isEmpty() && eats.isEmpty()) throw lost("NO LIST — no sight with an article and no named food place within ${OPEN_RADIUS_KM.toInt()} km")
 
-    // ① The pick: the planner's plan, or the list read top down.
-    val base: AgenticRecord
-    val picked: List<Pair<PlannedStop, Pair<ListSlot, ListItem>?>>
-    when (picker) {
-        OpenPicker.PLANNER -> {
-            val p = planner ?: throw lost("$HARNESS_FAULT — no day planner wired")
-            val outcome = p.plan(request)
-            base = AgenticRecord(
-                request = request, calls = outcome.calls, plan = outcome.stops, planRaw = outcome.rawText, error = outcome.error,
-                transcriptTokens = outcome.transcriptTokens, contextSize = outcome.contextSize, durationMs = outcome.durationMs,
-            )
-            if (outcome.stops.isNullOrEmpty()) throw lost(outcome.error ?: "planner returned no plan", base)
-            picked = outcome.stops.map { it to matchToList(it.name, sights, eats) }
-        }
-        OpenPicker.POSITION -> {
-            val slots = sights.take(if (eats.isEmpty()) 3 else 2).mapIndexed { k, it -> ListSlot(SLOT_SIGHTS, k + 1) to it } +
-                eats.map { ListSlot(SLOT_EATS, 1) to it }
-            base = AgenticRecord(request = request, calls = emptyList(), plan = slots.map { PlannedStop(it.second.name, "") })
-            picked = slots.map { PlannedStop(it.second.name, "") to it }
-        }
+    // ① The pick: the list read top down (the only picker since S190).
+    val slots = when (picker) {
+        OpenPicker.POSITION -> sights.take(if (eats.isEmpty()) 3 else 2).mapIndexed { k, it -> ListSlot(SLOT_SIGHTS, k + 1) to it } +
+            eats.map { ListSlot(SLOT_EATS, 1) to it }
     }
+    val base = AgenticRecord(request = request, calls = emptyList(), plan = slots.map { PlannedStop(it.second.name, "") })
+    val picked: List<Pair<PlannedStop, Pair<ListSlot, ListItem>?>> = slots.map { PlannedStop(it.second.name, "") to it }
 
     // ② Each stop's detail: a sight's own intro, the food stop's notes; a stop with neither is fed by name.
     val details = picked.map { (stop, match) ->
