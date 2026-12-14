@@ -21,7 +21,7 @@
 > Native 901 · JVM 899 · generator 43 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-189-kickoff`](../../plans/session-189-kickoff.md): **step 1, the model batch.**
+> Next: [`session-189-kickoff`](../../plans/archive/session-189-kickoff.md): **step 1, the model batch.**
 
 ## The user's calls (S188)
 

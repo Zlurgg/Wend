@@ -37,12 +37,12 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S188, 2026-12)
+## Current state (S189, 2026-12)
 
-**S188 — pin variety built OFF, step 0 run without the model: a moved centre changes the head of main's feed and empties the open arm's**
-(branch `agentic-day`, `b5f9306` `bfdfb6c` `a2e27e0`, pushed). `tools/test_totals.py`: **1074 tests** (29 `androidApp` + 1045 Android-host),
-**901 Native**, **899 JVM**, **43 `generator`** (game-rules not re-run, untouched). Session: [`session-188`](docs/dev-logs/sessions/session-188-pin-variety-step-0.md);
-output: [`pin-variety`](docs/plans/pin-variety.md).
+**S189 — pin variety's model batch: variety bought with the story, so it stays OFF; the branch written up and its merge planned**
+(branch `agentic-day`, `b6fdd4b` `c2f5e09`, not pushed). No suite ran (no code); `tools/test_totals.py` stands at S188's: **1074 tests**
+(29 `androidApp` + 1045 Android-host), **901 Native**, **899 JVM**, **43 `generator`**. Session: [`session-189`](docs/dev-logs/sessions/session-189-pin-variety-step-1-and-the-branch.md);
+output: [`agentic-day-findings`](docs/notes/agentic-day-findings.md), [`agentic-seam`](docs/plans/agentic-seam.md).
 
 **Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
 best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
@@ -51,9 +51,9 @@ and the commit gate runs only on commits; a Verify block; *On the code* and the 
 header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
 pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
 
-## Next session brief (S189) — PIN VARIETY, STEP 1: THE MODEL BATCH
+## Next session brief (S190) — BUILD `AGENTIC-SEAM`, THEN THE USER'S FAST-FORWARD
 
-**It is the `@`-import below and it is already loaded — [`session-189-kickoff`](docs/plans/session-189-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-190-kickoff`](docs/plans/session-190-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -199,7 +199,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-189-kickoff.md
+@docs/plans/session-190-kickoff.md
 
 ## The conceit (load-bearing)
 

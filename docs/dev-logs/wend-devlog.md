@@ -4207,3 +4207,26 @@ Measured before writing a word of story: across three centres, the first three t
 they do now, while most of the rest of the list stays. The experimental short list changes too, but it empties: in a third of the
 centres there's less than two things to see within five kilometres. Whether a different list makes a different day, and whether it
 costs the famous stops that make a place guessable, is next session's question, and the model's.
+
+## Session 189 — the same town, three ways
+
+Last session moved Pip's starting point around inside each town, so the list Pip plans from would start somewhere different each time.
+This session let the model write the days. Twelve towns, three starting points each, and beside them the game as it is: the same town
+three times from the one fixed point.
+
+The first surprise was the control. The game as it is already varies a lot: across three days in one town from the same point, only
+about a third of the named stops repeat. The model's own randomness does most of the work we thought was missing. Moving the start
+point took that down to about a quarter, a real change, and in some towns a welcome one: Asunción's days reached the old colonial core,
+Santa Fe's found the cathedral and the plaza.
+
+But two readers, shown one day from each without knowing which was which, both preferred the fixed point, seven to five and nine to
+three. Ordering by distance puts whatever is nearest at the top, and the nearest thing is often a shop. In Hiroshima the moved days went
+to Costco and a bowling alley where the fixed ones went to the Peace Bell. And in Edelény, whose travel-guide page covers its whole
+district, a start point twenty-five kilometres out built the whole day in another village. Variety, bought with the things that make a
+place guessable.
+
+That closed the experiment the branch was cut for. Fourteen sessions of letting the model plan its own day, from the open web, from
+Apple's map search, from open map data, from a moved point. The answer is the same each time: the model plans from the top of whatever
+list it's given and makes things up when the list is empty, so the day is only as good as the list. Only Apple's map search beat the
+travel guide, and it can't be used on the web. What's left is a merge: the experiments switched off and tucked behind one door, the dead
+ends removed, and the map-search idea kept for a phone app someday, with Android needing its own map source.
