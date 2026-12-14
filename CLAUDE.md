@@ -17,7 +17,7 @@ there is nothing to isolate a spike from. A genuinely throwaway experiment is th
 saying out loud.
 
 **The exception has been used three times:** `on-device-model-test` (S110–S128, merged `2294cc3`) and `planned-day` (S163–S173, merged
-at S174 with its arms OFF; [`planned-day-trial`](docs/plans/planned-day-trial.md)). The agentic probe is the third: `agentic-day`, cut at S178 from `8d0ccbe`.
+at S174 with its arms OFF; [`planned-day-trial`](docs/plans/planned-day-trial.md)). The agentic probe is the third: `agentic-day` (S178–S190, cut from `8d0ccbe`, fast-forwarded into `main` at S191 as `630a2ad`, its arms OFF).
 
 Read first: [`project-feasibility-investigation`](memory) and `docs/investigation.md` — they carry the
 framing that prevents drift back to ship-thinking. Test bench design: `docs/specs/wend-v1.md` ·
