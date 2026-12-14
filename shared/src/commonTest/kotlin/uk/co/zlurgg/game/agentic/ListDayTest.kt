@@ -1,4 +1,4 @@
-package uk.co.zlurgg.game
+package uk.co.zlurgg.game.agentic
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -15,6 +15,16 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
+import uk.co.zlurgg.game.ArmRails
+import uk.co.zlurgg.game.BatchFailure
+import uk.co.zlurgg.game.GameSession
+import uk.co.zlurgg.game.GameSessionRecord
+import uk.co.zlurgg.game.ModelRoute
+import uk.co.zlurgg.game.Phase
+import uk.co.zlurgg.game.RecordSink
+import uk.co.zlurgg.game.armRailsFor
+import uk.co.zlurgg.game.armRailsNamed
+import uk.co.zlurgg.game.stableSeedFor
 import uk.co.zlurgg.harness.Anchor
 import uk.co.zlurgg.harness.AnchorPicker
 import uk.co.zlurgg.harness.BatchJson
@@ -175,7 +185,7 @@ class ListDayTest {
     fun `the list is fetched widened when sparse and pass 1 gets it with no tools`() = runTest {
         val harness = FakeHarness(sparseSights = true)
         val planner = ListPlanner()
-        val rec = planFromList(48.853, 2.3499, "2026-12-02", 7, harness, planner)
+        val rec = planFromList(48.853, 2.3499, "2026-12-02", 7, MapKitPlaceSource(harness), planner)
         assertEquals(
             listOf(
                 "mapkit_reverse", "mapkit_search 5000 things to do", "mapkit_search 15000 things to do",
@@ -201,7 +211,7 @@ class ListDayTest {
 
     @Test
     fun `each stop gets its slot and its detail from Wikipedia then the web and no figure is fed`() = runTest {
-        val rec = planFromList(48.853, 2.3499, "2026-12-02", 7, FakeHarness(), ListPlanner())
+        val rec = planFromList(48.853, 2.3499, "2026-12-02", 7, MapKitPlaceSource(FakeHarness()), ListPlanner())
         val l = rec.list!!
         assertEquals(listOf(ListSlot(SLOT_SIGHTS, 1), ListSlot(SLOT_EATS, 1), null), l.stops.map { it.slot })
         assertEquals(listOf("wikipedia", "web", "web"), l.stops.map { it.source })
@@ -225,7 +235,7 @@ class ListDayTest {
 
     @Test
     fun `a throttle is a harness fault carrying the list so far`() = runTest {
-        val e = runCatching { planFromList(1.0, 2.0, null, 1, FakeHarness(throttleAt = "mapkit_search"), ListPlanner()) }.exceptionOrNull()
+        val e = runCatching { planFromList(1.0, 2.0, null, 1, MapKitPlaceSource(FakeHarness(throttleAt = "mapkit_search")), ListPlanner()) }.exceptionOrNull()
         val rec = (e as PlannerFailure).record
         assertTrue(rec.harnessFault)
         assertTrue(rec.error!!.contains("MapKit throttled"))
@@ -234,7 +244,7 @@ class ListDayTest {
 
     @Test
     fun `a detail fault keeps the plan and the stops so far`() = runTest {
-        val e = runCatching { planFromList(48.853, 2.3499, null, 1, FakeHarness(throttleAt = "web_search"), ListPlanner()) }.exceptionOrNull()
+        val e = runCatching { planFromList(48.853, 2.3499, null, 1, MapKitPlaceSource(FakeHarness(throttleAt = "web_search")), ListPlanner()) }.exceptionOrNull()
         val rec = (e as PlannerFailure).record
         assertTrue(rec.harnessFault)
         assertEquals(3, rec.plan!!.size)
@@ -243,10 +253,10 @@ class ListDayTest {
 
     @Test
     fun `no plan loses the game named and no list never reaches the model`() = runTest {
-        val noPlan = runCatching { planFromList(48.853, 2.3499, null, 1, FakeHarness(), ListPlanner(error = "REFUSED — guardrail violation")) }
+        val noPlan = runCatching { planFromList(48.853, 2.3499, null, 1, MapKitPlaceSource(FakeHarness()), ListPlanner(error = "REFUSED — guardrail violation")) }
         assertEquals("REFUSED — guardrail violation", (noPlan.exceptionOrNull() as PlannerFailure).record.error)
         val planner = ListPlanner()
-        val empty = runCatching { planFromList(0.0, 0.0, null, 1, FakeHarness(empty = true), planner) }
+        val empty = runCatching { planFromList(0.0, 0.0, null, 1, MapKitPlaceSource(FakeHarness(empty = true)), planner) }
         assertTrue((empty.exceptionOrNull() as PlannerFailure).record.error!!.startsWith("NO LIST"))
         assertTrue(planner.requests.isEmpty())
     }
@@ -305,11 +315,11 @@ class ListDayTest {
     }
 
     @Test
-    fun `the MapKit arm without a harness wired is a harness fault and the batch stops`() = runTest {
+    fun `the MapKit arm without a place source wired is a harness fault and the batch stops`() = runTest {
         val a = play(this, armRailsNamed("agentic-mapkit")!!, ListPlanner(), null, games = 2)
         assertEquals(Phase.ERROR, a.session.state.value.phase)
         assertEquals(1, a.failures.size)
-        assertTrue(a.failures.single().error.contains("no place harness wired"))
+        assertTrue(a.failures.single().error.contains("no place source wired"))
     }
 
     // ── fakes ────────────────────────────────────────────────────────────────────────────────────
@@ -416,8 +426,7 @@ class ListDayTest {
             },
             reverseGeocode = { _, _, _ -> GeoLookup("Ontario, Canada", "ca", "Ontario", locality = "Kingston") },
             armRails = rails,
-            dayPlanner = planner,
-            placeHarness = harness,
+            dayFeed = dayFeedFor(rails, planner = planner, researcher = null, places = harness?.let(::MapKitPlaceSource), openData = null),
         )
         session.runLadderBatch(count = games)
         scope.advanceUntilIdle()

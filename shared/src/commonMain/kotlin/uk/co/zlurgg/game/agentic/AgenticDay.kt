@@ -1,16 +1,12 @@
-package uk.co.zlurgg.game
+package uk.co.zlurgg.game.agentic
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
-import uk.co.zlurgg.harness.LiveFacts
+import uk.co.zlurgg.game.ArmRails
 import uk.co.zlurgg.harness.Listing
 import uk.co.zlurgg.harness.PlannedFeedStop
 import uk.co.zlurgg.harness.WikiSection
 import uk.co.zlurgg.harness.capStopDescription
-import uk.co.zlurgg.harness.formatLongDate
 import uk.co.zlurgg.harness.rungSentences
 import uk.co.zlurgg.platform.foldDiacritics
 

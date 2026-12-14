@@ -971,8 +971,8 @@ enum class PinFraming(
  */
 data class PlannedFeedStop(val listing: Listing, val what: String)
 
-/** S179 — `uk.co.zlurgg.game.PLANNED_WHAT_PREFIX`, the one the record and the tests name. */
-private const val PLANNED_WHAT_PREFIX_FEED = uk.co.zlurgg.game.PLANNED_WHAT_PREFIX
+/** S179 — `uk.co.zlurgg.game.agentic.PLANNED_WHAT_PREFIX`, the one the record and the tests name. */
+private const val PLANNED_WHAT_PREFIX_FEED = uk.co.zlurgg.game.agentic.PLANNED_WHAT_PREFIX
 
 fun buildItineraryUserMessage(
     menu: List<Listing>,

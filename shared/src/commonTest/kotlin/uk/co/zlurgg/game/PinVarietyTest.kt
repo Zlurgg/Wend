@@ -9,6 +9,12 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.builtins.ListSerializer
+import uk.co.zlurgg.game.agentic.OpenDataFetch
+import uk.co.zlurgg.game.agentic.ResearchOutcome
+import uk.co.zlurgg.game.agentic.ResearchRequest
+import uk.co.zlurgg.game.agentic.SightsFetch
+import uk.co.zlurgg.game.agentic.StopResearcher
+import uk.co.zlurgg.game.agentic.dayFeedFor
 import uk.co.zlurgg.harness.Anchor
 import uk.co.zlurgg.harness.AnchorPicker
 import uk.co.zlurgg.harness.BatchJson
@@ -191,9 +197,7 @@ class PinVarietyTest {
             },
             reverseGeocode = { _, _, _ -> GeoLookup("Testshire, Testland", "tl", "Testshire", locality = "Testville") },
             armRails = rails,
-            dayPlanner = null,
-            stopResearcher = researcher,
-            openData = fetch,
+            dayFeed = dayFeedFor(rails, planner = null, researcher = researcher, places = null, openData = fetch),
         )
         session.generateCapturedLadders()
         scope.advanceUntilIdle()

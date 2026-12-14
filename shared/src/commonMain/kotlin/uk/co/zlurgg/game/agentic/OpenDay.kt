@@ -1,15 +1,29 @@
-package uk.co.zlurgg.game
+package uk.co.zlurgg.game.agentic
 
+import kotlin.coroutines.cancellation.CancellationException
+import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
+import uk.co.zlurgg.game.ArmRails
+import uk.co.zlurgg.game.RecordSink
+import uk.co.zlurgg.game.bearingDegrees
+import uk.co.zlurgg.game.haversineKm
+import uk.co.zlurgg.game.stableSeedFor
 import uk.co.zlurgg.harness.Anchor
+import uk.co.zlurgg.harness.BatchJson
 import uk.co.zlurgg.harness.FoodPlace
+import uk.co.zlurgg.harness.ItineraryContext
+import uk.co.zlurgg.harness.JitteredCoord
 import uk.co.zlurgg.harness.Listing
+import uk.co.zlurgg.harness.MenuFetch
 import uk.co.zlurgg.harness.NearPin
 import uk.co.zlurgg.harness.OPEN_RADIUS_KM
 import uk.co.zlurgg.harness.OsmElement
 import uk.co.zlurgg.harness.WikiSection
 import uk.co.zlurgg.harness.foodPlaces
+import uk.co.zlurgg.platform.Log
 import uk.co.zlurgg.platform.foldDiacritics
 
 /*
@@ -328,3 +342,114 @@ suspend fun planOpenDay(
     }
     return base.copy(stops = stops, unprovenanced = details.count { it.slot == null }, open = record)
 }
+
+/**
+ * S190 — **the `agentic-open` arm behind the seam** ([DayFeed]). What `GameSession` did for it until S190, moved whole: the
+ * shared open data (this run's own fetch, else the frozen one from [OPEN_DAY_FILE], else fetched now and frozen for the next
+ * arm), the row's centred sights under pin variety, the coverage pin's menu, and the picker. Centred on the anchor's own
+ * coordinate, never the jitter: on a coverage pin that IS the settlement (decision 1), and in the paired half it is the
+ * article's, as main's answer is.
+ */
+class OpenDayFeed(
+    private val fetch: OpenDataFetch?,
+    private val researcher: StopResearcher?,
+    private val picker: OpenPicker?,
+    private val pinCentre: Boolean,
+    private val deterministicSeed: Boolean,
+) : DayFeed {
+
+    /** This run's own open data, by anchor: the coverage menu and the arm read one fetch, never two. */
+    private val thisRun = mutableMapOf<String, OpenDayData>()
+
+    /** The shared data frozen beside the frozen context; null outside a replay over a fixed list. */
+    private var frozen: MutableMap<String, OpenDayData>? = null
+    private var store: RecordSink? = null
+
+    override val ownsCentredPins: Boolean get() = true
+
+    override fun beginRun(frozen: Boolean, store: RecordSink?) {
+        thisRun.clear()
+        this.store = store
+        // S187 — the open data freezes with the context: same switch, same lifetime.
+        this.frozen = if (!frozen) null else store?.readBlob(OPEN_DAY_FILE)?.let { blob ->
+            runCatching { BatchJson.decodeFromString(MapSerializer(String.serializer(), OpenDayData.serializer()), blob) }.getOrNull()
+        }?.toMutableMap() ?: mutableMapOf()
+    }
+
+    override suspend fun plan(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext, progress: (String) -> Unit): AgenticRecord {
+        progress("Pip is planning the day…")
+        val seed = if (deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
+        val picker = picker ?: throw fault(anchor, "$HARNESS_FAULT — the agentic-open arm has no picker")
+        val (shared, replayed) = openDayFor(anchor, ctx.placeContext.country, progress)
+        val data = centred(anchor, shared)
+        val record = planOpenDay(data, picker, ctx.live?.localDate, seed, replayed)
+        val o = record.open
+        Log.i(
+            TAG,
+            "Open day for ${anchor.label} [${picker.name.lowercase()}${if (replayed) ", replayed" else ""}]: " +
+                "${data.sights.size} sights, food ${data.food.status.name.lowercase()} (${data.food.osmCount} OSM) → " +
+                (o?.stops?.joinToString(" · ") { "${it.item?.name ?: it.name} [${it.slot?.let { s -> "${s.block}${s.position}" } ?: "OFF-LIST"}, ${it.source ?: "by name"}]" }),
+        )
+        return record
+    }
+
+    /** S187 — the coverage pin's menu (decision 6): the arm's open data as listings. */
+    override suspend fun coverageMenu(anchor: Anchor, maxLines: Int, progress: (String) -> Unit): MenuFetch {
+        val (data, _) = openDayFor(anchor, anchor.open?.country, progress)
+        val menu = openMenu(data, maxLines)
+        if (menu.isEmpty()) return MenuFetch.Failure("No open data within 5 km of '${anchor.label}'", query = "open:${anchor.label}", attempts = 1)
+        return MenuFetch.Success(1, JitteredCoord(anchor.lat, anchor.lng), "open:${anchor.label}", "", menu.size, menu)
+    }
+
+    /**
+     * S187 — the shared open data for [anchor]: this run's own fetch, else the frozen one ([OPEN_DAY_FILE], replayed = true),
+     * else fetched now (sights, the food research, the food query; serial) and frozen for the next arm.
+     */
+    private suspend fun openDayFor(anchor: Anchor, country: String?, progress: (String) -> Unit): Pair<OpenDayData, Boolean> {
+        thisRun[anchor.label]?.let { return it to false }
+        frozen?.get(anchor.label)?.let { return it to true }
+        val fetch = fetch ?: throw fault(anchor, "$HARNESS_FAULT — no open data fetch wired")
+        val researcher = researcher ?: throw fault(anchor, "$HARNESS_FAULT — no stop researcher wired")
+        progress("Pip is finding somewhere to eat…")
+        val data = fetchOpenDay(anchor, anchor.open?.country ?: country, fetch, researcher, stableSeedFor(anchor.label) + 1) {
+            fault(anchor, it)
+        }
+        thisRun[anchor.label] = data
+        frozen?.let { frozen ->
+            frozen[anchor.label] = data
+            store?.writeBlob(OPEN_DAY_FILE, BatchJson.encodeToString(MapSerializer(String.serializer(), OpenDayData.serializer()), frozen))
+        }
+        return data to false
+    }
+
+    /**
+     * S188 — **pin variety on the `agentic-open` arm** (`pin-variety` decision 2): the 5 km sights fetched at the row's
+     * centre and measured from it; the food (research and OSM) stays the shared day's, keyed on the label, so the moved arm
+     * pairs with its control on everything but the sights. Off, or on a row with no centre or a fallback, [shared] as is.
+     */
+    private suspend fun centred(anchor: Anchor, shared: OpenDayData): OpenDayData {
+        val c = anchor.centre?.searchFrom ?: return shared
+        if (!pinCentre) return shared
+        val fetch = fetch ?: throw fault(anchor, "$HARNESS_FAULT — no open data fetch wired")
+        val got = runCatching { fetch.sights(anchor.label, c.lat, c.lng) }
+            .getOrElse { if (it is CancellationException) throw it; throw fault(anchor, "$HARNESS_FAULT — sights fetch failed: ${it.message}") }
+        if (got.dropped.size >= got.categories) throw fault(anchor, "$HARNESS_FAULT — every sights category dropped: ${got.dropped}")
+        val sights = withinOpenRadius(got.pins, c.lat, c.lng)
+        Log.i(TAG, "Pin centre for ${anchor.rowKey}: ${c.listing} (${c.kmFromAnswer} km) — ${sights.size} sight(s) within 5 km")
+        // S188 review — the shared food stays the answer's place, but its km is re-measured from the centre, so the list line
+        // gives distance and bearing from one point (the food can then sit past 5 km of the centre: a row, not a filter).
+        fun fromCentre(f: FoodPlace) = f.copy(km = haversineKm(c.lat, c.lng, f.lat, f.lng))
+        return shared.copy(
+            centreLat = c.lat, centreLng = c.lng, sights = sights, sightsDropped = got.dropped,
+            foodNearest = shared.foodNearest.map(::fromCentre),
+            food = shared.food.copy(place = shared.food.place?.let(::fromCentre)),
+        )
+    }
+
+    private fun fault(anchor: Anchor, error: String) = PlannerFailure(
+        AgenticRecord(PlannerRequest(anchor.lat, anchor.lng, null, null, null, user = "", seed = 0, tools = LIST_TOOLS, cap = 0), emptyList(), error = error),
+    )
+}
+
+/** The log tag the arms' lines have always carried (they ran inside `GameSession` until S190), so a batch log reads the same. */
+internal const val TAG = "GameSession"

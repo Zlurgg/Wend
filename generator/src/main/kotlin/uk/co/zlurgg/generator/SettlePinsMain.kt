@@ -3,27 +3,27 @@ package uk.co.zlurgg.generator
 import java.io.File
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
-import kotlinx.serialization.json.put
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import uk.co.zlurgg.harness.Anchor
-import uk.co.zlurgg.harness.BatchJson
-import uk.co.zlurgg.harness.OsmElement
+import kotlinx.serialization.json.put
 import uk.co.zlurgg.harness.SETTLE_REACH_KM
 import uk.co.zlurgg.harness.countryOf
 import uk.co.zlurgg.harness.nearestSettlement
 import uk.co.zlurgg.harness.openAnchor
 import uk.co.zlurgg.harness.openDataOverpassClient
 import uk.co.zlurgg.harness.settlementQuery
+import uk.co.zlurgg.harness.Anchor
+import uk.co.zlurgg.harness.BatchJson
+import uk.co.zlurgg.harness.OsmElement
 
 /**
  * S187 — **the coverage half's answers, fixed before any arm runs** (`agentic-open` decision 1). Each land pin

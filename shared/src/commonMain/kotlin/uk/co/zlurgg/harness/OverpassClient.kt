@@ -1,6 +1,5 @@
 package uk.co.zlurgg.harness
 
-import uk.co.zlurgg.platform.Log
 import io.ktor.client.HttpClient
 import io.ktor.client.plugins.HttpTimeout
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
@@ -11,14 +10,15 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.HttpHeaders
 import io.ktor.http.isSuccess
 import io.ktor.serialization.kotlinx.json.json
-import kotlinx.coroutines.delay
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.json.Json
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 import kotlin.random.Random
+import kotlinx.coroutines.delay
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import uk.co.zlurgg.platform.Log
 
 // S66 — @Serializable so a captured batch of random anchors can be persisted (ab-anchors.json) and
 // replayed EXACTLY against both prompt versions for the place-matched prompt-review A/B.

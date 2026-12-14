@@ -8,11 +8,25 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-import uk.co.zlurgg.harness.PinFraming
+import uk.co.zlurgg.game.agentic.DayPlanner
+import uk.co.zlurgg.harness.OPEN_RADIUS_KM
+import uk.co.zlurgg.game.agentic.OpenDataFetch
+import uk.co.zlurgg.game.agentic.OpenPicker
+import uk.co.zlurgg.game.agentic.PlaceSource
+import uk.co.zlurgg.game.agentic.dayFeedFor
+import uk.co.zlurgg.game.agentic.SightsFetch
+import uk.co.zlurgg.game.agentic.StopResearcher
+import uk.co.zlurgg.harness.foodQuery
+import uk.co.zlurgg.harness.openDataOverpassClient
 import uk.co.zlurgg.harness.AnchorPicker
 import uk.co.zlurgg.harness.CuratedAnchorPicker
 import uk.co.zlurgg.harness.ItemImageFetcher
 import uk.co.zlurgg.harness.MultiCountryAnchors
+import uk.co.zlurgg.harness.NearPinFetcher
+import uk.co.zlurgg.harness.OsmElement
+import uk.co.zlurgg.harness.OverpassClient
+import uk.co.zlurgg.harness.PIN_CATEGORIES
+import uk.co.zlurgg.harness.PinFraming
 import uk.co.zlurgg.harness.RandomWikivoyageAnchorPicker
 import uk.co.zlurgg.harness.ReverseGeocoder
 import uk.co.zlurgg.harness.UpperRungFetcher
@@ -20,13 +34,6 @@ import uk.co.zlurgg.harness.WikidataClient
 import uk.co.zlurgg.harness.WikitextCache
 import uk.co.zlurgg.harness.WikivoyageClient
 import uk.co.zlurgg.harness.WikivoyagePrimaryFetcher
-import uk.co.zlurgg.harness.PIN_CATEGORIES
-import uk.co.zlurgg.harness.NearPinFetcher
-import uk.co.zlurgg.harness.OPEN_RADIUS_KM
-import uk.co.zlurgg.harness.OsmElement
-import uk.co.zlurgg.harness.OverpassClient
-import uk.co.zlurgg.harness.foodQuery
-import uk.co.zlurgg.harness.openDataOverpassClient
 import uk.co.zlurgg.narrator.PlaceNarrator
 
 /**
@@ -71,12 +78,12 @@ fun buildGameSession(
     // S162 — no default: every caller passes one, and a defaulted arm is the decision nobody made at
     // the call site (S121 → S128; CLAUDE.md *buildGameSession still defaults to it*).
     armRails: ArmRails,
-    /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay]); null everywhere else. */
+    /** S186 — the MapKit arm's pass 1, no tools ([ArmRails.agenticList]); null everywhere else. */
     dayPlanner: DayPlanner? = null,
     /** S182 — the `agentic-open` arm's food research ([ArmRails.agenticOpen]); null everywhere else. */
     stopResearcher: StopResearcher? = null,
-    /** S186 — the MapKit arm's fetches ([ArmRails.agenticList]); null everywhere else. */
-    placeHarness: PlaceHarness? = null,
+    /** S190 — the list arm's place source, the platform's ([ArmRails.agenticList]; `MapKitPlaceSource` on the host); null everywhere else. */
+    placeSource: PlaceSource? = null,
     /** S187 — the `agentic-open` arm's fetches; null builds main's own (near-pins at 5 km, one Overpass food query) when the arm is on. */
     openData: OpenDataFetch? = null,
 ): GameSession {
@@ -118,10 +125,11 @@ fun buildGameSession(
         anchorPicker = picker,
         reverseGeocode = geocoder::lookup,
         armRails = armRails,
-        dayPlanner = dayPlanner,
-        stopResearcher = stopResearcher,
-        placeHarness = placeHarness,
-        openData = openData ?: if (armRails.agenticDay && armRails.agenticOpen) LiveOpenDataFetch() else null,
+        // S190 — the seam: the arm's day, built once from its rails (S111: the wiring is part of the experiment).
+        dayFeed = dayFeedFor(
+            armRails, dayPlanner, stopResearcher, placeSource,
+            openData ?: if (armRails.agenticDay && armRails.agenticOpen) LiveOpenDataFetch() else null,
+        ),
     )
 }
 

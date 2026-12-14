@@ -12,11 +12,11 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import uk.co.zlurgg.game.AgenticRecord
 import uk.co.zlurgg.game.FileRecordSink
 import uk.co.zlurgg.game.GameSession
-import uk.co.zlurgg.game.Phase
 import uk.co.zlurgg.game.ModelRoute
+import uk.co.zlurgg.game.Phase
+import uk.co.zlurgg.game.agentic.MapKitPlaceSource
 import uk.co.zlurgg.game.armRailsFor
 import uk.co.zlurgg.game.buildGameSession
 import uk.co.zlurgg.game.defaultAppScope
@@ -213,7 +213,8 @@ private fun generate(options: Options): Int {
         dayPlanner = narrator.takeIf { rails.agenticDay && rails.agenticList },
         // S187 — the open arm's food research runs through the research session.
         stopResearcher = narrator.takeIf { rails.agenticDay && rails.agenticOpen },
-        placeHarness = narrator.takeIf { rails.agenticDay && rails.agenticList },
+        // S190 — the host's place source: MapKit, over fm-writer's harness.
+        placeSource = narrator.takeIf { rails.agenticDay && rails.agenticList }?.let(::MapKitPlaceSource),
     )
 
     if (options.anchors != null) {

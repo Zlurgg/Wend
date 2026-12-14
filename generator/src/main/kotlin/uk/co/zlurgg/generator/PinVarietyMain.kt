@@ -12,6 +12,7 @@ import kotlinx.serialization.json.buildJsonArray
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import uk.co.zlurgg.game.InMemoryWikitextCache
+import uk.co.zlurgg.game.agentic.withinOpenRadius
 import uk.co.zlurgg.harness.Anchor
 import uk.co.zlurgg.harness.BatchJson
 import uk.co.zlurgg.harness.CuratedAnchorPicker
@@ -24,7 +25,6 @@ import uk.co.zlurgg.harness.WikivoyageClient
 import uk.co.zlurgg.harness.WikivoyagePrimaryFetcher
 import uk.co.zlurgg.harness.geotaggedShare
 import uk.co.zlurgg.harness.pinCentresFor
-import uk.co.zlurgg.game.withinOpenRadius
 
 /**
  * S188 — **pin variety's two harness steps** (`docs/plans/pin-variety.md`).

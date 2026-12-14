@@ -1,47 +1,45 @@
 package uk.co.zlurgg.game
 
-import uk.co.zlurgg.platform.Log
-import uk.co.zlurgg.platform.foldDiacritics
-import uk.co.zlurgg.platform.formatFixed
 import kotlin.concurrent.Volatile
+import kotlin.coroutines.cancellation.CancellationException
+import kotlin.random.Random
 import kotlin.time.TimeSource
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.MapSerializer
+import kotlinx.serialization.builtins.serializer
+import uk.co.zlurgg.game.agentic.AgenticRecord
+import uk.co.zlurgg.game.agentic.DayFeed
+import uk.co.zlurgg.game.agentic.PlannerFailure
+import uk.co.zlurgg.harness.ABOUT_THE_COUNTRY
+import uk.co.zlurgg.harness.ABOUT_THIS_CORNER
 import uk.co.zlurgg.harness.Anchor
-import uk.co.zlurgg.harness.FoodPlace
-import uk.co.zlurgg.harness.STOP_FURTHER_KM
-import uk.co.zlurgg.harness.BatchJson
 import uk.co.zlurgg.harness.AnchorPicker
+import uk.co.zlurgg.harness.BatchJson
 import uk.co.zlurgg.harness.ClueItem
 import uk.co.zlurgg.harness.ClueItemSource
-import uk.co.zlurgg.harness.ITEM_IMAGE_PROPERTY
-import uk.co.zlurgg.harness.ItemImage
-import uk.co.zlurgg.harness.clueItemQid
 import uk.co.zlurgg.harness.CuratedAnchorPicker
 import uk.co.zlurgg.harness.FeedArm
 import uk.co.zlurgg.harness.GeoLookup
-import uk.co.zlurgg.harness.ReverseGeocoder
+import uk.co.zlurgg.harness.ITEM_IMAGE_PROPERTY
+import uk.co.zlurgg.harness.ItemImage
 import uk.co.zlurgg.harness.ItineraryContext
 import uk.co.zlurgg.harness.JitteredCoord
 import uk.co.zlurgg.harness.Leak4a
-import uk.co.zlurgg.harness.leakStrictlyBetter
-import uk.co.zlurgg.harness.withoutMenuDuplicates
 import uk.co.zlurgg.harness.Listing
-import uk.co.zlurgg.harness.MenuFetch
-import kotlinx.serialization.builtins.MapSerializer
-import kotlinx.serialization.builtins.serializer
 import uk.co.zlurgg.harness.LiveFacts
+import uk.co.zlurgg.harness.MenuFetch
 import uk.co.zlurgg.harness.MenuFetchSource
 import uk.co.zlurgg.harness.ModelInfo
 import uk.co.zlurgg.harness.MultiCountryAnchors
@@ -50,31 +48,35 @@ import uk.co.zlurgg.harness.PinFraming
 import uk.co.zlurgg.harness.PinPlacement
 import uk.co.zlurgg.harness.PlaceContext
 import uk.co.zlurgg.harness.PostcardImage
+import uk.co.zlurgg.harness.ReverseGeocoder
 import uk.co.zlurgg.harness.RungTier
+import uk.co.zlurgg.harness.SAW_AND_DID
+import uk.co.zlurgg.harness.STOP_FURTHER_KM
+import uk.co.zlurgg.harness.SampleError
 import uk.co.zlurgg.harness.UnitImage
 import uk.co.zlurgg.harness.UpperRungMaterial
 import uk.co.zlurgg.harness.UpperRungRequest
-import uk.co.zlurgg.narrator.BonsaiPrompts
-import uk.co.zlurgg.narrator.PlaceNarrator
-import uk.co.zlurgg.harness.SampleError
 import uk.co.zlurgg.harness.WikiSection
-import uk.co.zlurgg.harness.ABOUT_THE_COUNTRY
-import uk.co.zlurgg.harness.ABOUT_THIS_CORNER
-import uk.co.zlurgg.harness.SAW_AND_DID
+import uk.co.zlurgg.harness.answerWordsHiddenAt
 import uk.co.zlurgg.harness.buildClueUserMessage
-import uk.co.zlurgg.harness.buildUpperRungClueUserMessage
-import uk.co.zlurgg.harness.rotationSeedFor
 import uk.co.zlurgg.harness.buildItineraryUserMessage
+import uk.co.zlurgg.harness.buildUpperRungClueUserMessage
+import uk.co.zlurgg.harness.clueItemQid
 import uk.co.zlurgg.harness.detectAnchorLeak
 import uk.co.zlurgg.harness.detectLeak
 import uk.co.zlurgg.harness.forbiddenPhrases
-import uk.co.zlurgg.harness.answerWordsHiddenAt
+import uk.co.zlurgg.harness.leakStrictlyBetter
 import uk.co.zlurgg.harness.maskForbidden
 import uk.co.zlurgg.harness.phrasesHiddenAt
 import uk.co.zlurgg.harness.renderListingLine
 import uk.co.zlurgg.harness.renderNearPinLine
-import kotlin.coroutines.cancellation.CancellationException
-import kotlin.random.Random
+import uk.co.zlurgg.harness.rotationSeedFor
+import uk.co.zlurgg.harness.withoutMenuDuplicates
+import uk.co.zlurgg.narrator.BonsaiPrompts
+import uk.co.zlurgg.narrator.PlaceNarrator
+import uk.co.zlurgg.platform.Log
+import uk.co.zlurgg.platform.foldDiacritics
+import uk.co.zlurgg.platform.formatFixed
 
 private const val TAG = "GameSession"
 
@@ -1095,14 +1097,11 @@ class GameSession(
      * recorded object rather than an edit to the constants.
      */
     private val armRails: ArmRails = ArmRails.BASELINE,
-    /** S179 — the agentic arm's pass 1 ([ArmRails.agenticDay], `agentic-day-probe`); null on every other arm. */
-    private val dayPlanner: DayPlanner? = null,
-    /** S182 — the `agentic-open` arm's food research ([ArmRails.agenticOpen], `OpenDay.kt`); null on every other arm. */
-    private val stopResearcher: StopResearcher? = null,
-    /** S186 — the MapKit arm's fetches ([ArmRails.agenticList], `ListDay.kt`); null on every other arm. */
-    private val placeHarness: PlaceHarness? = null,
-    /** S187 — the `agentic-open` arm's sights and food fetches ([ArmRails.agenticOpen], `OpenDay.kt`); null on every other arm. */
-    private val openData: OpenDataFetch? = null,
+    /**
+     * S190 — **the seam** (`agentic-seam`): where an arm's day comes from, built by `dayFeedFor` from the arm's rails. Null is
+     * main: the menu and the pins. Non-null, its stops are fed in their place and everything else is main's.
+     */
+    private val dayFeed: DayFeed? = null,
 ) {
     /**
      * S128 — **the arm this session is actually running**, for a front-end that wants to say so.
@@ -1195,9 +1194,9 @@ class GameSession(
      * rather than trusted to be overwritten.
      */
     private var lastPromptChars: Int? = null
-    /** S179 — this game's pass 1 and pass-2 message, so a game lost AFTER the plan still records both (review). */
-    private var lastAgentic: AgenticRecord? = null
-    private var lastAgenticUserMessage: String? = null
+    /** S179 — this game's fed day and pass-2 message, so a game lost AFTER the plan still records both (review). */
+    private var lastPlan: AgenticRecord? = null
+    private var lastPlanUserMessage: String? = null
 
     /**
      * S112 — **the whole fetched context, frozen for the duration of a place-matched replay.**
@@ -1221,15 +1220,6 @@ class GameSession(
      * neighbourhood, which is load-bearing for the conceit — Pip really went, today.
      */
     private var frozenContext: MutableMap<String, ItineraryContext>? = null
-
-    /**
-     * S187 — the `agentic-open` arm's shared data ([OpenDayData]) frozen beside [frozenContext], so the second variant on a
-     * pin is fed the first's list, food and food research ([OPEN_DAY_FILE]). Null outside a replay over a fixed list.
-     */
-    private var frozenOpenDay: MutableMap<String, OpenDayData>? = null
-
-    /** S187 — this run's own open data, by anchor: the coverage menu and the arm read one fetch, never two. */
-    private val openDayThisRun = mutableMapOf<String, OpenDayData>()
 
     fun startNewGame() {
         cancelInFlight()
@@ -3141,9 +3131,9 @@ class GameSession(
         // `fixed != null` rather than a new flag, because a replay over a captured anchor list is by
         // definition the thing trying to hold its inputs still.
         frozenContext = null
-        frozenOpenDay = null
-        openDayThisRun.clear()
         if (fixed != null) beginFrozenContext()
+        // S187/S190 — the feed's shared data freezes with the context: same switch, same lifetime.
+        dayFeed?.beginRun(frozen = fixed != null, store = recorder)
         openerJob = appScope.launch {
             var recorded = 0
             // S112 — the games that could NOT be played, kept beside the ones that could. See
@@ -3157,8 +3147,8 @@ class GameSession(
                     label = anchor.label
                     lastAnchorLabel = anchor.label
                     lastPromptChars = null
-                    lastAgentic = null
-                    lastAgenticUserMessage = null
+                    lastPlan = null
+                    lastPlanUserMessage = null
                         record = newRecordBuilder(anchor)
                     _state.update { it.copy(loadingDetail = "Baseline $i/$total$armLabel — ${anchor.label}: writing the day…") }
                     // S90 — the rotation's cell is resolved inside, against this anchor's own fetched
@@ -3306,13 +3296,13 @@ class GameSession(
         // The same switch [runBatch] throws: frozen over a handed list, live otherwise — and reset
         // either way, so a replay earlier in the process cannot freeze a fresh draw.
         frozenContext = null
-        frozenOpenDay = null
-        openDayThisRun.clear()
         if (fixed != null) beginFrozenContext()
+        // S187/S190 — the feed's shared data freezes with the context: same switch, same lifetime.
+        dayFeed?.beginRun(frozen = fixed != null, store = recorder)
         openerJob = appScope.launch {
             var played = 0
             val failures = mutableListOf<BatchFailure>()
-            // S179 — a search key or quota failure in the agentic arm's pass 1 ENDS the batch (`agentic-day-probe` §1b):
+            // S179 — a search key or quota failure in an agentic feed ENDS the batch (`agentic-day-probe` §1b):
             // every later game would fail the same way and read as the model failing.
             var harnessFault: String? = null
             for (i in 1..total) {
@@ -3323,8 +3313,8 @@ class GameSession(
                     label = anchor.label
                     lastAnchorLabel = anchor.label
                     lastPromptChars = null
-                    lastAgentic = null
-                    lastAgenticUserMessage = null
+                    lastPlan = null
+                    lastPlanUserMessage = null
                     record = newRecordBuilder(anchor)
                     _state.update {
                         it.copy(phase = Phase.BATCH, loadingDetail = "Ladder $i/$total — ${anchor.label}: writing the day…")
@@ -4003,8 +3993,8 @@ class GameSession(
         errorType = t::class.simpleName,
         promptChars = lastPromptChars,
         armRails = armRails,
-        agentic = (t as? PlannerFailure)?.record ?: lastAgentic,
-        userMessage = lastAgenticUserMessage.takeIf { t !is PlannerFailure },
+        agentic = (t as? PlannerFailure)?.record ?: lastPlan,
+        userMessage = lastPlanUserMessage.takeIf { t !is PlannerFailure },
     )
 
     /**
@@ -4043,7 +4033,7 @@ class GameSession(
      */
     private suspend fun withCentredPins(anchor: Anchor, ctx: ItineraryContext, withNearPin: Boolean): ItineraryContext {
         val c = anchor.centre?.searchFrom ?: return ctx
-        if (!armRails.pinCentre || !withNearPin || (armRails.agenticDay && armRails.agenticOpen)) return ctx
+        if (!armRails.pinCentre || !withNearPin || dayFeed?.ownsCentredPins == true) return ctx
         val pins = try {
             itineraryContext?.invoke(anchor.copy(lat = c.lat, lng = c.lng), true)?.nearPins
         } catch (e: CancellationException) {
@@ -4063,10 +4053,6 @@ class GameSession(
             }.getOrNull()
         }
         frozenContext = existing?.toMutableMap() ?: mutableMapOf()
-        // S187 — the open data freezes with the context: same switch, same lifetime.
-        frozenOpenDay = recorder?.readBlob(OPEN_DAY_FILE)?.let { blob ->
-            runCatching { BatchJson.decodeFromString(MapSerializer(String.serializer(), OpenDayData.serializer()), blob) }.getOrNull()
-        }?.toMutableMap() ?: mutableMapOf()
         Log.i(
             TAG,
             "Place-matched replay: ${frozenContext?.size ?: 0} anchor(s) of frozen context loaded from $FROZEN_CONTEXT_FILE",
@@ -4245,8 +4231,8 @@ class GameSession(
         rotationIndex: Int = 0,
     ): Pair<OpenerInfo, OpenerCell> {
         _state.update { it.copy(loadingDetail = "Pip is asking around…") }
-        // S187 — a coverage pin's menu is the arm's open data (`agentic-open` decision 6); Wikivoyage is never resolved.
-        val fetch = if (anchor.open != null) openMenuFetch(anchor) else menuFetchSource(anchor, 0)
+        // S187 — a coverage pin's menu is the feed's open data (`agentic-open` decision 6); Wikivoyage is never resolved.
+        val fetch = if (anchor.open != null) coverageMenuFetch(anchor) else menuFetchSource(anchor, 0)
         if (fetch !is MenuFetch.Success) {
             throw OpenerFailure(
                 errorKindFor(if (fetch is MenuFetch.AnchorExhausted) "anchor_exhausted" else "menu_fetch"),
@@ -4331,24 +4317,15 @@ class GameSession(
         if (fixed == null) {
             Log.i(TAG, "Opener angle for ${anchor.label}: ${angle.name} (${stops.size} stops, ${pins.size} pins)")
         }
-        // S179 — THE AGENTIC ARM (`agentic-day-probe` §4). Everything above is the control's: the fetch, the context, the
-        // pin split and the angle (chosen from what the GAME fetched, so the task line matches the control's). From here
-        // only the feed changes: pass 1's stops replace the menu and the pins, and every gate below judges what pass 2
-        // was fed. The clue stage keeps the game's own menu and pins ([OpenerInfo] below is unchanged).
-        val agentic = when {
-            !armRails.agenticDay -> null
-            // S187 — the open-data arm: near-pins at 5 km, food by research bounded by OSM, one picker (`OpenDay.kt`).
-            armRails.agenticOpen -> planOpenTheDay(anchor, ctx)
-            // S186 — the MapKit arm: the list, pass 1 with no tools, the stops' detail (`ListDay.kt`).
-            armRails.agenticList -> planFromTheList(anchor, coord, ctx)
-            else -> throw PlannerFailure(
-                AgenticRecord(PlannerRequest(coord.lat, coord.lng, null, null, null, user = "", seed = 0), emptyList(), error = "$HARNESS_FAULT — an agentic arm with no feed"),
-            )
-        }
-        lastAgentic = agentic
-        val plannedStops = agentic?.fedStops()
+        // S179 — THE AGENTIC FEED (`agentic-day-probe` §4; S190 `agentic-seam`). Everything above is the control's: the fetch,
+        // the context, the pin split and the angle (chosen from what the GAME fetched, so the task line matches the control's).
+        // From here only the feed changes: the day's stops replace the menu and the pins, and every gate below judges what
+        // pass 2 was fed. The clue stage keeps the game's own menu and pins ([OpenerInfo] below is unchanged).
+        val planned = dayFeed?.plan(anchor, coord, ctx) { detail -> _state.update { it.copy(loadingDetail = detail) } }
+        lastPlan = planned
+        val plannedStops = planned?.fedStops()
         val fedMenu = plannedStops?.map { it.listing } ?: stops
-        val fedPins = if (agentic != null) emptyList() else pins
+        val fedPins = if (planned != null) emptyList() else pins
         val userMsg = buildItineraryUserMessage(
             menu = fedMenu,
             placeContext = ctx.placeContext,
@@ -4384,7 +4361,7 @@ class GameSession(
         // eight records that all fitted. The size is knowable before the call; print it there
         // ([[feedback-judge-content-not-shape]] — read the artefact, not the account).
         lastPromptChars = sys.length + userMsg.length
-        if (agentic != null) lastAgenticUserMessage = userMsg
+        if (planned != null) lastPlanUserMessage = userMsg
         Log.i(
             TAG,
             "Opener prompt for ${anchor.label}: sys ${sys.length} + user ${userMsg.length} = " +
@@ -4641,7 +4618,7 @@ class GameSession(
             anchorLabel = anchor.label,
             jitteredCoord = coord,
             menu = stops,
-            // S179 — what pass 2 was FED: the menu on every arm but the agentic one, whose feed is the plan.
+            // S179 — what pass 2 was FED: the menu, or on an agentic feed the day's stops.
             pickedItems = fedMenu,
             systemInstruction = sys,
             userMessage = userMsg,
@@ -4660,7 +4637,7 @@ class GameSession(
             // diffing every record against its own raw attempt (S123 — a display-only transform is
             // recorded beside the raw).
             loopTrimmedText = if (armRails.loopTrim && loopTrimmed != displayBase) shownText else null,
-            agentic = agentic,
+            agentic = planned,
             pinCentre = anchor.centre,
         )
         val info = OpenerInfo(
@@ -4698,112 +4675,10 @@ class GameSession(
         return info to cellRendered
     }
 
-    /**
-     * S186 — **the MapKit arm's pass 1** (`ListDay.kt`): the list from the jittered pin, pass 1 with no tools, then each stop's
-     * detail. Seeded from the row, so a re-run of the anchor plans the same way.
-     */
-    private suspend fun planFromTheList(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext): AgenticRecord {
-        _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
-        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
-        val localDate = ctx.live?.localDate
-        fun lost(error: String) = PlannerFailure(
-            AgenticRecord(PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = seed), emptyList(), error = error),
-        )
-        val harness = placeHarness ?: throw lost("$HARNESS_FAULT — no place harness wired")
-        val planner = dayPlanner ?: throw lost("$HARNESS_FAULT — no day planner wired")
-        val record = planFromList(coord.lat, coord.lng, localDate, seed, harness, planner)
-        val l = record.list
-        Log.i(
-            TAG,
-            "List plan for ${anchor.label}: ${l?.sights?.size} sights + ${l?.eats?.size} eats" +
-                (if (l?.widened.isNullOrEmpty()) "" else " (widened ${l?.widened})") + " → " +
-                (l?.stops?.joinToString(" · ") { "${it.name} [${it.slot?.let { s -> "${s.block}${s.position}" } ?: "OFF-LIST"}, ${it.source ?: "no detail"}]" }),
-        )
-        return record
-    }
-
-    /**
-     * S187 — **the `agentic-open` arm's day** (`OpenDay.kt`): the shared open data (fetched, or replayed from [OPEN_DAY_FILE]),
-     * then the variant's picker. Centred on the anchor's own coordinate, never the jitter: on a coverage pin that IS the
-     * settlement (decision 1), and in the paired half it is the article's, as main's answer is.
-     */
-    private suspend fun planOpenTheDay(anchor: Anchor, ctx: ItineraryContext): AgenticRecord {
-        _state.update { it.copy(loadingDetail = "Pip is planning the day…") }
-        val seed = if (armRails.deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
-        val picker = armRails.openPicker
-            ?: throw openFault(anchor, "$HARNESS_FAULT — the agentic-open arm has no picker")
-        val (shared, replayed) = openDayFor(anchor, ctx.placeContext.country)
-        val data = centredOpenDay(anchor, shared)
-        val record = planOpenDay(data, picker, ctx.live?.localDate, seed, replayed)
-        val o = record.open
-        Log.i(
-            TAG,
-            "Open day for ${anchor.label} [${picker.name.lowercase()}${if (replayed) ", replayed" else ""}]: " +
-                "${data.sights.size} sights, food ${data.food.status.name.lowercase()} (${data.food.osmCount} OSM) → " +
-                (o?.stops?.joinToString(" · ") { "${it.item?.name ?: it.name} [${it.slot?.let { s -> "${s.block}${s.position}" } ?: "OFF-LIST"}, ${it.source ?: "by name"}]" }),
-        )
-        return record
-    }
-
-    /** S187 — the coverage pin's menu (decision 6): the arm's open data as listings. Only the open arm can serve one. */
-    private suspend fun openMenuFetch(anchor: Anchor): MenuFetch {
-        if (!(armRails.agenticDay && armRails.agenticOpen)) {
-            return MenuFetch.Failure("'${anchor.label}' is a coverage pin and this arm has no open data", query = null, attempts = 1)
-        }
-        val (data, _) = openDayFor(anchor, anchor.open?.country)
-        val menu = openMenu(data, armRails.maxMenuLines)
-        if (menu.isEmpty()) return MenuFetch.Failure("No open data within 5 km of '${anchor.label}'", query = "open:${anchor.label}", attempts = 1)
-        return MenuFetch.Success(1, JitteredCoord(anchor.lat, anchor.lng), "open:${anchor.label}", "", menu.size, menu)
-    }
-
-    /**
-     * S187 — the shared open data for [anchor]: this run's own fetch, else the frozen one ([OPEN_DAY_FILE], replayed = true),
-     * else fetched now (sights, the food research, the food query; serial) and frozen for the next variant.
-     */
-    private suspend fun openDayFor(anchor: Anchor, country: String?): Pair<OpenDayData, Boolean> {
-        openDayThisRun[anchor.label]?.let { return it to false }
-        frozenOpenDay?.get(anchor.label)?.let { return it to true }
-        val fetch = openData ?: throw openFault(anchor, "$HARNESS_FAULT — no open data fetch wired")
-        val researcher = stopResearcher ?: throw openFault(anchor, "$HARNESS_FAULT — no stop researcher wired")
-        _state.update { it.copy(loadingDetail = "Pip is finding somewhere to eat…") }
-        val data = fetchOpenDay(anchor, anchor.open?.country ?: country, fetch, researcher, stableSeedFor(anchor.label) + 1) {
-            openFault(anchor, it)
-        }
-        openDayThisRun[anchor.label] = data
-        frozenOpenDay?.let { frozen ->
-            frozen[anchor.label] = data
-            recorder?.writeBlob(OPEN_DAY_FILE, BatchJson.encodeToString(MapSerializer(String.serializer(), OpenDayData.serializer()), frozen))
-        }
-        return data to false
-    }
-
-    /**
-     * S188 — **pin variety on the `agentic-open` arm** (`pin-variety` decision 2): the 5 km sights fetched at the row's
-     * centre and measured from it; the food (research and OSM) stays the shared day's, keyed on the label, so the moved arm
-     * pairs with its control on everything but the sights. Off, or on a row with no centre or a fallback, [shared] as is.
-     */
-    private suspend fun centredOpenDay(anchor: Anchor, shared: OpenDayData): OpenDayData {
-        val c = anchor.centre?.searchFrom ?: return shared
-        if (!armRails.pinCentre) return shared
-        val fetch = openData ?: throw openFault(anchor, "$HARNESS_FAULT — no open data fetch wired")
-        val got = runCatching { fetch.sights(anchor.label, c.lat, c.lng) }
-            .getOrElse { if (it is CancellationException) throw it; throw openFault(anchor, "$HARNESS_FAULT — sights fetch failed: ${it.message}") }
-        if (got.dropped.size >= got.categories) throw openFault(anchor, "$HARNESS_FAULT — every sights category dropped: ${got.dropped}")
-        val sights = withinOpenRadius(got.pins, c.lat, c.lng)
-        Log.i(TAG, "Pin centre for ${anchor.rowKey}: ${c.listing} (${c.kmFromAnswer} km) — ${sights.size} sight(s) within 5 km")
-        // S188 review — the shared food stays the answer's place, but its km is re-measured from the centre, so the list line
-        // gives distance and bearing from one point (the food can then sit past 5 km of the centre: a row, not a filter).
-        fun fromCentre(f: FoodPlace) = f.copy(km = haversineKm(c.lat, c.lng, f.lat, f.lng))
-        return shared.copy(
-            centreLat = c.lat, centreLng = c.lng, sights = sights, sightsDropped = got.dropped,
-            foodNearest = shared.foodNearest.map(::fromCentre),
-            food = shared.food.copy(place = shared.food.place?.let(::fromCentre)),
-        )
-    }
-
-    private fun openFault(anchor: Anchor, error: String) = PlannerFailure(
-        AgenticRecord(PlannerRequest(anchor.lat, anchor.lng, null, null, null, user = "", seed = 0, tools = LIST_TOOLS, cap = 0), emptyList(), error = error),
-    )
+    /** S187 — a coverage pin's menu (decision 6), from the feed; an arm whose feed cannot serve one loses the game, named. */
+    private suspend fun coverageMenuFetch(anchor: Anchor): MenuFetch =
+        dayFeed?.coverageMenu(anchor, armRails.maxMenuLines) { detail -> _state.update { it.copy(loadingDetail = detail) } }
+            ?: MenuFetch.Failure("'${anchor.label}' is a coverage pin and this arm has no open data", query = null, attempts = 1)
 
     /**
      * True when the itinerary gives the answer away: Pip naming the town, the country, its demonym,

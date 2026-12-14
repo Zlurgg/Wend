@@ -1,6 +1,7 @@
-package uk.co.zlurgg.game
+package uk.co.zlurgg.game.agentic
 
 import kotlin.math.roundToInt
+import kotlin.random.Random
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -11,8 +12,16 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import uk.co.zlurgg.game.ArmRails
+import uk.co.zlurgg.game.bearingDegrees
+import uk.co.zlurgg.game.haversineKm
+import uk.co.zlurgg.game.stableSeedFor
+import uk.co.zlurgg.harness.Anchor
+import uk.co.zlurgg.harness.ItineraryContext
+import uk.co.zlurgg.harness.JitteredCoord
 import uk.co.zlurgg.harness.capStopDescription
 import uk.co.zlurgg.harness.formatLongDate
+import uk.co.zlurgg.platform.Log
 
 /*
  * S186 — **the MapKit arm** (`session-186-kickoff`; the shape is the user's, S185, `mapkit-step0`). Built OFF behind
@@ -78,9 +87,115 @@ data class HarnessRequest(
 /** What a harness call returned: the call, verbatim, and a HARNESS FAULT when there was one (throttle, key, quota). */
 data class HarnessOutcome(val call: PlannerToolCall, val fault: String? = null)
 
-/** The harness's fetches, wherever they run. The generator's is `FmWriterNarrator`; tests use a fake. */
+/**
+ * The transport [MapKitPlaceSource] fetches through: one recorded call per request. The generator's is `FmWriterNarrator`
+ * (`fm-writer`'s host MapKit, Wikipedia and Tavily); tests use a fake. An in-app iOS source would be another transport.
+ */
 fun interface PlaceHarness {
     suspend fun call(request: HarnessRequest): HarnessOutcome
+}
+
+/**
+ * S190 — **a platform's place source for the list arm** (`agentic-seam` decision 3: the travel-style arm on both platforms).
+ * What the arm needs from a platform, and nothing of how: [list], the places around a pin, and [detail], what to feed for
+ * the one the plan picked. [MapKitPlaceSource] is iOS's (MapKit's list, Wikipedia within [DETAIL_MAX_KM] then the web);
+ * an Android source is a second implementation of this, never a fork of the arm. A HARNESS FAULT is thrown as
+ * [PlaceFault] carrying the calls made so far, so the record keeps the call that tripped it.
+ */
+interface PlaceSource {
+    /** ① The list around the pin: where it is, up to [LIST_SIGHTS] sights and [LIST_EATS] eats, every call in order. */
+    suspend fun list(lat: Double, lng: Double): PlaceList
+
+    /** ③ A planned stop's detail: [name] the list's name when it matched [item] (else the plan's), [whereText] the list's. */
+    suspend fun detail(name: String, item: ListItem?, whereText: String?): PlaceDetail
+}
+
+/** What [PlaceSource.list] found. [widened] are the queries that came back sparse and were re-run wider. */
+data class PlaceList(
+    val whereText: String?,
+    val sights: List<ListItem>,
+    val eats: List<ListItem>,
+    val widened: List<String>,
+    val calls: List<PlannerToolCall>,
+)
+
+/** What [PlaceSource.detail] found: a [source] and its text, or no source (the stop is fed by name), and every call. */
+data class PlaceDetail(
+    val source: String? = null,
+    val sourceTitle: String? = null,
+    val sourceUrl: String? = null,
+    val sourceKm: Double? = null,
+    val rawText: String? = null,
+    val fedText: String? = null,
+    val droppedSentences: List<String> = emptyList(),
+    val calls: List<PlannerToolCall> = emptyList(),
+)
+
+/** A HARNESS FAULT inside a [PlaceSource] call: [error] starts with [HARNESS_FAULT]; [calls] are the stage's calls so far. */
+class PlaceFault(val error: String, val calls: List<PlannerToolCall>, val whereText: String? = null) : RuntimeException(error)
+
+/**
+ * S186 — **the MapKit place source**, over `fm-writer`'s harness ([PlaceHarness]): the reverse geocode and two region-bounded
+ * searches (*things to do*, *restaurant*), each widened once when it comes back with fewer places than the list feeds; then
+ * each stop's detail, Wikipedia first (the first search result within [DETAIL_MAX_KM] of the stop's own MapKit coordinates),
+ * the web only when that misses. Kotlin decides every call and owns every number.
+ */
+class MapKitPlaceSource(private val harness: PlaceHarness) : PlaceSource {
+
+    private suspend fun fetch(r: HarnessRequest, into: MutableList<PlannerToolCall>, whereText: String?): PlannerToolCall {
+        val out = harness.call(r)
+        into += out.call
+        out.fault?.let { throw PlaceFault(it.takeIf { f -> f.startsWith(HARNESS_FAULT) } ?: "$HARNESS_FAULT — $it", into.toList(), whereText) }
+        return out.call
+    }
+
+    override suspend fun list(lat: Double, lng: Double): PlaceList {
+        val calls = mutableListOf<PlannerToolCall>()
+        val where = whereFromReverse(fetch(HarnessRequest("mapkit_reverse", lat, lng), calls, null).output)
+        val widened = mutableListOf<String>()
+        suspend fun search(query: String, want: Int): List<ListItem> {
+            val near = listItems(fetch(HarnessRequest("mapkit_search", lat, lng, LIST_RADIUS_M, query), calls, where).output, lat, lng)
+            if (near.size >= want) return near.take(want)
+            widened += query
+            val wide = listItems(fetch(HarnessRequest("mapkit_search", lat, lng, LIST_WIDE_RADIUS_M, query), calls, where).output, lat, lng)
+            // S186 review — the near places stay on top; the wider search only fills the list after them.
+            val seen = near.map { it.name.lowercase() }.toMutableSet()
+            return (near + wide.filter { seen.add(it.name.lowercase()) }).take(want)
+        }
+        val sights = search(LIST_SIGHTS_QUERY, LIST_SIGHTS)
+        val eats = search(LIST_EATS_QUERY, LIST_EATS)
+        return PlaceList(where, sights, eats, widened.toList(), calls.toList())
+    }
+
+    override suspend fun detail(name: String, item: ListItem?, whereText: String?): PlaceDetail {
+        val calls = mutableListOf<PlannerToolCall>()
+        val townWords = whereText?.split(", ").orEmpty().map { it.trim() }.filter { it.isNotEmpty() }
+        if (item != null) {
+            val hit = pickWikiHit(wikiHits(fetch(HarnessRequest("wiki_search", query = name, limit = DETAIL_WIKI_RESULTS), calls, whereText).output), item, townWords)
+            if (hit != null) {
+                val (fed, dropped) = fedDetail(hit.first.extract, name)
+                if (fed != null) {
+                    return PlaceDetail(
+                        source = "wikipedia", sourceTitle = hit.first.title, sourceKm = hit.second,
+                        rawText = hit.first.extract, fedText = fed, droppedSentences = dropped, calls = calls.toList(),
+                    )
+                }
+            }
+        }
+        val town = item?.city ?: whereText
+        val q = listOfNotNull(name, town).joinToString(", ")
+        val web = pickWebHit(webHits(fetch(HarnessRequest("web_search", query = q, snippetChars = PLANNER_SNIPPET_CHARS), calls, whereText).output), name)
+        if (web != null) {
+            val (fed, dropped) = fedDetail(stripWebMarkup(web.snippet), name)
+            if (fed != null) {
+                return PlaceDetail(
+                    source = "web", sourceTitle = web.title, sourceUrl = web.url, rawText = web.snippet, fedText = fed,
+                    droppedSentences = dropped, calls = calls.toList(),
+                )
+            }
+        }
+        return PlaceDetail(calls = calls.toList())
+    }
 }
 
 /** One MapKit place, with its distance and direction from the pin computed here (never by the model, never by Swift). */
@@ -327,48 +442,36 @@ internal fun fedDetail(raw: String, name: String): Pair<String?, List<String>> {
 }
 
 /**
- * S186 — **the MapKit arm's pass 1 and detail, whole.** Throws [PlannerFailure] (carrying everything done so far) on a
- * HARNESS FAULT, which stops the batch, and on a plan that did not come back, which loses the game, counted.
+ * S186 — **the list arm's pass 1 and detail, whole**, over any [PlaceSource] (S190). Throws [PlannerFailure] (carrying
+ * everything done so far) on a HARNESS FAULT, which stops the batch, and on a plan that did not come back, which loses the
+ * game, counted.
  */
 suspend fun planFromList(
     lat: Double,
     lng: Double,
     localDate: String?,
     seed: Int,
-    harness: PlaceHarness,
+    source: PlaceSource,
     planner: DayPlanner,
 ): AgenticRecord {
-    val calls = mutableListOf<PlannerToolCall>()
     var list = ListRecord()
     fun failed(error: String, request: PlannerRequest? = null) = PlannerFailure(
         AgenticRecord(
             request = request ?: PlannerRequest(lat, lng, localDate, list.whereText, null, LIST_PLANNER_SYSTEM, user = "", seed = seed, tools = LIST_TOOLS, cap = 0),
-            calls = emptyList(), error = error, list = list.copy(calls = calls.toList()),
+            calls = emptyList(), error = error, list = list,
         ),
     )
-    suspend fun fetch(r: HarnessRequest, into: MutableList<PlannerToolCall>): PlannerToolCall {
-        val out = harness.call(r)
-        into += out.call
-        out.fault?.let { throw failed(it.takeIf { f -> f.startsWith(HARNESS_FAULT) } ?: "$HARNESS_FAULT — $it") }
-        return out.call
-    }
 
-    // ① The list: the reverse geocode, then each search, widened once when it has fewer than the list feeds.
-    val reverse = fetch(HarnessRequest("mapkit_reverse", lat, lng), calls)
-    list = list.copy(whereText = whereFromReverse(reverse.output))
-    val widened = mutableListOf<String>()
-    suspend fun search(query: String, want: Int): List<ListItem> {
-        val near = listItems(fetch(HarnessRequest("mapkit_search", lat, lng, LIST_RADIUS_M, query), calls).output, lat, lng)
-        if (near.size >= want) return near.take(want)
-        widened += query
-        val wide = listItems(fetch(HarnessRequest("mapkit_search", lat, lng, LIST_WIDE_RADIUS_M, query), calls).output, lat, lng)
-        // S186 review — the near places stay on top; the wider search only fills the list after them.
-        val seen = near.map { it.name.lowercase() }.toMutableSet()
-        return (near + wide.filter { seen.add(it.name.lowercase()) }).take(want)
+    // ① The list.
+    val got = try {
+        source.list(lat, lng)
+    } catch (f: PlaceFault) {
+        list = list.copy(whereText = f.whereText, calls = f.calls)
+        throw failed(f.error)
     }
-    val sights = search(LIST_SIGHTS_QUERY, LIST_SIGHTS)
-    val eats = search(LIST_EATS_QUERY, LIST_EATS)
-    list = list.copy(calls = calls.toList(), sights = sights, eats = eats, widened = widened)
+    val sights = got.sights
+    val eats = got.eats
+    list = list.copy(whereText = got.whereText, calls = got.calls, sights = sights, eats = eats, widened = got.widened)
 
     // ② Pass 1, no tools.
     val request = PlannerRequest(
@@ -385,48 +488,56 @@ suspend fun planFromList(
     )
     if (outcome.stops.isNullOrEmpty()) throw PlannerFailure(base.copy(error = outcome.error ?: "planner returned no plan"))
 
-    // ③ Each stop's detail: Wikipedia near its own coordinates, then the web.
-    val townWords = list.whereText?.split(", ").orEmpty().map { it.trim() }.filter { it.isNotEmpty() }
+    // ③ Each stop's detail, from the source.
     val details = mutableListOf<StopDetail>()
     for (stop in outcome.stops) {
         val (fedWhat, whatDropped) = figureFreeWhat(stop.what)
         val match = matchToList(stop.name, sights, eats)
         val item = match?.second
-        val name = item?.name ?: stop.name
-        val stopCalls = mutableListOf<PlannerToolCall>()
-        var d = StopDetail(stop.name, stop.what, fedWhat, whatDropped, match?.first, item)
-        try {
-            if (item != null) {
-                val hit = pickWikiHit(wikiHits(fetch(HarnessRequest("wiki_search", query = name, limit = DETAIL_WIKI_RESULTS), stopCalls).output), item, townWords)
-                if (hit != null) {
-                    val (fed, dropped) = fedDetail(hit.first.extract, name)
-                    if (fed != null) {
-                        d = d.copy(
-                            source = "wikipedia", sourceTitle = hit.first.title, sourceKm = hit.second,
-                            rawText = hit.first.extract, fedText = fed, droppedSentences = dropped,
-                        )
-                    }
-                }
-            }
-            if (d.source == null) {
-                val town = item?.city ?: list.whereText
-                val q = listOfNotNull(name, town).joinToString(", ")
-                val web = pickWebHit(webHits(fetch(HarnessRequest("web_search", query = q, snippetChars = PLANNER_SNIPPET_CHARS), stopCalls).output), name)
-                if (web != null) {
-                    val (fed, dropped) = fedDetail(stripWebMarkup(web.snippet), name)
-                    if (fed != null) {
-                        d = d.copy(source = "web", sourceTitle = web.title, sourceUrl = web.url, rawText = web.snippet, fedText = fed, droppedSentences = dropped)
-                    }
-                }
-            }
-        } catch (f: PlannerFailure) {
+        val d = StopDetail(stop.name, stop.what, fedWhat, whatDropped, match?.first, item)
+        val found = try {
+            source.detail(item?.name ?: stop.name, item, list.whereText)
+        } catch (f: PlaceFault) {
             // A fault mid-detail keeps every stop so far and the plan: the batch stops, and the record says where.
-            details += d.copy(calls = stopCalls.toList())
-            throw PlannerFailure(base.copy(error = f.record.error, list = list.withStops(details), stops = provenances(details)))
+            details += d.copy(calls = f.calls)
+            throw PlannerFailure(base.copy(error = f.error, list = list.withStops(details), stops = provenances(details)))
         }
-        details += d.copy(calls = stopCalls.toList())
+        details += d.copy(
+            source = found.source, sourceTitle = found.sourceTitle, sourceUrl = found.sourceUrl, sourceKm = found.sourceKm,
+            rawText = found.rawText, fedText = found.fedText, droppedSentences = found.droppedSentences, calls = found.calls,
+        )
     }
     return base.copy(list = list.withStops(details), stops = provenances(details), unprovenanced = details.count { it.slot == null })
+}
+
+/**
+ * S190 — **the list arm behind the seam** ([DayFeed]): the [PlaceSource]'s list from the jittered pin, pass 1 with no tools,
+ * then each stop's detail. Seeded from the row, so a re-run of the anchor plans the same way.
+ */
+class ListDayFeed(
+    private val source: PlaceSource?,
+    private val planner: DayPlanner?,
+    private val deterministicSeed: Boolean,
+) : DayFeed {
+    override suspend fun plan(anchor: Anchor, coord: JitteredCoord, ctx: ItineraryContext, progress: (String) -> Unit): AgenticRecord {
+        progress("Pip is planning the day…")
+        val seed = if (deterministicSeed) stableSeedFor(anchor.rowKey) else Random.nextInt(0, 900_000)
+        val localDate = ctx.live?.localDate
+        fun lost(error: String) = PlannerFailure(
+            AgenticRecord(PlannerRequest(coord.lat, coord.lng, localDate, null, null, user = "", seed = seed), emptyList(), error = error),
+        )
+        val source = source ?: throw lost("$HARNESS_FAULT — no place source wired")
+        val planner = planner ?: throw lost("$HARNESS_FAULT — no day planner wired")
+        val record = planFromList(coord.lat, coord.lng, localDate, seed, source, planner)
+        val l = record.list
+        Log.i(
+            TAG,
+            "List plan for ${anchor.label}: ${l?.sights?.size} sights + ${l?.eats?.size} eats" +
+                (if (l?.widened.isNullOrEmpty()) "" else " (widened ${l?.widened})") + " → " +
+                (l?.stops?.joinToString(" · ") { "${it.name} [${it.slot?.let { s -> "${s.block}${s.position}" } ?: "OFF-LIST"}, ${it.source ?: "no detail"}]" }),
+        )
+        return record
+    }
 }
 
 private fun ListRecord.withStops(details: List<StopDetail>) = copy(

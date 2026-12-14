@@ -2,16 +2,14 @@ package uk.co.zlurgg.generator
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
-import uk.co.zlurgg.game.HARNESS_FAULT
-import uk.co.zlurgg.game.PlannedStop
-import uk.co.zlurgg.game.PlannerToolCall
-import kotlin.test.assertFalse
-import kotlinx.serialization.json.JsonNull
-import kotlinx.serialization.json.jsonArray
+import uk.co.zlurgg.game.agentic.HARNESS_FAULT
+import uk.co.zlurgg.game.agentic.PlannedStop
+import uk.co.zlurgg.game.agentic.PlannerToolCall
 
 /** S179 — an `fm-writer` planner response read back: the plan, the named error, and every call verbatim either way. */
 class PlannerOutcomeTest {

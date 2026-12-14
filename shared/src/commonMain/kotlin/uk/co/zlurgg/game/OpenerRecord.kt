@@ -2,6 +2,7 @@ package uk.co.zlurgg.game
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import uk.co.zlurgg.game.agentic.AgenticRecord
 import uk.co.zlurgg.harness.FeedArm
 import uk.co.zlurgg.harness.JitteredCoord
 import uk.co.zlurgg.harness.Listing

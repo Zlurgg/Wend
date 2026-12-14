@@ -1,4 +1,4 @@
-package uk.co.zlurgg.game
+package uk.co.zlurgg.game.agentic
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -12,6 +12,8 @@ import uk.co.zlurgg.harness.PlannedFeedStop
 import uk.co.zlurgg.harness.SAW_AND_DID
 import uk.co.zlurgg.harness.WikiSection
 import uk.co.zlurgg.harness.buildItineraryUserMessage
+import uk.co.zlurgg.harness.capStopDescription
+import uk.co.zlurgg.harness.rungSentences
 
 /**
  * S179 — **the agentic day's shared pieces** (`agentic-day-probe` §4). What these pin: listing debris dropped whole (user,

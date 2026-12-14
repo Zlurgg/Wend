@@ -2,6 +2,11 @@ package uk.co.zlurgg.game
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import uk.co.zlurgg.game.agentic.AgenticRecord
+import uk.co.zlurgg.game.agentic.OpenDataFetch
+import uk.co.zlurgg.game.agentic.OpenPicker
+import uk.co.zlurgg.game.agentic.PlaceHarness
+import uk.co.zlurgg.game.agentic.StopResearcher
 import uk.co.zlurgg.harness.DEFAULT_MAX_MENU_LINES
 import uk.co.zlurgg.harness.PinFraming
 import uk.co.zlurgg.narrator.BonsaiPrompts

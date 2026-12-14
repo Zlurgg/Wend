@@ -1,4 +1,4 @@
-package uk.co.zlurgg.game
+package uk.co.zlurgg.game.agentic
 
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -10,6 +10,13 @@ import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.builtins.ListSerializer
+import uk.co.zlurgg.game.ArmRails
+import uk.co.zlurgg.game.BatchFailure
+import uk.co.zlurgg.game.GameSession
+import uk.co.zlurgg.game.GameSessionRecord
+import uk.co.zlurgg.game.Phase
+import uk.co.zlurgg.game.RecordSink
+import uk.co.zlurgg.game.armRailsNamed
 import uk.co.zlurgg.harness.Anchor
 import uk.co.zlurgg.harness.AnchorPicker
 import uk.co.zlurgg.harness.BatchJson
@@ -390,8 +397,7 @@ class OpenDayTest {
             },
             reverseGeocode = { _, _, _ -> GeoLookup("Ontario, Canada", "ca", "Ontario", locality = "Kingston") },
             armRails = rails,
-            stopResearcher = researcher,
-            openData = fetch,
+            dayFeed = dayFeedFor(rails, planner = null, researcher = researcher, places = null, openData = fetch),
         )
         session.generateCapturedLadders()
         scope.advanceUntilIdle()
