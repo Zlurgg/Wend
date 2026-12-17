@@ -14,6 +14,7 @@ kickoff marked NEXT is how this index went stale twice.
 
 | doc | what it is |
 |---|---|
+| [`project-goals`](project-goals.md) | **S192, live (user).** What "finished" looks like: the web game live on Pages with the repo page built around it, the results and the three routes laid out, and what is worth carving out. Goals 4–7 were proposed by Claude and wait on the user's yes. Each goal gets its own kickoff. |
 | [`session-148-kickoff`](session-148-kickoff.md) | **`@`-loaded.** Apple tuning for story around the facts; the batch follows at S149 on the winner. |
 | [`map-camera-parity`](map-camera-parity.md) | **S146, partly done (S147: the tap zoom matches).** The apps' camera moves against the page's: the user names the moment, both screenshotted, each difference judged. |
 | [`session-147-kickoff`](archive/session-147-kickoff.md) | **done** — the camera's tap zoom matched; tuning moved ahead of the batch (user). |
