@@ -2,7 +2,7 @@
 
 > **Set at S192 (2026-12-17, user).** After `agentic-day` merged (S191) nothing was queued, so the user set the goals
 > that the rest of the investigation works toward. Goals 1–3 are the user's. Goals 4–7 were proposed in the same
-> session and are kept here for the user to accept or cut; none of them is accepted until the user says so.
+> session and the user decided each of them the same day (see the section on goals 4–7).
 >
 > **This is a goals doc, not a session order.** Each goal gets its own kickoff when it is picked up. The CLAUDE.md
 > *Next session brief* says which one is next.
@@ -95,18 +95,21 @@ Do this after goal 2, because the write-ups show what holds up.
 
 ---
 
-## Proposed by Claude at S192 (each needs the user's yes)
+## Goals 4–7: proposed by Claude, decided by the user at S192
 
-4. **Real player data.** The fun test's stored results are the investigation's only numbers from people other than the
-   bench. Write the read down before launch (§7.1), then read it after day 10.
-5. **The blog post** (G6, `web-game-and-site` §8). It is the public story, and its hook is a small model against a strong
-   one, which needs the S135 caveat that this is the pipeline with its rails against the same inputs without them. It
-   is written after day 10, using the goal 4 data.
-6. **A defined end for the investigation.** Write down what "finished" means, freeze the bench at that point, and hand
-   the product build its seed docs (S13.3). That stops the drift toward session 250.
-7. **A portfolio piece.** The repo, the live game and the write-up together show on-device AI on two routes, KMP across
-   Android, iOS, JVM and JS, and a measured evaluation method. Framing them on purpose is a small step on top of goals
-   1, 2 and 5.
+4. **Player data: no separate goal** (user). It comes naturally once the game is out. The web game, the repo and the
+   blog are one thing. Recording is already in place (S144). Read the results whenever there are enough of them; there
+   is no pre-registered read and no day-10 gate.
+5. **The blog: kept, posted on Pages beside the game** (user). It lives at `zlurgg.github.io/Wend` with the game, and
+   any other platform links to it later. Its hook is a small model against a strong one, which needs the S135 caveat:
+   this compares the pipeline with its rails against the same inputs without them.
+6. **The end: kept, and kept simple** (user). *"This was done to see what could be achieved; we don't want to invest
+   any more time in this work with no clear gains from continuing it."* **Once goals 1, 2, 3 and 5 are done, the
+   investigation stops.** There is no formal freeze or handoff process, and no new experiments unless one has a clear
+   gain.
+7. **The portfolio: kept** (user). It is for job applications, and to show the work done since going self-employed. It
+   shapes how goals 1e, 2 and 5 are written: the README and the blog should make the skills and the results easy to
+   see for someone hiring.
 
 ---
 
@@ -115,9 +118,9 @@ Do this after goal 2, because the write-ups show what holds up.
 1. **Goal 2, steps 1–2**: the verdict and the routes table. It is mostly reading, cheap, and it feeds the README.
 2. **Goal 1**: 1a → 1b → 1c → 1d, with 1e last, once there is a live link and a verdict to point to. This is the long
    one.
-3. **Goals 4 and 5** after day 10 of play.
+3. **Goal 5**, the blog on Pages, once the game is live.
 4. **Goal 3** last: the write-ups will have shown what is worth taking.
-5. **Goal 6** closes the arc.
+5. **Then stop** (goal 6).
 
 **Rules that still hold:** no default changes without the trial path (*do not change on one finding*), the guesser-eval
 runs on explicit request only, no spending, and work is on `main`.
