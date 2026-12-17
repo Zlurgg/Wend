@@ -20,7 +20,7 @@
 > ```
 > Identical to S190's on the branch, as a fast-forward must be.
 >
-> Next: [`session-192-kickoff`](../../plans/session-192-kickoff.md): **the user's direction on `main`.**
+> Next: [`session-192-kickoff`](../../plans/archive/session-192-kickoff.md): **the user's direction on `main`.**
 
 ## The user's calls (S191)
 

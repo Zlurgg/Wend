@@ -4260,3 +4260,19 @@ For the game people play, the only difference is the small fix from weeks earlie
 cuts a sentence short at "2.". What the main line gains is the door built last session: the map-search day and the open-data day sit
 behind it, ready to be switched on for a phone that can supply its own places. What comes next is not decided yet; for the first time
 in a while there is nothing queued.
+
+## Session 192 — the finish line
+
+For the first time in nearly two hundred sessions, the question was not what to test next but when to stop. The experiment branch had
+come home, nothing was queued, and the user drew the line: this was done to see what a small model on a phone or a laptop could
+achieve, and it is not worth more time unless continuing has a clear gain.
+
+So the remaining work is about showing what was learned. First, the answers written up on one page: how far a small on-device model can
+carry a story-driven game, where each of the three routes broke (Apple's built-in model, a small open model running on an Android phone,
+and Android's own on-device model, which never got past the hardware), and what works instead. Then the game itself goes live on the
+web, where anyone can play the day's game, with the repository's front page rebuilt so a visitor sees the game first. A blog post sits
+beside the game, telling the story. Last comes a decision on whether any of it deserves a life of its own: the lessons about working
+with small models, the tools, or the ideas for other apps.
+
+The work also has a second audience now. It is a record of what was built over months of self-employment, so the write-ups are aimed at
+someone who might hire the person behind it first, and at a developer checking the evidence second.

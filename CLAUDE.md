@@ -37,22 +37,17 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S191, 2026-12)
+## Current state (S192, 2026-12)
 
-**S191 — `agentic-day` fast-forwarded into `main` and pushed, its arms OFF** (`630a2ad` ff, `cb270ab`). `tools/test_totals.py` on
-`main`: **1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`** (game-rules untouched).
-Session: [`session-191`](docs/dev-logs/sessions/session-191-agentic-day-merged.md).
+**S192 — the goals set, and an end** (planning only, `8c08df1`/`b9e47b4`/`3bb5442`, not pushed). The user set what "finished"
+means in [`project-goals`](docs/plans/project-goals.md): goal 2 (the results and the three routes) → goal 1 (the web game live
+on Pages, the README built around it) → the blog on Pages → goal 3 (what to carve out) → **stop**. No suite ran;
+`tools/test_totals.py` still reports S191's: **1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**,
+**35 `generator`**. Session: [`session-192`](docs/dev-logs/sessions/session-192-the-goals.md).
 
-**Housekeeping (2026-12-07, unnumbered, done on `main` and merged here):** setup checked against the Claude Code
-best-practices reference, then a prompt audit. Guard hooks fail closed (`onFailure: "block"`, crash ⇒ exit 2)
-and the commit gate runs only on commits; a Verify block; *On the code* and the cross-route facts moved to
-`.claude/rules/code-rules.md` (path-scoped); the doc index folded into one list; `tuning-rules.md`'s stale
-header fixed and its roadmap section moved to `session-roadmap.md`. **Resolved (user):** `tuning-rules.md`'s
-pattern 1 now keeps the grounding (never invent a place) and says a pick from a fed list is position, not choice. The rule triggers are now bold sentence case (caps only for labels); `/close-session` says so.
+## Next session brief (S193) — PLAN GOAL 2
 
-## Next session brief (S192) — WHAT NEXT ON `MAIN`, THE USER'S CALL
-
-**It is the `@`-import below and it is already loaded — [`session-192-kickoff`](docs/plans/session-192-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-193-kickoff`](docs/plans/session-193-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -184,7 +179,7 @@ Read the one you need on demand; never carry them all.
 - **[`session-close.md`](docs/notes/session-close.md)** — how this file stays small and the `@`-import
   convention; the checklist is `/close-session`. Both fire once, at the close (S106).
 - **Plans:** [`docs/plans/README.md`](docs/plans/README.md) is the index; closed kickoffs are in
-  `docs/plans/archive/` (S134). Live: [`web-game-and-site`](docs/plans/web-game-and-site.md) (S131→) and
+  `docs/plans/archive/` (S134). Live: [`project-goals`](docs/plans/project-goals.md) (S192, the finish line), [`web-game-and-site`](docs/plans/web-game-and-site.md) (S131→) and
   [`web-generator-kmp`](docs/plans/web-generator-kmp.md) (S136→). The old road (run store + backfill,
   agentic A/B, Track-B) is **parked** in [`session-roadmap`](docs/plans/session-roadmap.md) and re-opens only
   if the demo's read says an app is worth building.
@@ -198,7 +193,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-192-kickoff.md
+@docs/plans/session-193-kickoff.md
 
 ## The conceit (load-bearing)
 
