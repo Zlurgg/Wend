@@ -18,7 +18,7 @@
 > Native 866 · JVM 865 · generator 35 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-195-kickoff`](../../plans/session-195-kickoff.md): **the verdict page** around the table (goal 2, session 2).
+> Next: [`session-195-kickoff`](../../plans/archive/session-195-kickoff.md): **the verdict page** around the table (goal 2, session 2).
 
 ## What the record filled
 

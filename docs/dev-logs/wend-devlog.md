@@ -4311,3 +4311,22 @@ said more than their sources did. One claimed a model had been tried on a phone 
 The other called an emulator a device. Both were small, and both were the kind of error that makes a careful reader stop
 trusting the rest of the page. Fixing one of them, I made the same mistake again, writing a claim one step further than
 the source went. Reading the source a second time caught it.
+
+## Session 195 — the answer, in three sentences
+
+The table of models was built; this session wrote the page around it. The question at the top is the one the project
+started with: can a model that runs on the phone itself write a story worth reading? The answer under it is *yes, within
+bounds*. Apple's built-in model writes a playable day out, as long as it only tells the story: code scores the guess and
+hides the answer, because a small model asked to judge a guess makes things up. The small open model that runs on Android
+invents facts, and Android's own model never ran on the phone that was tried.
+
+Checking that answer against the record turned up something odd. At the very start the investigation named three ways it
+could end, and in almost two hundred sessions nobody ever wrote down which one it had reached. One planning session asked
+the question and left it open. So the page says which it thinks, and says that this is its own reading.
+
+Two readers checked the page without being told what to expect. The first was given only the top half, the part a busy
+reader sees, and asked what the question was, what the answer was, which model won and why, and one reason to doubt it. It
+got all four, and then pointed out words the page used as if everyone knew them. The second checked every number against
+its source. It found one claim cited to sessions that never mentioned it, and three that said slightly more than their
+sources did. The most interesting was a line saying Apple's model never takes a town's name from memory. The record says
+that held for 119 stories and then, in one later game, did not.

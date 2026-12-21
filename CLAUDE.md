@@ -37,17 +37,18 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S194, 2026-12)
+## Current state (S195, 2026-12)
 
-**S194 — goal 2, session 1: the routes table** (docs only, `815c02b`). Both tables are in
-[`docs/deliverable/README.md`](docs/deliverable/README.md) under *The routes*, every cell cited, every LOOKUP closed; a
-blind citation audit found two wrong cells, both fixed. No suite ran; `tools/test_totals.py` still reports S191's:
-**1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`**. Session:
-[`session-194`](docs/dev-logs/sessions/session-194-the-routes-table.md).
+**S195 — goal 2, session 2: the verdict page** (docs only, `f138b1e`). [`docs/deliverable/README.md`](docs/deliverable/README.md)
+now has the question, the answer (*yes, within bounds*; Path 2 is the page's own reading, since no session named one), where
+each tier breaks, what works instead and the method, around the routes table; a fresh reader and a citation audit both
+passed after fixes. 172 lines against ~150. No suite ran; `tools/test_totals.py` still reports S191's: **1039 tests**
+(29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`**. Session:
+[`session-195`](docs/dev-logs/sessions/session-195-the-verdict-page.md).
 
-## Next session brief (S195) — THE VERDICT PAGE
+## Next session brief (S196) — PARTS 2 AND 3
 
-**It is the `@`-import below and it is already loaded — [`session-195-kickoff`](docs/plans/session-195-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-196-kickoff`](docs/plans/session-196-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -193,7 +194,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-195-kickoff.md
+@docs/plans/session-196-kickoff.md
 
 ## The conceit (load-bearing)
 
