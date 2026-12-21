@@ -1,14 +1,14 @@
 # S196 kickoff: goal 2, session 3 — Parts 2 and 3
 
-> The plan is [`results-writeup`](results-writeup.md) (S193, signed off). This is its implementation session 3; §4 says
+> The plan is [`results-writeup`](../results-writeup.md) (S193, signed off). This is its implementation session 3; §4 says
 > what happens to each part and §5 says when it is done. The verdict page (S195) is
-> [`docs/deliverable/README.md`](../deliverable/README.md). **The user's working style:** small, tight sessions with a
+> [`docs/deliverable/README.md`](../../deliverable/README.md). **The user's working style:** small, tight sessions with a
 > checkable end point.
 
 ## The work
 
 - **Part 3 → `docs/deliverable/archive/`**, unchanged apart from a banner pointing to the verdict page and
-  [`project-goals`](project-goals.md). Nothing in it is refreshed.
+  [`project-goals`](../project-goals.md). Nothing in it is refreshed.
 - **Part 2:** move it to the archive with a superseded banner, **except two sections**: the C axis (data enrichment) and
   the judgement axis. Refresh those two from the sources §4 names (near-pins S85–S89, feed order S163/S169, enumeration
   cannot close leaks S102; mask not strip S125, prefer leaks to mush S116) and place them in Part 1 or a short Part 2 of

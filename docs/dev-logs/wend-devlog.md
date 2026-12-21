@@ -4330,3 +4330,22 @@ got all four, and then pointed out words the page used as if everyone knew them.
 its source. It found one claim cited to sessions that never mentioned it, and three that said slightly more than their
 sources did. The most interesting was a line saying Apple's model never takes a town's name from memory. The record says
 that held for 119 stories and then, in one later game, did not.
+
+## Session 196 — clearing out the old write-up
+
+The first write-up of this project was three documents, made around session twenty: a method, a map of which kind of
+model is worth paying for, and a plan for what to build next. Nobody had touched them since session forty-four, and in
+the hundred and fifty sessions after that the model they were built on was removed, Apple's model arrived, and every
+plan in the third document was carried out. This session put the map and the plan in an archive, each with a note at the
+top saying it is out of date and where the current answer lives.
+
+Two parts of the map were still worth keeping. One was about the data: what the model is handed matters more than which
+model it is. The other was about judgement: a small model can tell the story but cannot be trusted to decide whether a
+guess is right. Both were rewritten from the later sessions and moved into the method document. The data half gained
+things the old text never knew: the famous landmark is usually missing from the list a travel guide gives you, so it has
+to be fetched on its own; and the model mostly picks the first three things it is given, so the order of the list
+quietly plans Pip's day.
+
+A reader then checked every number against its source. All of them were there. One, though, was the right number from the
+wrong row: *six of eight* belonged to the arm beside the one the sentence described. That is a mistake a writer who
+knows the record makes easily and a cold reader catches, which is why the cold reader is there.

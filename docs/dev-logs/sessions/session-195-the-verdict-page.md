@@ -18,7 +18,7 @@
 > Native 866 · JVM 865 · generator 35 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-196-kickoff`](../../plans/session-196-kickoff.md): **Parts 2 and 3** (goal 2, session 3).
+> Next: [`session-196-kickoff`](../../plans/archive/session-196-kickoff.md): **Parts 2 and 3** (goal 2, session 3).
 
 ## The user's words
 
