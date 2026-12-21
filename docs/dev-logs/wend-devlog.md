@@ -4276,3 +4276,20 @@ with small models, the tools, or the ideas for other apps.
 
 The work also has a second audience now. It is a record of what was built over months of self-employment, so the write-ups are aimed at
 someone who might hire the person behind it first, and at a developer checking the evidence second.
+
+## Session 193 — two readers
+
+Writing up the results starts with a question about who reads them. One reader has two minutes and wants to know what was asked, what
+the answer was, and whether the person who did it can be trusted with the work. The other is a developer who will pick one claim and
+follow it all the way down to the record it came from. So the page is built for both: the answer and a table of the models that were
+tried sit at the top, and every number in it links to the session where it was measured.
+
+Laying out that table showed how easily a number can slip in from nowhere. Drafting it, I wrote down which phones run Android's own
+on-device model, and nothing in the record says so. That cell became a question to look up rather than a fact. A dozen others did too.
+The table also mixes units that look alike and are not: one model's speed was timed per story on a laptop, another's per whole game on a
+phone. The plan says so in advance, so the page cannot rank them.
+
+The early write-ups turned out to be older than anyone remembered. They were written around the twentieth session, when the project ran a
+different model through a different library. Everything since, including the switch to a one-bit model on the phone, Apple's built-in
+model on the web, and the finding that each model needs its own rules, came later. One part will be refreshed, one folded into the new
+page, and one archived. The models that were tried and dropped stay visible, because what did not work is part of the answer.

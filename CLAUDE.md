@@ -37,17 +37,17 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S192, 2026-12)
+## Current state (S193, 2026-12)
 
-**S192 — the goals set, and an end** (planning only, `8c08df1`/`b9e47b4`/`3bb5442`, not pushed). The user set what "finished"
-means in [`project-goals`](docs/plans/project-goals.md): goal 2 (the results and the three routes) → goal 1 (the web game live
-on Pages, the README built around it) → the blog on Pages → goal 3 (what to carve out) → **stop**. No suite ran;
-`tools/test_totals.py` still reports S191's: **1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**,
-**35 `generator`**. Session: [`session-192`](docs/dev-logs/sessions/session-192-the-goals.md).
+**S193 — goal 2 planned** (planning only, `32ba583`, pushed). [`results-writeup`](docs/plans/results-writeup.md), signed off:
+two readers, the verdict page as `docs/deliverable/README.md`, a routes table with a source per cell plus a tried-and-dropped
+table, Parts 1–3 refresh/fold/archive, four implementation sessions. No suite ran; `tools/test_totals.py` still reports
+S191's: **1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`**. Session:
+[`session-193`](docs/dev-logs/sessions/session-193-the-results-plan.md).
 
-## Next session brief (S193) — PLAN GOAL 2
+## Next session brief (S194) — THE ROUTES TABLE
 
-**It is the `@`-import below and it is already loaded — [`session-193-kickoff`](docs/plans/session-193-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-194-kickoff`](docs/plans/session-194-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -179,7 +179,7 @@ Read the one you need on demand; never carry them all.
 - **[`session-close.md`](docs/notes/session-close.md)** — how this file stays small and the `@`-import
   convention; the checklist is `/close-session`. Both fire once, at the close (S106).
 - **Plans:** [`docs/plans/README.md`](docs/plans/README.md) is the index; closed kickoffs are in
-  `docs/plans/archive/` (S134). Live: [`project-goals`](docs/plans/project-goals.md) (S192, the finish line), [`web-game-and-site`](docs/plans/web-game-and-site.md) (S131→) and
+  `docs/plans/archive/` (S134). Live: [`project-goals`](docs/plans/project-goals.md) (S192, the finish line), [`results-writeup`](docs/plans/results-writeup.md) (S193, goal 2's plan), [`web-game-and-site`](docs/plans/web-game-and-site.md) (S131→) and
   [`web-generator-kmp`](docs/plans/web-generator-kmp.md) (S136→). The old road (run store + backfill,
   agentic A/B, Track-B) is **parked** in [`session-roadmap`](docs/plans/session-roadmap.md) and re-opens only
   if the demo's read says an app is worth building.
@@ -193,7 +193,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-193-kickoff.md
+@docs/plans/session-194-kickoff.md
 
 ## The conceit (load-bearing)
 
