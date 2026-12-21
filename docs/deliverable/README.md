@@ -166,8 +166,8 @@ throughout, so its answers steer and none concludes ([agentic-day findings](../n
   [on-device AI notes](../notes/on-device-ai-notes.md) · [AICore](../dev-logs/sessions/session-110-the-capability-check.md)
   · [agents](../notes/agentic-day-findings.md). **Method:** [lessons](../notes/lessons.md),
   [methodology principles](../notes/methodology-principles.md), [tools](../notes/tools.md). **Record:** [arc-map](../dev-logs/arc-map.md).
-- **[Part 1](part-1-methodology.md)** dates from S19–S20 and is being refreshed; its *feed and judgement* section, kept
-  from Part 2, was refreshed at S196. **Parts [2](archive/part-2-breakpoint-map.md) and [3](archive/part-3-planning.md)**
+- **[Part 1](part-1-methodology.md)**, the methodology, dates from S19–S20 and was refreshed at S196–S197; its *feed and
+  judgement* section is kept from Part 2. **Parts [2](archive/part-2-breakpoint-map.md) and [3](archive/part-3-planning.md)**
   are archived: Part 2's tiers are answered on this page, and Part 3's plans have all run
   ([results-writeup §4](../plans/results-writeup.md#4--parts-13-what-is-stale-and-what-happens-to-each)).
 - **Raw outputs** in `docs/test-results/` are local and not in the public repo; the session files quote what this page uses.
