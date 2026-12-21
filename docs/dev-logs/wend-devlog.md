@@ -4293,3 +4293,21 @@ The early write-ups turned out to be older than anyone remembered. They were wri
 different model through a different library. Everything since, including the switch to a one-bit model on the phone, Apple's built-in
 model on the web, and the finding that each model needs its own rules, came later. One part will be refreshed, one folded into the new
 page, and one archived. The models that were tried and dropped stay visible, because what did not work is part of the answer.
+
+## Session 194 — a source for every cell
+
+The table of models was the first part of the write-up to be built, and the rule for it was simple: every cell names
+where it came from, and a cell the record cannot fill says so. Following that rule turned up things nobody had written
+down. The small open model was meant to cover older iPhones as well as Android, and it never ran on an iPhone at all.
+Android's own on-device model was tried once, on a phone that could not run it, and never again. One model the early plan
+listed as a candidate was never tried.
+
+The record also held more than the plan expected. Nine models were tried and set aside on the way, not three: some were
+too big to ship, two were too small to write sense, and one could not be built small enough for a phone even though it
+wrote well on a laptop.
+
+Then a second reader checked the table against the sources, without being told what to expect. It found two cells that
+said more than their sources did. One claimed a model had been tried on a phone when it had only ever run on a laptop.
+The other called an emulator a device. Both were small, and both were the kind of error that makes a careful reader stop
+trusting the rest of the page. Fixing one of them, I made the same mistake again, writing a claim one step further than
+the source went. Reading the source a second time caught it.

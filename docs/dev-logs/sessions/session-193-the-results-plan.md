@@ -18,7 +18,7 @@
 > Native 866 · JVM 865 · generator 35 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-194-kickoff`](../../plans/session-194-kickoff.md): **the routes table**, every cell cited (goal 2, session 1).
+> Next: [`session-194-kickoff`](../../plans/archive/session-194-kickoff.md): **the routes table**, every cell cited (goal 2, session 1).
 
 ## What the plan settles
 

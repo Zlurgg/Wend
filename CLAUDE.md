@@ -37,17 +37,17 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S193, 2026-12)
+## Current state (S194, 2026-12)
 
-**S193 — goal 2 planned** (planning only, `32ba583`, pushed). [`results-writeup`](docs/plans/results-writeup.md), signed off:
-two readers, the verdict page as `docs/deliverable/README.md`, a routes table with a source per cell plus a tried-and-dropped
-table, Parts 1–3 refresh/fold/archive, four implementation sessions. No suite ran; `tools/test_totals.py` still reports
-S191's: **1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`**. Session:
-[`session-193`](docs/dev-logs/sessions/session-193-the-results-plan.md).
+**S194 — goal 2, session 1: the routes table** (docs only, `815c02b`). Both tables are in
+[`docs/deliverable/README.md`](docs/deliverable/README.md) under *The routes*, every cell cited, every LOOKUP closed; a
+blind citation audit found two wrong cells, both fixed. No suite ran; `tools/test_totals.py` still reports S191's:
+**1039 tests** (29 `androidApp` + 1010 Android-host), **866 Native**, **865 JVM**, **35 `generator`**. Session:
+[`session-194`](docs/dev-logs/sessions/session-194-the-routes-table.md).
 
-## Next session brief (S194) — THE ROUTES TABLE
+## Next session brief (S195) — THE VERDICT PAGE
 
-**It is the `@`-import below and it is already loaded — [`session-194-kickoff`](docs/plans/session-194-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-195-kickoff`](docs/plans/session-195-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -193,7 +193,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-194-kickoff.md
+@docs/plans/session-195-kickoff.md
 
 ## The conceit (load-bearing)
 
