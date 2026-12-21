@@ -4349,3 +4349,27 @@ quietly plans Pip's day.
 A reader then checked every number against its source. All of them were there. One, though, was the right number from the
 wrong row: *six of eight* belonged to the arm beside the one the sentence described. That is a mistake a writer who
 knows the record makes easily and a cold reader catches, which is why the cold reader is there.
+
+## Session 197 — the method, brought up to date
+
+The method document was written around session twenty, when the project ran Google's small Gemma models on an Android
+phone. It said three things the next hundred and seventy sessions overturned. It said the model was the least important
+part; it is not, because the same prompts and safeguards that kept one model from giving the answer away let another
+one give it away three games in eight. It said the strongest move was to generate several versions and keep the best;
+on a model that always writes the same thing for the same input, every extra version is a copy. And it closed on a
+limit it could not see past: the small model wrote every day in the same shape and could not be talked out of it.
+
+That limit had already been crossed, three times, within a few sessions of being written down: a trained model, a
+bigger model and finally the same model all wrote in different shapes once each shape was spelled out. The document
+never heard. So the new version says so, and ends on what really did not move: the model cannot judge a guess, one
+model makes up facts about what it is handed, and Apple's model refuses some places outright with no way to switch that
+off.
+
+The biggest change is the order of the levers. The old text ranked them. The new one lists them and says the ranking
+depends on the model: on Apple the setting that decides how the model picks its words mattered most, and the prompt
+mattered most for keeping Pip in the right town. A rule that held one model in check did nothing on another, and the
+reverse. Rules are earned on the model in use.
+
+Two small things caught on the way: a figure cited to a session that did not hold it, and a sentence that dropped the
+"obscure" from "wrong on 7 of 100". Both were right in spirit and wrong on the page, which is the gap a source check
+closes.

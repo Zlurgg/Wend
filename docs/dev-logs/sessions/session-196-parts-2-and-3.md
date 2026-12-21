@@ -19,7 +19,7 @@
 > Native 866 · JVM 865 · generator 35 · js 0 (each separate, never added in)
 > ```
 >
-> Next: [`session-197-kickoff`](../../plans/session-197-kickoff.md): **refresh Part 1** (goal 2, session 4).
+> Next: [`session-197-kickoff`](../../plans/archive/session-197-kickoff.md): **refresh Part 1** (goal 2, session 4).
 
 ## The user's words
 

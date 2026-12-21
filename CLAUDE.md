@@ -37,17 +37,17 @@ documented sample (e.g., postcards captured verbatim in the dev log). "Looks don
 - **A hook blocks a commit of Kotlin with no newer, passing test report** (`.claude/hooks/tests_fresh.py`).
   It proves some suite ran, not all of them; Swift is outside it.
 
-## Current state (S196, 2026-12)
+## Current state (S197, 2026-12)
 
-**S196 — goal 2, session 3: Parts 2 and 3** (docs only, `a706db2`). Both moved to `docs/deliverable/archive/` with
-superseded banners; Part 2's C axis and judgement axis were refreshed and kept in Part 1 as *The feed and the judgement*.
-Every link to the old paths re-pointed; a citation audit found no uncited figure, and four precision fixes were applied.
+**S197 — goal 2, session 4: Part 1 refreshed** (docs only, `304e999`). The header names the three routes; the levers are
+ordered by layer because the largest is per model; best-of-N demoted to a failure gate; the variety floor recorded as
+crossed (S21/S22/S26); seven missing method items linked to `lessons.md`. **Goal 2 is done bar the README link (1e).**
 No suite ran; `tools/test_totals.py` still reports S191's: **1039 tests** (29 `androidApp` + 1010 Android-host), **866
-Native**, **865 JVM**, **35 `generator`**. Session: [`session-196`](docs/dev-logs/sessions/session-196-parts-2-and-3.md).
+Native**, **865 JVM**, **35 `generator`**. Session: [`session-197`](docs/dev-logs/sessions/session-197-part-1-refreshed.md).
 
-## Next session brief (S197) — REFRESH PART 1
+## Next session brief (S198) — GOAL 1A, SCOPE THE GAME MECHANICS
 
-**It is the `@`-import below and it is already loaded — [`session-197-kickoff`](docs/plans/session-197-kickoff.md).
+**It is the `@`-import below and it is already loaded — [`session-198-kickoff`](docs/plans/session-198-kickoff.md).
 Do not restate it here.**
 
 ## Standing rules
@@ -193,7 +193,7 @@ Read the one you need on demand; never carry them all.
 
 **Active `@`-load** (the live arc — exactly one doc; if a second is ever wanted, say why out loud):
 
-@docs/plans/session-197-kickoff.md
+@docs/plans/session-198-kickoff.md
 
 ## The conceit (load-bearing)
 
