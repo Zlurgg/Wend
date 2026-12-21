@@ -62,7 +62,7 @@ is the right test, because:
 
 With E2B / E4B / trained-1B all read, **pick the showcase model** (likely E2B unless the 1B's
 content is surprisingly good-enough to justify the shrink). Then:
-- Update the **breakpoint-map** ([`part-2-breakpoint-map`](../deliverable/part-2-breakpoint-map.md)) with
+- Update the **breakpoint-map** ([`part-2-breakpoint-map`](../deliverable/archive/part-2-breakpoint-map.md)) with
   the A1-internal finding (scaling within self-bundled: bigger doesn't fix the floors; smaller trades
   quality for size; the 4B deployability wall) — the final Phase-1 deliverable update.
 - Update the **plan OUTCOME** ([`android-showcase-poc`](../plans/android-showcase-poc.md)) + the

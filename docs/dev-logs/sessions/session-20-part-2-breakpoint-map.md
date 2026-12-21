@@ -5,8 +5,8 @@ What began as "write Part 2 of the deliverable" became, as the user elected to c
 each junction, the completion of the **entire Path-2 deliverable** *and* the **kickoff of the
 controllability pilot**. Outputs, in order (details in the sections below):
 
-1. **Part 2 — breakpoint map** (`deliverable/part-2-breakpoint-map.md`) — the tier map, honestly graded.
-2. **Part 3 — planning doc** (`deliverable/part-3-planning.md`) — the A2+C recommendation + the two forward paths; **the deliverable is complete (all 3 parts).**
+1. **Part 2 — breakpoint map** (`deliverable/archive/part-2-breakpoint-map.md`) — the tier map, honestly graded.
+2. **Part 3 — planning doc** (`deliverable/archive/part-3-planning.md`) — the A2+C recommendation + the two forward paths; **the deliverable is complete (all 3 parts).**
 3. **Principle backfill** — `notes/methodology-principles.md` #19/#20/#21/#25 written in (the file had jumped #18→#22); every `#N` cited by the index + all 3 deliverable parts now resolves.
 4. **Pilot picked + training-data research** — Path 2 chosen; web-researched the dataset landscape (no drop-in dataset fits → reuse the mechanism + grounding, generate only the form/voice slice); gutenberg-DPO considered + filed; per-ingredient HF/Kaggle search guide.
 5. **Gold seed authored + saved** — `plans/pilot-corpus/` (the 8-form taxonomy + 32 hand-written examples across 4 anchor types).
@@ -21,7 +21,7 @@ controllability pilot**. Outputs, in order (details in the sections below):
 **Writing session, no code, no measurement.** Continued the deliverable from S19's
 [gap-audit](../../plans/deliverable-gap-audit.md) recommendation order: Part 1
 (methodology) was drafted in S19, this session drafts **Part 2 (the breakpoint map)**.
-Output: [`docs/deliverable/part-2-breakpoint-map.md`](../../deliverable/part-2-breakpoint-map.md).
+Output: [`docs/deliverable/archive/part-2-breakpoint-map.md`](../../deliverable/archive/part-2-breakpoint-map.md).
 Per [[feedback-session-separation]] each part is its own fresh session; this one synthesises
 existing source docs, it does not produce new evidence.
 
@@ -69,7 +69,7 @@ verified clean. No build/tests (writing only).
 #### Part 3 also drafted this session — the deliverable is complete
 
 The user elected to continue past Part 2 into **Part 3 (future-product planning doc)** —
-[`docs/deliverable/part-3-planning.md`](../../deliverable/part-3-planning.md) — after a planning
+[`docs/deliverable/archive/part-3-planning.md`](../../deliverable/archive/part-3-planning.md) — after a planning
 discussion that reframed the close around **two forward paths** the user wanted understood (and
 which turned out to be Part 3's two pillars):
 

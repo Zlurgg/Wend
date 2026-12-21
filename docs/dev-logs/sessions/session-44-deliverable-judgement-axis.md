@@ -3,7 +3,7 @@
 **No code, no device run — a writing/synthesis session (roadmap step A).** The S41–S43 breakpoint
 findings (constrained live Q&A, Q&A-dropped/voice-not-referee, 20Q referee) landed after the
 deliverable's Parts 1–3 were drafted (S19–S20), so three sessions of fresh evidence weren't in the
-map. This session folds them in. Target: [`part-2-breakpoint-map`](../../deliverable/part-2-breakpoint-map.md)
+map. This session folds them in. Target: [`part-2-breakpoint-map`](../../deliverable/archive/part-2-breakpoint-map.md)
 + [`part-1-methodology`](../../deliverable/part-1-methodology.md).
 
 #### The framing call — a new *capability axis*, not another A1 weakness

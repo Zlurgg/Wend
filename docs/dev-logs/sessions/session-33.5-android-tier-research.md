@@ -74,7 +74,7 @@ is no better manufacturer model to graduate to — it's the same family, fragmen
 
 - `notes/manufacturer-hosted-tiers.md` — dated update box: iOS/Android A2 access + coverage + the
   size-floor correction, sourced.
-- `deliverable/part-2-breakpoint-map.md` — A1→A2 refinement: **access + coverage now fact-checked,
+- `deliverable/archive/part-2-breakpoint-map.md` — A1→A2 refinement: **access + coverage now fact-checked,
   only quality still inferred (Probe 10)**; the flat "narrow" cell reads *iOS-broad-uniform /
   Android-narrow-fragmented*; the "make it smaller to broaden reach" intuition is measured-closed.
 - `notes/data-enrichment-direction.md` — dated note: the "A2 + C is the likely v1 config" call **must

@@ -212,7 +212,7 @@ These are the structural moves that handle what the prompt and sampler can't —
   haversine closeness, category lookup — and let the model phrase it; reserve the model
   for narration and bounded judgement.** The dividing line (reducible-to-computation vs
   irreducibly-open-ended reasoning) is where refereeing becomes a move-up-a-tier trigger
-  (Part 2's judgement axis).
+  ([the judgement](#the-judgement-the-model-narrates-code-referees-the-player-derives)).
 
 - **Purpose-framing the prompt** (#19). Tell the model what the output is *for*
   ("someone will try to recognise where you are from the details alone") without
@@ -246,13 +246,67 @@ These are the structural moves that handle what the prompt and sampler can't —
   the check for every input, don't write it for any — partial coverage silently
   compares different metrics across cells).
 
+## The feed and the judgement
+
+> Kept from Part 2 (the C axis and the judgement axis, S20/S44) and refreshed at S196; the rest of Part 2 is
+> [archived](archive/part-2-breakpoint-map.md). Both are independent of which model runs. The rest of this Part is
+> refreshed separately.
+
+### The feed: what the model is given, and in what order
+
+- **Fetch the place at game time.** Only a place name or coordinate leaves the device. A Wikivoyage article as the
+  primary source gave rich, named stops over 8 anchors × 3 runs with 0 errors
+  ([S16](../dev-logs/sessions/session-16-data-layer-rewrite.md); first tried in
+  [S14a](../dev-logs/sessions/session-14a-path-c-enrichment-spike.md)).
+- **The recognisable thing is usually not in the listings; fetch it separately.** Only 22% of fed listings (85 of 388)
+  resolved to a Wikidata item, while 20 of 20 anchors had one within 15 km: Yangon's menu held a Ferris wheel and
+  missed Shwedagon Pagoda, 200 m away ([S85](../dev-logs/sessions/session-85-the-pin-is-not-in-the-menu.md)). Fed
+  first in the message, a single near-pin was named on 5 of 7 anchors and per-category pins on 6 of 8, against 19% for
+  an ordinary listing, and one query per category returned visitable places where a single ranked pool returned counties and an airline
+  ([S88 §5–§6](../dev-logs/sessions/session-88-the-channel-works.md)).
+- **Check that the channel is used before refining it.** Two sessions went into ranking which landmark to fetch before
+  anyone checked whether a fed landmark reached the opener ([S88 §4](../dev-logs/sessions/session-88-the-channel-works.md)).
+- **The order of the feed plans the day.** 28 of 51 named stops sat in the first three slots
+  ([S163 §3](../dev-logs/sessions/session-163-the-route-probe-and-the-distance-arm.md)). On Apple, a shuffled feed's plan
+  was exactly the top three lines in 7 of 12, and the last slot was picked 0 times in 36
+  ([S169 §2](../dev-logs/sessions/session-169-the-order-plans-the-day.md)). Order is a lever with a price: re-ordering
+  the feed by distance band kept routes local but cut openers naming a near-pin from 12 to 8, and the user kept the
+  recognisable place over the realistic route
+  ([S171 §3](../dev-logs/sessions/session-171-a-recognisable-place-beats-a-realistic-route.md)).
+- **A list of forbidden terms cannot close the leaks.** The place's own article names its famous things (*Hershey*,
+  *New York*, *the Kaaba*), and for every class of term you enumerate it supplies another
+  ([S102 §3.1](../dev-logs/sessions/session-102-the-rail-and-the-ceiling.md)).
+
+### The judgement: the model narrates, code referees, the player derives
+
+- **The model voices a verdict; it does not make one.** Grounded Q&A was honest: with no guards, 30 of 30 nonsense questions
+  stayed in character; a code pre-filter then deflected 20 of 20 leak-bait questions. A model-side *"is the answer here?"*
+  gate shrugged at about 90% of legitimate ones ([S41](../dev-logs/sessions/session-41-live-qa-spike.md)). Asked to
+  judge a guess, the model told a player who guessed *China* for Kyoto *"you've got the country!"*, and grounded answers
+  named the hidden town on the first question (*"Yes, I was in Bristol"*)
+  ([S42](../dev-logs/sessions/session-42-qa-dropped-clue-opener-fixes.md)). Yes/no refereeing on unfamiliar things held
+  at 95% on direct questions, fell to about 50–60% on comparisons, and was confidently wrong on 7 of 100 decisive answers
+  ([S43](../dev-logs/sessions/session-43-twentyq-breakpoint.md)). So the guess is a map pin scored by distance in code.
+  All of this was measured on E2B, an earlier model than any route in use (S41–S43).
+- **Mask the answer on screen; do not cut it from the feed.** Cutting the town left holes the model copied to the
+  screen (*"the entry to Bay"*) and missed it inside a handed name. The mask feeds the article whole and covers each
+  answer term on display, including inside names (*███ Institute of Technology*), with the terms derived per anchor
+  from Wikidata ([S125 §5](../dev-logs/sessions/session-125-the-loop-nobody-could-count.md)). A strip that removed
+  *Tromsø* left *Norway*, *Norwegian* and *the world's most northerly aquarium* standing
+  ([S116 §4](../dev-logs/sessions/session-116-the-playtest-fixes-and-the-baseline.md)).
+- **Prefer leaks to mush.** The anchor's name was in 26.1% of fed items; filtering them out left Palenque a 5-item menu,
+  and it leaked *Palenque* anyway. The user: *"I'd rather it have leaks and sometimes games are just easy, than they
+  just become mush"* ([S116 §2](../dev-logs/sessions/session-116-the-playtest-fixes-and-the-baseline.md)); the filter
+  was reverted ([S117 §1](../dev-logs/sessions/session-117-the-decoder-and-the-near-pin-defect.md)). Working the answer
+  out of a named thing is the game.
+
 ## The one floor the framework cannot cross
 
 Honesty about the limit (this is the hinge into Parts 2 and 3): the levers above
 dissolve *lexical* and *positional* reflexes and supply the missing *facts*,
 *variety-state*, and *bounded judgement* (viability gates; verdicts the model only
 voices). They do **not** supply *open-ended* judgement — an irreducible comparison or
-abstention must be computed or moved up a tier (Part 2's judgement axis), not
+abstention must be computed or moved up a tier ([the judgement](#the-judgement-the-model-narrates-code-referees-the-player-derives)), not
 prompt-engineered — and they do **not** cross the small model's **structural
 floor** — at E2B, the model has one dominant writing mode it collapses into and
 resists external steering (asked to self-generate variety, it recursed to a single

@@ -363,8 +363,8 @@ Each phase: I prep + analyse, the user drives the device/harness where a run is 
 - [`itinerary-opener-spike.md`](itinerary-opener-spike.md) — the validated opener (what `E2BNarrator.opener`
   re-implements).
 - [`random-wikivoyage-location.md`](random-wikivoyage-location.md) — the substrate.
-- [deliverable Part 1](../deliverable/part-1-methodology.md) (the portable methodology), [Part 2](../deliverable/part-2-breakpoint-map.md)
-  (the tier map — why the adapter graduates A1→B2), [Part 3](../deliverable/part-3-planning.md).
+- [deliverable Part 1](../deliverable/part-1-methodology.md) (the portable methodology), [Part 2](../deliverable/archive/part-2-breakpoint-map.md)
+  (the tier map — why the adapter graduates A1→B2), [Part 3](../deliverable/archive/part-3-planning.md).
 - Bench code that the carry-list ports: `game/GameSession.kt` (the pipeline to re-express),
   `harness/WikivoyagePrimaryFetcher.kt` / `WikivoyageClient.kt` / `WikidataClient` / `AnchorPicker.kt`
   (the data layer to carry), `harness/Prompts.kt` (`GUESS_ITINERARY`, `SenseLens`/ROTATE,

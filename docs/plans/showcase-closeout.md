@@ -143,8 +143,8 @@ Path to "call it done": **Phase 2 → Phase 3 → deliverable polish → writeup
 ## Read-first
 
 - The deliverable: [`part-1-methodology`](../deliverable/part-1-methodology.md),
-  [`part-2-breakpoint-map`](../deliverable/part-2-breakpoint-map.md),
-  [`part-3-planning`](../deliverable/part-3-planning.md).
+  [`part-2-breakpoint-map`](../deliverable/archive/part-2-breakpoint-map.md),
+  [`part-3-planning`](../deliverable/archive/part-3-planning.md).
 - The PoC plan: [`android-showcase-poc`](android-showcase-poc.md); Phase 2 handover:
   [`session-37-clue-refinement-e2b`](../handovers/session-37-clue-refinement-e2b.md).
 - `docs/notes/on-device-ai-notes.md` (technical reference, sections to complete),

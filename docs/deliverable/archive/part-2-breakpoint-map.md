@@ -1,14 +1,20 @@
 # The breakpoint map — when each model tier earns its cost
 
+> **Archived at S196, superseded.** Written S20 (judgement axis added S44) and not updated after; its tier ladder is
+> built on a model removed at S80. The current answer is the verdict page, [**How far can a small on-device model carry a
+> narrative game?**](../README.md), and the finish line is [`project-goals`](../../plans/project-goals.md). Two sections
+> were kept and refreshed in [Part 1, *The feed and the judgement*](../part-1-methodology.md#the-feed-and-the-judgement):
+> the C axis and the judgement axis. Nothing below has been updated.
+
 > **Deliverable, Part 2 of 3.** Where a small self-bundled on-device LLM is enough,
 > where it stops, and what you move to when it does. Builds on
-> [Part 1 — the methodology](part-1-methodology.md) (the framework that makes the
+> [Part 1 — the methodology](../part-1-methodology.md) (the framework that makes the
 > bottom tier viable at all) and feeds [Part 3 — the future-product planning doc](part-3-planning.md)
 > (which picks a tier and pre-registers the one open experiment).
-> Source notes: [`data-enrichment-direction.md`](../notes/data-enrichment-direction.md)
-> (the tier table), [`manufacturer-hosted-tiers.md`](../notes/manufacturer-hosted-tiers.md)
-> (the verified-private-cloud landscape), [`on-device-ai-notes.md`](../notes/on-device-ai-notes.md)
-> (the latency numbers), and the Q1–Q5 status in [`investigation.md`](../investigation.md).
+> Source notes: [`data-enrichment-direction.md`](../../notes/data-enrichment-direction.md)
+> (the tier table), [`manufacturer-hosted-tiers.md`](../../notes/manufacturer-hosted-tiers.md)
+> (the verified-private-cloud landscape), [`on-device-ai-notes.md`](../../notes/on-device-ai-notes.md)
+> (the latency numbers), and the Q1–Q5 status in [`investigation.md`](../../investigation.md).
 >
 > Voice: straight technical reference. Audience: a dev deciding *which* tier to build a
 > narrative feature on, who needs the honest evidence behind each option — not a sales sheet.
@@ -154,7 +160,7 @@ travel-domain "Understand"/"Respect"/POI structure). It wasn't on the radar befo
 research and is the most directly load-bearing answer to the data-richness gap. The full
 option matrix (place-feature menus, reverse-geocode, country/region structured facts,
 similarity primitives) is catalogued in
-[`location-data-api-options.md`](../notes/location-data-api-options.md); the operational
+[`location-data-api-options.md`](../../notes/location-data-api-options.md); the operational
 takeaways are: OSM-derived APIs cover the world *unevenly* (Western-Europe bias), Wikidata +
 Wikivoyage are the most *uniform* because their structure forces every country to exist, and
 country-level facts should be **baked at build time** (Wikidata SPARQL is too slow at

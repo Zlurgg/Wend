@@ -92,7 +92,7 @@ concentrated where we compute the truth.
 
 - [`random-wikivoyage-location`](random-wikivoyage-location.md) — the roadmap-C substrate + the ladder's
   open refereeing question this shares.
-- Deliverable judgement axis: [`part-2-breakpoint-map`](../deliverable/part-2-breakpoint-map.md) ("The
+- Deliverable judgement axis: [`part-2-breakpoint-map`](../deliverable/archive/part-2-breakpoint-map.md) ("The
   judgement axis"), the S44 fold-in.
 - Sessions: [`session-41-live-qa-spike`](../dev-logs/sessions/session-41-live-qa-spike.md),
   [`session-42-qa-dropped-clue-opener-fixes`](../dev-logs/sessions/session-42-qa-dropped-clue-opener-fixes.md),

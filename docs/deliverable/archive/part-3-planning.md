@@ -1,13 +1,18 @@
 # Future-product planning — what to build, and the one experiment that would change the story
 
+> **Archived at S196, superseded.** Written S20 and not updated after: both paths it weighs have since run (S21–S26, S111–S119), and the
+> platform question is settled (S120). The current answer is the verdict page, [**How far can a small on-device model carry a
+> narrative game?**](../README.md), and the finish line is [`project-goals`](../../plans/project-goals.md). Nothing below
+> has been updated.
+
 > **Deliverable, Part 3 of 3.** The bridge from *what the investigation measured* to
-> *what a product should build*. Builds on [Part 1 — the methodology](part-1-methodology.md)
+> *what a product should build*. Builds on [Part 1 — the methodology](../part-1-methodology.md)
 > (the framework) and [Part 2 — the breakpoint map](part-2-breakpoint-map.md) (the tiers
 > and their evidence grades). Source notes:
-> [`data-enrichment-direction.md`](../notes/data-enrichment-direction.md) (the
-> investigation-vs-product split), [`manufacturer-hosted-tiers.md`](../notes/manufacturer-hosted-tiers.md)
+> [`data-enrichment-direction.md`](../../notes/data-enrichment-direction.md) (the
+> investigation-vs-product split), [`manufacturer-hosted-tiers.md`](../../notes/manufacturer-hosted-tiers.md)
 > (the iOS / verified-private-cloud landscape), and the controllability-pilot design
-> ([`custom-model-controllability-pilot.md`](../plans/custom-model-controllability-pilot.md)).
+> ([`custom-model-controllability-pilot.md`](../../plans/custom-model-controllability-pilot.md)).
 >
 > Voice: straight technical reference, at planning altitude. This part *recommends* and
 > *pre-registers*; it does not commit a product to a release platform. Audience: whoever
@@ -121,7 +126,7 @@ should *do* is the iOS spike that turns the inference into a measurement.
 ## Path 2 — the pre-registered Path-3 branch (controllability pilot)
 
 This is the deliverable's honest "the one experiment that would change the model-tier story."
-Full design: [`custom-model-controllability-pilot.md`](../plans/custom-model-controllability-pilot.md).
+Full design: [`custom-model-controllability-pilot.md`](../../plans/custom-model-controllability-pilot.md).
 Stated here as **designed-and-queued, not run.**
 
 **The thesis (the one thing it tests).** *Training a small open-weight model for
